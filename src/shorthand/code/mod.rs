@@ -4,6 +4,7 @@ pub mod attribute_value;
 pub mod close_token;
 pub mod escaped_content;
 pub mod flag;
+pub mod flag_first_word;
 pub mod metadatas;
 pub mod normal_content;
 pub mod open_token;

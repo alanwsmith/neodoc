@@ -1,0 +1,126 @@
+#![allow(warnings)]
+use crate::Input;
+use crate::content::Content;
+use crate::content_parts::single_character::single_backtick;
+use nom::branch::alt;
+use nom::bytes::complete::{is_not, tag};
+use nom::character::complete::multispace1;
+use nom::combinator::not;
+use nom::multi::many1;
+use nom::sequence::{pair, terminated};
+use nom::{IResult, Parser};
+
+pub fn flag_first_word(
+  mut input: Input
+) -> IResult<Input, Vec<Content>> {
+  input.extra.push("flag");
+  let (input, parts) =
+    many1(alt(
+    (is_not(":`|<\\ \n\r\t"), single_backtick, 
+      terminated(tag(":"), not(multispace1))
+    )
+  ))
+      .parse(input)?;
+  let (input, _) = not(pair(tag(":"), multispace1)).parse(input)?;
+  let content = parts
+    .iter()
+    .map(|v| Content::Text {
+      content: v.to_string(),
+      r#type: "text".to_string(),
+      template: "default".to_string(),
+    })
+    .collect::<Vec<_>>();
+  Ok((input, content))
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  use crate::content::Content;
+  // use crate::content::test_escaped_span;
+  use crate::content::test_text_span;
+  use crate::report::report;
+  use pretty_assertions::assert_eq;
+  use rstest::rstest;
+
+  // TODO: set up ``|<<another|tag>>``
+  // and the like. 
+
+  #[rstest]
+  #[case(
+    "Single word that ends at close tokens", 
+    "alfa``", 
+    vec![test_text_span("alfa")], 
+    "``"
+  )]
+  #[case(
+    "Single backtick in the content", 
+    "alfa`bravo``", 
+    vec![
+      test_text_span("alfa"),
+      test_text_span("`"),
+      test_text_span("bravo"),
+    ], 
+    "``"
+  )]
+  #[case(
+    "Single colon in content", 
+    "alfa:bravo``", 
+    vec![
+      test_text_span("alfa"),
+      test_text_span(":"),
+      test_text_span("bravo"),
+    ], 
+    "``"
+  )]
+
+
+  fn code_shorthand_flag_first_word_runner(
+    #[case] description: &str,
+    #[case] given: &str,
+    #[case] expected: Vec<Content>,
+    #[case] remainder: &str,
+  ) {
+    let input = Input::new_extra(given, vec![]);
+    match flag_first_word.parse(input) {
+      Ok(result) => {
+        let left = expected;
+        assert_eq!(
+          left, result.1,
+          "\n\nFAILED: {}\n\n",
+          description
+        );
+        assert_eq!(
+          &remainder,
+          result.0.fragment(),
+          "\n\nFAILED: {}\n\n",
+          description
+        );
+      }
+      Err(e) => {
+        report(e);
+        panic!("Parsing Error: {}", description);
+      }
+    }
+  }
+
+  #[rstest]
+  #[case(
+    "Fail if the first word ends in a colon followed by spaces",
+    "alfa: "
+  )]
+  #[case(
+    "Fail if the first word ends in a colon followed by newline",
+    "alfa:\n"
+  )]
+  fn code_shorthand_flag_error_runner(
+    #[case] description: &str,
+    #[case] given: &str,
+  ) {
+    let input = Input::new_extra(given, vec![]);
+    let result = flag_first_word.parse(input);
+    assert!(result.is_err(), "\n\nFAILED: {}\n\n", description);
+  }
+
+  //
+}
