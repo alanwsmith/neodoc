@@ -24,7 +24,7 @@ let (input, _) = not(tag("!")).parse(input)?;
   }
 
              
-pub fn single_at_sing(input: Input) -> IResult<Input, Input> {
+pub fn single_at_sign(input: Input) -> IResult<Input, Input> {
 let (input, result) = tag("@").parse(input)?;
 let (input, _) = not(tag("@")).parse(input)?;
   Ok((input, result))
@@ -203,10 +203,10 @@ fn test_single_exclamation() {
                  
 
 #[test]
-fn test_single_at_sing() {
+fn test_single_at_sign() {
     let content = "@";
     let input = Input::new_extra(content, vec![]);
-      let result = single_at_sing(input).unwrap();
+      let result = single_at_sign(input).unwrap();
       let left = content;
       let right = result.1.fragment();
       assert_eq!(&left, right);
@@ -447,10 +447,10 @@ fn test_single_exclamation_error() {
                  
 
 #[test]
-fn test_single_at_sing_error() {
+fn test_single_at_sign_error() {
     let content = "@@";
     let input = Input::new_extra(content, vec![]);
-    assert!(single_at_sing(input).is_err());
+    assert!(single_at_sign(input).is_err());
     }
                  
 

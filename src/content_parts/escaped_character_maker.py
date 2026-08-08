@@ -14,7 +14,7 @@ chars = [
         ("`", "backtick"),
         ("~", "tilde"),
         ("!", "exclamation"),
-        ("@", "at_sing"),
+        ("@", "at_sign"),
         ("#", "octothorpe"),
         ("$", "dollar_sign"),
         ("%", "percent_sign"),
@@ -43,7 +43,7 @@ use nom::{
 };"""]
 
 for char in chars:
-    lines.append(f"""pub fn escape_{char[1]}(input: Input) -> IResult<Input, Input> {{
+    lines.append(f"""pub fn escaped_{char[1]}(input: Input) -> IResult<Input, Input> {{
 let (input, result) = tag("\\\\{char[0]}").parse(input)?;
   Ok((input, result))
   }}
@@ -60,10 +60,10 @@ lines.append("use pretty_assertions::assert_eq;")
 for char in chars:
     lines.append(f"""
 #[test]
-fn test_escape_{char[1]}() {{
+fn test_escaped_{char[1]}() {{
     let content = "\\\\{char[0]}";
-    let input = Input::new_extra(content, "");
-      let result = escape_{char[1]}(input).unwrap();
+    let input = Input::new_extra(content, vec![""]);
+      let result = escaped_{char[1]}(input).unwrap();
       let left = content;
       let right = result.1.fragment();
       assert_eq!(&left, right);
@@ -73,15 +73,15 @@ fn test_escape_{char[1]}() {{
 for char in chars:
     lines.append(f"""
 #[test]
-fn test_escape_{char[1]}_error() {{
+fn test_escaped_{char[1]}_error() {{
     let content = "{char[0]}{char[0]}";
-    let input = Input::new_extra(content, "");
-    assert!(escape_{char[1]}(input).is_err());
+    let input = Input::new_extra(content, vec![""]);
+    assert!(escaped_{char[1]}(input).is_err());
     }}
                  """)
 lines.append("""}""")
 
 
-with open("escape_character.rs", "w") as _out:
+with open("escaped_character.rs", "w") as _out:
     _out.write("\n".join(lines))
 

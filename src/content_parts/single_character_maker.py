@@ -15,7 +15,7 @@ chars = [
         ("`", "backtick"),
         ("~", "tilde"),
         ("!", "exclamation"),
-        ("@", "at_sing"),
+        ("@", "at_sign"),
         ("#", "octothorpe"),
         ("$", "dollar_sign"),
         ("%", "percent_sign"),
@@ -88,7 +88,7 @@ for char in chars:
 #[test]
 fn test_single_{char[1]}() {{
     let content = "{char[0]}";
-    let input = Input::new_extra(content, "");
+    let input = Input::new_extra(content, vec![]);
       let result = single_{char[1]}(input).unwrap();
       let left = content;
       let right = result.1.fragment();
@@ -101,7 +101,7 @@ for char in chars:
 #[test]
 fn test_single_{char[1]}_error() {{
     let content = "{char[0]}{char[0]}";
-    let input = Input::new_extra(content, "");
+    let input = Input::new_extra(content, vec![]);
     assert!(single_{char[1]}(input).is_err());
     }}
                  """)

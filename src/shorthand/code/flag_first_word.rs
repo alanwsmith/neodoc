@@ -5,7 +5,7 @@ use crate::content_parts::single_character::single_backtick;
 use nom::branch::alt;
 use nom::bytes::complete::{is_not, tag};
 use nom::character::complete::multispace1;
-use nom::combinator::not;
+use nom::combinator::{eof, not};
 use nom::multi::many1;
 use nom::sequence::{pair, terminated};
 use nom::{IResult, Parser};
@@ -22,6 +22,7 @@ pub fn flag_first_word(
   ))
       .parse(input)?;
   let (input, _) = not(pair(tag(":"), multispace1)).parse(input)?;
+  let (input, _) = not(eof).parse(input)?;
   let content = parts
     .iter()
     .map(|v| Content::Text {
@@ -37,14 +38,16 @@ pub fn flag_first_word(
 mod tests {
   use super::*;
   use crate::content::Content;
-  // use crate::content::test_escaped_span;
+  use crate::content::test_escaped_span;
+// use crate::content::test_escaped_span;
   use crate::content::test_text_span;
   use crate::report::report;
   use pretty_assertions::assert_eq;
   use rstest::rstest;
 
   // TODO: set up ``|<<another|tag>>``
-  // and the like. 
+  // Also need to do this for every other shorthand
+  // and the code shorthand itself. 
 
   #[rstest]
   #[case(
@@ -52,6 +55,18 @@ mod tests {
     "alfa``", 
     vec![test_text_span("alfa")], 
     "``"
+  )]
+  #[case(
+    "Single word that ends at next pipe", 
+    "alfa|", 
+    vec![test_text_span("alfa")], 
+    "|"
+  )]
+  #[case(
+    "Single word that ends at start of another tag", 
+    "alfa<", 
+    vec![test_text_span("alfa")], 
+    "<"
   )]
   #[case(
     "Single backtick in the content", 
@@ -70,6 +85,15 @@ mod tests {
       test_text_span("alfa"),
       test_text_span(":"),
       test_text_span("bravo"),
+    ], 
+    "``"
+  )]
+  #[case(
+    "Esacped colon at end of word", 
+    "alfa\\:``", 
+    vec![
+      test_text_span("alfa"),
+      test_escaped_span(":"),
     ], 
     "``"
   )]
@@ -112,6 +136,10 @@ mod tests {
   #[case(
     "Fail if the first word ends in a colon followed by newline",
     "alfa:\n"
+  )]
+  #[case(
+    "Fail if the first word ends at the end of the file",
+    "alfa:"
   )]
   fn code_shorthand_flag_error_runner(
     #[case] description: &str,
