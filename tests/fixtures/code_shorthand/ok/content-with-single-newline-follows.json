@@ -1,6 +1,5 @@
 {
   "description": "Content with single newline follows",
-  "type": "code_shorthand",
   "given": "``alfa``\nbravo",
   "status": {
     "ok": {
@@ -15,6 +14,7 @@
     }
   },
   "remainder": "\nbravo",
+  "type": "code_shorthand",
   "skip": false,
   "solo": false
 }

@@ -1,5 +1,4 @@
 {
-  "type": "code_shorthand",
   "description": "Can be empty with attributes",
   "given": "``|alfa: bravo``",
   "status": {
@@ -22,6 +21,7 @@
     }
   },
   "remainder": "",
+  "type": "code_shorthand",
   "skip": false,
   "solo": false
 }

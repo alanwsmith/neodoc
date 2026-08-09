@@ -1,6 +1,5 @@
 {
   "description": "Content with empty lines follows",
-  "type": "code_shorthand",
   "given": "``alfa``\n\nbravo",
   "status": {
     "ok": {
@@ -15,6 +14,7 @@
     }
   },
   "remainder": "\n\nbravo",
+  "type": "code_shorthand",
   "skip": false,
   "solo": false
 }

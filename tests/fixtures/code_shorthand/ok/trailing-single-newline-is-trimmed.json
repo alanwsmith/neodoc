@@ -1,6 +1,5 @@
 {
   "description": "Trailing single newline is trimmed",
-  "type": "code_shorthand",
   "given": "``alfa\n``",
   "status": {
     "ok": {
@@ -15,6 +14,7 @@
     }
   },
   "remainder": "",
+  "type": "code_shorthand",
   "skip": false,
   "solo": false
 }

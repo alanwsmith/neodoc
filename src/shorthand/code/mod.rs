@@ -129,66 +129,6 @@ mod tests {
   // - flag and attr order is arbitrary
 
   #[rstest]
-  #[case("Trailing spaces are trimmed", "``alfa    ``", "alfa")]
-  #[case(
-    "Trailing single newline is trimmed",
-    "``alfa\n``",
-    "alfa"
-  )]
-  #[case(
-    "Trailing single newline is trimmed on Windows",
-    "``alfa\r\n``",
-    "alfa"
-  )]
-  #[case(
-    "Internal spaces are maintained",
-    "``alfa      bravo``",
-    "alfa      bravo"
-  )]
-  #[case(
-    "Single internal newlines become spaces",
-    "``alfa\nbravo  \n  charlie``",
-    "alfa bravo     charlie"
-  )]
-  #[case(
-    "Single internal newlines become spaces on Windows",
-    "``alfa\r\nbravo  \r\n  charlie``",
-    "alfa bravo     charlie"
-  )]
-  #[case(
-    "Single backtick does not require escapeing",
-    "``alfa`bravo``",
-    "alfa`bravo"
-  )]
-  fn code_shorthand_without_metadata_runner(
-    #[case] description: &str,
-    #[case] given: &str,
-    #[case] expected: &str,
-  ) {
-    let input = Input::new_extra(given, vec![]);
-    let result = code_shorthand.parse(input).unwrap();
-    let left = Content::Code {
-      attrs: vec![],
-      content: vec![Content::Text {
-        content: expected.to_string(),
-        r#type: "text".to_string(),
-        template: "default".to_string(),
-      }],
-      flags: vec![],
-      subType: "code".to_string(),
-      r#type: "shorthand".to_string(),
-      template: "default".to_string(),
-    };
-    assert_eq!(left, result.1, "\n\nFAILED: {}\n\n", description);
-    assert_eq!(
-      &"",
-      result.0.fragment(),
-      "\n\nFAILED: {}\n\n",
-      description
-    );
-  }
-
-  #[rstest]
   #[case("Single backtick can be escaped", "``alfa\\`bravo``", vec![
     Content::Text{ r#type: "text".to_string(), template: "default".to_string(), content: "alfa".to_string()},
     Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "`".to_string()},
