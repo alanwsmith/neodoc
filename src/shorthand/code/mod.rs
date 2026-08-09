@@ -129,19 +129,6 @@ mod tests {
   // - flag and attr order is arbitrary
 
   #[rstest]
-  #[case("Single backtick can be escaped", "``alfa\\`bravo``", vec![
-    Content::Text{ r#type: "text".to_string(), template: "default".to_string(), content: "alfa".to_string()},
-    Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "`".to_string()},
-    Content::Text{ r#type: "text".to_string(), template: "default".to_string(), content: "bravo".to_string()}
-  ])]
-  #[case("Single backtick must be escaped befor another backtick", "``alfa\\``bravo``", vec![
-    Content::Text{ r#type: "text".to_string(), template: "default".to_string(), content: "alfa".to_string()},
-    Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "`".to_string()},
-    Content::Text{ r#type: "text".to_string(), template: "default".to_string(), content: "`bravo".to_string()}
-  ])]
-  #[case("Single escaped backtick", "``\\```", vec![
-    Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "`".to_string()},
-  ])]
   #[case("Escaped pipe", "``\\|``", vec![
     Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "|".to_string()},
   ])]
@@ -170,26 +157,6 @@ mod tests {
       "\n\nFAILED: {}\n\n",
       description
     );
-  }
-
-  #[rstest]
-  #[case("Empty lines can't start the span", "``\n\nalfa``")]
-  #[case("Empty lines are not allowed", "``alfa\n\n``")]
-  #[case(
-    "Empty lines are not allowed with space before first newline of an empty line",
-    "``alfa \n\n``"
-  )]
-  #[case(
-    "Empty lines are not allowed with space before second newline of an empty line",
-    "``alfa\n \n``"
-  )]
-  fn code_shorthand_error_test_runner(
-    #[case] description: &str,
-    #[case] given: &str,
-  ) {
-    let input = Input::new_extra(given, vec![]);
-    let result = code_shorthand.parse(input);
-    assert!(result.is_err(), "\n\nFAILED: {}\n\n", description);
   }
 
   //

@@ -1,6 +1,5 @@
 {
   "description": "Multiple words",
-  "type": "code_shorthand",
   "given": "``alfa bravo``",
   "status": {
     "ok": {
@@ -15,6 +14,7 @@
     }
   },
   "remainder": "",
+  "type": "code_shorthand",
   "skip": false,
   "solo": false
 }
