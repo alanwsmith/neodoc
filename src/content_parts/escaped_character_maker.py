@@ -64,7 +64,7 @@ fn test_escaped_{char[1]}() {{
     let content = "\\\\{char[0]}";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_{char[1]}(input).unwrap();
-      let left = content;
+      let left = "{char[0]}";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }}

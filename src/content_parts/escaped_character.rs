@@ -150,7 +150,7 @@ fn test_escaped_backtick() {
     let content = "\\`";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_backtick(input).unwrap();
-      let left = content;
+      let left = "`";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -161,7 +161,7 @@ fn test_escaped_tilde() {
     let content = "\\~";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_tilde(input).unwrap();
-      let left = content;
+      let left = "~";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -172,7 +172,7 @@ fn test_escaped_exclamation() {
     let content = "\\!";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_exclamation(input).unwrap();
-      let left = content;
+      let left = "!";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -183,7 +183,7 @@ fn test_escaped_at_sign() {
     let content = "\\@";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_at_sign(input).unwrap();
-      let left = content;
+      let left = "@";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -194,7 +194,7 @@ fn test_escaped_octothorpe() {
     let content = "\\#";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_octothorpe(input).unwrap();
-      let left = content;
+      let left = "#";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -205,7 +205,7 @@ fn test_escaped_dollar_sign() {
     let content = "\\$";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_dollar_sign(input).unwrap();
-      let left = content;
+      let left = "$";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -216,7 +216,7 @@ fn test_escaped_percent_sign() {
     let content = "\\%";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_percent_sign(input).unwrap();
-      let left = content;
+      let left = "%";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -227,7 +227,7 @@ fn test_escaped_caret() {
     let content = "\\^";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_caret(input).unwrap();
-      let left = content;
+      let left = "^";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -238,7 +238,7 @@ fn test_escaped_ampersand() {
     let content = "\\&";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_ampersand(input).unwrap();
-      let left = content;
+      let left = "&";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -249,7 +249,7 @@ fn test_escaped_astrisk() {
     let content = "\\*";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_astrisk(input).unwrap();
-      let left = content;
+      let left = "*";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -260,7 +260,7 @@ fn test_escaped_open_paren() {
     let content = "\\(";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_open_paren(input).unwrap();
-      let left = content;
+      let left = "(";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -271,7 +271,7 @@ fn test_escaped_close_paren() {
     let content = "\\)";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_close_paren(input).unwrap();
-      let left = content;
+      let left = ")";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -282,7 +282,7 @@ fn test_escaped_open_curly_bracket() {
     let content = "\\{";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_open_curly_bracket(input).unwrap();
-      let left = content;
+      let left = "{";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -293,7 +293,7 @@ fn test_escaped_close_curly_bracket() {
     let content = "\\}";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_close_curly_bracket(input).unwrap();
-      let left = content;
+      let left = "}";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -304,7 +304,7 @@ fn test_escaped_open_bracket() {
     let content = "\\[";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_open_bracket(input).unwrap();
-      let left = content;
+      let left = "[";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -315,7 +315,7 @@ fn test_escaped_close_bracket() {
     let content = "\\]";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_close_bracket(input).unwrap();
-      let left = content;
+      let left = "]";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -326,7 +326,7 @@ fn test_escaped_less_than() {
     let content = "\\<";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_less_than(input).unwrap();
-      let left = content;
+      let left = "<";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -337,7 +337,7 @@ fn test_escaped_greater_than() {
     let content = "\\>";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_greater_than(input).unwrap();
-      let left = content;
+      let left = ">";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -348,7 +348,7 @@ fn test_escaped_colon() {
     let content = "\\:";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_colon(input).unwrap();
-      let left = content;
+      let left = ":";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -359,7 +359,7 @@ fn test_escaped_pipe() {
     let content = "\\|";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_pipe(input).unwrap();
-      let left = content;
+      let left = "|";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -370,7 +370,7 @@ fn test_escaped_underscore() {
     let content = "\\_";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_underscore(input).unwrap();
-      let left = content;
+      let left = "_";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -381,7 +381,7 @@ fn test_escaped_hyphen() {
     let content = "\\-";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_hyphen(input).unwrap();
-      let left = content;
+      let left = "-";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }
@@ -392,7 +392,7 @@ fn test_escaped_equal_sign() {
     let content = "\\=";
     let input = Input::new_extra(content, vec![""]);
       let result = escaped_equal_sign(input).unwrap();
-      let left = content;
+      let left = "=";
       let right = result.1.fragment();
       assert_eq!(&left, right);
     }

@@ -29,10 +29,8 @@ fn my_test(path: &Path) -> datatest_stable::Result<()> {
       Status::Ok(data) => {
         let left = (test.remainder.as_str(), data);
         let result = flag(&test.given).unwrap();
-        let right = (
-          result.0,
-          serde_json::to_value(result.1).unwrap(),
-        );
+        let right =
+          (result.0, serde_json::to_value(result.1).unwrap());
         assert_eq!(left, right);
       }
       Status::Error(_data) => {

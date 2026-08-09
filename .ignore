@@ -1,6 +1,5 @@
 cache.db3
 docs
 docs-content/_test-overview/
-/tests
-
+tests/integration/ok/auto-saved-test.json
 
