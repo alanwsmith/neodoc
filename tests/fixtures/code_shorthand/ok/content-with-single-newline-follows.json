@@ -1,0 +1,20 @@
+{
+  "description": "Content with single newline follows",
+  "type": "code_shorthand",
+  "given": "``alfa``\nbravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "alfa", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "\nbravo",
+  "skip": false,
+  "solo": false
+}

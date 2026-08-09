@@ -1,0 +1,20 @@
+{
+  "description": "Content with empty lines follows",
+  "type": "code_shorthand",
+  "given": "``alfa``\n\nbravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "alfa", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "\n\nbravo",
+  "skip": false,
+  "solo": false
+}

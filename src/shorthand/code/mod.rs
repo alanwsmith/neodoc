@@ -129,15 +129,6 @@ mod tests {
   // - flag and attr order is arbitrary
 
   #[rstest]
-  #[case("Single word", "``alfa``", "alfa")]
-  #[case("Multiple words", "``alfa bravo``", "alfa bravo")]
-  #[case("Leading spaces are trimmed", "``   alfa``", "alfa")]
-  #[case("Leading newline is trimmed", "``\nalfa``", "alfa")]
-  #[case(
-    "Leading newline is trimmed on Windows",
-    "``\r\nalfa``",
-    "alfa"
-  )]
   #[case("Trailing spaces are trimmed", "``alfa    ``", "alfa")]
   #[case(
     "Trailing single newline is trimmed",

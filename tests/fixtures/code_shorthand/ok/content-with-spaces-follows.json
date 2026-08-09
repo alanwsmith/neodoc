@@ -1,7 +1,7 @@
 {
-  "description": "Leading spaces are trimmed",
+  "description": "Content with spaces follows",
   "type": "code_shorthand",
-  "given": "``\nalfa``",
+  "given": "``alfa`` bravo",
   "status": {
     "ok": {
       "attrs": [],
@@ -14,7 +14,7 @@
       "type": "shorthand"
     }
   },
-  "remainder": "",
+  "remainder": " bravo",
   "skip": false,
   "solo": false
 }

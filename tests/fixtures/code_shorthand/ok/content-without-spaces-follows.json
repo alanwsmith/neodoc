@@ -1,0 +1,20 @@
+{
+  "description": "Content without spaces follows",
+  "type": "code_shorthand",
+  "given": "``alfa``bravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "alfa", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "bravo",
+  "skip": false,
+  "solo": false
+}
