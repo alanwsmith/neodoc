@@ -1,141 +1,141 @@
 use crate::Input;
 use nom::{
-  IResult, Parser, bytes::complete::tag
+  IResult, Parser, bytes::complete::tag, sequence::preceded
 };
 pub fn escaped_backtick(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\`").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("`")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_tilde(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\~").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("~")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_exclamation(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\!").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("!")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_at_sign(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\@").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("@")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_octothorpe(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\#").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("#")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_dollar_sign(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\$").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("$")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_percent_sign(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\%").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("%")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_caret(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\^").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("^")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_ampersand(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\&").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("&")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_astrisk(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\*").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("*")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_open_paren(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\(").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("(")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_close_paren(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\)").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag(")")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_open_curly_bracket(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\{").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("{")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_close_curly_bracket(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\}").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("}")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_open_bracket(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\[").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("[")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_close_bracket(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\]").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("]")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_less_than(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\<").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("<")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_greater_than(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\>").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag(">")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_colon(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\:").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag(":")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_pipe(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\|").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("|")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_underscore(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\_").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("_")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_hyphen(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\-").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("-")).parse(input)?;
   Ok((input, result))
   }
 
              
 pub fn escaped_equal_sign(input: Input) -> IResult<Input, Input> {
-let (input, result) = tag("\\=").parse(input)?;
+let (input, result) = preceded(tag("\\"), tag("=")).parse(input)?;
   Ok((input, result))
   }
 

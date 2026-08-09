@@ -39,12 +39,12 @@ chars = [
 lines = [
         """use crate::Input;
 use nom::{
-  IResult, Parser, bytes::complete::tag
+  IResult, Parser, bytes::complete::tag, sequence::preceded
 };"""]
 
 for char in chars:
     lines.append(f"""pub fn escaped_{char[1]}(input: Input) -> IResult<Input, Input> {{
-let (input, result) = tag("\\\\{char[0]}").parse(input)?;
+let (input, result) = preceded(tag("\\\\"), tag("{char[0]}")).parse(input)?;
   Ok((input, result))
   }}
 
