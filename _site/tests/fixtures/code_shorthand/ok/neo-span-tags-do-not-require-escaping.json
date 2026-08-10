@@ -1,0 +1,22 @@
+{
+  "description": "Inline NeoDoc spans don't require escaping. The return as plain text. Pipes must still be escaped though.",
+  "given": "``<<alfa\\|bravo>>``",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "<<alfa", "template": "default", "type": "text" },
+        { "content": "|", "template": "escaped", "type": "text" },
+        { "content": "bravo>>", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "type": "code_shorthand",
+  "skip": false,
+  "solo": false
+}

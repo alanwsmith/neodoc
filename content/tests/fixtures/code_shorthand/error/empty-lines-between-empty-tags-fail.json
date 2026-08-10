@@ -1,0 +1,11 @@
+{
+  "description": "Empty line between opening and closing tags fails",
+  "type": "code_shorthand",
+  "given": "``\n\n``",
+  "status": {
+    "error": {}
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

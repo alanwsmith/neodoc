@@ -1,0 +1,20 @@
+{
+  "description": "Single trailing newline is trimmed",
+  "given": "``alfa\n``",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "alfa", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "type": "code_shorthand",
+  "skip": false,
+  "solo": false
+}

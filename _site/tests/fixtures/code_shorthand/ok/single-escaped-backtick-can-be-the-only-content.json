@@ -1,0 +1,20 @@
+{
+  "description": "Single escaped backtick can be the only content",
+  "given": "``\\```",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "`", "template": "escaped", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "type": "code_shorthand",
+  "skip": false,
+  "solo": false
+}

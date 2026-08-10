@@ -1,0 +1,412 @@
+== filter md
+
+## Pre-Defined Sections
+
+NeoDoc ships with a set of references 
+templates to render HTML. They are 
+used as fallbacks if an app doesn't
+provide a template for the given
+section. 
+
+Most of these are direct mappings
+the HTML elements. The default _type_
+for each section that's used to
+parse it is identified after it
+in square brackets. 
+
+(NOTE: All section will have a set of 
+default attributes with specific
+default rendering. Some have 
+additional built in attributes as
+well. Those details will 
+be available in a future version 
+of the docs)
+
+The sections are:
+
+
+- article [p]
+
+- aside [p]
+
+- audio [p]
+
+- block [p]
+
+  wraps content in a div block
+
+- blockquote [p]
+
+  alias for quote
+
+- canvas
+
+- checklist [checklist]
+
+- cli [raw]
+
+  alias for command-line
+
+- code [raw]
+
+- command-line
+
+  For command line examples
+
+- comment
+
+- content-warning [p]
+
+  for content warnings.
+
+  a `-- label` tag should be
+  included. 
+
+- css [raw]
+
+  alias for style
+
+
+- csv [csv]
+
+  CSV data that's available on the page
+
+  Include default `-- headers: ` that is
+  the number of header rows. 
+
+- cw [p]
+
+  alias for content-warning
+
+
+- definitions / dl [definitions]
+
+- details
+
+  Has default `-- summary` attr
+
+- dialog [p]
+
+- div [p]
+
+  alias for block
+
+- embed [p]
+
+  TBD on section content
+  and if it should be displayed
+  by default. Could be used
+  for the title attribute.
+
+
+- endnote [p]
+
+  maybe, maybe not
+
+- figure [p]
+
+  there is no default figcaption. 
+
+  Has a default `-- caption: ``
+  attribute that is turned into
+  a figcaption. 
+
+- footer [p]
+
+- footnote [p]
+
+- head-html [raw]
+
+  content for inserting raw text into
+  the head of the document. 
+
+  This is primarily meant to be used
+  when generating full HTML page. 
+
+  There is no expectation that apps
+  will use this if the content is
+  being included on another page
+  instead of being a fully independent 
+  page. 
+
+- head-link [raw]
+
+  Attrs get put directly in link
+  tags in the head when the output
+  is a full document
+
+  Ignored when the file content is
+  used as an include on other
+  pages.
+
+  If there's content in the 
+  body of the section it's added
+  in HTML comments in the output. 
+
+
+- head-metatag [raw]
+
+  for adding metatags
+  to pages. Expectiation is this
+  is for full pages. Not
+  expecatation for being used
+  when the full content of the
+  file is being used as an
+  include on other pages. 
+
+  If there's content in the 
+  body of the section it's added
+  in HTML comments in the output. 
+
+- header [p]
+
+- h1 - h6 [p]
+
+- hgroup [p]
+
+- hr [p]
+
+- html [raw]
+
+- iframe [p]
+
+- image [p]
+
+  for images
+
+  first flag is the image url/path/key
+
+  apps are responsible for mapping
+  the url/path/key to the image
+
+  ideally, the image can be defined by
+  the filename in a case insensitive
+  way without requiring the file 
+  extension
+
+  content of the section is used
+  for the alt text. 
+
+  content should not have other
+  tags in it. 
+
+  TBD of how to transform multi
+  paragraph content to alt tags. 
+
+- info [p]
+
+  For info boxes
+
+- li [li]
+
+- list [li]
+
+- javascript [raw]
+
+  alias for script
+
+- json [raw]
+
+  for JSON data that's
+  made available on the page
+
+- main [p]
+
+- map [p]
+
+  TBD on what to do with the content
+  area. Probably the expectation
+  is that there is no output 
+  by default. 
+
+- markdown [raw]
+
+  for markdown content
+
+- math [math]
+
+- metadata [p] 
+
+  page metadata.
+
+  The `-- template:` attr will override the 
+  default processing template.
+
+  The body of this section is used for the
+  blur/description of the page. The expecation
+  is that it's not displayed on the page itself
+  but can be used by other content to display
+  a short piece of text about what the
+  page is about. 
+
+  The content should only be paragraph text
+  with no nested sections or inline images.
+
+  The `-- image:` attribute is for the 
+  open graph image. 
+
+  The `-- square-image: ` attribute is for
+  a square preview image
+
+- menu [list]
+
+- nav [list]
+
+- noscript [p]
+
+- notes [list]
+
+- numbered / ol [numbered]
+
+- object [p]
+
+- output [raw]
+
+  For output from a program
+
+- picture [p]
+
+- pre [raw]
+
+  pre formatted text
+
+- preface [p]
+
+- quote [p]
+
+  outputs a blockquote
+
+- raw [raw]
+
+- ref [p] 
+
+  TBD on this one
+
+- refs [p]
+
+  Not shows by default. 
+
+  Used to store attributes with
+  strings that can be referenced
+  by spans in the rest of the content.
+
+  For example: `-- link1: IMAGE_KEY` can be
+  accessed with `>>some text|:link1>>`
+
+- results [p]
+
+  for outputting results from a process 
+
+- script [raw]
+
+  for script tag content
+
+- section [p]
+
+- source [p]
+
+- spoiler [p]
+
+  has a default `-- label` attr
+
+  for setting up
+  spoiler covered sections
+
+- style [p]
+
+  for css that goes
+  into style tags. 
+
+- svg [raw]
+
+- table [raw]
+
+  Turns JSON into a table. 
+
+  TODO: Default basic JSON structure. 
+
+  Find a balance with given some 
+  structure (e.g. header rows, and
+  thead/tbody/tfooter), but don't
+  get to complicated (e.g. col/rowspan).
+  Folks can make their own templates
+  for this. This is just to provide
+  something so there's a default. 
+
+  Folks can use the table and
+  then define other templates
+  for different outputs. 
+
+  Maybe provide an `advanced` template
+  that allows for more functionality
+  (e.g. col/rowspans)
+
+
+- template [raw]
+
+  for storing templates for the
+  page that the rendering engine can use
+  if the app allows it. An ``id`` fields
+  must exist for the engine to pick it up. 
+  
+  The format is NeoJinja
+
+
+- textarea [raw]
+
+
+
+- title [p] 
+
+  Title section for the page. 
+  The first block is treated as an
+  h1 title by default that goes
+  inside an hgroup tag. an optional
+  `-- subtitle:`  attribute can be 
+  added which will populate in the
+  hgroup as well. 
+
+
+- tldr [p]
+
+- todo [checklist]
+
+- track [p]
+
+  TBD on what to do with the content
+  section or if it should be 
+  displayed by default. 
+
+- video [p]
+
+
+- warning [p]
+
+- yaml [yaml]
+
+  for YAML data that's
+  made available on the page. 
+
+
+- youtube [p]
+
+  TBD on this one. 
+  It probably makes sense even
+  though it's hard coding in
+  something that's specific
+  to a company. Or, maybe
+  it's just that it gets
+  a default template without
+  having a specific functionality
+  requirement. But, still
+  that's a hard coding. So,
+  probably not. Probably better
+  to just supply a batch of
+  recommended templates
+  with the expectation that
+  they may change over time.
+
+
+== endfilter
+
+

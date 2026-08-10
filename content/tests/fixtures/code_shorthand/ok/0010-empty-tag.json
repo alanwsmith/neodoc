@@ -1,0 +1,18 @@
+{
+  "description": "Empty Tag",
+  "type": "code_shorthand",
+  "given": "````",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

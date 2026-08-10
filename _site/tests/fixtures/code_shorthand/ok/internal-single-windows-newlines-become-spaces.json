@@ -1,0 +1,22 @@
+{
+  "description": "Internal single windows newlines become spaces",
+  "given": "``alfa\r\nbravo \r\n charlie``",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [{
+        "content": "alfa bravo   charlie",
+        "template": "default",
+        "type": "text"
+      }],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "type": "code_shorthand",
+  "skip": false,
+  "solo": false
+}

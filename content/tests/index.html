@@ -1,0 +1,48 @@
+== extends "/templates.inc/switches/default.html"
+
+== block toml
+title = "Tests"
+linkTitle = "NeoDoc Tests"
+created = 2026-08-09T05:50:00-04:00
+flags = ["skip"]
+tags = []
+id = "01/n7/gk/a8" 
+== endblock
+
+== block content
+
+
+== set rootDir = dir("/fixtures") 
+
+<ul>
+== for type_dir in foldersInFolder(rootDir, full=true) 
+  <li>
+    <details><summary>[@ stem(type_dir) @]</summary>
+      <details><summary>ok</summary>
+        == for test in filesInFolder(type_dir + "/ok", full=true)
+          <details><summary>[@ d[test].description @]</summary>
+          <div class="h4">given</div>
+          == filter highlight("neo")
+[@ d[test].given|safe @]
+          == endfilter
+          <div class="h4">expect</div>
+          == filter highlight("json")
+[@ d[test].status.ok|tojson(true) @]
+          == endfilter
+          == if d[test].remainder
+            <div class="h4">remainder</div>
+            == filter highlight("neo")
+[@ d[test].remainder @]
+            == endfilter
+          == endif
+          </details>
+        == endfor
+      </details>
+    </details>
+  </li>
+== endfor
+</ul>
+
+== endblock 
+
+

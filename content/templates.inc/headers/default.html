@@ -17,6 +17,14 @@
 
   -
 
+  == if p.path == "/docs/index.html"
+      docs
+  == else
+  <a href="/docs/">docs</a>
+  == endif
+
+  -
+
   == if p.path == "/todo/index.html"
   todo
   == else

@@ -82,10 +82,21 @@ mod tests {
     Error(Value),
   }
 
+  // TO Add:
+  // - can be empty with flags (empty with attrs already in place)
+  // - flag and attr order is arbitrary
+  //
+  // - For the code spans, there's no need to escape any other
+  // tokens. Everything is treated as text directly. (Pipes
+  // must still be escaped though
+  //
+  // - Confirm all the other shorthands don't require
+  // escaping with tests.
+
   #[test]
   fn code_shorthand_json_runner() {
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    test_dir.push("tests/fixtures/code_shorthand");
+    test_dir.push("content/tests/fixtures/code_shorthand");
     for f in WalkDir::new(test_dir)
       .into_iter()
       .filter_map(|e| e.ok())
@@ -122,41 +133,6 @@ mod tests {
         }
       }
     }
-  }
-
-  // TODO:
-  // - can be empty with flags
-  // - flag and attr order is arbitrary
-
-  #[rstest]
-  #[case("Escaped pipe", "``\\|``", vec![
-    Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "|".to_string()},
-  ])]
-  #[case("Escaped escape", "``\\\\``", vec![
-    Content::Text{ r#type: "text".to_string(), template: "escaped".to_string(), content: "\\".to_string()},
-  ])]
-  fn code_shorthand_escaped_runner(
-    #[case] description: &str,
-    #[case] given: &str,
-    #[case] expected: Vec<Content>,
-  ) {
-    let input = Input::new_extra(given, vec![]);
-    let result = code_shorthand.parse(input).unwrap();
-    let left = Content::Code {
-      attrs: vec![],
-      content: expected,
-      flags: vec![],
-      subType: "code".to_string(),
-      r#type: "shorthand".to_string(),
-      template: "default".to_string(),
-    };
-    assert_eq!(left, result.1, "\n\nFAILED: {}\n\n", description);
-    assert_eq!(
-      &"",
-      result.0.fragment(),
-      "\n\nFAILED: {}\n\n",
-      description
-    );
   }
 
   //

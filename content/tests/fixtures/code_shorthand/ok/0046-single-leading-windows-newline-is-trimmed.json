@@ -1,0 +1,20 @@
+{
+  "description": "Single leading Windows newline is trimmed",
+  "type": "code_shorthand",
+  "given": "``\r\nalfa``",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "alfa", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}
