@@ -17,7 +17,7 @@
           "type": "text"
         },
         {
-          "content": "* charlie",
+          "content": "@ charlie",
           "template": "default",
           "type": "text"
         }

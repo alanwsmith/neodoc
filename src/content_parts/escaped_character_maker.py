@@ -35,6 +35,9 @@ use nom::branch::alt;
 use crate::content::Content;
 """]
 
+
+
+
 lines.append(f"""
              pub fn escaped_character(mut input: Input) -> IResult<Input, Content> {{
                input.extra.push("escaped_character");
@@ -44,8 +47,13 @@ lines.append(f"""
 for char in chars:
   lines.append(f"""escaped_{char[1]},""")
 
+## Handle backslash separately 
+lines.append(f"""escaped_backslash,""")
+
 
 lines.append(f"""
+
+
                  )).parse(input)?;
     let content = Content::Text {{
       content: character.to_string(),
@@ -57,12 +65,20 @@ lines.append(f"""
                }}
              """)
 
+
+## Handle backslash separately 
+lines.append(f"""pub fn escaped_backslash(input: Input) -> IResult<Input, Input> {{
+let (input, result) = preceded(tag("\\\\"), tag("\\\\")).parse(input)?;
+  Ok((input, result))
+  }}
+             """)
+
+
 for char in chars:
     lines.append(f"""pub fn escaped_{char[1]}(input: Input) -> IResult<Input, Input> {{
 let (input, result) = preceded(tag("\\\\"), tag("{char[0]}")).parse(input)?;
   Ok((input, result))
   }}
-
              """)
 
 lines.append("""#[cfg(test)]""")

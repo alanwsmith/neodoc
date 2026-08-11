@@ -1,0 +1,30 @@
+{
+  "description": "Escaped backslash can be used in values",
+  "type": "attribute",
+  "given": "|alfa: bravo \\\\ charlie``",
+  "status": {
+    "ok": {
+      "key": "alfa",
+      "value": [
+        {
+          "content": "bravo ",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "\\",
+          "template": "escaped",
+          "type": "text"
+        },
+        {
+          "content": " charlie",
+          "template": "default",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "remainder": "``",
+  "skip": false,
+  "solo": false
+}
