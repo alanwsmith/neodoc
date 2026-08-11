@@ -1,5 +1,5 @@
 {
-  "description": "Single greater_than - ['link', 'custom']",
+  "description": "Single greater_than",
   "type": "code_shorthand",
   "given": ">",
   "status": {

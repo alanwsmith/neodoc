@@ -1,0 +1,20 @@
+{
+  "description": "Single close_paren",
+  "type": "code_shorthand",
+  "given": ")",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": ")", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

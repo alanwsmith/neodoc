@@ -1,5 +1,5 @@
 {
-  "description": "Single less_than - ['custom']",
+  "description": "Single less_than",
   "type": "code_shorthand",
   "given": "<",
   "status": {

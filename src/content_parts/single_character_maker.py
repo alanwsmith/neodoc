@@ -13,19 +13,17 @@ print("Making single character file")
 
 
 chars = [
-        ("`", "backtick"),
-        ("_", "underscore"),
-        ("^", "caret"),
-        ("<", "less_than"),
-        (">", "greater_than"),
-        ("(", "open_paren"),
-        (")",  "close_paren"),
-        ("$", "dollar_sign"),
-        ("@", "at_sign"),
         ("*", "astrisk"),
+        ("`", "backtick"),
+        ("^", "caret"),
+        (")", "close_paren"),
+        ("!", "exclamation_point"),
+        (">", "greater_than"),
+        ("<", "less_than"),
+        ("(", "open_paren"),
+        ("+", "plus_sign"),
         ("~", "tilde"),
-        (":", "colon"),
-        ("|", "pipe"),
+        ("_", "underscore"),
         ]
 
 lines = [
@@ -36,26 +34,6 @@ use nom::{
 """]
 
 
-# lines.append("""
-# pub fn single_character(
-#   input: Input
-# ) -> IResult<Input, Input> {
-#   let (input, result) = alt((""")
-# chain = []
-# for (index, char) in enumerate(chars):
-#     if index == 7:
-#         chain.append(f"""single_{char[1]}))""")
-#     elif index == 8:
-#         chain.append(f"""alt(( single_{char[1]}""")
-#     else:
-#         chain.append(f"""single_{char[1]}""")
-# lines.append("alt((")
-# lines.append(", ".join(chain))
-# lines.append("""
-#              )))).parse(input)?;
-#   Ok((input, result))
-#   }
-# """)
 
 
 for char in chars:
