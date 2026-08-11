@@ -14,3 +14,5 @@ use nom_locate::LocatedSpan;
 const SINGLE_CHARACTERS: [u8; 23] = *b"`~!@#$%^&*(){}[]<>:|_-=";
 
 pub type Input<'a> = LocatedSpan<&'a str, Vec<&'a str>>;
+
+pub struct NeoConfig {}
