@@ -7,8 +7,7 @@ use neodoc::neo_config::NeoConfig;
 
 fn main() -> Result<()> {
   println!("Making code files");
-  let config =
-    NeoConfig::new(Some("../website/content/tests/fixtures"));
+  let config = NeoConfig::new(Some("../neodoc/src/content"));
   make_single_character_file(&config)?;
   println!("Process complete.");
   Ok(())
