@@ -99,7 +99,10 @@ mod tests {
                 );
               }
               Err(e) => {
-                panic!("\n\nERROR: {:?}\n\n", e);
+                panic!(
+                  "\n\nERROR: {}\n\n{:?}\n\n",
+                  &test_json.description, e
+                );
               }
             },
             TestFixtureStatus::Err(intentional_error) => {
@@ -112,7 +115,11 @@ mod tests {
           };
         }
         Err(e) => {
-          panic!("\n\nERROR: {:?}\n\n", e);
+          panic!(
+            "\n\nERROR: {}\n\n{:?}\n\n",
+            f.path().display(),
+            e
+          );
         }
       }
 
