@@ -1,0 +1,9 @@
+[package]
+name = "neodoc_code_maker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1.0.104"
+neodoc = { path = "../neodoc" }
+minijinja = { version = "2.23.0", features = ["custom_syntax"]}
