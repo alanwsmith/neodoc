@@ -15,7 +15,7 @@ single_[@ token.name @],
   let content = Content::Text {
     content: character.to_string(),
     r#type: "text".to_string(), 
-    subType: "default".to_string()
+    template: "default".to_string()
 };
 
 

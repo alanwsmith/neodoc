@@ -1,7 +1,7 @@
 {
   "description": "Single asterisk",
   "type": "asterisk_shorthand",
-  "given": "alfa*bravo",
+  "given": "__alfa*bravo__",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "asterisk",
+      "subType": "emphasis",
       "template": "default",
       "type": "shorthand"
     }

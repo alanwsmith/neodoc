@@ -1,7 +1,7 @@
 {
   "description": "Single greater_than",
   "type": "greater_than_shorthand",
-  "given": "alfa>bravo",
+  "given": "!!alfa>bravo!!",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "greater_than",
+      "subType": "highlight",
       "template": "default",
       "type": "shorthand"
     }

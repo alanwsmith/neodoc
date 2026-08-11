@@ -15,6 +15,7 @@ pub mod single_whitespace_not_followed_by_backtick_or_pipe;
 
 use crate::Input;
 use crate::content::Content;
+use crate::content::single_character::single_character;
 use crate::content_parts::escaped_character::escaped_character;
 use close_token::close_token;
 use metadatas::metadatas;
@@ -27,8 +28,12 @@ use open_token::open_token;
 pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra = vec!["code_shorthand"];
   let (input, _) = open_token.parse(input)?;
-  let (input, mut contents) =
-    many0(alt((normal_content, escaped_character))).parse(input)?;
+  let (input, mut contents) = many0(alt((
+    normal_content,
+    escaped_character,
+    single_character,
+  )))
+  .parse(input)?;
   // Trim trailing space off the last item if it's Content::Text
   if let Some(Content::Text {
     content, r#type, ..
@@ -120,29 +125,35 @@ mod tests {
                 let right =
                   serde_json::to_value(&response.1).unwrap();
                 assert_eq!(
-                  left, right,
-                  "\n\nERROR: {}",
-                  &test_json.description
+                  left,
+                  right,
+                  "\n\nERROR: {}\n{}",
+                  &test_json.description,
+                  f.path().display()
                 );
                 assert_eq!(
                   &test_json.remainder,
                   response.0.fragment(),
-                  "\n\nERROR: {}\n\n",
-                  "Got wrong remainder"
+                  "\n\nERROR: {}\n{}\n\n",
+                  "Got wrong remainder",
+                  f.path().display()
                 );
               }
               Err(e) => {
                 panic!(
-                  "\n\nERROR: {}\n\n{:?}\n\n",
-                  &test_json.description, e
+                  "\n\nERROR: {}\n{}\n\n{:?}\n\n",
+                  &test_json.description,
+                  f.path().display(),
+                  e
                 );
               }
             },
             TestFixtureStatus::Err(intentional_error) => {
               assert!(
                 function_result.is_err(),
-                "\n\nERROR: Should have failed but didn't:\n{}\n\n",
-                &test_json.description
+                "\n\nERROR: Should have failed but didn't:\n{}\n{}\n\n",
+                &test_json.description,
+                f.path().display()
               );
             }
             TestFixtureStatus::Todo(_) => {

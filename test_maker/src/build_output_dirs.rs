@@ -4,7 +4,7 @@ use neodoc::neo_config::NeoConfig;
 pub fn build_output_dirs(config: &NeoConfig) -> Result<()> {
   for shorthand in config.shorthand_list().iter() {
     let path = config
-      .test_root
+      .working_root
       .as_ref()
       .unwrap()
       .join(format!("{}_shorthand/generated", shorthand));

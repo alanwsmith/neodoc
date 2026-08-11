@@ -3,6 +3,7 @@ pub mod shorthand;
 pub mod shorthand_list;
 pub mod shorthand_token;
 pub mod token_list;
+pub mod tokens_for_shorthand;
 
 use crate::neo_config::shorthand::Shorthand;
 use serde::{Deserialize, Serialize};

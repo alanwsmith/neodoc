@@ -1,6 +1,8 @@
 #!/bin/bash
 
-cargo watch -c -x 'test --color=always -- --color=always --nocapture'
+# cargo watch -c -x 'test --color=always -- --color=always --nocapture'
+
+cargo watch -c -x 'test json -- --color=always --nocapture'
 
 #cargo watch -c -x "test -- --nocapture && cargo clippy"
 

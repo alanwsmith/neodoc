@@ -1,7 +1,7 @@
 {
   "description": "Single less_than",
   "type": "less_than_shorthand",
-  "given": "alfa<bravo",
+  "given": "``alfa<bravo``",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "less_than",
+      "subType": "code",
       "template": "default",
       "type": "shorthand"
     }

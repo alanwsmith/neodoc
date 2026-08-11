@@ -1,7 +1,7 @@
 {
   "description": "Single underscore",
   "type": "underscore_shorthand",
-  "given": "alfa_bravo",
+  "given": "!!alfa_bravo!!",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "underscore",
+      "subType": "highlight",
       "template": "default",
       "type": "shorthand"
     }

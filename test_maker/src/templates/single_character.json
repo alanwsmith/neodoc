@@ -1,7 +1,7 @@
 {
   "description": "Single [@ name @]",
   "type": "[@ name @]_shorthand",
-  "given": "alfa[@ character @]bravo",
+  "given": "[@ start_token @]alfa[@ character @]bravo[@ end_token @]",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "[@ name@]",
+      "subType": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }

@@ -1,7 +1,7 @@
 {
   "description": "Single backtick",
   "type": "backtick_shorthand",
-  "given": "alfa`bravo",
+  "given": "<<alfa`bravo>>",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "backtick",
+      "subType": "custom",
       "template": "default",
       "type": "shorthand"
     }

@@ -1,7 +1,7 @@
 {
   "description": "Single tilde",
   "type": "tilde_shorthand",
-  "given": "alfa~bravo",
+  "given": "++alfa~bravo++",
   "status": {
     "ok": {
       "attrs": [],
@@ -13,7 +13,7 @@
         }
       ],
       "flags": [],
-      "subType": "tilde",
+      "subType": "image",
       "template": "default",
       "type": "shorthand"
     }

@@ -11,17 +11,32 @@ pub fn make_single_character_tests(
   let template = env.get_template("single_character.json").unwrap();
 
   for shorthand in config.shorthand_list().iter() {
+    let wrapper_tokens =
+      config.tokens_for_shorthand(shorthand).unwrap();
+    let start_token =
+      format!("{}{}", wrapper_tokens.0, wrapper_tokens.0);
+    let end_token =
+      format!("{}{}", wrapper_tokens.1, wrapper_tokens.1);
     for token in config.token_list().iter() {
       let output = template
-      .render(context!(name => token.name, character=> token.character ))
-      .unwrap();
-      let path = config.test_root.as_ref().unwrap().join(format!(
-        "{}_shorthand/generated/single_{}.json",
-        shorthand, token.name
-      ));
+        .render(context!(
+          character=> token.character,
+          name => token.name,
+          start_token,
+          end_token,
+          shorthand,
+        ))
+        .unwrap();
+      let path =
+        config.working_root.as_ref().unwrap().join(format!(
+          "{}_shorthand/generated/single_{}.json",
+          shorthand, token.name
+        ));
       println!("Making: {}", &path.display());
       fs::write(path, output)?;
     }
+
+    //
   }
   Ok(())
 }

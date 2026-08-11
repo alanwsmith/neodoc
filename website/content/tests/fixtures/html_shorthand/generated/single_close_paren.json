@@ -1,0 +1,24 @@
+{
+  "description": "Single close_paren",
+  "type": "close_paren_shorthand",
+  "given": "((alfa)bravo))",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa)bravo",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "html",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}
