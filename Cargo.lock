@@ -342,6 +342,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "neodoc_code_maker"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "minijinja",
+ "neodoc",
+]
+
+[[package]]
 name = "neodoc_test_maker"
 version = "0.1.0"
 dependencies = [
