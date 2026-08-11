@@ -1,5 +1,4 @@
 use crate::neo_config::NeoConfig;
-use anyhow::Result;
 
 impl NeoConfig {
   pub fn shorthand_list(&self) -> Vec<String> {

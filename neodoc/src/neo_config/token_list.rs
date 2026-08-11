@@ -1,7 +1,6 @@
 use crate::neo_config::{
   NeoConfig, shorthand_token::ShorthandToken,
 };
-use anyhow::Result;
 use std::collections::BTreeSet;
 
 // Returns a deduped list of

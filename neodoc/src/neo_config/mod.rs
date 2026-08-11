@@ -5,10 +5,10 @@ pub mod shorthand_token;
 pub mod token_list;
 
 use crate::neo_config::shorthand::Shorthand;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct NeoConfig {
   pub working_root: Option<PathBuf>,
   pub shorthands: Vec<Shorthand>,

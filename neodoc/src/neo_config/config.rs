@@ -1,8 +1,7 @@
 #![allow(unused)]
-use std::path::PathBuf;
-
 use crate::neo_config::NeoConfig;
 use crate::neo_config::Shorthand;
+use std::path::PathBuf;
 
 impl NeoConfig {
   pub fn new(working_root: Option<&str>) -> NeoConfig {

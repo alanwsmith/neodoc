@@ -3,3 +3,6 @@ docs
 docs-content/_test-overview/
 tests/integration/ok/auto-saved-test.json
 
+# ignore generated files to prevent 
+# infinite loops. 
+single_character.rs
