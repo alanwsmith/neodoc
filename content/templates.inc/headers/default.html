@@ -25,6 +25,15 @@
 
   -
 
+  == if p.path == "/tests/index.html"
+      tests
+  == else
+  <a href="/tests/">tests</a>
+  == endif
+
+
+  -
+
   == if p.path == "/todo/index.html"
   todo
   == else
