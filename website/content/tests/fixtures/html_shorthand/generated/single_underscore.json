@@ -1,0 +1,24 @@
+{
+  "description": "Single underscore",
+  "type": "underscore_shorthand",
+  "given": "alfa_bravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa_bravo",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "underscore",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

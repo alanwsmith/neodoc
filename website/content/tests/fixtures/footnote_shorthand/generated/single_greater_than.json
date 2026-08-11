@@ -1,0 +1,24 @@
+{
+  "description": "Single greater_than",
+  "type": "greater_than_shorthand",
+  "given": "alfa>bravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa>bravo",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "greater_than",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

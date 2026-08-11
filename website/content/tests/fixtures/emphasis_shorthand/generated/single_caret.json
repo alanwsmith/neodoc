@@ -1,0 +1,24 @@
+{
+  "description": "Single caret",
+  "type": "caret_shorthand",
+  "given": "alfa^bravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa^bravo",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "caret",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

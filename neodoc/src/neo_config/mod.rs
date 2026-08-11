@@ -1,5 +1,6 @@
 pub mod config;
 pub mod shorthand;
+pub mod shorthand_list;
 pub mod shorthand_token;
 pub mod token_list;
 use std::path::PathBuf;

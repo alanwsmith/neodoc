@@ -1,19 +1,19 @@
 {
-  "description": "Single [@ char_name @]",
-  "type": "[@ type @]_shorthand",
-  "given": "alfa[@ char_token @]bravo",
+  "description": "Single [@ name @]",
+  "type": "[@ name @]_shorthand",
+  "given": "alfa[@ character @]bravo",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
-          "content": "alfa[@ char_token @]bravo",
+          "content": "alfa[@ character @]bravo",
           "template": "default",
           "type": "text"
         }
       ],
       "flags": [],
-      "subType": "[@ type @]",
+      "subType": "[@ name@]",
       "template": "default",
       "type": "shorthand"
     }

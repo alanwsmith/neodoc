@@ -3,9 +3,9 @@ pub mod get_env;
 pub mod make_single_character_tests;
 
 use crate::build_output_dirs::build_output_dirs;
+use crate::make_single_character_tests::make_single_character_tests;
 use anyhow::Result;
 use neodoc::neo_config::NeoConfig;
-use std::path::PathBuf;
 
 // #[derive(Debug)]
 // #[allow(unused)]
@@ -28,9 +28,6 @@ fn main() -> Result<()> {
   let config =
     NeoConfig::new(Some("../website/content/tests/fixtures"));
   build_output_dirs(&config)?;
-
-  // tb.build_output_dirs()?;
-  // dbg!(tb.config.token_list());
-  // tb.make_single_character_tests()?;
+  make_single_character_tests(&config)?;
   Ok(())
 }
