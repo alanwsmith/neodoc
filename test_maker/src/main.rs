@@ -1,5 +1,6 @@
 pub mod build_output_dirs;
-pub mod single_character_tests;
+pub mod get_env;
+pub mod make_single_character_tests;
 
 use anyhow::Result;
 use neodoc::NeoConfig;
@@ -25,5 +26,6 @@ impl TestBuilder {
 fn main() -> Result<()> {
   let tb = TestBuilder::new("../website/content/tests/fixtures");
   tb.build_output_dirs()?;
+  tb.make_single_character_tests()?;
   Ok(())
 }

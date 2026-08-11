@@ -1,0 +1,24 @@
+{
+  "description": "Single [@ char_name @] in [@ type @]_shorthand content",
+  "type": "[@ type @]_shorthand",
+  "given": "alfa[@ char_token @]bravo",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa[@ char_token @]bravo",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "[@ type @]",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

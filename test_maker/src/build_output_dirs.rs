@@ -2,7 +2,7 @@ use crate::TestBuilder;
 use anyhow::Result;
 
 impl TestBuilder {
-  pub fn build_output_dirs(self) -> Result<()> {
+  pub fn build_output_dirs(&self) -> Result<()> {
     for shorthand in self.config.shorthands.iter() {
       let output_dir = self
         .output_root
