@@ -1,3 +1,4 @@
+#![allow(unused)]
 pub mod block;
 pub mod bound;
 pub mod content;
@@ -28,10 +29,11 @@ impl Default for NeoConfig {
   }
 }
 
+#[allow(unused)]
 #[derive(Debug, Deserialize)]
 pub struct Shorthand {
-  open_token: ShorthandToken,
-  close_token: ShorthandToken,
+  pub open_token: ShorthandToken,
+  pub close_token: ShorthandToken,
 }
 
 impl Shorthand {

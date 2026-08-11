@@ -1,7 +1,29 @@
-use neodoc::NeoConfig;
+pub mod build_output_dirs;
+pub mod single_character_tests;
 
-fn main() {
-  let nc = NeoConfig::new();
-  dbg!(nc);
-  println!("making tests")
+use anyhow::Result;
+use neodoc::NeoConfig;
+use std::path::PathBuf;
+
+#[derive(Debug)]
+#[allow(unused)]
+pub struct TestBuilder {
+  config: NeoConfig,
+  output_root: PathBuf,
+}
+
+impl TestBuilder {
+  fn new(output_root: &str) -> TestBuilder {
+    let config = NeoConfig::new();
+    TestBuilder {
+      config,
+      output_root: PathBuf::from(output_root),
+    }
+  }
+}
+
+fn main() -> Result<()> {
+  let tb = TestBuilder::new("../website/content/tests/fixtures");
+  tb.build_output_dirs()?;
+  Ok(())
 }
