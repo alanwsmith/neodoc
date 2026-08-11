@@ -20,8 +20,9 @@ pub fn p_block(mut input: Input) -> IResult<Input, Section> {
     input,
     Section::DefaultBlock {
       content,
-      r#type: "block".to_string(),
+      subType: "p".to_string(),
       template: "default".to_string(),
+      r#type: "block".to_string(),
     },
   ))
 }
@@ -108,7 +109,7 @@ mod tests {
     let input = Input::new_extra(given, vec![]);
     let result = p_block.parse(input).unwrap();
     let left: Value = serde_json::from_str(&format!(
-      r#"{{ "content": {},  "type": "block", "template": "default" }}"#,
+      r#"{{ "content": {}, "subType": "p",  "type": "block", "template": "default" }}"#,
       expected
     ))
     .unwrap();

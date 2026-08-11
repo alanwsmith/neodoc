@@ -66,8 +66,9 @@ pub enum Section {
   #[serde(rename = "block")]
   DefaultBlock {
     content: Vec<Content>,
-    r#type: String,
+    subType: String,
     template: String,
+    r#type: String,
   },
   Placeholder,
 }

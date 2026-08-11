@@ -65,6 +65,7 @@ mod tests {
               "template": "default"
             } 
           ],
+          "subType": "p",
           "type": "block",
           "template": "default"
         }
@@ -91,6 +92,7 @@ mod tests {
               "template": "default"
             }
           ],
+          "subType": "p",
           "type": "block",
           "template": "default"
         },
@@ -103,6 +105,7 @@ mod tests {
               "template": "default"
             }
           ],
+          "subType": "p",
           "type": "block",
           "template": "default"
         }
@@ -151,6 +154,7 @@ mod tests {
               "template": "default" 
             }
           ],
+          "subType": "p",
           "type": "block",
           "template": "default"
         }
