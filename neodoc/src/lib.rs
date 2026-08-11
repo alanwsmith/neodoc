@@ -8,10 +8,10 @@ pub mod payload;
 pub mod report;
 pub mod section;
 pub mod shorthand;
-pub mod single_character;
 
 use nom_locate::LocatedSpan;
 
+// TODO: Deprecate this in favor of the NeoConfig.
 #[allow(dead_code)]
 const SINGLE_CHARACTERS: [u8; 23] = *b"`~!@#$%^&*(){}[]<>:|_-=";
 

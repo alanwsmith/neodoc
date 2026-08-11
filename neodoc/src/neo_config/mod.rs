@@ -10,6 +10,6 @@ use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
 pub struct NeoConfig {
-  pub test_root: Option<PathBuf>,
+  pub working_root: Option<PathBuf>,
   pub shorthands: Vec<Shorthand>,
 }

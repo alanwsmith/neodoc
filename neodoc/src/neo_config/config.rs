@@ -5,7 +5,7 @@ use crate::neo_config::NeoConfig;
 use crate::neo_config::Shorthand;
 
 impl NeoConfig {
-  pub fn new(test_root: Option<&str>) -> NeoConfig {
+  pub fn new(working_root: Option<&str>) -> NeoConfig {
     let shorthands = vec![
       Shorthand::new("code", "`", "backtick", "`", "backtick"),
       Shorthand::new("code", "`", "backtick", "`", "backtick"),
@@ -46,7 +46,7 @@ impl NeoConfig {
 
     NeoConfig {
       shorthands,
-      test_root: test_root.map(PathBuf::from),
+      working_root: working_root.map(PathBuf::from),
     }
   }
 }
