@@ -1,4 +1,3 @@
-#![allow(unused)]
 pub mod block;
 pub mod bound;
 pub mod content;
@@ -9,10 +8,9 @@ pub mod payload;
 pub mod report;
 pub mod section;
 pub mod shorthand;
+pub mod single_character;
 
 use nom_locate::LocatedSpan;
-use serde::Deserialize;
-use std::collections::BTreeMap;
 
 #[allow(dead_code)]
 const SINGLE_CHARACTERS: [u8; 23] = *b"`~!@#$%^&*(){}[]<>:|_-=";
