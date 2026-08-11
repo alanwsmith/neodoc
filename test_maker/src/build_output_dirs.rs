@@ -1,15 +1,15 @@
-// use crate::TestBuilder;
-// use anyhow::Result;
+use anyhow::Result;
+use neodoc::neo_config::NeoConfig;
 
-// impl TestBuilder {
-//   pub fn build_output_dirs(&self) -> Result<()> {
-//     for shorthand in self.config.shorthands.iter() {
-//       let output_dir = self
-//         .output_root
-//         .join(format!("{}_shorthand/generated", shorthand.key));
-//       println!("Creating: {}", output_dir.display());
-//       std::fs::create_dir_all(output_dir)?;
-//     }
-//     Ok(())
-//   }
-// }
+pub fn build_output_dirs(config: &NeoConfig) -> Result<()> {
+  for token in config.token_list().unwrap().iter() {
+    let output_dir = config
+      .test_root
+      .as_ref()
+      .unwrap()
+      .join(format!("{}_shorthand/generated", token.name));
+    println!("Creating: {}", output_dir.display());
+    std::fs::create_dir_all(output_dir)?;
+  }
+  Ok(())
+}
