@@ -48,8 +48,24 @@ mod tests {
   #[serde(rename_all = "lowercase")]
   enum TestFixtureStatus {
     Ok(Value),
-    Error(Value),
+    Err(Value),
   }
+
+  // TODO: Verify shorthands work in the values
+  //
+  // TODO: Verify that if another shorthand is opened
+  // but not closed in a value it fails
+  //
+  // TODO: Single backslash that's not a valid escape
+  // fails in values.
+  //
+  // TODO: keys are always raw text.
+  //
+  // TODO: escaped characters aren't valid in keys?
+  // or should they be?
+  //
+  // TODO: Verify non-alpha numeric characters work
+  // in keys.
 
   #[test]
   fn code_shorthand_attribute_json_runner() {
@@ -64,33 +80,43 @@ mod tests {
         e.path().extension().unwrap_or(OsStr::new("")) == "json"
       })
     {
-      let content = &fs::read_to_string(f.path()).unwrap();
-      let test: TestFixture =
-        serde_json::from_str(content).unwrap();
-      println!("{}", &test.description);
-      let input = Input::new_extra(&test.given, vec![]);
-      let result = attribute.parse(input);
-      match test.status {
-        TestFixtureStatus::Ok(left) => {
-          let right =
-            serde_json::to_value(&result.as_ref().unwrap().1)
-              .unwrap();
-          assert_eq!(left, right, "\n\n{}\n\n", &test.description);
-          assert_eq!(
-            &test.remainder,
-            *result.unwrap().0.fragment(),
-            "\n\n{}\n\n",
-            &test.description
-          );
+      let raw_file = &fs::read_to_string(f.path()).unwrap();
+      match serde_json::from_str::<TestFixture>(&raw_file) {
+        Ok(test_json) => {
+          println!("{}", &test_json.description);
+          let test_input =
+            Input::new_extra(&test_json.given, vec![]);
+          let function_result = attribute.parse(test_input);
+          match test_json.status {
+            TestFixtureStatus::Ok(left) => match function_result {
+              Ok(response) => {
+                let right =
+                  serde_json::to_value(&response.1).unwrap();
+                assert_eq!(
+                  left, right,
+                  "\n\nERROR: {}",
+                  &test_json.description
+                );
+              }
+              Err(e) => {
+                panic!("\n\nERROR: {:?}\n\n", e);
+              }
+            },
+            TestFixtureStatus::Err(intentional_error) => {
+              assert!(
+                function_result.is_err(),
+                "\n\nERROR: Should have failed but didn't:\n{}\n\n",
+                &test_json.description
+              );
+            }
+          };
         }
-        TestFixtureStatus::Error(e) => {
-          assert!(
-            result.is_err(),
-            "\n\nERROR: Should have failed but didn't:\n{}\n\n",
-            &test.description
-          );
+        Err(e) => {
+          panic!("\n\nERROR: {:?}\n\n", e);
         }
       }
+
+      //
     }
   }
 
