@@ -98,6 +98,12 @@ mod tests {
                   "\n\nERROR: {}",
                   &test_json.description
                 );
+                assert_eq!(
+                  &test_json.remainder,
+                  response.0.fragment(),
+                  "\n\nERROR: {}\n\n",
+                  "Got wrong remainder"
+                );
               }
               Err(e) => {
                 panic!(
@@ -126,8 +132,6 @@ mod tests {
           );
         }
       }
-
-      //
     }
   }
 

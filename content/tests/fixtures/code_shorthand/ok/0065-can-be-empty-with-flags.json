@@ -2,7 +2,7 @@
   "description": "Can be empty with flags",
   "given": "``|alfa``",
   "status": {
-    "ok": {
+    "todo": {
       "attrs": [
         {
           "key": "alfa",

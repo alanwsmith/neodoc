@@ -18,26 +18,28 @@ id = "01/n7/gk/a8"
 == for type_dir in foldersInFolder(rootDir, full=true) 
   <li>
     <details><summary>[@ stem(type_dir) @]</summary>
-      <details><summary>ok</summary>
-        == for test in filesInFolder(type_dir + "/ok", full=true)
-          <details><summary>[@ d[test].description @]</summary>
-          <div class="h4">given</div>
-          == filter highlight("neo")
-[@ d[test].given|safe @]
-          == endfilter
-          <div class="h4">expect</div>
-          == filter highlight("json")
-[@ d[test].status.ok|tojson(true) @]
-          == endfilter
-          == if d[test].remainder
-            <div class="h4">remainder</div>
+      == for status_dir in foldersInFolder(type_dir, full = true)
+        <details><summary>[@ stem(status_dir) @]</summary>
+          == for test in filesInFolder(status_dir, full=true)
+            <details><summary>[@ d[test].description @]</summary>
+            <div class="h4">given</div>
             == filter highlight("neo")
-[@ d[test].remainder @]
+  [@ d[test].given|safe @]
             == endfilter
-          == endif
-          </details>
-        == endfor
-      </details>
+            <div class="h4">expect</div>
+            == filter highlight("json")
+  [@ d[test].status.ok|tojson(true) @]
+            == endfilter
+            == if d[test].remainder
+              <div class="h4">remainder</div>
+              == filter highlight("neo")
+  [@ d[test].remainder @]
+              == endfilter
+            == endif
+            </details>
+          == endfor
+        </details>
+      == endfor
     </details>
   </li>
 == endfor

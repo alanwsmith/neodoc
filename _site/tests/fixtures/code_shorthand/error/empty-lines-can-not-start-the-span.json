@@ -3,7 +3,7 @@
   "type": "code_shorthand",
   "given": "``\n\nalfa``",
   "status": {
-    "error": {}
+    "err": {}
   },
   "remainder": "",
   "skip": false,

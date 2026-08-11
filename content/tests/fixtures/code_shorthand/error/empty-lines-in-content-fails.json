@@ -3,7 +3,7 @@
   "type": "code_shorthand",
   "given": "``alfa\n\nbravo``",
   "status": {
-    "error": {}
+    "err": {}
   },
   "remainder": "",
   "skip": false,
