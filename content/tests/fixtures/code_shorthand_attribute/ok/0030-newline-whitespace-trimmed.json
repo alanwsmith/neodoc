@@ -1,0 +1,20 @@
+{
+  "description": "Newline whitespace is trimmed around value",
+  "type": "attribute",
+  "given": "|alfa: \n bravo \n ``",
+  "status": {
+    "ok": {
+      "key": "alfa",
+      "value": [
+        {
+          "content": "bravo",
+          "template": "default",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "remainder": "``",
+  "skip": false,
+  "solo": false
+}

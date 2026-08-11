@@ -1,0 +1,20 @@
+{
+  "description": "Single open close can be used in values",
+  "type": "attribute",
+  "given": "|alfa: bravo ( charlie``",
+  "status": {
+    "ok": {
+      "key": "alfa",
+      "value": [
+        {
+          "content": "bravo ( charlie",
+          "template": "default",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "remainder": "``",
+  "skip": false,
+  "solo": false
+}

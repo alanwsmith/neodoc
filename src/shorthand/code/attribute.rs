@@ -19,27 +19,84 @@ pub fn attribute(mut input: Input) -> IResult<Input, Metadata> {
 
 #[cfg(test)]
 mod tests {
+  #![allow(warnings)]
   use super::*;
   use crate::content::Content;
   use crate::content::test_escaped_span;
-  use crate::content::test_text_span;
   use crate::report::report;
+  use crate::{content::test_text_span, metadata::Metadata};
   use pretty_assertions::assert_eq;
   use rstest::rstest;
+  use serde::Deserialize;
+  use serde_json::Value;
+  use std::fs;
+  use std::{ffi::OsStr, path::PathBuf};
+  use walkdir::WalkDir;
+
+  #[derive(Debug, Deserialize)]
+  struct TestFixture {
+    description: String,
+    given: String,
+    remainder: String,
+    status: TestFixtureStatus,
+    skip: bool,
+    solo: bool,
+    r#type: String,
+  }
+
+  #[derive(Debug, Deserialize)]
+  #[serde(rename_all = "lowercase")]
+  enum TestFixtureStatus {
+    Ok(Value),
+    Error(Value),
+  }
+
+  #[test]
+  fn code_shorthand_attribute_json_runner() {
+    let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    test_dir
+      .push("content/tests/fixtures/code_shorthand_attribute");
+    for f in WalkDir::new(test_dir)
+      .into_iter()
+      .filter_map(|e| e.ok())
+      .filter(|e| e.path().is_file())
+      .filter(|e| {
+        e.path().extension().unwrap_or(OsStr::new("")) == "json"
+      })
+    {
+      let content = &fs::read_to_string(f.path()).unwrap();
+      let test: TestFixture =
+        serde_json::from_str(content).unwrap();
+      println!("{}", &test.description);
+      let input = Input::new_extra(&test.given, vec![]);
+      let result = attribute.parse(input);
+      match test.status {
+        TestFixtureStatus::Ok(left) => {
+          let right =
+            serde_json::to_value(&result.as_ref().unwrap().1)
+              .unwrap();
+          assert_eq!(left, right, "\n\n{}\n\n", &test.description);
+          assert_eq!(
+            &test.remainder,
+            *result.unwrap().0.fragment(),
+            "\n\n{}\n\n",
+            &test.description
+          );
+        }
+        TestFixtureStatus::Error(e) => {
+          assert!(
+            result.is_err(),
+            "\n\nERROR: Should have failed but didn't:\n{}\n\n",
+            &test.description
+          );
+        }
+      }
+    }
+  }
+
+  // DEPRECATED: Move all this to the runner
 
   #[rstest]
-  #[case("Single word value ending at close of span", "|alfa: bravo``", "alfa", vec![
-    test_text_span("bravo")
-  ])]
-  #[case("Multiple word value ending at close of span", "|alfa: bravo charlie``", "alfa", vec![
-    test_text_span("bravo charlie")
-  ])]
-  #[case("Whitespace is removed when value is on its own line", "|alfa:\nbravo\n``", "alfa", vec![
-    test_text_span("bravo")
-  ])]
-  #[case("Whitespace is removed when value is on its own line after spaces before newline", "|alfa:  \nbravo\n``", "alfa", vec![
-    test_text_span("bravo")
-  ])]
   #[case("Backticks can be escaped in attribute value", "|alfa: bravo\\``charlie``", "alfa", vec![
     test_text_span("bravo"),
     test_escaped_span("`"),
