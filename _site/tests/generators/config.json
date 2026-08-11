@@ -1,0 +1,15 @@
+{
+  "shorthand_characters": [
+    { "token": "*", "name": "asterisk" },
+    { "token": "@", "name": "at_sign" },
+    { "token": "`", "name": "backtick" },
+    { "token": "^", "name": "caret" },
+    { "token": ")", "name": "close_paren" },
+    { "token": "$", "name": "dollar_sign" },
+    { "token": ">", "name": "greater_than" },
+    { "token": "<", "name": "less_than" },
+    { "token": "(", "name": "open_paren" },
+    { "token": "~", "name": "tilde" },
+    { "token": "_", "name": "underscore" }
+  ]
+}

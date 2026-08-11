@@ -1,0 +1,20 @@
+{
+  "description": "Leading spaces are trimmed",
+  "type": "code_shorthand",
+  "given": "``  alfa``",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        { "content": "alfa", "template": "default", "type": "text" }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}
