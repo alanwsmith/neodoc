@@ -74,8 +74,9 @@ mod tests {
     let result = block_text_span.parse(input).unwrap();
     let left = Content::Text {
       content: expected.to_string(),
-      r#type: "text".to_string(),
+      subType: "normal".to_string(),
       template: "default".to_string(),
+      r#type: "text".to_string(),
     };
     assert_eq!(left, result.1, "\n\n{}\n\n", description);
     assert_eq!(

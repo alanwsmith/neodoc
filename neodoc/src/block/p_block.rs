@@ -40,6 +40,7 @@ mod tests {
     r#"[ 
       { 
         "content": "alfa", 
+        "subType": "normal",
         "type": "text", 
         "template": "default" 
       }
@@ -52,6 +53,7 @@ mod tests {
     r#"[ 
       { 
         "content": "alfa bravo charlie", 
+        "subType": "normal",
         "type": "text", 
         "template": "default" 
       }
@@ -64,6 +66,7 @@ mod tests {
     r#"[ 
       { 
         "content": "alfa bravo charlie delta", 
+        "subType": "normal",
         "type": "text", 
         "template": "default" 
       }
@@ -76,6 +79,7 @@ mod tests {
     r#"[ 
       { 
         "content": "alfa bravo", 
+        "subType": "normal",
         "type": "text", 
         "template": "default" 
       }
@@ -88,6 +92,7 @@ mod tests {
     r#"[ 
       { 
         "content": "alfa bravo", 
+        "subType": "normal",
         "type": "text", 
         "template": "default" 
       }
@@ -103,7 +108,7 @@ mod tests {
     let input = Input::new_extra(given, vec![]);
     let result = p_block.parse(input).unwrap();
     let left: Value = serde_json::from_str(&format!(
-      r#"{{ "content": {}, "type": "block", "template": "default" }}"#,
+      r#"{{ "content": {},  "type": "block", "template": "default" }}"#,
       expected
     ))
     .unwrap();

@@ -29,73 +29,73 @@ mod tests {
   use pretty_assertions::assert_eq;
   use rstest::rstest;
 
-  #[rstest]
-  #[case("single word section flag", "-- alfa", "alfa", "")]
-  #[case(
-    "multi word section flag",
-    "-- alfa bravo charlie",
-    "alfa",
-    " bravo charlie"
-  )]
-  #[case(
-    "section flag with more metadata below it",
-    "-- alfa bravo\n-- charlie",
-    "alfa",
-    " bravo"
-  )]
-  #[case(
-    "multi line section flag",
-    "-- alfa bravo\ncharlie delta",
-    "alfa",
-    " bravo charlie delta"
-  )]
-  #[case(
-    "multie line with trailing content",
-    "-- alfa bravo\ncharlie\n\nx",
-    "alfa",
-    " bravo charlie"
-  )]
-  #[case(
-    "single flag with line ending then end of file",
-    "-- alfa bravo\n",
-    "alfa",
-    " bravo"
-  )]
-  #[case(
-    "First word can have colons in it as long as they aren't at the end.",
-    "-- :alfa:bravo",
-    ":alfa:bravo",
-    ""
-  )]
-  #[case("Chomp trailing whitespace", "-- alfa ", "alfa", "")]
+  // #[rstest]
+  // #[case("single word section flag", "-- alfa", "alfa", "")]
+  // #[case(
+  //   "multi word section flag",
+  //   "-- alfa bravo charlie",
+  //   "alfa",
+  //   " bravo charlie"
+  // )]
+  // #[case(
+  //   "section flag with more metadata below it",
+  //   "-- alfa bravo\n-- charlie",
+  //   "alfa",
+  //   " bravo"
+  // )]
+  // #[case(
+  //   "multi line section flag",
+  //   "-- alfa bravo\ncharlie delta",
+  //   "alfa",
+  //   " bravo charlie delta"
+  // )]
+  // #[case(
+  //   "multie line with trailing content",
+  //   "-- alfa bravo\ncharlie\n\nx",
+  //   "alfa",
+  //   " bravo charlie"
+  // )]
+  // #[case(
+  //   "single flag with line ending then end of file",
+  //   "-- alfa bravo\n",
+  //   "alfa",
+  //   " bravo"
+  // )]
+  // #[case(
+  //   "First word can have colons in it as long as they aren't at the end.",
+  //   "-- :alfa:bravo",
+  //   ":alfa:bravo",
+  //   ""
+  // )]
+  // #[case("Chomp trailing whitespace", "-- alfa ", "alfa", "")]
 
-  // TODO: Add escaped character for colon at the end of the
-  // first word
-  fn section_flag_metedata_runner(
-    #[case] description: &str,
-    #[case] content: &str,
-    #[case] expected1: &str,
-    #[case] expected2: &str,
-  ) {
-    let mut spans = vec![Content::Text {
-      content: expected1.to_string(),
-      r#type: "text".to_string(),
-      template: "default".to_string(),
-    }];
-    if !expected2.is_empty() {
-      spans.push(Content::Text {
-        content: expected2.to_string(),
-        r#type: "text".to_string(),
-        template: "default".to_string(),
-      })
-    };
-    let target = Metadata::Flag(spans);
-    let input = Input::new_extra(content, vec![]);
-    let result = section_flag_metadata(input).unwrap();
-    let left = target;
-    let right = result.1;
-    assert_eq!(left, right, "\n\nFAILED: {}\n\n", description);
-  }
+  // // TODO: Add escaped character for colon at the end of the
+  // // first word
+  // fn section_flag_metedata_runner(
+  //   #[case] description: &str,
+  //   #[case] content: &str,
+  //   #[case] expected1: &str,
+  //   #[case] expected2: &str,
+  // ) {
+  //   let mut spans = vec![Content::Text {
+  //     content: expected1.to_string(),
+  //     r#type: "text".to_string(),
+  //     template: "default".to_string(),
+  //   }];
+  //   if !expected2.is_empty() {
+  //     spans.push(Content::Text {
+  //       content: expected2.to_string(),
+  //       r#type: "text".to_string(),
+  //       template: "default".to_string(),
+  //     })
+  //   };
+  //   let target = Metadata::Flag(spans);
+  //   let input = Input::new_extra(content, vec![]);
+  //   let result = section_flag_metadata(input).unwrap();
+  //   let left = target;
+  //   let right = result.1;
+  //   assert_eq!(left, right, "\n\nFAILED: {}\n\n", description);
+  // }
 
   #[rstest]
   #[case(

@@ -5,9 +5,24 @@
     "ok": {
       "attrs": [],
       "content": [
-        { "content": "<<alfa", "template": "default", "type": "text" },
-        { "content": "|", "template": "escaped", "type": "text" },
-        { "content": "bravo>>", "template": "default", "type": "text" }
+        {
+          "content": "<<alfa",
+          "template": "default",
+          "type": "text",
+          "subType": "normal"
+        },
+        {
+          "content": "|",
+          "template": "default",
+          "type": "text",
+          "subType": "escaped"
+        },
+        {
+          "content": "bravo>>",
+          "template": "default",
+          "type": "text",
+          "subType": "normal"
+        }
       ],
       "flags": [],
       "subType": "code",

@@ -60,6 +60,7 @@ mod tests {
           "content": [ 
             {
               "content": "alfa", 
+              "subType": "normal", 
               "type": "text", 
               "template": "default"
             } 
@@ -85,6 +86,7 @@ mod tests {
           "content": [ 
             { 
               "content": "alfa bravo charlie delta", 
+              "subType": "normal", 
               "type": "text", 
               "template": "default"
             }
@@ -96,6 +98,7 @@ mod tests {
           "content": [ 
             { 
               "content": "echo foxtrot golf hotel", 
+              "subType": "normal", 
               "type": "text", 
               "template": "default"
             }
@@ -121,6 +124,7 @@ mod tests {
         [ 
           { 
             "content": "alfa", 
+            "subType": "normal", 
             "type": "text", 
             "template": "default" 
           } 
@@ -142,6 +146,7 @@ mod tests {
           "content": [
             { 
               "content": "bravo", 
+              "subType": "normal", 
               "type": "text", 
               "template": "default" 
             }
@@ -154,6 +159,7 @@ mod tests {
         [
           { 
             "content": "alfa", 
+            "subType": "normal", 
             "type": "text", 
             "template": "default" 
           }

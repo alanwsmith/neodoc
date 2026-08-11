@@ -5,7 +5,12 @@
     "ok": {
       "attrs": [],
       "content": [
-        { "content": "`", "template": "escaped", "type": "text" }
+        {
+          "content": "`",
+          "template": "default",
+          "type": "text",
+          "subType": "escaped"
+        }
       ],
       "flags": [],
       "subType": "code",

@@ -52,19 +52,23 @@ mod tests {
           serde_json::to_value(*response.0).unwrap().to_string()
         );
         if left.eq(&right) {
-          let test_save_path =
-            "tests/integration/ok/auto-saved-test.json";
-          let test_output = TestSaver {
-            given: input.to_string(),
-            remainder: response.0.to_string(),
-            status: right,
-            test: "Auto-Saved test".to_string(),
-          };
-          fs::write(
-            test_save_path,
-            serde_json::to_string_pretty(&test_output).unwrap(),
-          )
-          .unwrap()
+          // TODO: Maybe add the auto save back in, but
+          // maybe not since the rest of the test machinery
+          // is getting set up.
+          //
+          // let test_save_path =
+          //   "tests/integration/ok/auto-saved-test.json";
+          // let test_output = TestSaver {
+          //   given: input.to_string(),
+          //   remainder: response.0.to_string(),
+          //   status: right,
+          //   test: "Auto-Saved test".to_string(),
+          // };
+          // fs::write(
+          //   test_save_path,
+          //   serde_json::to_string_pretty(&test_output).unwrap(),
+          // )
+          // .unwrap()
         }
       }
       Err(e) => {

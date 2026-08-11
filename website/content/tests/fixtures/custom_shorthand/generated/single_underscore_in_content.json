@@ -8,6 +8,7 @@
       "content": [
         {
           "content": "alfa_bravo",
+          "subType": "normal",
           "template": "default",
           "type": "text"
         }
