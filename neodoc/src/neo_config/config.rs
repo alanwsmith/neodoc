@@ -26,11 +26,11 @@ impl NeoConfig {
       Shorthand::new(
         "highlight",
         "!",
-        "plus_sign",
+        "exclamation_point",
         "!",
-        "plus_sign",
+        "exclamation_point",
       ),
-      Shorthand::new("html", "(", "plus_sign", ")", "plus_sign"),
+      Shorthand::new("html", "(", "open_paren", ")", "close_paren"),
       Shorthand::new("image", "+", "plus_sign", "+", "plus_sign"),
       Shorthand::new(
         "link",

@@ -19,7 +19,6 @@ pub fn make_single_character_file(
       tokens => config.token_list()
     ))
     .unwrap();
-  dbg!(&path);
   fs::write(path, output)?;
   Ok(())
 

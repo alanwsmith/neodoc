@@ -1,9 +1,33 @@
-use crate::Input;
-use nom::{IResult, Parser, bytes::complete::tag, combinator::not};
+// DO NOTE EDIT THIS FILE DIRECTLY
+// It's generated from neodoc/code_maker/src/main.rs
 
-//
-// pub fn single_astrisk(input: Input) -> IResult<Input, Input> {
-// let (input, result) = tag("*").parse(input)?;
-// let (input, _) = not(tag("*")).parse(input)?;
-//   Ok((input, result))
-//   }
+use crate::Input;
+use crate::content::Content;
+use nom::{IResult, Parser, bytes::complete::tag, combinator::not, branch::alt};
+
+
+pub fn single_character(input: Input) -> IResult<Input, Content> {
+  let (input, character) = alt((
+== for token in tokens
+single_[@ token.name @],
+== endfor
+  )).parse(input)?;
+  let content = Content::Text {
+    content: character.to_string(),
+    r#type: "text".to_string(), 
+    subType: "default".to_string()
+};
+
+
+  Ok((input, content))
+}
+
+== for token in tokens
+
+pub fn single_[@ token.name @](input: Input) -> IResult<Input, Input> {
+ let (input, result) = tag("[@ token.character @]").parse(input)?;
+ let (input, _) = not(tag("[@ token.character @]")).parse(input)?;
+    Ok((input, result))
+}
+
+== endfor
