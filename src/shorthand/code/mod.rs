@@ -2,7 +2,6 @@ pub mod attribute;
 pub mod attribute_key;
 pub mod attribute_value;
 pub mod close_token;
-pub mod escaped_content;
 pub mod flag;
 pub mod flag_first_word;
 pub mod flag_first_word_escaped;
@@ -16,8 +15,8 @@ pub mod single_whitespace_not_followed_by_backtick_or_pipe;
 
 use crate::Input;
 use crate::content::Content;
+use crate::content_parts::escaped_character::escaped_character;
 use close_token::close_token;
-use escaped_content::escaped_content;
 use metadatas::metadatas;
 use nom::branch::alt;
 use nom::multi::many0;
@@ -29,7 +28,7 @@ pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra = vec!["code_shorthand"];
   let (input, _) = open_token.parse(input)?;
   let (input, mut contents) =
-    many0(alt((normal_content, escaped_content))).parse(input)?;
+    many0(alt((normal_content, escaped_character))).parse(input)?;
   // Trim trailing space off the last item if it's Content::Text
   if let Some(Content::Text {
     content, r#type, ..
