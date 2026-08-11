@@ -1,0 +1,25 @@
+{
+  "description": "Single, stand alone tilde",
+  "type": "tilde_shorthand",
+  "given": "``~``",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "~",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "code",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

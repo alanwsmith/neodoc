@@ -1,0 +1,25 @@
+{
+  "description": "Single, stand alone [@ name @]",
+  "type": "[@ name @]_shorthand",
+  "given": "[@ start_token @][@ character @][@ end_token @]",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "[@ character @]",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "[@ shorthand @]",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}
