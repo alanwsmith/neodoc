@@ -30,7 +30,32 @@ lines = [
         """use crate::Input;
 use nom::{
   IResult, Parser, bytes::complete::tag, sequence::preceded
-};"""]
+};
+use nom::branch::alt;
+use crate::content::Content;
+"""]
+
+lines.append(f"""
+             pub fn escaped_character(mut input: Input) -> IResult<Input, Content> {{
+               input.extra.push("escaped_character");
+               let (input, character) = alt((
+                 """)
+
+for char in chars:
+  lines.append(f"""escaped_{char[1]},""")
+
+
+lines.append(f"""
+                 )).parse(input)?;
+    let content = Content::Text {{
+      content: character.to_string(),
+      r#type: "text".to_string(),
+      template: "escaped".to_string(),
+    }};
+
+               Ok((input, content))
+               }}
+             """)
 
 for char in chars:
     lines.append(f"""pub fn escaped_{char[1]}(input: Input) -> IResult<Input, Input> {{
@@ -40,12 +65,10 @@ let (input, result) = preceded(tag("\\\\"), tag("{char[0]}")).parse(input)?;
 
              """)
 
-
 lines.append("""#[cfg(test)]""")
 lines.append("""mod tests {""")
 lines.append("use super::*;")
 lines.append("use pretty_assertions::assert_eq;")
-
 
 for char in chars:
     lines.append(f"""

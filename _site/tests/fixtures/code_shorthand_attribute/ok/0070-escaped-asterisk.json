@@ -3,7 +3,7 @@
   "type": "attribute",
   "given": "|alfa: bravo \\** charlie``",
   "status": {
-    "todo": {
+    "ok": {
       "key": "alfa",
       "value": [
         {

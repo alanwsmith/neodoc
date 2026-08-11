@@ -1,7 +1,7 @@
 use crate::Input;
 use crate::content::Content;
+use crate::content_parts::escaped_character::escaped_character;
 use crate::content_parts::single_newline_chomped::single_newline_chomped;
-use crate::shorthand::code::escaped_content::escaped_content;
 use crate::shorthand::code::normal_content::normal_content;
 use nom::branch::alt;
 use nom::character::complete::line_ending;
@@ -19,7 +19,7 @@ pub fn attribute_value(
   let (input, _) = not((space0, line_ending)).parse(input)?;
   let (input, _) = space0.parse(input)?;
   let (input, mut value) =
-    many1(alt((normal_content, escaped_content))).parse(input)?;
+    many1(alt((normal_content, escaped_character))).parse(input)?;
   let (input, _) =
     not((space0, line_ending, space0, line_ending)).parse(input)?;
   // Trim trailing space off the last item if it's Content::Text

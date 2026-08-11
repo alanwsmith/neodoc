@@ -1,7 +1,39 @@
 use crate::Input;
+use crate::content::Content;
+use nom::branch::alt;
 use nom::{
   IResult, Parser, bytes::complete::tag, sequence::preceded,
 };
+
+pub fn escaped_character(
+  mut input: Input
+) -> IResult<Input, Content> {
+  input.extra.push("escaped_character");
+  let (input, character) = alt((
+    escaped_backtick,
+    escaped_underscore,
+    escaped_caret,
+    escaped_less_than,
+    escaped_greater_than,
+    escaped_open_paren,
+    escaped_close_paren,
+    escaped_dollar_sign,
+    escaped_at_sign,
+    escaped_astrisk,
+    escaped_tilde,
+    escaped_colon,
+    escaped_pipe,
+  ))
+  .parse(input)?;
+  let content = Content::Text {
+    content: character.to_string(),
+    r#type: "text".to_string(),
+    template: "escaped".to_string(),
+  };
+
+  Ok((input, content))
+}
+
 pub fn escaped_backtick(input: Input) -> IResult<Input, Input> {
   let (input, result) =
     preceded(tag("\\"), tag("`")).parse(input)?;
