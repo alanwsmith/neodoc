@@ -6,16 +6,17 @@ use minijinja::context;
 impl TestBuilder {
   pub fn make_single_character_tests(&self) -> Result<()> {
     let env = get_env()?;
-    let template =
-      env.get_template("single_character.json").unwrap();
-    for shorthand in self.config.shorthands.iter() {
-      let char_name = "x";
-      let r#type = "y";
-      let output =
-        template.render(context!(char_name, r#type)).unwrap();
-      dbg!(&output);
-    }
 
+    // let template =
+    //   env.get_template("single_character.json").unwrap();
+    // for shorthand in self.config.shorthands.iter() {
+    //   let char_name = "x";
+    //   let r#type = "y";
+    //   let output =
+    //     template.render(context!(char_name, r#type)).unwrap();
+    // }
+
+    // fs::write("minijinja/basic-template-output.html", output).unwrap();
     Ok(())
   }
 }

@@ -3,7 +3,7 @@ pub mod get_env;
 pub mod make_single_character_tests;
 
 use anyhow::Result;
-use neodoc::NeoConfig;
+use neodoc::neo_config::NeoConfig;
 use std::path::PathBuf;
 
 #[derive(Debug)]
@@ -26,6 +26,6 @@ impl TestBuilder {
 fn main() -> Result<()> {
   let tb = TestBuilder::new("../website/content/tests/fixtures");
   tb.build_output_dirs()?;
-  tb.make_single_character_tests()?;
+  //tb.make_single_character_tests()?;
   Ok(())
 }
