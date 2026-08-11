@@ -12,8 +12,8 @@ use neodoc::neo_config::NeoConfig;
 fn main() -> Result<()> {
   let config =
     NeoConfig::new(Some("../website/content/tests/fixtures"));
-  // build_output_dirs(&config)?;
-  // make_single_character_in_content_tests(&config)?;
+  build_output_dirs(&config)?;
+  make_single_character_in_content_tests(&config)?;
   make_single_stand_alone_character_tests(&config)?;
   Ok(())
 }
