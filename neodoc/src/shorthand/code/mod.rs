@@ -97,7 +97,8 @@ mod tests {
   #[test]
   fn code_shorthand_json_runner() {
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    test_dir.push("content/tests/fixtures/code_shorthand");
+    test_dir
+      .push("../website/content/tests/fixtures/code_shorthand");
     for f in WalkDir::new(test_dir)
       .into_iter()
       .filter_map(|e| e.ok())
