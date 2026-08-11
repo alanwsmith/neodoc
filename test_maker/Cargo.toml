@@ -1,0 +1,11 @@
+[package]
+name = "neodoc_test_maker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1.0.104"
+neodoc = { path = "../neodoc" }
+
+
+

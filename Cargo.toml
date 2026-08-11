@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["neodoc"]
+members = ["neodoc", "test_maker"]
 
 [workspace.package]
 version = "0.1.0"
