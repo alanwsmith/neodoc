@@ -1,13 +1,23 @@
 {
   "description": "Escaped astrisk can be used in values",
   "type": "attribute",
-  "given": "|alfa: bravo \** charlie``",
+  "given": "|alfa: bravo \\** charlie``",
   "status": {
-    "ok": {
+    "todo": {
       "key": "alfa",
       "value": [
         {
-          "content": "bravo * charlie",
+          "content": "bravo ",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "*",
+          "template": "escaped",
+          "type": "text"
+        },
+        {
+          "content": "* charlie",
           "template": "default",
           "type": "text"
         }

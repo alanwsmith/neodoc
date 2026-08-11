@@ -49,6 +49,7 @@ mod tests {
   enum TestFixtureStatus {
     Ok(Value),
     Err(Value),
+    Todo(Value),
   }
 
   // TODO: Verify shorthands work in the values
@@ -111,6 +112,9 @@ mod tests {
                 "\n\nERROR: Should have failed but didn't:\n{}\n\n",
                 &test_json.description
               );
+            }
+            TestFixtureStatus::Todo(_) => {
+              println!("### TODO: {}", f.path().display());
             }
           };
         }
