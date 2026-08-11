@@ -29,7 +29,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;docs/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260811104922" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260811112748" />
 
 
 
@@ -722,7 +722,12 @@ HTML output.</p>
 <ul>
 <li>
 <p>Code</p>
-<pre><code>``CODE|LANGUAGE``
+<pre><code>``TEXT``
+</code></pre>
+</li>
+<li>
+<p>Custom Span</p>
+<pre><code>&lt;&lt;TYPE|TEXT&gt;&gt;
 </code></pre>
 </li>
 <li>
@@ -736,8 +741,8 @@ HTML output.</p>
 </code></pre>
 </li>
 <li>
-<p>Generic Span</p>
-<pre><code>&lt;&lt;TYPE|TEXT&gt;&gt;
+<p>Highlight</p>
+<pre><code>!!TEXT!!
 </code></pre>
 </li>
 <li>
@@ -747,17 +752,12 @@ HTML output.</p>
 </li>
 <li>
 <p>Image</p>
-<pre><code>$$PATH_OR_KEY$$
+<pre><code>++PATH_OR_KEY++
 </code></pre>
 </li>
 <li>
 <p>Link</p>
 <pre><code>&gt;&gt;TEXT|URL&gt;&gt;
-</code></pre>
-</li>
-<li>
-<p>Mark</p>
-<pre><code>@@TEXT@@
 </code></pre>
 </li>
 <li>

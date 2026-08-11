@@ -1,11 +1,13 @@
 {
-  "description": "TODO: Test Name",
+  "description": "Single dollar_sign",
   "type": "code_shorthand",
-  "given": "````",
+  "given": "$",
   "status": {
     "ok": {
       "attrs": [],
-      "content": [],
+      "content": [
+        { "content": "$", "template": "default", "type": "text" }
+      ],
       "flags": [],
       "subType": "code",
       "template": "default",

@@ -1,11 +1,13 @@
 {
-  "description": "TODO: Test Name",
+  "description": "Single $CHAR_NAME",
   "type": "code_shorthand",
-  "given": "````",
+  "given": "$CHAR_TOKEN",
   "status": {
     "ok": {
       "attrs": [],
-      "content": [],
+      "content": [
+        { "content": "$CHAR_TOKEN", "template": "default", "type": "text" }
+      ],
       "flags": [],
       "subType": "code",
       "template": "default",

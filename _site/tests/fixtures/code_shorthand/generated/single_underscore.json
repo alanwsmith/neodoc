@@ -1,11 +1,13 @@
 {
-  "description": "TODO: Test Name",
+  "description": "Single underscore - ['emphasis']",
   "type": "code_shorthand",
-  "given": "````",
+  "given": "_",
   "status": {
     "ok": {
       "attrs": [],
-      "content": [],
+      "content": [
+        { "content": "_", "template": "default", "type": "text" }
+      ],
       "flags": [],
       "subType": "code",
       "template": "default",
