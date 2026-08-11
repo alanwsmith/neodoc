@@ -1,17 +1,14 @@
 pub mod config;
 pub mod shorthand;
 pub mod shorthand_token;
+pub mod token_list;
+use std::path::PathBuf;
 
 use crate::neo_config::shorthand::Shorthand;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
 pub struct NeoConfig {
+  pub test_root: Option<PathBuf>,
   pub shorthands: Vec<Shorthand>,
-}
-
-impl Default for NeoConfig {
-  fn default() -> Self {
-    Self::new()
-  }
 }

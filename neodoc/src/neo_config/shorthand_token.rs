@@ -1,7 +1,36 @@
 use serde::Deserialize;
+use std::cmp::Ordering;
 
-#[derive(Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize)]
 pub struct ShorthandToken {
   pub name: String,
   pub character: String,
 }
+
+impl Ord for ShorthandToken {
+  fn cmp(
+    &self,
+    other: &Self,
+  ) -> Ordering {
+    self.character.cmp(&other.character)
+  }
+}
+
+impl PartialOrd for ShorthandToken {
+  fn partial_cmp(
+    &self,
+    other: &Self,
+  ) -> Option<Ordering> {
+    Some(self.cmp(other))
+  }
+}
+
+impl PartialEq for ShorthandToken {
+  fn eq(
+    &self,
+    other: &Self,
+  ) -> bool {
+    self.character == other.character
+  }
+}
+impl Eq for ShorthandToken {}

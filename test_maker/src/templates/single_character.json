@@ -1,5 +1,5 @@
 {
-  "description": "Single [@ char_name @] in [@ type @]_shorthand content",
+  "description": "Single [@ char_name @]",
   "type": "[@ type @]_shorthand",
   "given": "alfa[@ char_token @]bravo",
   "status": {
