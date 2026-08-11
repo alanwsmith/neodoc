@@ -41,8 +41,9 @@ pub fn section_metadata_text_span(
   }
   let output = Content::Text {
     content,
-    r#type: "text".to_string(),
+    subType: "normal".to_string(),
     template: "default".to_string(),
+    r#type: "text".to_string(),
   };
   Ok((input, output))
 }
@@ -106,8 +107,9 @@ mod tests {
     let result = section_metadata_text_span.parse(input).unwrap();
     let left = Content::Text {
       content: expected.to_string(),
-      r#type: "text".to_string(),
+      subType: "normal".to_string(),
       template: "default".to_string(),
+      r#type: "text".to_string(),
     };
     assert_eq!(left, result.1, "\n\n{}\n\n", description,);
     assert_eq!(

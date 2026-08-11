@@ -1,5 +1,5 @@
 {
-  "description": "Single tilde",
+  "description": "Single tilde in content",
   "type": "tilde_shorthand",
   "given": "<<alfa~bravo>>",
   "status": {

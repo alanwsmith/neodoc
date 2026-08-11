@@ -1,5 +1,5 @@
 {
-  "description": "Single open_paren",
+  "description": "Single open_paren in content",
   "type": "open_paren_shorthand",
   "given": "<<alfa(bravo>>",
   "status": {

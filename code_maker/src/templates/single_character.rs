@@ -14,16 +14,14 @@ single_[@ token.name @],
   )).parse(input)?;
   let content = Content::Text {
     content: character.to_string(),
-    r#type: "text".to_string(), 
-    template: "default".to_string()
-};
-
-
+    subType: "normal".to_string(),
+    template: "default".to_string(),
+    r#type: "text".to_string()
+  };
   Ok((input, content))
 }
 
 == for token in tokens
-
 pub fn single_[@ token.name @](input: Input) -> IResult<Input, Input> {
  let (input, result) = tag("[@ token.character @]").parse(input)?;
  let (input, _) = not(tag("[@ token.character @]")).parse(input)?;

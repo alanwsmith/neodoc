@@ -25,8 +25,9 @@ pub fn flag_first_word_text(
   .parse(input)?;
   let content = Content::Text {
     content: result.to_string(),
-    r#type: "text".to_string(),
+    subType: "normal".to_string(),
     template: "default".to_string(),
+    r#type: "text".to_string(),
   };
   Ok((input, content))
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Single plus_sign",
+  "description": "Single plus_sign in content",
   "type": "plus_sign_shorthand",
   "given": "++alfa+bravo++",
   "status": {

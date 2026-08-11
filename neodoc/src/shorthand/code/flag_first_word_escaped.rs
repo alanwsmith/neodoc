@@ -21,8 +21,9 @@ pub fn flag_first_word_escaped(
     alt((escaped_colon, escaped_backtick)).parse(input)?;
   let content = Content::Text {
     content: result.to_string(),
+    subType: "escaped".to_string(),
+    template: "default".to_string(),
     r#type: "text".to_string(),
-    template: "escaped".to_string(),
   };
   Ok((input, content))
 }

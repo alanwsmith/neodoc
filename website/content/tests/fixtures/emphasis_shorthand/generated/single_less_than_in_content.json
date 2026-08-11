@@ -1,5 +1,5 @@
 {
-  "description": "Single less_than",
+  "description": "Single less_than in content",
   "type": "less_than_shorthand",
   "given": "__alfa<bravo__",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Single asterisk",
+  "description": "Single asterisk in content",
   "type": "asterisk_shorthand",
   "given": "``alfa*bravo``",
   "status": {

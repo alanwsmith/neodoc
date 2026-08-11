@@ -1,5 +1,5 @@
 {
-  "description": "Single backtick",
+  "description": "Single backtick in content",
   "type": "backtick_shorthand",
   "given": "``alfa`bravo``",
   "status": {

@@ -21,24 +21,27 @@ pub enum Content {
   },
   Text {
     content: String,
-    r#type: String,
     template: String,
+    subType: String,
+    r#type: String,
   },
 }
 
 pub fn test_text_span(input: &str) -> Content {
   Content::Text {
     content: input.to_string(),
-    r#type: "text".to_string(),
+    subType: "normal".to_string(),
     template: "default".to_string(),
+    r#type: "text".to_string(),
   }
 }
 
 pub fn test_escaped_span(input: &str) -> Content {
   Content::Text {
     content: input.to_string(),
+    subType: "escaped".to_string(),
+    template: "default".to_string(),
     r#type: "text".to_string(),
-    template: "escaped".to_string(),
   }
 }
 

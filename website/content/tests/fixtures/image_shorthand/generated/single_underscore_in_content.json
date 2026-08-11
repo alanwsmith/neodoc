@@ -1,5 +1,5 @@
 {
-  "description": "Single underscore",
+  "description": "Single underscore in content",
   "type": "underscore_shorthand",
   "given": "++alfa_bravo++",
   "status": {

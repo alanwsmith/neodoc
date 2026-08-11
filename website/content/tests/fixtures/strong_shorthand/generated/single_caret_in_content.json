@@ -1,5 +1,5 @@
 {
-  "description": "Single caret",
+  "description": "Single caret in content",
   "type": "caret_shorthand",
   "given": "**alfa^bravo**",
   "status": {

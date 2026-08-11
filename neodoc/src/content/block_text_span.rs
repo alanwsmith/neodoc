@@ -29,6 +29,7 @@ pub fn block_text_span(
     .to_string();
   let output = Content::Text {
     content,
+    subType: "normal".to_string(),
     r#type: "text".to_string(),
     template: "default".to_string(),
   };
