@@ -4,13 +4,12 @@ use minijinja::context;
 use neodoc::neo_config::NeoConfig;
 use std::fs;
 
-pub fn make_single_character_in_content_tests(
+pub fn make_single_embedded_characters(
   config: &NeoConfig
 ) -> Result<()> {
   let env = get_env()?;
-  let template = env
-    .get_template("single_character_in_content.json")
-    .unwrap();
+  let template =
+    env.get_template("single_embedded_character.json").unwrap();
 
   for shorthand in config.shorthand_list().iter() {
     let wrapper_tokens =
@@ -31,7 +30,7 @@ pub fn make_single_character_in_content_tests(
         .unwrap();
       let path =
         config.working_root.as_ref().unwrap().join(format!(
-          "{}_shorthand/generated/single_{}_in_content.json",
+          "{}_shorthand/generated/single_embedded_{}.json",
           shorthand, token.name
         ));
       println!("Making: {}", &path.display());

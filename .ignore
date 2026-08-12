@@ -6,3 +6,5 @@ tests/integration/ok/auto-saved-test.json
 # ignore generated files to prevent 
 # infinite loops. 
 single_character.rs
+escaped_character.rs
+escaped_extra_character.rs

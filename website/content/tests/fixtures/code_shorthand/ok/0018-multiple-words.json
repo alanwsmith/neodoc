@@ -5,7 +5,12 @@
     "ok": {
       "attrs": [],
       "content": [
-        { "content": "alfa bravo", "template": "default", "type": "text", "subType": "normal" }
+        {
+          "content": "alfa bravo",
+          "template": "default",
+          "type": "text",
+          "subType": "normal"
+        }
       ],
       "flags": [],
       "subType": "code",

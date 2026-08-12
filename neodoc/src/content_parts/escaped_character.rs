@@ -346,4 +346,3 @@ mod tests {
     assert!(escaped_pipe(input).is_err());
   }
 }
-

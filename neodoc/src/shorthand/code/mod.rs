@@ -15,8 +15,8 @@ pub mod single_whitespace_not_followed_by_backtick_or_pipe;
 
 use crate::Input;
 use crate::content::Content;
+use crate::content::escaped_character::escaped_character;
 use crate::content::single_character::single_character;
-use crate::content_parts::escaped_character::escaped_character;
 use close_token::close_token;
 use metadatas::metadatas;
 use nom::branch::alt;

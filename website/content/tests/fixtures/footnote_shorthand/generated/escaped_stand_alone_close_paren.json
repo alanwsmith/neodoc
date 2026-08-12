@@ -1,0 +1,25 @@
+{
+  "description": "Escaped stand along close_paren",
+  "type": "close_paren_shorthand",
+  "given": "^^ \\)^^",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": ")",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "footnote",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

@@ -1,6 +1,7 @@
 #![allow(non_snake_case)]
 pub mod block_generic_span;
 pub mod block_text_span;
+pub mod escaped_character;
 pub mod flag_first_word;
 pub mod section_metadata_text_span;
 pub mod single_character;

@@ -1,9 +1,7 @@
 #![allow(warnings)]
 use crate::Input;
 use crate::content::Content;
-use crate::content_parts::escaped_character::{
-  escaped_backtick, escaped_colon,
-};
+use crate::content::escaped_character::escaped_character;
 use crate::content_parts::single_character::single_backtick;
 use nom::branch::alt;
 use nom::bytes::complete::{is_not, tag};

@@ -1,7 +1,6 @@
 use crate::neo_config::shorthand_token::ShorthandToken;
 use serde::{Deserialize, Serialize};
 
-#[allow(unused)]
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Shorthand {
   pub key: String,

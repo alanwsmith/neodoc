@@ -1,0 +1,25 @@
+{
+  "description": "Escaped stand along [@ name @]",
+  "type": "[@ name @]_shorthand",
+  "given": "[@ start_token @] \\[@ character @][@ end_token @]",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "[@ character @]",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "[@ shorthand @]",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

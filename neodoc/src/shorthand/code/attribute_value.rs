@@ -1,6 +1,6 @@
 use crate::Input;
 use crate::content::Content;
-use crate::content_parts::escaped_character::escaped_character;
+use crate::content::escaped_character::escaped_character;
 use crate::content_parts::single_newline_chomped::single_newline_chomped;
 use crate::shorthand::code::normal_content::normal_content;
 use nom::branch::alt;

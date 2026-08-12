@@ -1,10 +1,16 @@
 #![allow(unused)]
 use crate::neo_config::NeoConfig;
 use crate::neo_config::Shorthand;
+use crate::neo_config::extra_character::ExtraCharacter;
 use std::path::PathBuf;
 
 impl NeoConfig {
   pub fn new(working_root: Option<&str>) -> NeoConfig {
+    let extra_characters = vec![
+      ExtraCharacter::new("backslash", "\\\\"),
+      ExtraCharacter::new("colon", ":"),
+      ExtraCharacter::new("pipe", "|"),
+    ];
     let shorthands = vec![
       Shorthand::new("code", "`", "backtick", "`", "backtick"),
       Shorthand::new("code", "`", "backtick", "`", "backtick"),
@@ -44,6 +50,7 @@ impl NeoConfig {
     ];
 
     NeoConfig {
+      extra_characters,
       shorthands,
       working_root: working_root.map(PathBuf::from),
     }

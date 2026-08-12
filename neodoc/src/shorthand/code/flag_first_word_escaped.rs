@@ -1,8 +1,8 @@
 #![allow(warnings)]
 use crate::Input;
 use crate::content::Content;
-use crate::content_parts::escaped_character::{
-  escaped_backtick, escaped_colon,
+use crate::content::escaped_character::{
+  escaped_backtick, escaped_character,
 };
 use crate::content_parts::single_character::single_backtick;
 use nom::branch::alt;
@@ -17,14 +17,13 @@ pub fn flag_first_word_escaped(
   mut input: Input
 ) -> IResult<Input, Content> {
   input.extra.push("flag_first_word_escaped");
-  let (input, result) =
-    alt((escaped_colon, escaped_backtick)).parse(input)?;
-  let content = Content::Text {
-    content: result.to_string(),
-    subType: "escaped".to_string(),
-    template: "default".to_string(),
-    r#type: "text".to_string(),
-  };
+  let (input, content) = alt((escaped_character,)).parse(input)?;
+  // let content = Content::Text {
+  //   content: result.to_string(),
+  //   subType: "escaped".to_string(),
+  //   template: "default".to_string(),
+  //   r#type: "text".to_string(),
+  // };
   Ok((input, content))
 }
 

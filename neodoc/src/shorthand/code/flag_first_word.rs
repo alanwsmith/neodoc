@@ -1,16 +1,13 @@
-#![allow(warnings)]
 use crate::Input;
 use crate::content::Content;
-use crate::content_parts::escaped_character::{escaped_backtick, escaped_colon};
-use crate::content_parts::single_character::single_backtick;
 use crate::shorthand::code::flag_first_word_escaped::flag_first_word_escaped;
 use crate::shorthand::code::flag_first_word_text::flag_first_word_text;
 use nom::branch::alt;
-use nom::bytes::complete::{is_not, tag};
+use nom::bytes::complete::{ tag};
 use nom::character::complete::multispace1;
 use nom::combinator::{eof, not};
 use nom::multi::many1;
-use nom::sequence::{pair, terminated};
+use nom::sequence::{pair};
 use nom::{IResult, Parser};
 
 pub fn flag_first_word(
@@ -34,8 +31,6 @@ pub fn flag_first_word(
 mod tests {
   use super::*;
   use crate::content::Content;
-  use crate::content::test_escaped_span;
-// use crate::content::test_escaped_span;
   use crate::content::test_text_span;
   use crate::report::report;
   use pretty_assertions::assert_eq;
