@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along asterisk",
   "type": "asterisk_shorthand",
-  "given": "__ \\*__",
+  "given": "__\\*__",
   "status": {
     "ok": {
       "attrs": [],

@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along plus_sign",
   "type": "plus_sign_shorthand",
-  "given": "~~ \\+~~",
+  "given": "~~\\+~~",
   "status": {
     "ok": {
       "attrs": [],

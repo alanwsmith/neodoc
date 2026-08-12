@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along exclamation_point",
   "type": "exclamation_point_shorthand",
-  "given": "<< \\!>>",
+  "given": "<<\\!>>",
   "status": {
     "ok": {
       "attrs": [],

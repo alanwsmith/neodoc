@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along open_paren",
   "type": "open_paren_shorthand",
-  "given": "~~ \\(~~",
+  "given": "~~\\(~~",
   "status": {
     "ok": {
       "attrs": [],

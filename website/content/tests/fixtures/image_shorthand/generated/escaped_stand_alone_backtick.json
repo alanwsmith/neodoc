@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along backtick",
   "type": "backtick_shorthand",
-  "given": "++ \\`++",
+  "given": "++\\`++",
   "status": {
     "ok": {
       "attrs": [],

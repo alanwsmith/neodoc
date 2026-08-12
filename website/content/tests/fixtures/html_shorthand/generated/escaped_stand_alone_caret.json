@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along caret",
   "type": "caret_shorthand",
-  "given": "(( \\^))",
+  "given": "((\\^))",
   "status": {
     "ok": {
       "attrs": [],

@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along tilde",
   "type": "tilde_shorthand",
-  "given": "(( \\~))",
+  "given": "((\\~))",
   "status": {
     "ok": {
       "attrs": [],

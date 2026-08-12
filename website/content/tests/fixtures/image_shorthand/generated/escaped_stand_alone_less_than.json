@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along less_than",
   "type": "less_than_shorthand",
-  "given": "++ \\<++",
+  "given": "++\\<++",
   "status": {
     "ok": {
       "attrs": [],

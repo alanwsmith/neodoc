@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along [@ name @]",
   "type": "[@ name @]_shorthand",
-  "given": "[@ start_token @] \\[@ character @][@ end_token @]",
+  "given": "[@ start_token @]\\[@ character @][@ end_token @]",
   "status": {
     "ok": {
       "attrs": [],

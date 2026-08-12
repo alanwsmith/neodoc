@@ -1,7 +1,7 @@
 {
   "description": "Escaped stand along underscore",
   "type": "underscore_shorthand",
-  "given": "!! \\_!!",
+  "given": "!!\\_!!",
   "status": {
     "ok": {
       "attrs": [],
