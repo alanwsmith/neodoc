@@ -1,20 +1,23 @@
+pub mod escaped_extra_characters;
+pub mod escaped_shorthand_characters;
+pub mod excaped_backslash_characters;
 pub mod get_env;
-pub mod make_escaped_character_file;
-pub mod make_escaped_extra_character_file;
-pub mod make_single_character_file;
+pub mod single_shorthand_characters;
 
-use crate::make_escaped_character_file::make_escaped_character_file;
-use crate::make_escaped_extra_character_file::make_escaped_extra_character_file;
-use crate::make_single_character_file::make_single_character_file;
+use crate::escaped_extra_characters::escaped_extra_characters;
+use crate::escaped_shorthand_characters::escaped_shorthand_characters;
+use crate::excaped_backslash_characters::escaped_backslash_characters;
+use crate::single_shorthand_characters::single_shorthand_characters;
 use anyhow::Result;
 use neodoc::neo_config::NeoConfig;
 
 fn main() -> Result<()> {
   println!("Making code files");
-  let config = NeoConfig::new(Some("../neodoc/src/content"));
-  make_single_character_file(&config)?;
-  make_escaped_character_file(&config)?;
-  make_escaped_extra_character_file(&config)?;
+  let config = NeoConfig::new(Some("../neodoc/src/text"));
+  escaped_backslash_characters(&config)?;
+  escaped_extra_characters(&config)?;
+  escaped_shorthand_characters(&config)?;
+  single_shorthand_characters(&config)?;
   println!("Process complete.");
   Ok(())
 }

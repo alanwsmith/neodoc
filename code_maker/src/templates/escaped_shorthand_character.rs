@@ -5,9 +5,7 @@ use crate::Input;
 use crate::content::Content;
 use nom::{IResult, Parser, bytes::complete::tag, combinator::not, branch::alt, sequence::preceded};
 
-
-
-pub fn escaped_character(input: Input) -> IResult<Input, Content> {
+pub fn escaped_shorthand_character(input: Input) -> IResult<Input, Content> {
   let (input, character) = alt((
 == for token in tokens
 escaped_[@ token.name @],

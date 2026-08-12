@@ -13,6 +13,7 @@ use std::path::PathBuf;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct NeoConfig {
+  pub backslash_character: ExtraCharacter,
   pub extra_characters: Vec<ExtraCharacter>,
   pub shorthands: Vec<Shorthand>,
   pub working_root: Option<PathBuf>,

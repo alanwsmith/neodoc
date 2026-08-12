@@ -6,8 +6,9 @@ use std::path::PathBuf;
 
 impl NeoConfig {
   pub fn new(working_root: Option<&str>) -> NeoConfig {
+    let backslash_character =
+      ExtraCharacter::new("backslash", "\\\\");
     let extra_characters = vec![
-      ExtraCharacter::new("backslash", "\\\\"),
       ExtraCharacter::new("colon", ":"),
       ExtraCharacter::new("pipe", "|"),
     ];
@@ -50,6 +51,7 @@ impl NeoConfig {
     ];
 
     NeoConfig {
+      backslash_character,
       extra_characters,
       shorthands,
       working_root: working_root.map(PathBuf::from),

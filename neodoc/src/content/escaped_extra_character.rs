@@ -5,70 +5,47 @@ use crate::Input;
 use crate::content::Content;
 use nom::{IResult, Parser, bytes::complete::tag, combinator::not, branch::alt, sequence::preceded};
 
-
-pub fn escaped_exclamation_point(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("!")).parse(input)?;
+pub fn escaped_extra_character(input: Input) -> IResult<Input, Content> {
+  let (input, result) = alt((
+escaped_backslash,
+escaped_colon,
+escaped_pipe,
+)).parse(input)?;
   Ok((input, result))
 }
 
-pub fn escaped_open_paren(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("(")).parse(input)?;
-  Ok((input, result))
+
+
+pub fn escaped_backslash(input: Input) -> IResult<Input, Content> {
+  let (input, character) =
+    preceded(tag("\\"), tag("\\")).parse(input)?;
+  Ok((input, Content::Text {
+    content: character.to_string(),
+    subType: "normal".to_string(),
+    template: "default".to_string(),
+    r#type: "text".to_string()
+  }))
 }
 
-pub fn escaped_close_paren(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag(")")).parse(input)?;
-  Ok((input, result))
+pub fn escaped_colon(input: Input) -> IResult<Input, Content> {
+  let (input, character) =
+    preceded(tag("\\"), tag(":")).parse(input)?;
+  Ok((input, Content::Text {
+    content: character.to_string(),
+    subType: "normal".to_string(),
+    template: "default".to_string(),
+    r#type: "text".to_string()
+  }))
 }
 
-pub fn escaped_asterisk(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("*")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_plus_sign(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("+")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_less_than(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("<")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_greater_than(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag(">")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_caret(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("^")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_underscore(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("_")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_backtick(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("`")).parse(input)?;
-  Ok((input, result))
-}
-
-pub fn escaped_tilde(input: Input) -> IResult<Input, Input> {
-  let (input, result) =
-    preceded(tag("\\"), tag("~")).parse(input)?;
-  Ok((input, result))
+pub fn escaped_pipe(input: Input) -> IResult<Input, Content> {
+  let (input, character) =
+    preceded(tag("\\"), tag("|")).parse(input)?;
+  Ok((input, Content::Text {
+    content: character.to_string(),
+    subType: "normal".to_string(),
+    template: "default".to_string(),
+    r#type: "text".to_string()
+  }))
 }
 

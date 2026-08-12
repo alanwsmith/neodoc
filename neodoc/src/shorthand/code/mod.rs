@@ -15,8 +15,10 @@ pub mod single_whitespace_not_followed_by_backtick_or_pipe;
 
 use crate::Input;
 use crate::content::Content;
-use crate::content::escaped_character::escaped_character;
-use crate::content::single_character::single_character;
+use crate::text::escaped_backslash_character::escaped_backslash_character;
+use crate::text::escaped_extra_character::escaped_extra_character;
+use crate::text::escaped_shorthand_character::escaped_shorthand_character;
+use crate::text::single_shorthand_character::single_shorthand_character;
 use close_token::close_token;
 use metadatas::metadatas;
 use nom::branch::alt;
@@ -29,9 +31,11 @@ pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra = vec!["code_shorthand"];
   let (input, _) = open_token.parse(input)?;
   let (input, mut contents) = many0(alt((
+    escaped_extra_character,
+    escaped_shorthand_character,
+    single_shorthand_character,
     normal_content,
-    escaped_character,
-    single_character,
+    escaped_backslash_character,
   )))
   .parse(input)?;
   // Trim trailing space off the last item if it's Content::Text

@@ -4,20 +4,18 @@ use minijinja::context;
 use neodoc::neo_config::NeoConfig;
 use std::fs;
 
-pub fn make_escaped_extra_character_file(
+pub fn single_shorthand_characters(
   config: &NeoConfig
 ) -> Result<()> {
-  let file_name = "escaped_extra_character.rs";
+  let file_name = "single_shorthand_character.rs";
   let env = get_env()?;
   let template = env.get_template(file_name).unwrap();
   let path = config.working_root.as_ref().unwrap().join(file_name);
-
   let output = template
     .render(context!(
-      tokens => config.extra_characters
+      tokens => config.token_list()
     ))
     .unwrap();
-  println!("{}", output);
-  // fs::write(path, output)?;
+  fs::write(path, output)?;
   Ok(())
 }

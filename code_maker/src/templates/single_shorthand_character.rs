@@ -6,7 +6,7 @@ use crate::content::Content;
 use nom::{IResult, Parser, bytes::complete::tag, combinator::not, branch::alt};
 
 
-pub fn single_character(input: Input) -> IResult<Input, Content> {
+pub fn single_shorthand_character(input: Input) -> IResult<Input, Content> {
   let (input, character) = alt((
 == for token in tokens
 single_[@ token.name @],
