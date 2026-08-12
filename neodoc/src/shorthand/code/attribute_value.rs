@@ -1,8 +1,10 @@
 use crate::Input;
 use crate::content::Content;
-use crate::content::escaped_character::escaped_character;
 use crate::content_parts::single_newline_chomped::single_newline_chomped;
 use crate::shorthand::code::normal_content::normal_content;
+use crate::text::escaped_backslash_character::escaped_backslash_character;
+use crate::text::escaped_extra_character::escaped_extra_character;
+use crate::text::escaped_shorthand_character::escaped_shorthand_character;
 use nom::branch::alt;
 use nom::character::complete::line_ending;
 use nom::character::complete::space0;
@@ -18,8 +20,13 @@ pub fn attribute_value(
   let (input, _) = opt(single_newline_chomped).parse(input)?;
   let (input, _) = not((space0, line_ending)).parse(input)?;
   let (input, _) = space0.parse(input)?;
-  let (input, mut value) =
-    many1(alt((normal_content, escaped_character))).parse(input)?;
+  let (input, mut value) = many1(alt((
+    normal_content,
+    escaped_extra_character,
+    escaped_backslash_character,
+    escaped_shorthand_character,
+  )))
+  .parse(input)?;
   let (input, _) =
     not((space0, line_ending, space0, line_ending)).parse(input)?;
   // Trim trailing space off the last item if it's Content::Text
@@ -117,7 +124,6 @@ mod tests {
       }
     }
   }
-
   #[rstest]
   #[case("No content to closing token is invalid", "``")]
   #[case("No content to pipe invalid", "|")]

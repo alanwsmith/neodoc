@@ -1,7 +1,7 @@
 {
   "description": "Embedded [@ name @]",
   "type": "[@ name @]_shorthand",
-  "given": "[@ start_token @]alfa[@ character @]bravo[@ end_token @]",
+  "given": "[@ start_token @]alfa\\[@ character @]bravo[@ end_token @]",
   "status": {
     "ok": {
       "attrs": [],

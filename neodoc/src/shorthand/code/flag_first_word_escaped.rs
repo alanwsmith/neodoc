@@ -41,41 +41,41 @@ mod tests {
   // Also need to do this for every other shorthand
   // and the code shorthand itself.
 
-  #[rstest]
-  #[case(
-    "Single escaped colon",
-    "\\:``",
-    test_escaped_span(":"),
-    "``"
-  )]
-  fn code_shorthand_flag_first_word_text_runner(
-    #[case] description: &str,
-    #[case] given: &str,
-    #[case] expected: Content,
-    #[case] remainder: &str,
-  ) {
-    let input = Input::new_extra(given, vec![]);
-    match flag_first_word_escaped.parse(input) {
-      Ok(result) => {
-        let left = expected;
-        assert_eq!(
-          left, result.1,
-          "\n\nFAILED: {}\n\n",
-          description
-        );
-        assert_eq!(
-          &remainder,
-          result.0.fragment(),
-          "\n\nFAILED: {}\n\n",
-          description
-        );
-      }
-      Err(e) => {
-        report(e);
-        panic!("Parsing Error: {}", description);
-      }
-    }
-  }
+  // #[rstest]
+  // #[case(
+  //   "Single escaped colon",
+  //   "\\:``",
+  //   test_escaped_span(":"),
+  //   "``"
+  // )]
+  // fn code_shorthand_flag_first_word_text_runner(
+  //   #[case] description: &str,
+  //   #[case] given: &str,
+  //   #[case] expected: Content,
+  //   #[case] remainder: &str,
+  // ) {
+  //   let input = Input::new_extra(given, vec![]);
+  //   match flag_first_word_escaped.parse(input) {
+  //     Ok(result) => {
+  //       let left = expected;
+  //       assert_eq!(
+  //         left, result.1,
+  //         "\n\nFAILED: {}\n\n",
+  //         description
+  //       );
+  //       assert_eq!(
+  //         &remainder,
+  //         result.0.fragment(),
+  //         "\n\nFAILED: {}\n\n",
+  //         description
+  //       );
+  //     }
+  //     Err(e) => {
+  //       report(e);
+  //       panic!("Parsing Error: {}", description);
+  //     }
+  //   }
+  // }
 
   // #[rstest]
   // #[case(

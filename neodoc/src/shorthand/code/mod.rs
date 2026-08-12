@@ -31,10 +31,10 @@ pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra = vec!["code_shorthand"];
   let (input, _) = open_token.parse(input)?;
   let (input, mut contents) = many0(alt((
+    normal_content,
     escaped_extra_character,
     escaped_shorthand_character,
     single_shorthand_character,
-    normal_content,
     escaped_backslash_character,
   )))
   .parse(input)?;

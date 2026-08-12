@@ -18,13 +18,7 @@
           "subType": "escaped"
         },
         {
-          "content": "`",
-          "template": "default",
-          "type": "text",
-          "subType": "normal"
-        },
-        {
-          "content": "bravo",
+          "content": "`bravo",
           "template": "default",
           "type": "text",
           "subType": "normal"
