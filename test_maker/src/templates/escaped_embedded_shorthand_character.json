@@ -1,0 +1,37 @@
+{
+  "description": "Embedded [@ name @]",
+  "type": "[@ name @]_shorthand",
+  "given": "[@ start_token @]alfa[@ character @]bravo[@ end_token @]",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "[@ character @]",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "[@ shorthand @]",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

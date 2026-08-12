@@ -1,22 +1,25 @@
 pub mod build_output_dirs;
+pub mod escaped_stand_alone_shorthand_characters;
 pub mod get_env;
-pub mod make_escaped_stand_alones;
-pub mod make_single_embedded_characters;
-pub mod make_single_stand_alone_character_tests;
+pub mod single_embedded_shorthand_characters;
+pub mod single_stand_alone_shorthand_characters;
 
 use crate::build_output_dirs::build_output_dirs;
-use crate::make_escaped_stand_alones::make_escaped_stand_alones;
-use crate::make_single_embedded_characters::make_single_embedded_characters;
-use crate::make_single_stand_alone_character_tests::make_single_stand_alone_character_tests;
+use crate::escaped_stand_alone_shorthand_characters::escaped_stand_alone_shorthand_characters;
+use crate::single_embedded_shorthand_characters::single_embedded_shorthand_characters;
+use crate::single_stand_alone_shorthand_characters::single_stand_alone_shorthand_characters;
 use anyhow::Result;
 use neodoc::neo_config::NeoConfig;
+
+// TODO: Add tests for extra characters from config
+// TODO: Add tests for backslash character from config
 
 fn main() -> Result<()> {
   let config =
     NeoConfig::new(Some("../website/content/tests/fixtures"));
   build_output_dirs(&config)?;
-  make_single_embedded_characters(&config)?;
-  make_single_stand_alone_character_tests(&config)?;
-  make_escaped_stand_alones(&config)?;
+  escaped_stand_alone_shorthand_characters(&config)?;
+  single_stand_alone_shorthand_characters(&config)?;
+  single_embedded_shorthand_characters(&config)?;
   Ok(())
 }
