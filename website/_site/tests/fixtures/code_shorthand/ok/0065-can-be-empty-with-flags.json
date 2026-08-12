@@ -15,7 +15,7 @@
           {
             "content": "bravo",
             "template": "default",
-            "type": "text"
+            "type": "text", "subType": "normal"
           }
         ]
       ],

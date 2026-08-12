@@ -7,7 +7,7 @@
       "content": [{
         "content": "alfa bravo   charlie",
         "template": "default",
-        "type": "text"
+        "type": "text", "subType": "normal"
       }],
       "flags": [],
       "subType": "code",

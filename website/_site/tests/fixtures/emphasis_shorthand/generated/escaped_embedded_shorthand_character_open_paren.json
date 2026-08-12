@@ -1,0 +1,37 @@
+{
+  "description": "Embedded open_paren",
+  "type": "open_paren_shorthand",
+  "given": "__alfa\\(bravo__",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "(",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "emphasis",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

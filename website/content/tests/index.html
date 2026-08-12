@@ -24,16 +24,18 @@ id = "01/n7/gk/a8"
             <details><summary>[@ d[test].description @]</summary>
             <div class="h4">given</div>
             == filter highlight("neo")
-  [@ d[test].given|safe @]
+[@ d[test].given|safe @]
             == endfilter
             <div class="h4">expect</div>
             == filter highlight("json")
-  [@ d[test].status.ok|tojson(true) @]
+          == if d[test].status.ok 
+[@ prettyJSON(d[test].status.ok) @]
+          == endif
             == endfilter
             == if d[test].remainder
               <div class="h4">remainder</div>
               == filter highlight("neo")
-  [@ d[test].remainder @]
+[@ d[test].remainder|safe @]
               == endfilter
             == endif
             </details>

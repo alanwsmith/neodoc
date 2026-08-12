@@ -1,0 +1,25 @@
+{
+  "description": "Escaped stand along underscore",
+  "type": "underscore_shorthand",
+  "given": "<<\\_>>",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "_",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "custom",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

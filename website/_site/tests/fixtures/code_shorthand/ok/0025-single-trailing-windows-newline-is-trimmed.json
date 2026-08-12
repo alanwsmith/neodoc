@@ -5,7 +5,7 @@
     "ok": {
       "attrs": [],
       "content": [
-        { "content": "alfa", "template": "default", "type": "text" }
+        { "content": "alfa", "template": "default", "type": "text", "subType": "normal" }
       ],
       "flags": [],
       "subType": "code",
