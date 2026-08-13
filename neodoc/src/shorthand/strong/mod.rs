@@ -17,9 +17,16 @@ use nom::{IResult, Parser};
 pub fn strong_shorthand(mut input: Input) -> IResult<Input, Content> {
   Ok((input, Content::Code {
     attrs: vec![],
-    content: vec![],
+    content: vec![
+      Content::Text {
+        content: vec![],
+        subType: "normal".to_string(),
+        template: "default".to_string(),
+        type: "text".to_string(),
+      }
+    ],
     flags: vec![],
-    subType: "code".to_string(),
+    subType: "strong".to_string(),
     r#type: "shorthand".to_string(),
     template: "default".to_string(),
   }))

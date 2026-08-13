@@ -5,6 +5,7 @@ mod tests {
   use crate::content::Content;
   use crate::shorthand::code::code_shorthand;
   use crate::shorthand::image::image_shorthand;
+  use crate::shorthand::strike::strike_shorthand;
   use crate::{Input, content_parts};
   use crate::{content::test_text_span, metadata::Metadata};
   use nom::{IResult, Parser};
@@ -49,6 +50,7 @@ mod tests {
     > = BTreeMap::new();
     fn_map.insert("code_shorthand".to_string(), code_shorthand);
     fn_map.insert("image_shorthand".to_string(), image_shorthand);
+    fn_map.insert("strike_shorthand".to_string(), strike_shorthand);
 
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     test_dir.push("../website/content/tests/fixtures/");

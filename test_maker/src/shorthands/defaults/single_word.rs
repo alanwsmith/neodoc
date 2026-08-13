@@ -1,8 +1,8 @@
 #![allow(unused)]
 use crate::get_env::get_env;
+use crate::neo_config::NeoConfig;
 use anyhow::Result;
 use minijinja::context;
-use neodoc::neo_config::NeoConfig;
 use std::fs;
 
 pub fn single_word(config: &NeoConfig) -> Result<()> {

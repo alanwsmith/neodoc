@@ -1,5 +1,5 @@
+use crate::neo_config::NeoConfig;
 use anyhow::Result;
-use neodoc::neo_config::NeoConfig;
 
 pub fn build_output_dirs(config: &NeoConfig) -> Result<()> {
   for shorthand in config.shorthand_list().iter() {

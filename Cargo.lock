@@ -347,7 +347,8 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "minijinja",
- "neodoc",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -356,7 +357,8 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "minijinja",
- "neodoc",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -1,0 +1,11 @@
+{
+  "description": "Empty line can not end the span",
+  "type": "code_shorthand",
+  "given": "``alfa\n\nbravo``",
+  "status": {
+    "err": {}
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

@@ -5,5 +5,6 @@ edition.workspace = true
 
 [dependencies]
 anyhow = "1.0.104"
-neodoc = { path = "../neodoc" }
 minijinja = { version = "2.23.0", features = ["custom_syntax"]}
+serde = { workspace = true }
+serde_json = { workspace = true }

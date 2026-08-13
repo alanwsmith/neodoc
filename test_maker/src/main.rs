@@ -4,6 +4,7 @@ pub mod escaped_embedded_shorthand_characters;
 pub mod escaped_multi_shorthand_characters;
 pub mod escaped_stand_alone_shorthand_characters;
 pub mod get_env;
+pub mod neo_config;
 pub mod shorthands;
 pub mod single_embedded_shorthand_characters;
 pub mod single_stand_alone_shorthand_characters;
@@ -16,23 +17,23 @@ use crate::shorthands::defaults::single_word::single_word;
 use crate::single_embedded_shorthand_characters::single_embedded_shorthand_characters;
 use crate::single_stand_alone_shorthand_characters::single_stand_alone_shorthand_characters;
 use anyhow::Result;
-use neodoc::neo_config::NeoConfig;
 
 // IN PROGRESS: Add tests for extra characters from config
 // IN PROGRESS: Add tests for backslash character from config
 
 fn main() -> Result<()> {
-  let config =
-    NeoConfig::new(Some("../website/content/tests/fixtures"));
+  // let config =
+  //   NeoConfig::new(Some("../website/content/tests/fixtures"));
 
-  build_output_dirs(&config)?;
-  escaped_embedded_shorthand_characters(&config)?;
-  escaped_multi_shorthand_characters(&config)?;
-  escaped_stand_alone_shorthand_characters(&config)?;
-  single_embedded_shorthand_characters(&config)?;
-  single_stand_alone_shorthand_characters(&config)?;
+  // build_output_dirs(&config)?;
 
-  single_word(&config)?;
+  // escaped_embedded_shorthand_characters(&config)?;
+  // escaped_multi_shorthand_characters(&config)?;
+  // escaped_stand_alone_shorthand_characters(&config)?;
+  // single_embedded_shorthand_characters(&config)?;
+  // single_stand_alone_shorthand_characters(&config)?;
+
+  //single_word(&config)?;
 
   Ok(())
 }
