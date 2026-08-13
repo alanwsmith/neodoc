@@ -1,4 +1,4 @@
-use crate::neo_config::NeoConfig;
+use crate::NeoConfig;
 use anyhow::{Result, anyhow};
 
 impl NeoConfig {

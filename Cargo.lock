@@ -331,6 +331,7 @@ dependencies = [
  "anyhow",
  "datatest-stable",
  "include_dir",
+ "minijinja",
  "nom",
  "nom-language",
  "nom_locate",
@@ -347,8 +348,17 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "minijinja",
+ "neodoc_config_maker",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "neodoc_config_maker"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "serde",
 ]
 
 [[package]]

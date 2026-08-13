@@ -7,8 +7,8 @@ pub mod shorthand_token;
 pub mod token_list;
 pub mod tokens_for_shorthand;
 
-use crate::neo_config::extra_character::ExtraCharacter;
-use crate::neo_config::shorthand::Shorthand;
+use crate::extra_character::ExtraCharacter;
+use crate::shorthand::Shorthand;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 

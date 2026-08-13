@@ -1,0 +1,9 @@
+[package]
+name = "neodoc_config_maker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+serde = { workspace = true }
+
