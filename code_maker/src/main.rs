@@ -16,10 +16,10 @@ use neodoc::neo_config::NeoConfig;
 fn main() -> Result<()> {
   println!("Making code files");
   let config = NeoConfig::new(Some("../neodoc/src/text"));
-  // escaped_backslash_characters(&config)?;
-  // escaped_extra_characters(&config)?;
-  // escaped_shorthand_characters(&config)?;
-  // single_shorthand_characters(&config)?;
+  escaped_backslash_characters(&config)?;
+  escaped_extra_characters(&config)?;
+  escaped_shorthand_characters(&config)?;
+  single_shorthand_characters(&config)?;
   println!("Process complete.");
   Ok(())
 }

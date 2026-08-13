@@ -3,7 +3,7 @@
 
 use crate::Input;
 use crate::content::Content;
-use nom::{IResult, Parser, bytes::complete::tag, combinator::not, branch::alt, sequence::preceded};
+use nom::{IResult, Parser, bytes::complete::tag, branch::alt, sequence::preceded};
 
 pub fn escaped_shorthand_character(input: Input) -> IResult<Input, Content> {
   let (input, character) = alt((
