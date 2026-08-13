@@ -1,0 +1,16 @@
+{
+  "description": "[@ shorthand @]_shorthand_text - Multiple words",
+  "type": "[@ shorthand @]_shorthand_text",
+  "given": "alfa bravo",
+  "status": {
+    "ok": {
+      "content": "alfa bravo",
+      "subType": "normal",
+      "template": "default",
+      "type": "text"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

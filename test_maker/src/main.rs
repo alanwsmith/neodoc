@@ -36,6 +36,9 @@ fn main() -> Result<()> {
   shorthands::defaults::shorthand::empty_tag::empty_tag(&config);
 
   shorthands::defaults::text::single_word::single_word(&config);
+  shorthands::defaults::text::multiple_words::multiple_words(
+    &config,
+  );
 
   Ok(())
 }
