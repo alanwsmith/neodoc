@@ -20,7 +20,7 @@ use nom::bytes::complete::is_not;
 
 pub fn footnote_return_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("@"), tag("@")).parse(input)?;
-  let (input, _) = is_not("~").parse(input)?;
+  let (input, _) = is_not("@").parse(input)?;
   let (input, _) = pair(tag("@"), tag("@")).parse(input)?;
   Ok((input, Content::Code {
     attrs: vec![],

@@ -20,7 +20,7 @@ use nom::bytes::complete::is_not;
 
 pub fn underline_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("_"), tag("_")).parse(input)?;
-  let (input, _) = is_not("~").parse(input)?;
+  let (input, _) = is_not("_").parse(input)?;
   let (input, _) = pair(tag("_"), tag("_")).parse(input)?;
   Ok((input, Content::Code {
     attrs: vec![],

@@ -20,7 +20,7 @@ use nom::bytes::complete::is_not;
 
 pub fn [@ shorthand @]_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("[@ tokens[0] @]"), tag("[@ tokens[0] @]")).parse(input)?;
-  let (input, _) = is_not("~").parse(input)?;
+  let (input, _) = is_not("[@ tokens[1] @]").parse(input)?;
   let (input, _) = pair(tag("[@ tokens[1] @]"), tag("[@ tokens[1] @]")).parse(input)?;
   Ok((input, Content::Code {
     attrs: vec![],

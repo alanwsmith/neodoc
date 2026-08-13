@@ -3,8 +3,14 @@ mod tests {
   #![allow(warnings)]
   use crate::content::Content;
   use crate::shorthand::code::code_shorthand;
+  use crate::shorthand::emphasis::emphasis_shorthand;
+  use crate::shorthand::footnote::footnote_shorthand;
+  use crate::shorthand::footnote_return::footnote_return_shorthand;
+  use crate::shorthand::highlight::highlight_shorthand;
   use crate::shorthand::image::image_shorthand;
   use crate::shorthand::strike::strike_shorthand;
+  use crate::shorthand::strong::strong_shorthand;
+  use crate::shorthand::underline::underline_shorthand;
   use crate::{Input, content_parts};
   use crate::{content::test_text_span, metadata::Metadata};
   use nom::{IResult, Parser};
@@ -48,8 +54,25 @@ mod tests {
       fn(Input) -> IResult<Input, Content>,
     > = BTreeMap::new();
     fn_map.insert("code_shorthand".to_string(), code_shorthand);
+    fn_map
+      .insert("emphasis_shorthand".to_string(), emphasis_shorthand);
+    fn_map
+      .insert("footnote_shorthand".to_string(), footnote_shorthand);
+    fn_map.insert(
+      "footnote_return_shorthand".to_string(),
+      footnote_return_shorthand,
+    );
     fn_map.insert("image_shorthand".to_string(), image_shorthand);
     fn_map.insert("strike_shorthand".to_string(), strike_shorthand);
+    fn_map.insert("strong_shorthand".to_string(), strong_shorthand);
+    fn_map.insert(
+      "highlight_shorthand".to_string(),
+      highlight_shorthand,
+    );
+    fn_map.insert(
+      "underline_shorthand".to_string(),
+      underline_shorthand,
+    );
 
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     test_dir.push("../website/content/tests/fixtures/");
@@ -84,21 +107,21 @@ mod tests {
                     assert_eq!(
                       left,
                       right,
-                      "\n\nERROR: {}\n{}",
+                      "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
                       &test_json.description,
                       f.path().display()
                     );
                     assert_eq!(
                       &test_json.remainder,
                       response.0.fragment(),
-                      "\n\nERROR: {}\n{}\n\n",
+                      "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
                       "Got wrong remainder",
                       f.path().display()
                     );
                   }
                   Err(e) => {
                     panic!(
-                      "\n\nERROR: {}\n{}\n\n{:?}\n\n",
+                      "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
                       &test_json.description,
                       f.path().display(),
                       e
@@ -109,7 +132,7 @@ mod tests {
               TestFixtureStatus::Err(intentional_error) => {
                 assert!(
                   function_result.is_err(),
-                  "\n\nERROR: Should have failed but didn't:\n{}\n{}\n\n",
+                  "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
                   &test_json.description,
                   f.path().display()
                 );
@@ -120,7 +143,7 @@ mod tests {
             };
           } else {
             panic!(
-              "\n\nERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\n\n",
+              "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
               test_json.r#type
             );
           }
@@ -129,7 +152,7 @@ mod tests {
         }
         Err(e) => {
           panic!(
-            "\n\nERROR: {}\n\n{:?}\n\n",
+            "\n\n\x1b[31mERROR: {}\n\n{:?}\x1b[0m\n\n",
             f.path().display(),
             e
           );
