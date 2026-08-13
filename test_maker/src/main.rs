@@ -24,7 +24,7 @@ fn main() -> Result<()> {
   let config =
     NeoConfig::new(Some("../website/content/tests/fixtures"));
 
-  shorthands::basic::make_basic_shorthand_tests(&config)?;
+  //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 
   // shorthands::basic::tag::ok::just_text::just_text(&config);
 
