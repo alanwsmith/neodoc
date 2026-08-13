@@ -1,0 +1,18 @@
+{
+  "description": "underline_shorthand - Empty tag",
+  "type": "underline_shorthand",
+  "given": "____",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "underline",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

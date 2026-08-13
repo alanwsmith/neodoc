@@ -1,0 +1,18 @@
+{
+  "description": "[@ shorthand @]_shorthand - Empty tag",
+  "type": "[@ shorthand @]_shorthand",
+  "given": "[@ start_token @][@ end_token @]",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "[@ shorthand @]",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

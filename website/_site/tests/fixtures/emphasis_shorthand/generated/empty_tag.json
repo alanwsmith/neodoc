@@ -1,0 +1,18 @@
+{
+  "description": "emphasis_shorthand - Empty tag",
+  "type": "emphasis_shorthand",
+  "given": ";;;;",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "emphasis",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

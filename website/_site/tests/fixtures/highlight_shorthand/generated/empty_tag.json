@@ -1,0 +1,18 @@
+{
+  "description": "highlight_shorthand - Empty tag",
+  "type": "highlight_shorthand",
+  "given": "!!!!",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "highlight",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

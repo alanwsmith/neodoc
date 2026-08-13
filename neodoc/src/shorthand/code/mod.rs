@@ -48,7 +48,7 @@ pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
   }
   let (input, metadatas) = metadatas.parse(input)?;
   let (input, _) = close_token.parse(input)?;
-  let output = Content::Code {
+  let output = Content::Span {
     attrs: metadatas.attrs,
     content: contents,
     flags: vec![],

@@ -1,0 +1,18 @@
+{
+  "description": "footnote_shorthand - Empty tag",
+  "type": "footnote_shorthand",
+  "given": "^^^^",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "footnote",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

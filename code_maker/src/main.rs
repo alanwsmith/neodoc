@@ -9,7 +9,7 @@ pub mod single_shorthand_characters;
 use crate::escaped_extra_characters::escaped_extra_characters;
 use crate::escaped_shorthand_characters::escaped_shorthand_characters;
 use crate::excaped_backslash_characters::escaped_backslash_characters;
-use crate::shorthands::make_shorthand_mod_files::make_shorthand_mod_files;
+use crate::shorthands::*;
 use crate::single_shorthand_characters::single_shorthand_characters;
 use anyhow::Result;
 use neodoc_config_maker::NeoConfig;
@@ -23,8 +23,10 @@ fn main() -> Result<()> {
   // single_shorthand_characters(&config)?;
 
   let config = NeoConfig::new(Some("../neodoc/src/shorthand"));
-  make_shorthand_mod_files(&config)?;
+  shorthands::make_shorthand_mod::make_shorthand_mod(&config)?;
+  shorthands::make_shorthand_text::make_shorthand_text(&config)?;
 
+  //
   println!("Process complete.");
   Ok(())
 }

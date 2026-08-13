@@ -12,7 +12,6 @@ use crate::build_output_dirs::build_output_dirs;
 use crate::escaped_embedded_shorthand_characters::escaped_embedded_shorthand_characters;
 use crate::escaped_multi_shorthand_characters::escaped_multi_shorthand_characters;
 use crate::escaped_stand_alone_shorthand_characters::escaped_stand_alone_shorthand_characters;
-use crate::shorthands::defaults::single_word::single_word;
 use crate::single_embedded_shorthand_characters::single_embedded_shorthand_characters;
 use crate::single_stand_alone_shorthand_characters::single_stand_alone_shorthand_characters;
 use anyhow::Result;
@@ -33,7 +32,8 @@ fn main() -> Result<()> {
   // single_embedded_shorthand_characters(&config)?;
   // single_stand_alone_shorthand_characters(&config)?;
 
-  single_word(&config)?;
+  shorthands::defaults::single_word::single_word(&config);
+  shorthands::defaults::empty_tag::empty_tag(&config);
 
   Ok(())
 }

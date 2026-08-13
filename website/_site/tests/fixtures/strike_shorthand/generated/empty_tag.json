@@ -1,0 +1,18 @@
+{
+  "description": "strike_shorthand - Empty tag",
+  "type": "strike_shorthand",
+  "given": "~~~~",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [],
+      "flags": [],
+      "subType": "strike",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

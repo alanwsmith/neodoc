@@ -7,7 +7,6 @@ mod tests {
   use crate::shorthand::footnote::footnote_shorthand;
   use crate::shorthand::footnote_return::footnote_return_shorthand;
   use crate::shorthand::highlight::highlight_shorthand;
-  use crate::shorthand::image::image_shorthand;
   use crate::shorthand::strike::strike_shorthand;
   use crate::shorthand::strong::strong_shorthand;
   use crate::shorthand::underline::underline_shorthand;
@@ -49,6 +48,7 @@ mod tests {
 
   #[test]
   fn test_function_runner() {
+    let mut test_count = 1;
     let mut fn_map: BTreeMap<
       String,
       fn(Input) -> IResult<Input, Content>,
@@ -62,7 +62,6 @@ mod tests {
       "footnote_return_shorthand".to_string(),
       footnote_return_shorthand,
     );
-    fn_map.insert("image_shorthand".to_string(), image_shorthand);
     fn_map.insert("strike_shorthand".to_string(), strike_shorthand);
     fn_map.insert("strong_shorthand".to_string(), strong_shorthand);
     fn_map.insert(
@@ -91,9 +90,10 @@ mod tests {
       match serde_json::from_str::<TestFixture>(&raw_file) {
         Ok(test_json) => {
           println!(
-            "{} - {}",
-            &test_json.r#type, &test_json.description
+            "{}: {} - {}",
+            test_count, &test_json.r#type, &test_json.description
           );
+          test_count += 1;
           let test_input =
             Input::new_extra(&test_json.given, vec![]);
           if let Some(mut runner) = fn_map.get(&test_json.r#type) {
