@@ -4,6 +4,7 @@ mod tests {
 
   use crate::content::Content;
   use crate::shorthand::code::code_shorthand;
+  use crate::shorthand::image::image_shorthand;
   use crate::{Input, content_parts};
   use crate::{content::test_text_span, metadata::Metadata};
   use nom::{IResult, Parser};
@@ -47,10 +48,11 @@ mod tests {
       fn(Input) -> IResult<Input, Content>,
     > = BTreeMap::new();
     fn_map.insert("code_shorthand".to_string(), code_shorthand);
+    fn_map.insert("image_shorthand".to_string(), image_shorthand);
 
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    test_dir
-      .push("../website/content/tests/fixtures/code_shorthand");
+    test_dir.push("../website/content/tests/fixtures/");
+    //.push("../website/content/tests/fixtures/code_shorthand");
     for f in WalkDir::new(test_dir)
       .into_iter()
       .filter_map(|e| e.ok())
@@ -64,8 +66,10 @@ mod tests {
       let raw_file = &fs::read_to_string(f.path()).unwrap();
       match serde_json::from_str::<TestFixture>(&raw_file) {
         Ok(test_json) => {
-          println!("{}", &test_json.description);
-          // println!("{}", &test_json.r#type);
+          println!(
+            "{} - {}",
+            &test_json.r#type, &test_json.description
+          );
           let test_input =
             Input::new_extra(&test_json.given, vec![]);
           let mut runner = fn_map.get(&test_json.r#type).unwrap();
