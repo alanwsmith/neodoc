@@ -15,11 +15,13 @@ use nom::bytes::complete::tag;
 use nom::multi::many0;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
+use nom::bytes::complete::is_not;
 
 
 pub fn emphasis_shorthand(mut input: Input) -> IResult<Input, Content> {
-dbg!("");
-  let (input, _) = pair(tag(""), tag("")).parse(input)?;
+  let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
+  let (input, _) = is_not("~").parse(input)?;
+  let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   Ok((input, Content::Code {
     attrs: vec![],
     content: vec![

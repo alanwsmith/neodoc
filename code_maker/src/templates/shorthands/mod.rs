@@ -15,11 +15,13 @@ use nom::bytes::complete::tag;
 use nom::multi::many0;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
+use nom::bytes::complete::is_not;
 
 
 pub fn [@ shorthand @]_shorthand(mut input: Input) -> IResult<Input, Content> {
-dbg!("[@ tokens.open_token @]");
-  let (input, _) = pair(tag("[@ tokens.open_token @]"), tag("[@ tokens.open_token @]")).parse(input)?;
+  let (input, _) = pair(tag("[@ tokens[0] @]"), tag("[@ tokens[0] @]")).parse(input)?;
+  let (input, _) = is_not("~").parse(input)?;
+  let (input, _) = pair(tag("[@ tokens[1] @]"), tag("[@ tokens[1] @]")).parse(input)?;
   Ok((input, Content::Code {
     attrs: vec![],
     content: vec![

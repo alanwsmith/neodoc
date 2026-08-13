@@ -73,50 +73,57 @@ mod tests {
           );
           let test_input =
             Input::new_extra(&test_json.given, vec![]);
-          let mut runner = fn_map.get(&test_json.r#type).unwrap();
-          let function_result = runner.parse(test_input);
-
-          match test_json.status {
-            TestFixtureStatus::Ok(left) => match function_result {
-              Ok(response) => {
-                let right =
-                  serde_json::to_value(&response.1).unwrap();
-                assert_eq!(
-                  left,
-                  right,
-                  "\n\nERROR: {}\n{}",
+          if let Some(mut runner) = fn_map.get(&test_json.r#type) {
+            let function_result = runner.parse(test_input);
+            match test_json.status {
+              TestFixtureStatus::Ok(left) => {
+                match function_result {
+                  Ok(response) => {
+                    let right =
+                      serde_json::to_value(&response.1).unwrap();
+                    assert_eq!(
+                      left,
+                      right,
+                      "\n\nERROR: {}\n{}",
+                      &test_json.description,
+                      f.path().display()
+                    );
+                    assert_eq!(
+                      &test_json.remainder,
+                      response.0.fragment(),
+                      "\n\nERROR: {}\n{}\n\n",
+                      "Got wrong remainder",
+                      f.path().display()
+                    );
+                  }
+                  Err(e) => {
+                    panic!(
+                      "\n\nERROR: {}\n{}\n\n{:?}\n\n",
+                      &test_json.description,
+                      f.path().display(),
+                      e
+                    );
+                  }
+                }
+              }
+              TestFixtureStatus::Err(intentional_error) => {
+                assert!(
+                  function_result.is_err(),
+                  "\n\nERROR: Should have failed but didn't:\n{}\n{}\n\n",
                   &test_json.description,
                   f.path().display()
                 );
-                assert_eq!(
-                  &test_json.remainder,
-                  response.0.fragment(),
-                  "\n\nERROR: {}\n{}\n\n",
-                  "Got wrong remainder",
-                  f.path().display()
-                );
               }
-              Err(e) => {
-                panic!(
-                  "\n\nERROR: {}\n{}\n\n{:?}\n\n",
-                  &test_json.description,
-                  f.path().display(),
-                  e
-                );
+              TestFixtureStatus::Todo(_) => {
+                println!("### TODO: {}", f.path().display());
               }
-            },
-            TestFixtureStatus::Err(intentional_error) => {
-              assert!(
-                function_result.is_err(),
-                "\n\nERROR: Should have failed but didn't:\n{}\n{}\n\n",
-                &test_json.description,
-                f.path().display()
-              );
-            }
-            TestFixtureStatus::Todo(_) => {
-              println!("### TODO: {}", f.path().display());
-            }
-          };
+            };
+          } else {
+            panic!(
+              "\n\nERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\n\n",
+              test_json.r#type
+            );
+          }
 
           //
         }

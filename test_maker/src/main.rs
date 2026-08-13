@@ -25,7 +25,7 @@ fn main() -> Result<()> {
   let config =
     NeoConfig::new(Some("../website/content/tests/fixtures"));
 
-  // build_output_dirs(&config)?;
+  build_output_dirs(&config)?;
 
   // escaped_embedded_shorthand_characters(&config)?;
   // escaped_multi_shorthand_characters(&config)?;

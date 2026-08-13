@@ -11,10 +11,10 @@ pub fn make_shorthand_mod_files(config: &NeoConfig) -> Result<()> {
     let shorthand_dir =
       config.working_root.as_ref().unwrap().join(shorthand);
     let path = shorthand_dir.join("mod.rs");
+    let tokens = config.tokens_for_shorthand(shorthand).unwrap();
     fs::create_dir_all(&shorthand_dir)?;
-    let output = template
-      .render(context!(shorthand, tokens => config.tokens_for_shorthand(shorthand).unwrap()))
-      .unwrap();
+    let output =
+      template.render(context!(shorthand, tokens)).unwrap();
     fs::write(path, output)?;
   }
   Ok(())
