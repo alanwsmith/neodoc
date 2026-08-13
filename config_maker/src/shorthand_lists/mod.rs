@@ -1,4 +1,4 @@
-use crate::neo_config::NeoConfig;
+use crate::NeoConfig;
 
 // REMINDER: This provides a list of the
 // shorthands that all have the same basic

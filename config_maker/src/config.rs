@@ -1,7 +1,7 @@
 #![allow(unused)]
-use crate::neo_config::NeoConfig;
-use crate::neo_config::Shorthand;
-use crate::neo_config::extra_character::ExtraCharacter;
+use crate::NeoConfig;
+use crate::Shorthand;
+use crate::extra_character::ExtraCharacter;
 use std::path::PathBuf;
 
 impl NeoConfig {

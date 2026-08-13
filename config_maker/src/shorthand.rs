@@ -1,4 +1,4 @@
-use crate::neo_config::shorthand_token::ShorthandToken;
+use crate::shorthand_token::ShorthandToken;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
