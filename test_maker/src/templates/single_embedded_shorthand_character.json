@@ -1,5 +1,5 @@
 {
-  "description": "Single [@ name @] in content",
+  "description": "Single Embedded Shorthand: [@ name @]",
   "type": "[@ name @]_shorthand",
   "given": "[@ start_token @]alfa[@ character @]bravo[@ end_token @]",
   "status": {

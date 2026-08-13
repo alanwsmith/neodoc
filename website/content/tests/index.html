@@ -27,11 +27,17 @@ id = "01/n7/gk/a8"
 [@ d[test].given|safe @]
             == endfilter
             <div class="h4">expect</div>
-            == filter highlight("json")
-          == if d[test].status.ok 
-[@ prettyJSON(d[test].status.ok) @]
-          == endif
-            == endfilter
+            == if d[test].status.ok
+              == filter highlight("json")
+                == if d[test].status.ok 
+                  [@- prettyJSON(d[test].status.ok) -@]
+                == endif
+              == endfilter
+          == elif d[test].status.todo == {}
+          <pre class="code-block">TODO: This test is a work in progress</pre>
+            == else 
+          <pre class="code-block">ERROR</pre>
+            == endif
             == if d[test].remainder
               <div class="h4">remainder</div>
               == filter highlight("neo")

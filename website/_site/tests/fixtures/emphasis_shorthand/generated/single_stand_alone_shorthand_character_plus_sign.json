@@ -1,7 +1,7 @@
 {
-  "description": "Single, stand alone plus_sign",
+  "description": "Single Stand Alone Shorthans: plus_sign",
   "type": "plus_sign_shorthand",
-  "given": "__+__",
+  "given": ";;+;;",
   "status": {
     "ok": {
       "attrs": [],

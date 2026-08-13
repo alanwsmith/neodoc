@@ -7,47 +7,30 @@ natively in the parser. Each one
 includes a reference template for
 HTML output.
 
-
-- Code 
-
-      ``TEXT``
-
-- Custom Span
-
-      <<TYPE|TEXT>>
-
-- Emphasis (italic)
-
-      __TEXT__
-
-- Footnote
-
-      ^^TEXT^^
-
-- Highlight 
-
-      !!TEXT!!
-
-- HTML
-
-      ((RAW HTML))
-
-- Image 
-
-      ++PATH_OR_KEY++
-
-- Link
-
-      >>TEXT|URL>>
-
-- Storng (bold)
-
-      **TEXT**
-
-- Strike through
-
-      ~~TEXT~~
-
-
-
 == endfilter
+
+<pre>
+``code snippet``
+
+&lt;&lt;custom|make your own thing here&gt;&gt;
+
+;;emphasis aka italics;;
+
+^^footnote^^
+
+@@footnote return link@@
+
+!!mark aka highlight!!
+
+((raw html goes here))
+
+++image_path++
+
+&gt;&gt;link text|url&gt;&gt;
+
+**strong aka bold**
+
+~~strike through~~
+
+__underline__
+</pre>

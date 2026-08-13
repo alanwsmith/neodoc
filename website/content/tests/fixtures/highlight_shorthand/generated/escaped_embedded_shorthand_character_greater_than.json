@@ -1,5 +1,5 @@
 {
-  "description": "Embedded greater_than",
+  "description": "Escaped Embedded Shorthand: greater_than",
   "type": "greater_than_shorthand",
   "given": "!!alfa\\>bravo!!",
   "status": {

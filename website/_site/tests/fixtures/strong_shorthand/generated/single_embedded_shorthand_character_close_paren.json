@@ -1,5 +1,5 @@
 {
-  "description": "Single close_paren in content",
+  "description": "Single Embedded Shorthand: close_paren",
   "type": "close_paren_shorthand",
   "given": "**alfa)bravo**",
   "status": {

@@ -1,7 +1,7 @@
 {
-  "description": "Embedded caret",
+  "description": "Escaped Embedded Shorthand: caret",
   "type": "caret_shorthand",
-  "given": "__alfa\\^bravo__",
+  "given": ";;alfa\\^bravo;;",
   "status": {
     "ok": {
       "attrs": [],

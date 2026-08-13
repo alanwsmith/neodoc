@@ -1,7 +1,7 @@
 {
-  "description": "Single, stand alone tilde",
+  "description": "Single Stand Alone Shorthans: tilde",
   "type": "tilde_shorthand",
-  "given": "__~__",
+  "given": ";;~;;",
   "status": {
     "ok": {
       "attrs": [],

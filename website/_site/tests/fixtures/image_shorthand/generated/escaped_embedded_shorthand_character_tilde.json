@@ -1,5 +1,5 @@
 {
-  "description": "Embedded tilde",
+  "description": "Escaped Embedded Shorthand: tilde",
   "type": "tilde_shorthand",
   "given": "++alfa\\~bravo++",
   "status": {

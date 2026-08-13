@@ -1,5 +1,5 @@
 {
-  "description": "Embedded [@ name @]",
+  "description": "Escaped Multiple Shorthand Token: [@ name @]",
   "type": "[@ name @]_shorthand",
   "given": "[@ start_token @]alfa\\[@ character @][@ character @]bravo[@ end_token @]",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Embedded asterisk",
+  "description": "Escaped Multiple Shorthand Token: asterisk",
   "type": "asterisk_shorthand",
   "given": "~~alfa\\**bravo~~",
   "status": {

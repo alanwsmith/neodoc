@@ -1,0 +1,25 @@
+{
+  "description": "Escaped Stand Alone Shorthand: underscore",
+  "type": "underscore_shorthand",
+  "given": "__\\___",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "_",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "underline",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

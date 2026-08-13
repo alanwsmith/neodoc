@@ -1,0 +1,25 @@
+{
+  "description": "Single Stand Alone Shorthans: greater_than",
+  "type": "greater_than_shorthand",
+  "given": "@@>@@",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": ">",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "footnote_return",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Embedded underscore",
+  "description": "Escaped Embedded Shorthand: underscore",
   "type": "underscore_shorthand",
   "given": "^^alfa\\_bravo^^",
   "status": {

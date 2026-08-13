@@ -1,7 +1,7 @@
 {
-  "description": "Single open_paren in content",
+  "description": "Single Embedded Shorthand: open_paren",
   "type": "open_paren_shorthand",
-  "given": "__alfa(bravo__",
+  "given": ";;alfa(bravo;;",
   "status": {
     "ok": {
       "attrs": [],

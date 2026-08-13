@@ -1,7 +1,7 @@
 {
-  "description": "Embedded close_paren",
+  "description": "Escaped Multiple Shorthand Token: close_paren",
   "type": "close_paren_shorthand",
-  "given": "__alfa\\))bravo__",
+  "given": ";;alfa\\))bravo;;",
   "status": {
     "ok": {
       "attrs": [],

@@ -1,5 +1,5 @@
 {
-  "description": "Embedded open_paren",
+  "description": "Escaped Multiple Shorthand Token: open_paren",
   "type": "open_paren_shorthand",
   "given": "~~alfa\\((bravo~~",
   "status": {

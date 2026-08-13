@@ -29,7 +29,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;docs/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260811234031" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260812222905" />
 
 
 
@@ -719,58 +719,31 @@ for text content that are processed
 natively in the parser. Each one
 includes a reference template for
 HTML output.</p>
-<ul>
-<li>
-<p>Code</p>
-<pre><code>``TEXT``
-</code></pre>
-</li>
-<li>
-<p>Custom Span</p>
-<pre><code>&lt;&lt;TYPE|TEXT&gt;&gt;
-</code></pre>
-</li>
-<li>
-<p>Emphasis (italic)</p>
-<pre><code>__TEXT__
-</code></pre>
-</li>
-<li>
-<p>Footnote</p>
-<pre><code>^^TEXT^^
-</code></pre>
-</li>
-<li>
-<p>Highlight</p>
-<pre><code>!!TEXT!!
-</code></pre>
-</li>
-<li>
-<p>HTML</p>
-<pre><code>((RAW HTML))
-</code></pre>
-</li>
-<li>
-<p>Image</p>
-<pre><code>++PATH_OR_KEY++
-</code></pre>
-</li>
-<li>
-<p>Link</p>
-<pre><code>&gt;&gt;TEXT|URL&gt;&gt;
-</code></pre>
-</li>
-<li>
-<p>Storng (bold)</p>
-<pre><code>**TEXT**
-</code></pre>
-</li>
-<li>
-<p>Strike through</p>
-<pre><code>~~TEXT~~
-</code></pre>
-</li>
-</ul>
+<pre>
+``code snippet``
+
+&lt;&lt;custom|make your own thing here&gt;&gt;
+
+;;emphasis aka italics;;
+
+^^footnote^^
+
+@@footnote return link@@
+
+!!mark aka highlight!!
+
+((raw html goes here))
+
+++image_path++
+
+&gt;&gt;link text|url&gt;&gt;
+
+**strong aka bold**
+
+~~strike through~~
+
+__underline__
+</pre>
 
 
 

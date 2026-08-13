@@ -1,7 +1,7 @@
 {
-  "description": "Single, stand alone open_paren",
+  "description": "Single Stand Alone Shorthans: open_paren",
   "type": "open_paren_shorthand",
-  "given": "__(__",
+  "given": ";;(;;",
   "status": {
     "ok": {
       "attrs": [],

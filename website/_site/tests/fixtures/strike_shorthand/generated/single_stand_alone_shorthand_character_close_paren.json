@@ -1,5 +1,5 @@
 {
-  "description": "Single, stand alone close_paren",
+  "description": "Single Stand Alone Shorthans: close_paren",
   "type": "close_paren_shorthand",
   "given": "~~)~~",
   "status": {

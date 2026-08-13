@@ -1,0 +1,37 @@
+{
+  "description": "Escaped Embedded Shorthand: tilde",
+  "type": "tilde_shorthand",
+  "given": "__alfa\\~bravo__",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "~",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "underline",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

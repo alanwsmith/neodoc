@@ -1,7 +1,7 @@
 {
-  "description": "Embedded tilde",
+  "description": "Escaped Multiple Shorthand Token: tilde",
   "type": "tilde_shorthand",
-  "given": "__alfa\\~~bravo__",
+  "given": ";;alfa\\~~bravo;;",
   "status": {
     "ok": {
       "attrs": [],

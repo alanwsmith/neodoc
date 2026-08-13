@@ -1,5 +1,5 @@
 {
-  "description": "Escaped stand along [@ name @]",
+  "description": "Escaped Stand Alone Shorthand: [@ name @]",
   "type": "[@ name @]_shorthand",
   "given": "[@ start_token @]\\[@ character @][@ end_token @]",
   "status": {

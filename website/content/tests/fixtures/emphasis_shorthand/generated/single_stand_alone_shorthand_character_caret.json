@@ -1,7 +1,7 @@
 {
-  "description": "Single, stand alone caret",
+  "description": "Single Stand Alone Shorthans: caret",
   "type": "caret_shorthand",
-  "given": "__^__",
+  "given": ";;^;;",
   "status": {
     "ok": {
       "attrs": [],

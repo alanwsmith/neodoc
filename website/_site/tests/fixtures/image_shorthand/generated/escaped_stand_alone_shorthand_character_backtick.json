@@ -1,5 +1,5 @@
 {
-  "description": "Escaped stand along backtick",
+  "description": "Escaped Stand Alone Shorthand: backtick",
   "type": "backtick_shorthand",
   "given": "++\\`++",
   "status": {

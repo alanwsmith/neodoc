@@ -1,5 +1,5 @@
 {
-  "description": "Embedded plus_sign",
+  "description": "Escaped Multiple Shorthand Token: plus_sign",
   "type": "plus_sign_shorthand",
   "given": "!!alfa\\++bravo!!",
   "status": {

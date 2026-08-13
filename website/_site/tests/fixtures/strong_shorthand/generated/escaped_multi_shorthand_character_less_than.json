@@ -1,5 +1,5 @@
 {
-  "description": "Embedded less_than",
+  "description": "Escaped Multiple Shorthand Token: less_than",
   "type": "less_than_shorthand",
   "given": "**alfa\\<<bravo**",
   "status": {

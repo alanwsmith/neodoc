@@ -1,5 +1,5 @@
 {
-  "description": "Escaped stand along asterisk",
+  "description": "Escaped Stand Alone Shorthand: asterisk",
   "type": "asterisk_shorthand",
   "given": "<<\\*>>",
   "status": {

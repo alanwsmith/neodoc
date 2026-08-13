@@ -1,7 +1,7 @@
 {
-  "description": "Single underscore in content",
+  "description": "Single Embedded Shorthand: underscore",
   "type": "underscore_shorthand",
-  "given": "__alfa_bravo__",
+  "given": ";;alfa_bravo;;",
   "status": {
     "ok": {
       "attrs": [],

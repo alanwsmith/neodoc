@@ -1,0 +1,25 @@
+{
+  "description": "Escaped Stand Alone Shorthand: exclamation_point",
+  "type": "exclamation_point_shorthand",
+  "given": "!!\\!!!",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "!",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "highlight",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

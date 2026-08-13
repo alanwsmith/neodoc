@@ -1,7 +1,7 @@
 {
-  "description": "Embedded backtick",
+  "description": "Escaped Embedded Shorthand: backtick",
   "type": "backtick_shorthand",
-  "given": "__alfa\\`bravo__",
+  "given": ";;alfa\\`bravo;;",
   "status": {
     "ok": {
       "attrs": [],

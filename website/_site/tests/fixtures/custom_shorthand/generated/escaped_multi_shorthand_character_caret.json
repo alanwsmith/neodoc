@@ -1,5 +1,5 @@
 {
-  "description": "Embedded caret",
+  "description": "Escaped Multiple Shorthand Token: caret",
   "type": "caret_shorthand",
   "given": "<<alfa\\^^bravo>>",
   "status": {

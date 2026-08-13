@@ -1,7 +1,7 @@
 {
-  "description": "Single caret in content",
+  "description": "Single Embedded Shorthand: caret",
   "type": "caret_shorthand",
-  "given": "__alfa^bravo__",
+  "given": ";;alfa^bravo;;",
   "status": {
     "ok": {
       "attrs": [],

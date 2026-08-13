@@ -3,32 +3,42 @@
 
 use crate::Input;
 use crate::content::Content;
-use nom::{IResult, Parser, bytes::complete::tag, combinator::not, branch::alt, sequence::preceded};
+use nom::{
+  IResult, Parser, branch::alt, bytes::complete::tag,
+  combinator::not, sequence::preceded,
+};
 
-pub fn escaped_shorthand_character(input: Input) -> IResult<Input, Content> {
+pub fn escaped_shorthand_character(
+  input: Input
+) -> IResult<Input, Content> {
   let (input, character) = alt((
-escaped_exclamation_point,
-escaped_open_paren,
-escaped_close_paren,
-escaped_asterisk,
-escaped_plus_sign,
-escaped_less_than,
-escaped_greater_than,
-escaped_caret,
-escaped_underscore,
-escaped_backtick,
-escaped_tilde,
-  )).parse(input)?;
+    escaped_exclamation_point,
+    escaped_open_paren,
+    escaped_close_paren,
+    escaped_asterisk,
+    escaped_plus_sign,
+    escaped_semicolon,
+    escaped_less_than,
+    escaped_greater_than,
+    escaped_at_symbol,
+    escaped_caret,
+    escaped_underscore,
+    escaped_backtick,
+    escaped_tilde,
+  ))
+  .parse(input)?;
   let content = Content::Text {
     content: character.to_string(),
     subType: "escaped".to_string(),
     template: "default".to_string(),
-    r#type: "text".to_string()
+    r#type: "text".to_string(),
   };
   Ok((input, content))
 }
 
-pub fn escaped_exclamation_point(input: Input) -> IResult<Input, Input> {
+pub fn escaped_exclamation_point(
+  input: Input
+) -> IResult<Input, Input> {
   let (input, result) =
     preceded(tag("\\"), tag("!")).parse(input)?;
   Ok((input, result))
@@ -58,6 +68,12 @@ pub fn escaped_plus_sign(input: Input) -> IResult<Input, Input> {
   Ok((input, result))
 }
 
+pub fn escaped_semicolon(input: Input) -> IResult<Input, Input> {
+  let (input, result) =
+    preceded(tag("\\"), tag(";")).parse(input)?;
+  Ok((input, result))
+}
+
 pub fn escaped_less_than(input: Input) -> IResult<Input, Input> {
   let (input, result) =
     preceded(tag("\\"), tag("<")).parse(input)?;
@@ -67,6 +83,12 @@ pub fn escaped_less_than(input: Input) -> IResult<Input, Input> {
 pub fn escaped_greater_than(input: Input) -> IResult<Input, Input> {
   let (input, result) =
     preceded(tag("\\"), tag(">")).parse(input)?;
+  Ok((input, result))
+}
+
+pub fn escaped_at_symbol(input: Input) -> IResult<Input, Input> {
+  let (input, result) =
+    preceded(tag("\\"), tag("@")).parse(input)?;
   Ok((input, result))
 }
 
@@ -93,4 +115,3 @@ pub fn escaped_tilde(input: Input) -> IResult<Input, Input> {
     preceded(tag("\\"), tag("~")).parse(input)?;
   Ok((input, result))
 }
-

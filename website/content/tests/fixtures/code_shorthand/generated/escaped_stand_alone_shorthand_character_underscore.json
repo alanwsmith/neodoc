@@ -1,5 +1,5 @@
 {
-  "description": "Escaped stand along underscore",
+  "description": "Escaped Stand Alone Shorthand: underscore",
   "type": "underscore_shorthand",
   "given": "``\\_``",
   "status": {

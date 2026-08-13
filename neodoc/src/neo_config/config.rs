@@ -8,12 +8,13 @@ impl NeoConfig {
   pub fn new(working_root: Option<&str>) -> NeoConfig {
     let backslash_character =
       ExtraCharacter::new("backslash", "\\\\");
+
     let extra_characters = vec![
       ExtraCharacter::new("colon", ":"),
       ExtraCharacter::new("pipe", "|"),
     ];
+
     let shorthands = vec![
-      Shorthand::new("code", "`", "backtick", "`", "backtick"),
       Shorthand::new("code", "`", "backtick", "`", "backtick"),
       Shorthand::new(
         "custom",
@@ -24,12 +25,19 @@ impl NeoConfig {
       ),
       Shorthand::new(
         "emphasis",
-        "_",
-        "underscore",
-        "_",
-        "underscore",
+        ";",
+        "semicolon",
+        ";",
+        "semicolon",
       ),
       Shorthand::new("footnote", "^", "caret", "^", "caret"),
+      Shorthand::new(
+        "footnote_return",
+        "@",
+        "at_symbol",
+        "@",
+        "at_symbol",
+      ),
       Shorthand::new(
         "highlight",
         "!",
@@ -48,6 +56,13 @@ impl NeoConfig {
       ),
       Shorthand::new("strong", "*", "asterisk", "*", "asterisk"),
       Shorthand::new("strike", "~", "tilde", "~", "tilde"),
+      Shorthand::new(
+        "underline",
+        "_",
+        "underscore",
+        "_",
+        "underline",
+      ),
     ];
 
     NeoConfig {

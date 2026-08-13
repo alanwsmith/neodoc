@@ -1,5 +1,5 @@
 {
-  "description": "Embedded exclamation_point",
+  "description": "Escaped Multiple Shorthand Token: exclamation_point",
   "type": "exclamation_point_shorthand",
   "given": "~~alfa\\!!bravo~~",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Escaped stand along open_paren",
+  "description": "Escaped Stand Alone Shorthand: open_paren",
   "type": "open_paren_shorthand",
   "given": "~~\\(~~",
   "status": {

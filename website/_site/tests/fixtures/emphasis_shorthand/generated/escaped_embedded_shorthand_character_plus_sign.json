@@ -1,7 +1,7 @@
 {
-  "description": "Embedded plus_sign",
+  "description": "Escaped Embedded Shorthand: plus_sign",
   "type": "plus_sign_shorthand",
-  "given": "__alfa\\+bravo__",
+  "given": ";;alfa\\+bravo;;",
   "status": {
     "ok": {
       "attrs": [],

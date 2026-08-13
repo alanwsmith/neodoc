@@ -19,29 +19,22 @@ pub fn escaped_stand_alone_shorthand_characters(
     let end_token =
       format!("{}{}", wrapper_tokens.1, wrapper_tokens.1);
     for token in config.token_list().iter() {
-      // Don't output if it's the same section type
-      // since that will always fail without
-      // an escape.
-      if token.character != wrapper_tokens.0
-        && token.character != wrapper_tokens.1
-      {
-        let output = template
-          .render(context!(
-            character=> token.character,
-            name => token.name,
-            start_token,
-            end_token,
-            shorthand,
-          ))
-          .unwrap();
-        let path =
+      let output = template
+        .render(context!(
+          character=> token.character,
+          name => token.name,
+          start_token,
+          end_token,
+          shorthand,
+        ))
+        .unwrap();
+      let path =
           config.working_root.as_ref().unwrap().join(format!(
             "{}_shorthand/generated/escaped_stand_alone_shorthand_character_{}.json",
             shorthand, token.name
           ));
-        println!("Making: {}", &path.display());
-        fs::write(path, output)?;
-      }
+      println!("Making: {}", &path.display());
+      fs::write(path, output)?;
     }
   }
   Ok(())

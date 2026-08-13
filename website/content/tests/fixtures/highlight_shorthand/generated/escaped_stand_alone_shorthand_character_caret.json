@@ -1,5 +1,5 @@
 {
-  "description": "Escaped stand along caret",
+  "description": "Escaped Stand Alone Shorthand: caret",
   "type": "caret_shorthand",
   "given": "!!\\^!!",
   "status": {
