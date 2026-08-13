@@ -1,25 +1,13 @@
 {
-  "description": "Escaped Embedded Shorthand: asterisk",
+  "description": "Single word in asterisk shorthand",
   "type": "asterisk_shorthand",
-  "given": "@@alfa\\*bravo@@",
+  "given": "@@alfa@@",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
-          "subType": "normal",
-          "template": "default",
-          "type": "text"
-        },
-        {
-          "content": "*",
-          "subType": "escaped",
-          "template": "default",
-          "type": "text"
-        },
-        {
-          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

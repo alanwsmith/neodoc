@@ -6,7 +6,7 @@ use crate::neo_config::NeoConfig;
 // others, tbd)
 impl NeoConfig {
   pub fn default_shorthands(&self) -> Vec<String> {
-    let skip_these = ["code", "custom", "link"];
+    let skip_these = ["code", "custom", "html", "image", "link"];
     self
       .shorthands
       .iter()

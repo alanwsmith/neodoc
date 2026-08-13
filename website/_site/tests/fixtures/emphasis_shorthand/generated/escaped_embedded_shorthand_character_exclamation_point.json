@@ -1,25 +1,13 @@
 {
-  "description": "Escaped Embedded Shorthand: exclamation_point",
+  "description": "Single word in exclamation_point shorthand",
   "type": "exclamation_point_shorthand",
-  "given": ";;alfa\\!bravo;;",
+  "given": ";;alfa;;",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
-          "subType": "normal",
-          "template": "default",
-          "type": "text"
-        },
-        {
-          "content": "!",
-          "subType": "escaped",
-          "template": "default",
-          "type": "text"
-        },
-        {
-          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

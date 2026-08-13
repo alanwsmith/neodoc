@@ -32,7 +32,7 @@ mod tests {
   use super::*;
   use pretty_assertions::assert_eq;
   use serde_json;
-  use std::fs;
+  // use std::fs;
 
   #[test]
   //#[ignore]

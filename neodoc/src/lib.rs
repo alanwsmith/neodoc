@@ -1,8 +1,6 @@
 pub mod block;
 pub mod bound;
-// Deprecate: content in favor of text
 pub mod content;
-// Deprecate: content_parts in favor of text
 pub mod content_parts;
 pub mod metadata;
 pub mod neo_config;
@@ -10,6 +8,7 @@ pub mod payload;
 pub mod report;
 pub mod section;
 pub mod shorthand;
+pub mod test_runner;
 pub mod text;
 
 use nom_locate::LocatedSpan;
