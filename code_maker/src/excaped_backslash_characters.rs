@@ -1,7 +1,7 @@
 use crate::get_env::get_env;
-use crate::neo_config::NeoConfig;
 use anyhow::Result;
 use minijinja::context;
+use neodoc_config_maker::NeoConfig;
 use std::fs;
 
 pub fn escaped_backslash_characters(
