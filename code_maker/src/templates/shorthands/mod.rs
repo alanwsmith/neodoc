@@ -21,7 +21,7 @@ use text::*;
 
 pub fn [@ shorthand @]_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("[@ tokens[0] @]"), tag("[@ tokens[0] @]")).parse(input)?;
-  let (input, content) = many0([@ shorthand @]_text).parse(input)?;
+  let (input, content) = many0([@ shorthand @]_shorthand_text).parse(input)?;
   let (input, _) = pair(tag("[@ tokens[1] @]"), tag("[@ tokens[1] @]")).parse(input)?;
   Ok((input, Content::Span {
     attrs: vec![],

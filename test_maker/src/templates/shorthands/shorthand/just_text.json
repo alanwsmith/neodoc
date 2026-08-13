@@ -1,0 +1,25 @@
+{
+  "description": "[@ shorthand @]_shorthand - Just text",
+  "type": "[@ shorthand @]_shorthand",
+  "given": "[@ start_token @]alfa[@ end_token @]",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "[@ shorthand @]",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

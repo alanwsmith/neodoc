@@ -1,5 +1,5 @@
 {
-  "description": "Single word in strike shorthand",
+  "description": "strike_shorthand - Just text",
   "type": "strike_shorthand",
   "given": "~~alfa~~",
   "status": {

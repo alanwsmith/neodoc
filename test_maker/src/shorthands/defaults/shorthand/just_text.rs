@@ -4,9 +4,9 @@ use minijinja::context;
 use neodoc_config_maker::NeoConfig;
 use std::fs;
 
-pub fn empty_tag(config: &NeoConfig) -> Result<()> {
-  let file_name = "empty_tag.json";
-  let template_path = format!("shorthands/{}", file_name);
+pub fn just_text(config: &NeoConfig) -> Result<()> {
+  let file_name = "just_text.json";
+  let template_path = format!("shorthands/shorthand/{}", file_name);
   let env = get_env()?;
   let template = env.get_template(&template_path).unwrap();
   for shorthand in config.default_shorthands().iter() {

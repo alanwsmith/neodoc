@@ -18,7 +18,7 @@ use nom::multi::many1;
 use nom::combinator::not;
 
 
-pub fn [@ shorthand @]_text(mut input: Input) -> IResult<Input, Content> {
+pub fn [@ shorthand @]_shorthand_text(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = not(pair(tag("[@ tokens[1] @]"), tag("[@ tokens[1] @]"))).parse(input)?;
   let (input, content) = is_not("[@ tokens[1] @]").map(|x: Input| 
     Content::Text {

@@ -1,5 +1,5 @@
 {
-  "description": "Single word in footnote_return shorthand",
+  "description": "footnote_return_shorthand - Just text",
   "type": "footnote_return_shorthand",
   "given": "@@alfa@@",
   "status": {

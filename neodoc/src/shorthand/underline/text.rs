@@ -18,7 +18,7 @@ use nom::multi::many1;
 use nom::combinator::not;
 
 
-pub fn underline_text(mut input: Input) -> IResult<Input, Content> {
+pub fn underline_shorthand_text(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = not(pair(tag("_"), tag("_"))).parse(input)?;
   let (input, content) = is_not("_").map(|x: Input| 
     Content::Text {

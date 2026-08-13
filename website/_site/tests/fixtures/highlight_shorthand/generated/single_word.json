@@ -1,5 +1,5 @@
 {
-  "description": "Single word in highlight shorthand",
+  "description": "highlight_shorthand - Just text",
   "type": "highlight_shorthand",
   "given": "!!alfa!!",
   "status": {

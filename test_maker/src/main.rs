@@ -32,8 +32,10 @@ fn main() -> Result<()> {
   // single_embedded_shorthand_characters(&config)?;
   // single_stand_alone_shorthand_characters(&config)?;
 
-  shorthands::defaults::single_word::single_word(&config);
-  shorthands::defaults::empty_tag::empty_tag(&config);
+  shorthands::defaults::shorthand::just_text::just_text(&config);
+  shorthands::defaults::shorthand::empty_tag::empty_tag(&config);
+
+  shorthands::defaults::text::single_word::single_word(&config);
 
   Ok(())
 }

@@ -21,7 +21,7 @@ use text::*;
 
 pub fn footnote_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("^"), tag("^")).parse(input)?;
-  let (input, content) = many0(footnote_text).parse(input)?;
+  let (input, content) = many0(footnote_shorthand_text).parse(input)?;
   let (input, _) = pair(tag("^"), tag("^")).parse(input)?;
   Ok((input, Content::Span {
     attrs: vec![],

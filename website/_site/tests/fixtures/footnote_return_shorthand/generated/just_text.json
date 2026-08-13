@@ -1,7 +1,7 @@
 {
-  "description": "Single word in [@ shorthand @] shorthand",
-  "type": "[@ shorthand @]_shorthand",
-  "given": "[@ start_token @]alfa[@ end_token @]",
+  "description": "footnote_return_shorthand - Just text",
+  "type": "footnote_return_shorthand",
+  "given": "@@alfa@@",
   "status": {
     "ok": {
       "attrs": [],
@@ -14,7 +14,7 @@
         }
       ],
       "flags": [],
-      "subType": "[@ shorthand @]",
+      "subType": "footnote_return",
       "template": "default",
       "type": "shorthand"
     }

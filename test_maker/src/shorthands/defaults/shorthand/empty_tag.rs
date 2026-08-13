@@ -4,10 +4,11 @@ use minijinja::context;
 use neodoc_config_maker::NeoConfig;
 use std::fs;
 
-pub fn single_word(config: &NeoConfig) -> Result<()> {
+pub fn empty_tag(config: &NeoConfig) -> Result<()> {
+  let file_name = "empty_tag.json";
+  let template_path = format!("shorthands/shorthand/{}", file_name);
   let env = get_env()?;
-  let template =
-    env.get_template("shorthands/single_word.json").unwrap();
+  let template = env.get_template(&template_path).unwrap();
   for shorthand in config.default_shorthands().iter() {
     let wrapper_tokens =
       config.tokens_for_shorthand(shorthand).unwrap();
@@ -19,8 +20,8 @@ pub fn single_word(config: &NeoConfig) -> Result<()> {
       .render(context!(start_token, end_token, shorthand,))
       .unwrap();
     let path = config.working_root.as_ref().unwrap().join(format!(
-      "{}_shorthand/generated/single_word.json",
-      shorthand
+      "{}_shorthand/generated/{}",
+      shorthand, file_name
     ));
     println!("Making: {}", &path.display());
     fs::write(path, output)?;

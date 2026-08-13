@@ -4,11 +4,18 @@ mod tests {
   use crate::content::Content;
   use crate::shorthand::code::code_shorthand;
   use crate::shorthand::emphasis::emphasis_shorthand;
+  use crate::shorthand::emphasis::text::emphasis_shorthand_text;
   use crate::shorthand::footnote::footnote_shorthand;
+  use crate::shorthand::footnote::text::footnote_shorthand_text;
   use crate::shorthand::footnote_return::footnote_return_shorthand;
+  use crate::shorthand::footnote_return::text::footnote_return_shorthand_text;
   use crate::shorthand::highlight::highlight_shorthand;
+  use crate::shorthand::highlight::text::highlight_shorthand_text;
   use crate::shorthand::strike::strike_shorthand;
+  use crate::shorthand::strike::text::strike_shorthand_text;
   use crate::shorthand::strong::strong_shorthand;
+  use crate::shorthand::strong::text::strong_shorthand_text;
+  use crate::shorthand::underline::text::underline_shorthand_text;
   use crate::shorthand::underline::underline_shorthand;
   use crate::{Input, content_parts};
   use crate::{content::test_text_span, metadata::Metadata};
@@ -54,6 +61,34 @@ mod tests {
       fn(Input) -> IResult<Input, Content>,
     > = BTreeMap::new();
     fn_map.insert("code_shorthand".to_string(), code_shorthand);
+    fn_map.insert(
+      "strong_shorthand_text".to_string(),
+      strong_shorthand_text,
+    );
+    fn_map.insert(
+      "underline_shorthand_text".to_string(),
+      underline_shorthand_text,
+    );
+    fn_map.insert(
+      "strike_shorthand_text".to_string(),
+      strike_shorthand_text,
+    );
+    fn_map.insert(
+      "footnote_shorthand_text".to_string(),
+      footnote_shorthand_text,
+    );
+    fn_map.insert(
+      "footnote_return_shorthand_text".to_string(),
+      footnote_return_shorthand_text,
+    );
+    fn_map.insert(
+      "emphasis_shorthand_text".to_string(),
+      emphasis_shorthand_text,
+    );
+    fn_map.insert(
+      "highlight_shorthand_text".to_string(),
+      highlight_shorthand_text,
+    );
     fn_map
       .insert("emphasis_shorthand".to_string(), emphasis_shorthand);
     fn_map
@@ -63,6 +98,10 @@ mod tests {
       footnote_return_shorthand,
     );
     fn_map.insert("strike_shorthand".to_string(), strike_shorthand);
+    fn_map.insert(
+      "strike_shorthand_text".to_string(),
+      strike_shorthand_text,
+    );
     fn_map.insert("strong_shorthand".to_string(), strong_shorthand);
     fn_map.insert(
       "highlight_shorthand".to_string(),

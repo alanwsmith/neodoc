@@ -1,0 +1,25 @@
+{
+  "description": "highlight_shorthand - Just text",
+  "type": "highlight_shorthand",
+  "given": "!!alfa!!",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "highlight",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

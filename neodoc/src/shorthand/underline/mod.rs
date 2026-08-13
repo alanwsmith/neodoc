@@ -21,7 +21,7 @@ use text::*;
 
 pub fn underline_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("_"), tag("_")).parse(input)?;
-  let (input, content) = many0(underline_text).parse(input)?;
+  let (input, content) = many0(underline_shorthand_text).parse(input)?;
   let (input, _) = pair(tag("_"), tag("_")).parse(input)?;
   Ok((input, Content::Span {
     attrs: vec![],
