@@ -1,3 +1,1 @@
-pub mod defaults;
-
-use defaults::*;
+pub mod basic;

@@ -1,0 +1,16 @@
+{
+  "description": "underline_shorthand_text - Empty",
+  "type": "underline_shorthand_text",
+  "given": "",
+  "status": {
+    "ok": {
+      "content": [],
+      "subType": "normal",
+      "template": "default",
+      "type": "text"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

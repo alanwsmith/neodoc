@@ -1,0 +1,11 @@
+{
+  "description": "Empty line can not start the span",
+  "type": "code_shorthand",
+  "given": "``\n\nalfa``",
+  "status": {
+    "err": {}
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}
