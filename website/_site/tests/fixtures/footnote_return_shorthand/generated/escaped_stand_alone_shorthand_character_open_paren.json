@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: open_paren",
-  "type": "open_paren_shorthand",
+  "description": "Escaped Stand Alone Shorthand: footnote_return open_paren",
+  "type": "footnote_return_shorthand",
   "given": "@@\\(@@",
   "status": {
     "ok": {

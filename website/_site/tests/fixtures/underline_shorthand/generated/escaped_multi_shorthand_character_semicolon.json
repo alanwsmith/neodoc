@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Escaped Multiple Shorthand Token: underline semicolon",
+  "type": "underline_shorthand",
   "given": "__alfa\\;;bravo__",
   "status": {
     "ok": {

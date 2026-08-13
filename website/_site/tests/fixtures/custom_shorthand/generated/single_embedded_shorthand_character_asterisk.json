@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Single Embedded Shorthand: custom asterisk",
+  "type": "custom_shorthand",
   "given": "<<alfa*bravo>>",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: [@ name @]",
-  "type": "[@ name @]_shorthand",
+  "description": "Single Stand Alone Shorthans: [@ shorthand @] [@ name @]",
+  "type": "[@ shorthand @]_shorthand",
   "given": "[@ start_token @][@ character @][@ end_token @]",
   "status": {
     "ok": {

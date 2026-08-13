@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: close_paren",
-  "type": "close_paren_shorthand",
+  "description": "Single Embedded Shorthand: footnote close_paren",
+  "type": "footnote_shorthand",
   "given": "^^alfa)bravo^^",
   "status": {
     "ok": {

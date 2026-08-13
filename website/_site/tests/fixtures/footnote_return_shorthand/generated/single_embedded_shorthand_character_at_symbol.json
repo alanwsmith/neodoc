@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Single Embedded Shorthand: footnote_return at_symbol",
+  "type": "footnote_return_shorthand",
   "given": "@@alfa@bravo@@",
   "status": {
     "ok": {

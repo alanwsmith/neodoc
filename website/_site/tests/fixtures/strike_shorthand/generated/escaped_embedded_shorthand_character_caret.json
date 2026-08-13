@@ -1,13 +1,25 @@
 {
-  "description": "Single word in caret shorthand",
-  "type": "caret_shorthand",
-  "given": "~~alfa~~",
+  "description": "Escaped Embedded Shorthand: strike caret",
+  "type": "strike_shorthand",
+  "given": "~~alfa\\^bravo~~",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "^",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

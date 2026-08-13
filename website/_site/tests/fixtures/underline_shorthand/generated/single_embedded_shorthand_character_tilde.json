@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: tilde",
-  "type": "tilde_shorthand",
+  "description": "Single Embedded Shorthand: underline tilde",
+  "type": "underline_shorthand",
   "given": "__alfa~bravo__",
   "status": {
     "ok": {

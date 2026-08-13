@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: less_than",
-  "type": "less_than_shorthand",
+  "description": "Single Embedded Shorthand: footnote_return less_than",
+  "type": "footnote_return_shorthand",
   "given": "@@alfa<bravo@@",
   "status": {
     "ok": {

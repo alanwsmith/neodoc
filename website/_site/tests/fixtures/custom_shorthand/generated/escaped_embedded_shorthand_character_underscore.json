@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: underscore",
-  "type": "underscore_shorthand",
+  "description": "Escaped Embedded Shorthand: custom underscore",
+  "type": "custom_shorthand",
   "given": "<<alfa\\_bravo>>",
   "status": {
     "ok": {

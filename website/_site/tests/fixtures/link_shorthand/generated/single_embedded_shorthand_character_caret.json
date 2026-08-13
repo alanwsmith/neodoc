@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: caret",
-  "type": "caret_shorthand",
+  "description": "Single Embedded Shorthand: link caret",
+  "type": "link_shorthand",
   "given": ">>alfa^bravo>>",
   "status": {
     "ok": {

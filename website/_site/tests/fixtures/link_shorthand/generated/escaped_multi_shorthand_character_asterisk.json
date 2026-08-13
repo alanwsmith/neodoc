@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Escaped Multiple Shorthand Token: link asterisk",
+  "type": "link_shorthand",
   "given": ">>alfa\\**bravo>>",
   "status": {
     "ok": {

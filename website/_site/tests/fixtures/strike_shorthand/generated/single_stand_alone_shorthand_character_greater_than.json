@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: greater_than",
-  "type": "greater_than_shorthand",
+  "description": "Single Stand Alone Shorthans: strike greater_than",
+  "type": "strike_shorthand",
   "given": "~~>~~",
   "status": {
     "ok": {

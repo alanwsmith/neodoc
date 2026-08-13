@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: less_than",
-  "type": "less_than_shorthand",
+  "description": "Escaped Stand Alone Shorthand: image less_than",
+  "type": "image_shorthand",
   "given": "++\\<++",
   "status": {
     "ok": {

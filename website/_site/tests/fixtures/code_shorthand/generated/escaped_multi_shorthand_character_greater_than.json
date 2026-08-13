@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: greater_than",
-  "type": "greater_than_shorthand",
+  "description": "Escaped Multiple Shorthand Token: code greater_than",
+  "type": "code_shorthand",
   "given": "``alfa\\>>bravo``",
   "status": {
     "ok": {

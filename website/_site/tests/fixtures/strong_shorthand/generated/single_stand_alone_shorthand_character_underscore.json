@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: underscore",
-  "type": "underscore_shorthand",
+  "description": "Single Stand Alone Shorthans: strong underscore",
+  "type": "strong_shorthand",
   "given": "**_**",
   "status": {
     "ok": {

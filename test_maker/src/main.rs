@@ -26,12 +26,11 @@ fn main() -> Result<()> {
     NeoConfig::new(Some("../website/content/tests/fixtures"));
 
   build_output_dirs(&config)?;
-  // escaped_embedded_shorthand_characters(&config)?;
-  // escaped_multi_shorthand_characters(&config)?;
-  // escaped_stand_alone_shorthand_characters(&config)?;
-  // single_embedded_shorthand_characters(&config)?;
-  // single_stand_alone_shorthand_characters(&config)?;
-  //
+  escaped_embedded_shorthand_characters(&config)?;
+  escaped_multi_shorthand_characters(&config)?;
+  escaped_stand_alone_shorthand_characters(&config)?;
+  single_embedded_shorthand_characters(&config)?;
+  single_stand_alone_shorthand_characters(&config)?;
 
   single_word(&config)?;
 

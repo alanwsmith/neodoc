@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: exclamation_point",
-  "type": "exclamation_point_shorthand",
+  "description": "Single Embedded Shorthand: custom exclamation_point",
+  "type": "custom_shorthand",
   "given": "<<alfa!bravo>>",
   "status": {
     "ok": {

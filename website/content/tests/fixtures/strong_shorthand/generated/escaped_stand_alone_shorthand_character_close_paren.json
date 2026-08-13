@@ -1,0 +1,25 @@
+{
+  "description": "Escaped Stand Alone Shorthand: strong close_paren",
+  "type": "strong_shorthand",
+  "given": "**\\)**",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": ")",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "strong",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

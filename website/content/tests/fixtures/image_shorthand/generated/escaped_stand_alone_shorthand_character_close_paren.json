@@ -1,0 +1,25 @@
+{
+  "description": "Escaped Stand Alone Shorthand: image close_paren",
+  "type": "image_shorthand",
+  "given": "++\\)++",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": ")",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "image",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

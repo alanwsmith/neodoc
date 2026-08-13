@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Escaped Stand Alone Shorthand: strike semicolon",
+  "type": "strike_shorthand",
   "given": "~~\\;~~",
   "status": {
     "ok": {

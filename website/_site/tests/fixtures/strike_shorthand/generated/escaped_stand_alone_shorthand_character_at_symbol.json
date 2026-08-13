@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Escaped Stand Alone Shorthand: strike at_symbol",
+  "type": "strike_shorthand",
   "given": "~~\\@~~",
   "status": {
     "ok": {

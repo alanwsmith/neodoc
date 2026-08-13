@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Escaped Multiple Shorthand Token: strike at_symbol",
+  "type": "strike_shorthand",
   "given": "~~alfa\\@@bravo~~",
   "status": {
     "ok": {

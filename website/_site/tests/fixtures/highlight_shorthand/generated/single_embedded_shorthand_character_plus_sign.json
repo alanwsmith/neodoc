@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: plus_sign",
-  "type": "plus_sign_shorthand",
+  "description": "Single Embedded Shorthand: highlight plus_sign",
+  "type": "highlight_shorthand",
   "given": "!!alfa+bravo!!",
   "status": {
     "ok": {

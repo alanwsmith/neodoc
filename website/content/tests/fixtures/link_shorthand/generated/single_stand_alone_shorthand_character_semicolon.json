@@ -1,0 +1,25 @@
+{
+  "description": "Single Stand Alone Shorthans: link semicolon",
+  "type": "link_shorthand",
+  "given": ">>;>>",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": ";",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "link",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

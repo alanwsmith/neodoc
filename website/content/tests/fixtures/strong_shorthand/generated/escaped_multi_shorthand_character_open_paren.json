@@ -1,0 +1,37 @@
+{
+  "description": "Escaped Multiple Shorthand Token: strong open_paren",
+  "type": "strong_shorthand",
+  "given": "**alfa\\((bravo**",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "(",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "(bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "strong",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

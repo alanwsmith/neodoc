@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: plus_sign",
-  "type": "plus_sign_shorthand",
+  "description": "Single Stand Alone Shorthans: footnote_return plus_sign",
+  "type": "footnote_return_shorthand",
   "given": "@@+@@",
   "status": {
     "ok": {

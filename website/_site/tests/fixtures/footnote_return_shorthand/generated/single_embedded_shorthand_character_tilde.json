@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: tilde",
-  "type": "tilde_shorthand",
+  "description": "Single Embedded Shorthand: footnote_return tilde",
+  "type": "footnote_return_shorthand",
   "given": "@@alfa~bravo@@",
   "status": {
     "ok": {

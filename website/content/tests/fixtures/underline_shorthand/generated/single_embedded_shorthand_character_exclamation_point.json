@@ -1,0 +1,25 @@
+{
+  "description": "Single Embedded Shorthand: underline exclamation_point",
+  "type": "underline_shorthand",
+  "given": "__alfa!bravo__",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa!bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "underline",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

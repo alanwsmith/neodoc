@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: open_paren",
-  "type": "open_paren_shorthand",
+  "description": "Single Embedded Shorthand: highlight open_paren",
+  "type": "highlight_shorthand",
   "given": "!!alfa(bravo!!",
   "status": {
     "ok": {

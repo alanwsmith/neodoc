@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: backtick",
-  "type": "backtick_shorthand",
+  "description": "Escaped Multiple Shorthand Token: footnote_return backtick",
+  "type": "footnote_return_shorthand",
   "given": "@@alfa\\``bravo@@",
   "status": {
     "ok": {

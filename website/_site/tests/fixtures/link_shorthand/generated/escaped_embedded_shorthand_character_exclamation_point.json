@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: exclamation_point",
-  "type": "exclamation_point_shorthand",
+  "description": "Escaped Embedded Shorthand: link exclamation_point",
+  "type": "link_shorthand",
   "given": ">>alfa\\!bravo>>",
   "status": {
     "ok": {

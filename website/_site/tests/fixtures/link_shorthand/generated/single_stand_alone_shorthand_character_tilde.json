@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: tilde",
-  "type": "tilde_shorthand",
+  "description": "Single Stand Alone Shorthans: link tilde",
+  "type": "link_shorthand",
   "given": ">>~>>",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Single Stand Alone Shorthans: footnote_return asterisk",
+  "type": "footnote_return_shorthand",
   "given": "@@*@@",
   "status": {
     "ok": {

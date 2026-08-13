@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: underscore",
-  "type": "underscore_shorthand",
+  "description": "Escaped Stand Alone Shorthand: link underscore",
+  "type": "link_shorthand",
   "given": ">>\\_>>",
   "status": {
     "ok": {

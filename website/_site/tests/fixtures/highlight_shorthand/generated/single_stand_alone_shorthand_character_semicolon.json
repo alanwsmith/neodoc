@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Single Stand Alone Shorthans: highlight semicolon",
+  "type": "highlight_shorthand",
   "given": "!!;!!",
   "status": {
     "ok": {

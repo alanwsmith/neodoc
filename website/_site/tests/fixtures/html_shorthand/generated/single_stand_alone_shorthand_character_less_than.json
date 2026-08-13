@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: less_than",
-  "type": "less_than_shorthand",
+  "description": "Single Stand Alone Shorthans: html less_than",
+  "type": "html_shorthand",
   "given": "((<))",
   "status": {
     "ok": {

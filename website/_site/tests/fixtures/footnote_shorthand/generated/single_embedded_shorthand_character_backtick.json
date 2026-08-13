@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: backtick",
-  "type": "backtick_shorthand",
+  "description": "Single Embedded Shorthand: footnote backtick",
+  "type": "footnote_shorthand",
   "given": "^^alfa`bravo^^",
   "status": {
     "ok": {

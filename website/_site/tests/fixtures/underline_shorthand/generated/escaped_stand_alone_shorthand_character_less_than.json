@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: less_than",
-  "type": "less_than_shorthand",
+  "description": "Escaped Stand Alone Shorthand: underline less_than",
+  "type": "underline_shorthand",
   "given": "__\\<__",
   "status": {
     "ok": {

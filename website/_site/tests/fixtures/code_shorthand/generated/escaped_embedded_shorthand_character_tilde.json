@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: tilde",
-  "type": "tilde_shorthand",
+  "description": "Escaped Embedded Shorthand: code tilde",
+  "type": "code_shorthand",
   "given": "``alfa\\~bravo``",
   "status": {
     "ok": {

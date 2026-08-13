@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: caret",
-  "type": "caret_shorthand",
+  "description": "Escaped Embedded Shorthand: html caret",
+  "type": "html_shorthand",
   "given": "((alfa\\^bravo))",
   "status": {
     "ok": {

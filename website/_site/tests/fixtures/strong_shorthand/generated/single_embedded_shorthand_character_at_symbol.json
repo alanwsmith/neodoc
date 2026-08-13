@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Single Embedded Shorthand: strong at_symbol",
+  "type": "strong_shorthand",
   "given": "**alfa@bravo**",
   "status": {
     "ok": {

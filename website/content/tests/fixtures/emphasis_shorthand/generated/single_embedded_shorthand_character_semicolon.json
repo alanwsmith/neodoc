@@ -1,0 +1,25 @@
+{
+  "description": "Single Embedded Shorthand: emphasis semicolon",
+  "type": "emphasis_shorthand",
+  "given": ";;alfa;bravo;;",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa;bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "emphasis",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

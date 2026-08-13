@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: less_than",
-  "type": "less_than_shorthand",
+  "description": "Single Embedded Shorthand: strike less_than",
+  "type": "strike_shorthand",
   "given": "~~alfa<bravo~~",
   "status": {
     "ok": {

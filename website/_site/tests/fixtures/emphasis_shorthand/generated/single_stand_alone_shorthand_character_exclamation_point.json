@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: exclamation_point",
-  "type": "exclamation_point_shorthand",
+  "description": "Single Stand Alone Shorthans: emphasis exclamation_point",
+  "type": "emphasis_shorthand",
   "given": ";;!;;",
   "status": {
     "ok": {

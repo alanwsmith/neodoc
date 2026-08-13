@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Escaped Stand Alone Shorthand: html at_symbol",
+  "type": "html_shorthand",
   "given": "((\\@))",
   "status": {
     "ok": {

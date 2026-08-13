@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: backtick",
-  "type": "backtick_shorthand",
+  "description": "Escaped Stand Alone Shorthand: underline backtick",
+  "type": "underline_shorthand",
   "given": "__\\`__",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Single Stand Alone Shorthans: html asterisk",
+  "type": "html_shorthand",
   "given": "((*))",
   "status": {
     "ok": {

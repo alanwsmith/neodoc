@@ -1,0 +1,25 @@
+{
+  "description": "Single Embedded Shorthand: html underscore",
+  "type": "html_shorthand",
+  "given": "((alfa_bravo))",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa_bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "html",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

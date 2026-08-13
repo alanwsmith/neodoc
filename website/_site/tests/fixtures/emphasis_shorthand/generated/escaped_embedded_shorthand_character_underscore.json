@@ -1,13 +1,25 @@
 {
-  "description": "Single word in underscore shorthand",
-  "type": "underscore_shorthand",
-  "given": ";;alfa;;",
+  "description": "Escaped Embedded Shorthand: emphasis underscore",
+  "type": "emphasis_shorthand",
+  "given": ";;alfa\\_bravo;;",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "_",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: underscore",
-  "type": "underscore_shorthand",
+  "description": "Escaped Stand Alone Shorthand: underline underscore",
+  "type": "underline_shorthand",
   "given": "__\\___",
   "status": {
     "ok": {

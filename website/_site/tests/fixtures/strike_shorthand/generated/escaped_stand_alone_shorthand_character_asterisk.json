@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Escaped Stand Alone Shorthand: strike asterisk",
+  "type": "strike_shorthand",
   "given": "~~\\*~~",
   "status": {
     "ok": {

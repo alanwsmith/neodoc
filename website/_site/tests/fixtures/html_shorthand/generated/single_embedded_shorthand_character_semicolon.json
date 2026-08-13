@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Single Embedded Shorthand: html semicolon",
+  "type": "html_shorthand",
   "given": "((alfa;bravo))",
   "status": {
     "ok": {

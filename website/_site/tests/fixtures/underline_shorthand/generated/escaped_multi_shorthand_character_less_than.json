@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: less_than",
-  "type": "less_than_shorthand",
+  "description": "Escaped Multiple Shorthand Token: underline less_than",
+  "type": "underline_shorthand",
   "given": "__alfa\\<<bravo__",
   "status": {
     "ok": {

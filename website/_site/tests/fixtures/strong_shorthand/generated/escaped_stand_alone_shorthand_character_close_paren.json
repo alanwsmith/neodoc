@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: close_paren",
-  "type": "close_paren_shorthand",
+  "description": "Escaped Stand Alone Shorthand: strong close_paren",
+  "type": "strong_shorthand",
   "given": "**\\)**",
   "status": {
     "ok": {

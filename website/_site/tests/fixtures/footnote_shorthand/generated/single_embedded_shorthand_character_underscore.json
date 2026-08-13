@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: underscore",
-  "type": "underscore_shorthand",
+  "description": "Single Embedded Shorthand: footnote underscore",
+  "type": "footnote_shorthand",
   "given": "^^alfa_bravo^^",
   "status": {
     "ok": {

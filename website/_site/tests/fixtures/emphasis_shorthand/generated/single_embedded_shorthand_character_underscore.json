@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: underscore",
-  "type": "underscore_shorthand",
+  "description": "Single Embedded Shorthand: emphasis underscore",
+  "type": "emphasis_shorthand",
   "given": ";;alfa_bravo;;",
   "status": {
     "ok": {

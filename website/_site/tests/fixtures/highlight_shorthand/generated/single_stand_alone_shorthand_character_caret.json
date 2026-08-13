@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: caret",
-  "type": "caret_shorthand",
+  "description": "Single Stand Alone Shorthans: highlight caret",
+  "type": "highlight_shorthand",
   "given": "!!^!!",
   "status": {
     "ok": {

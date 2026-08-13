@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: exclamation_point",
-  "type": "exclamation_point_shorthand",
+  "description": "Escaped Stand Alone Shorthand: footnote_return exclamation_point",
+  "type": "footnote_return_shorthand",
   "given": "@@\\!@@",
   "status": {
     "ok": {

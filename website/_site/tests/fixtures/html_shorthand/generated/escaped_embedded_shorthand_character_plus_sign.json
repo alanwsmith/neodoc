@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: plus_sign",
-  "type": "plus_sign_shorthand",
+  "description": "Escaped Embedded Shorthand: html plus_sign",
+  "type": "html_shorthand",
   "given": "((alfa\\+bravo))",
   "status": {
     "ok": {

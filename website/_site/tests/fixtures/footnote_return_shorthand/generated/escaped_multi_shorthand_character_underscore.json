@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: underscore",
-  "type": "underscore_shorthand",
+  "description": "Escaped Multiple Shorthand Token: footnote_return underscore",
+  "type": "footnote_return_shorthand",
   "given": "@@alfa\\__bravo@@",
   "status": {
     "ok": {

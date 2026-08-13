@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: open_paren",
-  "type": "open_paren_shorthand",
+  "description": "Escaped Multiple Shorthand Token: strong open_paren",
+  "type": "strong_shorthand",
   "given": "**alfa\\((bravo**",
   "status": {
     "ok": {

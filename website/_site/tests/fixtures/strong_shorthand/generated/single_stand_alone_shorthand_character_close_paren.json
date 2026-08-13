@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: close_paren",
-  "type": "close_paren_shorthand",
+  "description": "Single Stand Alone Shorthans: strong close_paren",
+  "type": "strong_shorthand",
   "given": "**)**",
   "status": {
     "ok": {

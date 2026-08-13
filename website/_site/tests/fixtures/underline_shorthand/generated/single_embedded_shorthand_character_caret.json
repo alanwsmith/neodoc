@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: caret",
-  "type": "caret_shorthand",
+  "description": "Single Embedded Shorthand: underline caret",
+  "type": "underline_shorthand",
   "given": "__alfa^bravo__",
   "status": {
     "ok": {

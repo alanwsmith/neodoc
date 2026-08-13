@@ -1,13 +1,25 @@
 {
-  "description": "Single word in close_paren shorthand",
-  "type": "close_paren_shorthand",
-  "given": "__alfa__",
+  "description": "Escaped Embedded Shorthand: underline close_paren",
+  "type": "underline_shorthand",
+  "given": "__alfa\\)bravo__",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": ")",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

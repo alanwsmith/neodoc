@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: less_than",
-  "type": "less_than_shorthand",
+  "description": "Single Embedded Shorthand: underline less_than",
+  "type": "underline_shorthand",
   "given": "__alfa<bravo__",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Escaped Stand Alone Shorthand: emphasis asterisk",
+  "type": "emphasis_shorthand",
   "given": ";;\\*;;",
   "status": {
     "ok": {

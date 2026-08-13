@@ -1,0 +1,25 @@
+{
+  "description": "Escaped Stand Alone Shorthand: html plus_sign",
+  "type": "html_shorthand",
+  "given": "((\\+))",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "+",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "html",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

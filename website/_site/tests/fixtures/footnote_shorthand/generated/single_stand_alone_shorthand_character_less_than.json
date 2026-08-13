@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: less_than",
-  "type": "less_than_shorthand",
+  "description": "Single Stand Alone Shorthans: footnote less_than",
+  "type": "footnote_shorthand",
   "given": "^^<^^",
   "status": {
     "ok": {

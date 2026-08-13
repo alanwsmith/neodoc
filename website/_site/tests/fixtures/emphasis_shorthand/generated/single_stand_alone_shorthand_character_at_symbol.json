@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Single Stand Alone Shorthans: emphasis at_symbol",
+  "type": "emphasis_shorthand",
   "given": ";;@;;",
   "status": {
     "ok": {

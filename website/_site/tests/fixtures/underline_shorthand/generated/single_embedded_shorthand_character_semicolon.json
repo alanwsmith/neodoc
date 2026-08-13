@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Single Embedded Shorthand: underline semicolon",
+  "type": "underline_shorthand",
   "given": "__alfa;bravo__",
   "status": {
     "ok": {

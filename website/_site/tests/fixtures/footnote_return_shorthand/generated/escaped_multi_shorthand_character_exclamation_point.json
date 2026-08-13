@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: exclamation_point",
-  "type": "exclamation_point_shorthand",
+  "description": "Escaped Multiple Shorthand Token: footnote_return exclamation_point",
+  "type": "footnote_return_shorthand",
   "given": "@@alfa\\!!bravo@@",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Escaped Stand Alone Shorthand: footnote_return asterisk",
+  "type": "footnote_return_shorthand",
   "given": "@@\\*@@",
   "status": {
     "ok": {

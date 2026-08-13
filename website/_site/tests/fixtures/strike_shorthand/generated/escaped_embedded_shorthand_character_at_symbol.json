@@ -1,13 +1,25 @@
 {
-  "description": "Single word in at_symbol shorthand",
-  "type": "at_symbol_shorthand",
-  "given": "~~alfa~~",
+  "description": "Escaped Embedded Shorthand: strike at_symbol",
+  "type": "strike_shorthand",
+  "given": "~~alfa\\@bravo~~",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "@",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: less_than",
-  "type": "less_than_shorthand",
+  "description": "Escaped Multiple Shorthand Token: link less_than",
+  "type": "link_shorthand",
   "given": ">>alfa\\<<bravo>>",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Single Embedded Shorthand: strike at_symbol",
+  "type": "strike_shorthand",
   "given": "~~alfa@bravo~~",
   "status": {
     "ok": {

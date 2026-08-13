@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: asterisk",
-  "type": "asterisk_shorthand",
+  "description": "Escaped Stand Alone Shorthand: link asterisk",
+  "type": "link_shorthand",
   "given": ">>\\*>>",
   "status": {
     "ok": {

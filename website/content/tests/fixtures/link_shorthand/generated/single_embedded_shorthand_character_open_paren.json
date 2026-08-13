@@ -1,0 +1,25 @@
+{
+  "description": "Single Embedded Shorthand: link open_paren",
+  "type": "link_shorthand",
+  "given": ">>alfa(bravo>>",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa(bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "link",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

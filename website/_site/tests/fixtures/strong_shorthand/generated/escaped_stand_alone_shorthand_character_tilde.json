@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: tilde",
-  "type": "tilde_shorthand",
+  "description": "Escaped Stand Alone Shorthand: strong tilde",
+  "type": "strong_shorthand",
   "given": "**\\~**",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: greater_than",
-  "type": "greater_than_shorthand",
+  "description": "Escaped Stand Alone Shorthand: code greater_than",
+  "type": "code_shorthand",
   "given": "``\\>``",
   "status": {
     "ok": {

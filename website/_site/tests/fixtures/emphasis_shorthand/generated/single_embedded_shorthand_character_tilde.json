@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: tilde",
-  "type": "tilde_shorthand",
+  "description": "Single Embedded Shorthand: emphasis tilde",
+  "type": "emphasis_shorthand",
   "given": ";;alfa~bravo;;",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: close_paren",
-  "type": "close_paren_shorthand",
+  "description": "Escaped Multiple Shorthand Token: strike close_paren",
+  "type": "strike_shorthand",
   "given": "~~alfa\\))bravo~~",
   "status": {
     "ok": {

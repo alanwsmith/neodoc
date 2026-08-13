@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Escaped Embedded Shorthand: custom semicolon",
+  "type": "custom_shorthand",
   "given": "<<alfa\\;bravo>>",
   "status": {
     "ok": {

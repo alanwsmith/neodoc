@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: at_symbol",
-  "type": "at_symbol_shorthand",
+  "description": "Single Stand Alone Shorthans: underline at_symbol",
+  "type": "underline_shorthand",
   "given": "__@__",
   "status": {
     "ok": {

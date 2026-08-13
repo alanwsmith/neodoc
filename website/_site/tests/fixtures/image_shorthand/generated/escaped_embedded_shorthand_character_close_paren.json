@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: close_paren",
-  "type": "close_paren_shorthand",
+  "description": "Escaped Embedded Shorthand: image close_paren",
+  "type": "image_shorthand",
   "given": "++alfa\\)bravo++",
   "status": {
     "ok": {

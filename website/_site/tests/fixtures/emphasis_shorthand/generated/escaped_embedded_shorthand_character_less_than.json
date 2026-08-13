@@ -1,13 +1,25 @@
 {
-  "description": "Single word in less_than shorthand",
-  "type": "less_than_shorthand",
-  "given": ";;alfa;;",
+  "description": "Escaped Embedded Shorthand: emphasis less_than",
+  "type": "emphasis_shorthand",
+  "given": ";;alfa\\<bravo;;",
   "status": {
     "ok": {
       "attrs": [],
       "content": [
         {
           "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "<",
+          "subType": "escaped",
+          "template": "default",
+          "type": "text"
+        },
+        {
+          "content": "bravo",
           "subType": "normal",
           "template": "default",
           "type": "text"

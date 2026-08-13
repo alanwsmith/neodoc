@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Multiple Shorthand Token: underscore",
-  "type": "underscore_shorthand",
+  "description": "Escaped Multiple Shorthand Token: link underscore",
+  "type": "link_shorthand",
   "given": ">>alfa\\__bravo>>",
   "status": {
     "ok": {

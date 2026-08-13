@@ -1,6 +1,6 @@
 {
-  "description": "Single Stand Alone Shorthans: open_paren",
-  "type": "open_paren_shorthand",
+  "description": "Single Stand Alone Shorthans: footnote open_paren",
+  "type": "footnote_shorthand",
   "given": "^^(^^",
   "status": {
     "ok": {

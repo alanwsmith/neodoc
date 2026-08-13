@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: close_paren",
-  "type": "close_paren_shorthand",
+  "description": "Escaped Embedded Shorthand: link close_paren",
+  "type": "link_shorthand",
   "given": ">>alfa\\)bravo>>",
   "status": {
     "ok": {

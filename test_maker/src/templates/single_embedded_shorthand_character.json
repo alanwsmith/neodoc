@@ -1,6 +1,6 @@
 {
-  "description": "Single Embedded Shorthand: [@ name @]",
-  "type": "[@ name @]_shorthand",
+  "description": "Single Embedded Shorthand: [@ shorthand @] [@ name @]",
+  "type": "[@ shorthand @]_shorthand",
   "given": "[@ start_token @]alfa[@ character @]bravo[@ end_token @]",
   "status": {
     "ok": {

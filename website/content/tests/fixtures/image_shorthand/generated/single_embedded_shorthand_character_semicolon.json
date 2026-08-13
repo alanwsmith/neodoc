@@ -1,0 +1,25 @@
+{
+  "description": "Single Embedded Shorthand: image semicolon",
+  "type": "image_shorthand",
+  "given": "++alfa;bravo++",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa;bravo",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "image",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

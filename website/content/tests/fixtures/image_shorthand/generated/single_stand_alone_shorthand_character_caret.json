@@ -1,0 +1,25 @@
+{
+  "description": "Single Stand Alone Shorthans: image caret",
+  "type": "image_shorthand",
+  "given": "++^++",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "^",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "image",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

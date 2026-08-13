@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: plus_sign",
-  "type": "plus_sign_shorthand",
+  "description": "Escaped Stand Alone Shorthand: highlight plus_sign",
+  "type": "highlight_shorthand",
   "given": "!!\\+!!",
   "status": {
     "ok": {

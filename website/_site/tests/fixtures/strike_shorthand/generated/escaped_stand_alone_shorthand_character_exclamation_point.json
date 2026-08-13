@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: exclamation_point",
-  "type": "exclamation_point_shorthand",
+  "description": "Escaped Stand Alone Shorthand: strike exclamation_point",
+  "type": "strike_shorthand",
   "given": "~~\\!~~",
   "status": {
     "ok": {

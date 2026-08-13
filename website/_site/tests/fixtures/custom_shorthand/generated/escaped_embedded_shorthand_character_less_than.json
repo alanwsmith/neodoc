@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Embedded Shorthand: less_than",
-  "type": "less_than_shorthand",
+  "description": "Escaped Embedded Shorthand: custom less_than",
+  "type": "custom_shorthand",
   "given": "<<alfa\\<bravo>>",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
-  "description": "Escaped Stand Alone Shorthand: semicolon",
-  "type": "semicolon_shorthand",
+  "description": "Escaped Stand Alone Shorthand: highlight semicolon",
+  "type": "highlight_shorthand",
   "given": "!!\\;!!",
   "status": {
     "ok": {
