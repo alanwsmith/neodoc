@@ -16,13 +16,14 @@ use crate::shorthands::defaults::single_word::single_word;
 use crate::single_embedded_shorthand_characters::single_embedded_shorthand_characters;
 use crate::single_stand_alone_shorthand_characters::single_stand_alone_shorthand_characters;
 use anyhow::Result;
+use neodoc_config_maker::NeoConfig;
 
 // IN PROGRESS: Add tests for extra characters from config
 // IN PROGRESS: Add tests for backslash character from config
 
 fn main() -> Result<()> {
-  // let config =
-  //   NeoConfig::new(Some("../website/content/tests/fixtures"));
+  let config =
+    NeoConfig::new(Some("../website/content/tests/fixtures"));
 
   // build_output_dirs(&config)?;
 
@@ -32,7 +33,7 @@ fn main() -> Result<()> {
   // single_embedded_shorthand_characters(&config)?;
   // single_stand_alone_shorthand_characters(&config)?;
 
-  //single_word(&config)?;
+  single_word(&config)?;
 
   Ok(())
 }

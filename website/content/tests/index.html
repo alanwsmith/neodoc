@@ -44,6 +44,13 @@ id = "01/n7/gk/a8"
 [@ d[test].remainder|safe @]
               == endfilter
             == endif
+
+          <details><summary>full json</summary>
+              == filter highlight("json")
+[@ rawFile(test) @]
+              == endfilter
+          </details>
+
             </details>
           == endfor
         </details>
