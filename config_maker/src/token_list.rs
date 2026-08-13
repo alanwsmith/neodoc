@@ -1,6 +1,4 @@
-use crate::{
-  NeoConfig, shorthand_token::ShorthandToken,
-};
+use crate::{NeoConfig, shorthand_token::ShorthandToken};
 use std::collections::BTreeSet;
 
 // Returns a deduped list of
