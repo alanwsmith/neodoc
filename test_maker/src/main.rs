@@ -4,7 +4,6 @@ pub mod escaped_embedded_shorthand_characters;
 pub mod escaped_multi_shorthand_characters;
 pub mod escaped_stand_alone_shorthand_characters;
 pub mod get_env;
-pub mod neo_config;
 pub mod shorthands;
 pub mod single_embedded_shorthand_characters;
 pub mod single_stand_alone_shorthand_characters;

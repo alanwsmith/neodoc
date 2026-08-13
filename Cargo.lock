@@ -367,6 +367,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "minijinja",
+ "neodoc_config_maker",
  "serde",
  "serde_json",
 ]

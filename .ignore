@@ -9,7 +9,3 @@ escaped_backslash_character.rs
 escaped_extra_character.rs
 escaped_shorthand_character.rs
 single_shorthand_character.rs
-
-# tmp ignore all the shorthands while
-# in dev
-src/shorthand

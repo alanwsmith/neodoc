@@ -1,7 +1,6 @@
 #[cfg(test)]
 mod tests {
   #![allow(warnings)]
-
   use crate::content::Content;
   use crate::shorthand::code::code_shorthand;
   use crate::shorthand::image::image_shorthand;

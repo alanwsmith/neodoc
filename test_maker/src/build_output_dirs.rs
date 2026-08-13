@@ -1,4 +1,4 @@
-use crate::neo_config::NeoConfig;
+use neodoc_config_maker::NeoConfig;
 use anyhow::Result;
 
 pub fn build_output_dirs(config: &NeoConfig) -> Result<()> {

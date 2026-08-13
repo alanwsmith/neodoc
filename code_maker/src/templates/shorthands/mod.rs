@@ -11,18 +11,23 @@ use crate::text::escaped_extra_character::escaped_extra_character;
 use crate::text::escaped_shorthand_character::escaped_shorthand_character;
 use crate::text::single_shorthand_character::single_shorthand_character;
 use nom::branch::alt;
+use nom::bytes::complete::tag;
 use nom::multi::many0;
+use nom::sequence::pair;
 use nom::{IResult, Parser};
 
+
 pub fn [@ shorthand @]_shorthand(mut input: Input) -> IResult<Input, Content> {
+dbg!("[@ tokens.open_token @]");
+  let (input, _) = pair(tag("[@ tokens.open_token @]"), tag("[@ tokens.open_token @]")).parse(input)?;
   Ok((input, Content::Code {
     attrs: vec![],
     content: vec![
       Content::Text {
-        content: vec![],
+        content: "alfa".to_string(),
         subType: "normal".to_string(),
         template: "default".to_string(),
-        type: "text".to_string(),
+        r#type: "text".to_string(),
       }
     ],
     flags: vec![],

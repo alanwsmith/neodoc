@@ -1,5 +1,5 @@
 {
-  "description": "Single word in [@ shorthnad @] shorthand",
+  "description": "Single word in-- [@ shorthand @] shorthand",
   "type": "[@ shorthand @]_shorthand",
   "given": "[@ start_token @]alfa[@ end_token @]",
   "status": {

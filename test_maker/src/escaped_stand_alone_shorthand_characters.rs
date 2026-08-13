@@ -1,5 +1,5 @@
 use crate::get_env::get_env;
-use crate::neo_config::NeoConfig;
+use neodoc_config_maker::NeoConfig;
 use anyhow::Result;
 use minijinja::context;
 use std::fs;

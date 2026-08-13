@@ -1,7 +1,7 @@
 use crate::get_env::get_env;
-use neodoc_config_maker::NeoConfig;
 use anyhow::Result;
 use minijinja::context;
+use neodoc_config_maker::NeoConfig;
 use std::fs;
 
 pub fn make_shorthand_mod_files(config: &NeoConfig) -> Result<()> {
@@ -13,9 +13,7 @@ pub fn make_shorthand_mod_files(config: &NeoConfig) -> Result<()> {
     let path = shorthand_dir.join("mod.rs");
     fs::create_dir_all(&shorthand_dir)?;
     let output = template
-      .render(context!(
-        shorthand // tokens => config.extra_characters
-      ))
+      .render(context!(shorthand, tokens => config.tokens_for_shorthand(shorthand).unwrap()))
       .unwrap();
     fs::write(path, output)?;
   }
