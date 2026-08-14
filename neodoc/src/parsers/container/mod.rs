@@ -15,6 +15,7 @@ pub enum Container {
     bound: SectionBound,
     category: String,
     flags: Vec<Metadata>,
+    payload: Vec<Container>,
     subCategory: String,
     template: String,
   },
