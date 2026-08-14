@@ -12,6 +12,7 @@ fn main() -> Result<()> {
   utils::empty_dirs::empty_dirs()?;
   shorthand::make_shorthand_mod_file(&config)?;
   shorthand::basic::make_basic_shorthands(&config)?;
+  test_runner::test_map::make_test_map(&config)?;
   println!("Process complete.");
   Ok(())
 }

@@ -6,19 +6,23 @@ use neodoc_config_maker::NeoConfig;
 use std::path::PathBuf;
 
 pub fn make_test_map(config: &NeoConfig) -> Result<()> {
-  //let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-  //  .join("../neodoc/src/templates/shorthand");
-  //let env = get_env()?;
-  //let template = env.get_template("shorthand/mod.rs").unwrap();
-  //let content = template
-  //  .render(context!(
-  //    shorthands => config.basic_shorthands()
-  //  ))
-  //  .unwrap();
-  //dbg!(&content);
-  //let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-  //  .join("../neodoc/src/parsers/shorthand/mod.rs");
-  ////dbg!(&path);
-  //write_file_with_mkdir(&path, &content)?;
+  let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+    .join("../neodoc/src/templates/test_runner");
+  let env = get_env()?;
+  for template_key in config.template_list(&template_root) {
+    let template_id =
+      format!("test_runner/{}", &template_key.display());
+    //  dbg!(&template_id);
+    let template = env.get_template(&template_id).unwrap();
+    let content = template.render(context!()).unwrap();
+    // dbg!(&content);
+    let file_name =
+      PathBuf::from(&template_key).file_name().unwrap().to_owned();
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+      .join("../neodoc/src/test_runner")
+      .join(&file_name);
+    dbg!(&path);
+    write_file_with_mkdir(&path, &content)?;
+  }
   Ok(())
 }

@@ -13,7 +13,7 @@ pub fn make_basic_shorthands(config: &NeoConfig) -> Result<()> {
     for template_key in config.template_list(&template_root) {
       let template_id =
         format!("shorthand/basic/{}", &template_key.display());
-      dbg!(&template_id);
+      //  dbg!(&template_id);
       let template = env.get_template(&template_id).unwrap();
       let content = template.render(context!(shorthand)).unwrap();
       // dbg!(&content);
