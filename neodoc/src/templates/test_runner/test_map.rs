@@ -3,6 +3,47 @@
 
 #![allow(warnings)]
 
+use crate::Input;
+use crate::content::Content;
+use anyhow::Result;
+use nom::{IResult, Parser};
+use std::collections::BTreeMap;
+
+//xxx == for shorthand in shorthands
+use crate::parsers::shorthand::xxxshorthand_keyxxx::xxxshorthand_keyxxx_shorthand;
+//xxx == endfor
+
+#[derive(Debug)]
+pub enum Callable {
+  Shorthand(fn(Input) -> IResult<Input, Content>),
+}
+
+#[derive(Debug)]
+pub enum Returnable<'a> {
+  Shorthand(IResult<Input<'a>, Content>),
+  None,
+}
+
+pub fn test_map() -> Result<BTreeMap<String, Callable>> {
+  let mut test_map: BTreeMap<String, Callable> = BTreeMap::new();
+  //xxx == for shorthand in shorthands
+  test_map.insert(
+    "xxxshorthand_keyxxx_shorthand".to_string(),
+    Callable::Shorthand(xxxshorthand_keyxxx_shorthand),
+  );
+  //xxx == endfor
+
+  // f_map.insert(
+  //   "code_shorthand".to_string(),
+  //   Callable::Shorthand(code_shorthand),
+  // );
+  // f_map.insert(
+  //   "strong_shorthand".to_string(),
+  //   Callable::Shorthand(strong_shorthand),
+  // );
+  Ok(test_map)
+}
+
 // use crate::shorthand::code::code_shorthand;
 // use crate::shorthand::emphasis::emphasis_shorthand;
 // use crate::shorthand::emphasis::text::emphasis_shorthand_text;
@@ -27,33 +68,3 @@
 // use std::fs;
 // use std::{ffi::OsStr, path::PathBuf};
 // use walkdir::WalkDir;
-
-use crate::Input;
-use crate::content::Content;
-use anyhow::Result;
-use nom::{IResult, Parser};
-use std::collections::BTreeMap;
-
-#[derive(Debug)]
-pub enum Callable {
-  Shorthand(fn(Input) -> IResult<Input, Content>),
-}
-
-#[derive(Debug)]
-pub enum Returnable<'a> {
-  Shorthand(IResult<Input<'a>, Content>),
-  None,
-}
-
-pub fn test_map() -> Result<BTreeMap<String, Callable>> {
-  let mut f_map: BTreeMap<String, Callable> = BTreeMap::new();
-  // f_map.insert(
-  //   "code_shorthand".to_string(),
-  //   Callable::Shorthand(code_shorthand),
-  // );
-  // f_map.insert(
-  //   "strong_shorthand".to_string(),
-  //   Callable::Shorthand(strong_shorthand),
-  // );
-  Ok(f_map)
-}

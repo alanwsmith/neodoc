@@ -14,7 +14,11 @@ pub fn make_test_map(config: &NeoConfig) -> Result<()> {
       format!("test_runner/{}", &template_key.display());
     //  dbg!(&template_id);
     let template = env.get_template(&template_id).unwrap();
-    let content = template.render(context!()).unwrap();
+    let content = template
+      .render(context!(
+        shorthands => config.basic_shorthands()
+      ))
+      .unwrap();
     // dbg!(&content);
     let file_name =
       PathBuf::from(&template_key).file_name().unwrap().to_owned();

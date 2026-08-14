@@ -3,6 +3,73 @@
 
 #![allow(warnings)]
 
+use crate::Input;
+use crate::content::Content;
+use anyhow::Result;
+use nom::{IResult, Parser};
+use std::collections::BTreeMap;
+
+use crate::parsers::shorthand::emphasis::emphasis_shorthand;
+use crate::parsers::shorthand::footnote::footnote_shorthand;
+use crate::parsers::shorthand::footnote_return::footnote_return_shorthand;
+use crate::parsers::shorthand::mark::mark_shorthand;
+use crate::parsers::shorthand::strong::strong_shorthand;
+use crate::parsers::shorthand::strike::strike_shorthand;
+use crate::parsers::shorthand::underline::underline_shorthand;
+
+#[derive(Debug)]
+pub enum Callable {
+  Shorthand(fn(Input) -> IResult<Input, Content>),
+}
+
+#[derive(Debug)]
+pub enum Returnable<'a> {
+  Shorthand(IResult<Input<'a>, Content>),
+  None,
+}
+
+pub fn test_map() -> Result<BTreeMap<String, Callable>> {
+  let mut test_map: BTreeMap<String, Callable> = BTreeMap::new();
+  test_map.insert(
+    "emphasis_shorthand".to_string(),
+    Callable::Shorthand(emphasis_shorthand),
+  );
+  test_map.insert(
+    "footnote_shorthand".to_string(),
+    Callable::Shorthand(footnote_shorthand),
+  );
+  test_map.insert(
+    "footnote_return_shorthand".to_string(),
+    Callable::Shorthand(footnote_return_shorthand),
+  );
+  test_map.insert(
+    "mark_shorthand".to_string(),
+    Callable::Shorthand(mark_shorthand),
+  );
+  test_map.insert(
+    "strong_shorthand".to_string(),
+    Callable::Shorthand(strong_shorthand),
+  );
+  test_map.insert(
+    "strike_shorthand".to_string(),
+    Callable::Shorthand(strike_shorthand),
+  );
+  test_map.insert(
+    "underline_shorthand".to_string(),
+    Callable::Shorthand(underline_shorthand),
+  );
+
+  // f_map.insert(
+  //   "code_shorthand".to_string(),
+  //   Callable::Shorthand(code_shorthand),
+  // );
+  // f_map.insert(
+  //   "strong_shorthand".to_string(),
+  //   Callable::Shorthand(strong_shorthand),
+  // );
+  Ok(test_map)
+}
+
 // use crate::shorthand::code::code_shorthand;
 // use crate::shorthand::emphasis::emphasis_shorthand;
 // use crate::shorthand::emphasis::text::emphasis_shorthand_text;
@@ -27,33 +94,3 @@
 // use std::fs;
 // use std::{ffi::OsStr, path::PathBuf};
 // use walkdir::WalkDir;
-
-use crate::Input;
-use crate::content::Content;
-use anyhow::Result;
-use nom::{IResult, Parser};
-use std::collections::BTreeMap;
-
-#[derive(Debug)]
-pub enum Callable {
-  Shorthand(fn(Input) -> IResult<Input, Content>),
-}
-
-#[derive(Debug)]
-pub enum Returnable<'a> {
-  Shorthand(IResult<Input<'a>, Content>),
-  None,
-}
-
-pub fn test_map() -> Result<BTreeMap<String, Callable>> {
-  let mut f_map: BTreeMap<String, Callable> = BTreeMap::new();
-  // f_map.insert(
-  //   "code_shorthand".to_string(),
-  //   Callable::Shorthand(code_shorthand),
-  // );
-  // f_map.insert(
-  //   "strong_shorthand".to_string(),
-  //   Callable::Shorthand(strong_shorthand),
-  // );
-  Ok(f_map)
-}
