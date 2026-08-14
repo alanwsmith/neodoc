@@ -13,17 +13,17 @@ pub fn make_basic_shorthand_tests(
     .join("templates/shorthand")
     .join(key);
   let env = get_env()?;
-  for shorthand in config.default_shorthands().iter() {
+  for shorthand in config.basic_shorthands().iter() {
     for template_key in config.template_list(&template_root) {
       let template_id =
         format!("shorthand/{}/{}", key, template_key.display());
       let template = env.get_template(&template_id).unwrap();
       let content = template.render(context!(shorthand)).unwrap();
       let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join(config.working_root.as_ref().unwrap())
-        .join("shorthand")
+        .join("../website/content/tests/fixtures/shorthand")
         .join(&shorthand.key)
         .join(&template_key);
+      // dbg!(&path);
       write_file_with_mkdir(&path, &content)?;
     }
   }

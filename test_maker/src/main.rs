@@ -5,6 +5,7 @@ pub mod utils;
 use crate::utils::empty_dir::empty_dir;
 use anyhow::Result;
 use neodoc_config_maker::NeoConfig;
+use std::path::PathBuf;
 
 // pub mod escaped_embedded_shorthand_characters;
 // pub mod escaped_multi_shorthand_characters;
@@ -22,10 +23,8 @@ use neodoc_config_maker::NeoConfig;
 // IN PROGRESS: Add tests for backslash character from config
 
 fn main() -> Result<()> {
-  let config =
-    NeoConfig::new(Some("../website/content/tests/fixtures"));
-  empty_dir(config.working_root.as_ref().unwrap())?;
-
+  let config = NeoConfig::new();
+  empty_dir(&PathBuf::from("../website/content/tests/fixtures"))?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;
   text::make_text_tests(&config)?;
 
