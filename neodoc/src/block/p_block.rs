@@ -1,8 +1,9 @@
+#![allow(warnings)]
 use crate::Input;
 use crate::content::block_text_span::block_text_span;
 use crate::content_parts::empty_lines_or_eof::empty_lines_or_eof;
 use crate::section::Section;
-use crate::shorthand::code::code_shorthand;
+//use crate::shorthand::parsers::code::code_shorthand;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::character::complete::space0;
@@ -12,14 +13,16 @@ use nom::{IResult, Parser};
 
 pub fn p_block(mut input: Input) -> IResult<Input, Section> {
   input.extra.push("p_block");
+  let (input, _) =
+    tag("STOP THIS FROM RUNNING UNTIL IT'S READY").parse(input)?;
   let (input, _) = not((space0, tag("--"))).parse(input)?;
-  let (input, content) =
-    many1(alt((block_text_span, code_shorthand))).parse(input)?;
+  // let (input, content) =
+  //   many1(alt((block_text_span, code_shorthand))).parse(input)?;
   let (input, _) = empty_lines_or_eof.parse(input)?;
   Ok((
     input,
     Section::DefaultBlock {
-      content,
+      content: vec![],
       subType: "p".to_string(),
       template: "default".to_string(),
       r#type: "block".to_string(),

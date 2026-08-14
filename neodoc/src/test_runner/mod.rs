@@ -4,35 +4,9 @@ pub mod test_map;
 mod tests {
 
   #![allow(warnings)]
-  use crate::content::Content;
-  use crate::shorthand::code::code_shorthand;
-  use crate::shorthand::emphasis::emphasis_shorthand;
-  use crate::shorthand::emphasis::text::emphasis_shorthand_text;
-  use crate::shorthand::footnote::footnote_shorthand;
-  use crate::shorthand::footnote::text::footnote_shorthand_text;
-  use crate::shorthand::footnote_return::footnote_return_shorthand;
-  use crate::shorthand::footnote_return::text::footnote_return_shorthand_text;
-  use crate::shorthand::mark::mark_shorthand;
-  use crate::shorthand::mark::text::mark_shorthand_text;
-  use crate::shorthand::strike::strike_shorthand;
-  use crate::shorthand::strike::text::strike_shorthand_text;
-  use crate::shorthand::strong::strong_shorthand;
-  use crate::shorthand::strong::text::strong_shorthand_text;
-  use crate::shorthand::underline::text::underline_shorthand_text;
-  use crate::shorthand::underline::underline_shorthand;
-  use crate::test_runner::test_map::Returnable;
   use crate::test_runner::test_map::{Callable, test_map};
-  use crate::{Input, content_parts};
-  use crate::{content::test_text_span, metadata::Metadata};
-  use nom::{IResult, Parser};
-  use pretty_assertions::assert_eq;
-  use rstest::rstest;
   use serde::Deserialize;
   use serde_json::Value;
-  use std::collections::BTreeMap;
-  use std::fs;
-  use std::{ffi::OsStr, path::PathBuf};
-  use walkdir::WalkDir;
 
   #[derive(Debug, Deserialize)]
   struct TestFixture {
@@ -52,6 +26,34 @@ mod tests {
     Err(Value),
     Todo(Value),
   }
+
+  // use crate::content::Content;
+  // use crate::shorthand::code::code_shorthand;
+  // use crate::shorthand::emphasis::emphasis_shorthand;
+  // use crate::shorthand::emphasis::text::emphasis_shorthand_text;
+  // use crate::shorthand::footnote::footnote_shorthand;
+  // use crate::shorthand::footnote::text::footnote_shorthand_text;
+  // use crate::shorthand::footnote_return::footnote_return_shorthand;
+  // use crate::shorthand::footnote_return::text::footnote_return_shorthand_text;
+  // use crate::shorthand::mark::mark_shorthand;
+  // use crate::shorthand::mark::text::mark_shorthand_text;
+  // use crate::shorthand::strike::strike_shorthand;
+  // use crate::shorthand::strike::text::strike_shorthand_text;
+  // use crate::shorthand::strong::strong_shorthand;
+  // use crate::shorthand::strong::text::strong_shorthand_text;
+  // use crate::shorthand::underline::text::underline_shorthand_text;
+  // use crate::shorthand::underline::underline_shorthand;
+  // use crate::test_runner::test_map::Returnable;
+  // use crate::test_runner::test_map::{Callable, test_map};
+  // use crate::{Input, content_parts};
+  // use crate::{content::test_text_span, metadata::Metadata};
+  // use nom::{IResult, Parser};
+  // use pretty_assertions::assert_eq;
+  // use rstest::rstest;
+  // use std::collections::BTreeMap;
+  // use std::fs;
+  // use std::{ffi::OsStr, path::PathBuf};
+  // use walkdir::WalkDir;
 
   //#[test]
   //fn test_function_runner() {
