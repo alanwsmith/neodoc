@@ -26,6 +26,35 @@ id = "01/n7/gk/a8"
             <details><summary>[@ stem(status_dir) @]</summary>
               == for test in filesInFolder(status_dir, full=true)
               <details><summary>[@ d[test].type @] - [@ d[test].description @]</summary>
+                <div class="h4">given</div>
+                  == filter highlight("neo")
+[@- d[test].given|safe -@]
+                  == endfilter
+
+                 <div class="h4">expect</div>
+                  == if d[test].status.ok
+                    == filter highlight("json")
+                      == if d[test].status.ok 
+                        [@- prettyJSON(d[test].status.ok) -@]
+                      == endif
+                    == endfilter
+                == elif d[test].status.todo == {}
+                <pre class="code-block">TODO: This test is a work in progress</pre>
+                  == else 
+                <pre class="code-block">ERROR</pre>
+                  == endif
+                  == if d[test].remainder
+                    <div class="h4">remainder</div>
+                    == filter highlight("neo")
+      [@ d[test].remainder|safe @]
+                    == endfilter
+                  == endif
+
+                <details><summary>full json</summary>
+                    == filter highlight("json")
+      [@ rawFile(test) @]
+                    == endfilter
+                </details>
 
               </details>
               == endfor
@@ -41,36 +70,3 @@ id = "01/n7/gk/a8"
 </ul>
 
 == endblock 
-
-
-[#
-            <details><summary>[@ d[test].description @]</summary>
-            <div class="h4">given</div>
-            == filter highlight("neo")
-[@ d[test].given|safe @]
-            == endfilter
-            <div class="h4">expect</div>
-            == if d[test].status.ok
-              == filter highlight("json")
-                == if d[test].status.ok 
-                  [@- prettyJSON(d[test].status.ok) -@]
-                == endif
-              == endfilter
-          == elif d[test].status.todo == {}
-          <pre class="code-block">TODO: This test is a work in progress</pre>
-            == else 
-          <pre class="code-block">ERROR</pre>
-            == endif
-            == if d[test].remainder
-              <div class="h4">remainder</div>
-              == filter highlight("neo")
-[@ d[test].remainder|safe @]
-              == endfilter
-            == endif
-          <details><summary>full json</summary>
-              == filter highlight("json")
-[@ rawFile(test) @]
-              == endfilter
-          </details>
-            </details>
-#]
