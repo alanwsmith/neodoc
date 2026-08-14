@@ -19,15 +19,15 @@ use nom::multi::many0;
 use text::*;
 
 
-pub fn highlight_shorthand(mut input: Input) -> IResult<Input, Content> {
+pub fn mark_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("!"), tag("!")).parse(input)?;
-  let (input, content) = many0(highlight_shorthand_text).parse(input)?;
+  let (input, content) = many0(mark_shorthand_text).parse(input)?;
   let (input, _) = pair(tag("!"), tag("!")).parse(input)?;
   Ok((input, Content::Span {
     attrs: vec![],
     content,
     flags: vec![],
-    subType: "highlight".to_string(),
+    subType: "mark".to_string(),
     r#type: "shorthand".to_string(),
     template: "default".to_string(),
   }))

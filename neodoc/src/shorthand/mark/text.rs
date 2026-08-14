@@ -18,7 +18,7 @@ use nom::multi::many1;
 use nom::combinator::not;
 
 
-pub fn highlight_shorthand_text(mut input: Input) -> IResult<Input, Content> {
+pub fn mark_shorthand_text(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = not(pair(tag("!"), tag("!"))).parse(input)?;
   let (input, content) = is_not("!").map(|x: Input| 
     Content::Text {

@@ -1,4 +1,5 @@
 use crate::utils::get_env::get_env;
+use crate::utils::write_file_with_mkdir::write_file_with_mkdir;
 use anyhow::Result;
 use minijinja::context;
 use neodoc_config_maker::NeoConfig;
@@ -10,23 +11,21 @@ pub fn make_basic_shorthands(config: &NeoConfig) -> Result<()> {
     .join("templates/shorthand")
     .join(key);
   let env = get_env()?;
-
   for shorthand in config.default_shorthands().iter() {
-    //    dbg!(&shorthand);
-
     for template_key in config.template_list(&template_root) {
       let template_id =
         format!("shorthand/{}/{}", key, template_key.display());
       dbg!(&template_id);
       let template = env.get_template(&template_id).unwrap();
       let content = template.render(context!(shorthand)).unwrap();
-      dbg!(&content);
-      //     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      //       .join(config.working_root.as_ref().unwrap())
-      //       .join("shorthand")
-      //       .join(&shorthand.key)
-      //       .join(&template_key);
-      //     write_file_with_mkdir(&path, &content)?;
+      // dbg!(&content);
+      let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join(config.working_root.as_ref().unwrap())
+        .join("shorthand")
+        .join(&shorthand.key)
+        .join(&template_key);
+      // dbg!(&path);
+      write_file_with_mkdir(&path, &content)?;
     }
   }
 

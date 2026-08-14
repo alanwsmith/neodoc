@@ -20,8 +20,8 @@ use text::*;
 
 
 pub fn [@ shorthand.key @]_shorthand(mut input: Input) -> IResult<Input, Content> {
-  let (input, _) = pair(tag("[@ shorthand.open_token @]"), tag("[@ shorthand.open_tokens@]")).parse(input)?;
-  let (input, content) = many0([@ shorthand @]_shorthand_text).parse(input)?;
+  let (input, _) = pair(tag("[@ shorthand.open_token @]"), tag("[@ shorthand.open_token @]")).parse(input)?;
+  let (input, content) = many0([@ shorthand.key @]_shorthand_text).parse(input)?;
   let (input, _) = pair(tag("[@ shorthand.close_token @]"), tag("[@ shorthand.close_token @]")).parse(input)?;
   Ok((input, Content::Span {
     attrs: vec![],

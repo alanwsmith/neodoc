@@ -9,8 +9,8 @@ mod tests {
   use crate::shorthand::footnote::text::footnote_shorthand_text;
   use crate::shorthand::footnote_return::footnote_return_shorthand;
   use crate::shorthand::footnote_return::text::footnote_return_shorthand_text;
-  use crate::shorthand::highlight::highlight_shorthand;
-  use crate::shorthand::highlight::text::highlight_shorthand_text;
+  use crate::shorthand::mark::mark_shorthand;
+  use crate::shorthand::mark::text::mark_shorthand_text;
   use crate::shorthand::strike::strike_shorthand;
   use crate::shorthand::strike::text::strike_shorthand_text;
   use crate::shorthand::strong::strong_shorthand;
@@ -86,8 +86,8 @@ mod tests {
       emphasis_shorthand_text,
     );
     fn_map.insert(
-      "highlight_shorthand_text".to_string(),
-      highlight_shorthand_text,
+      "mark_shorthand_text".to_string(),
+      mark_shorthand_text,
     );
     fn_map
       .insert("emphasis_shorthand".to_string(), emphasis_shorthand);
@@ -103,10 +103,7 @@ mod tests {
       strike_shorthand_text,
     );
     fn_map.insert("strong_shorthand".to_string(), strong_shorthand);
-    fn_map.insert(
-      "highlight_shorthand".to_string(),
-      highlight_shorthand,
-    );
+    fn_map.insert("mark_shorthand".to_string(), mark_shorthand);
     fn_map.insert(
       "underline_shorthand".to_string(),
       underline_shorthand,
