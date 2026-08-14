@@ -1,0 +1,16 @@
+{
+  "description": "Collapse internal spaces",
+  "type": "footnote_return_shorthand_text",
+  "given": "alfa   bravo",
+  "status": {
+    "ok": {
+      "content": "alfa bravo",
+      "subType": "normal",
+      "template": "default",
+      "type": "text"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

@@ -1,4 +1,5 @@
 pub mod shorthand;
+pub mod text;
 pub mod utils;
 
 use crate::utils::empty_dir::empty_dir;
@@ -26,6 +27,7 @@ fn main() -> Result<()> {
   empty_dir(config.working_root.as_ref().unwrap())?;
 
   shorthand::basic::make_basic_shorthand_tests(&config)?;
+  text::make_text_tests(&config)?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 
