@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Deserialize, PartialEq, Serialize)]
 pub enum Container {
   Section {
+    container: String,
     attrs: Vec<Metadata>,
     bound: SectionBound,
     category: String,
@@ -17,12 +18,14 @@ pub enum Container {
     template: String,
   },
   Wrapper {
+    container: String,
     category: String,
     payload: Vec<Container>,
     subCategory: String,
     template: String,
   },
   Block {
+    container: String,
     category: String,
     payload: Vec<Container>,
     subCategory: String,

@@ -15,9 +15,7 @@ id = "01/n7/gk/a8"
 
 == set rootDir = dir("/fixtures/text") 
 
-<ul>
 == for status_dir in foldersInFolder(rootDir, full=true) 
-  <li>
     <details><summary>[@ stem(status_dir) @]</summary>
       == for test in filesInFolder(status_dir, full=true)
       <details><summary>[@ d[test].description @]</summary>
@@ -51,9 +49,7 @@ id = "01/n7/gk/a8"
       </details>
       == endfor
     </details>
-  </li>
 == endfor
-</ul>
 
 
 
@@ -61,9 +57,7 @@ id = "01/n7/gk/a8"
 
 <h3>Shorthand</h3>
 
-<ul>
 == for base_type_dir in foldersInFolder(rootDir, full=true) 
-  <li>
   <details><summary>[@ stem(base_type_dir) @]</summary>
     == for part_dir in foldersInFolder(base_type_dir, full=true)
     <details><summary>[@ stem(part_dir) @]</summary>
@@ -105,8 +99,6 @@ id = "01/n7/gk/a8"
     </details>
     == endfor
     </details>
-  </li>
 == endfor
-</ul>
 
 == endblock 
