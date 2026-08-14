@@ -26,7 +26,7 @@ pub fn emphasis_shorthand(
     tag(";"),
   )
   .parse(input)?;
-  let (input, content) =
+  let (input, payload) =
     many0(emphasis_shorthand_text).parse(input)?;
   let (input, _) = pair(
     tag(";"),
@@ -39,7 +39,7 @@ pub fn emphasis_shorthand(
       attrs: vec![],
       category: "shorthand".to_string(),
       container: "content".to_string(),
-      content,
+      payload,
       flags: vec![],
       subCategory: "emphasis".to_string(),
       template: "default".to_string(),

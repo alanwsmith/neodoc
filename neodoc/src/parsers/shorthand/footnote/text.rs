@@ -25,14 +25,14 @@ pub fn footnote_shorthand_text(
     tag("^"),
   ))
   .parse(input)?;
-  let (input, content) = is_not("^")
+  let (input, payload) = is_not("^")
     .map(|x: Input| Content::Text {
       category: "text".to_string(),
       container: "content".to_string(),
-      content: x.to_string(),
+      payload: x.to_string(),
       subCategory: "normal".to_string(),
       template: "default".to_string(),
     })
     .parse(input)?;
-  Ok((input, content))
+  Ok((input, payload))
 }

@@ -11,7 +11,7 @@ pub enum Content {
     category: String,
     container: String,
     attrs: Vec<ContentMetadata>,
-    content: Vec<Content>,
+    payload: Vec<Content>,
     flags: Vec<ContentMetadata>,
     subCategory: String,
     template: String,
@@ -21,7 +21,7 @@ pub enum Content {
     category: String,
     container: String,
     attrs: Vec<ContentMetadata>,
-    content: Vec<Content>,
+    payload: Vec<Content>,
     flags: Vec<ContentMetadata>,
     subCategory: String,
     template: String,
@@ -29,7 +29,7 @@ pub enum Content {
   #[allow(non_snake_case)]
   Text {
     container: String,
-    content: String,
+    payload: String,
     subCategory: String,
     template: String,
     category: String,

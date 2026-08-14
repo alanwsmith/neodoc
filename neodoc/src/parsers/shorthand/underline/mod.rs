@@ -26,7 +26,7 @@ pub fn underline_shorthand(
     tag("_"),
   )
   .parse(input)?;
-  let (input, content) =
+  let (input, payload) =
     many0(underline_shorthand_text).parse(input)?;
   let (input, _) = pair(
     tag("_"),
@@ -39,7 +39,7 @@ pub fn underline_shorthand(
       attrs: vec![],
       category: "shorthand".to_string(),
       container: "content".to_string(),
-      content,
+      payload,
       flags: vec![],
       subCategory: "underline".to_string(),
       template: "default".to_string(),

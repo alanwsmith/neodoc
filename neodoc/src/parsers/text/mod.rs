@@ -22,7 +22,7 @@ pub fn text(mut input: Input) -> IResult<Input, Content> {
     space_before_empty_line,
   )))
   .parse(input)?;
-  let content = snippets
+  let payload = snippets
     .iter()
     .map(|x| *x.fragment())
     .collect::<Vec<_>>()
@@ -32,7 +32,7 @@ pub fn text(mut input: Input) -> IResult<Input, Content> {
     Content::Text {
       category: "text".to_string(),
       container: "content".to_string(),
-      content,
+      payload,
       template: "default".to_string(),
       subCategory: "normal".to_string(),
     },

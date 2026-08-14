@@ -26,7 +26,7 @@ pub fn xxxshorthand_keyxxx_shorthand(
     tag("xxxshorthand_open_tokenxxx"),
   )
   .parse(input)?;
-  let (input, content) =
+  let (input, payload) =
     many0(xxxshorthand_keyxxx_shorthand_text).parse(input)?;
   let (input, _) = pair(
     tag("xxxshorthand_close_tokenxxx"),
@@ -39,7 +39,7 @@ pub fn xxxshorthand_keyxxx_shorthand(
       attrs: vec![],
       category: "shorthand".to_string(),
       container: "content".to_string(),
-      content,
+      payload,
       flags: vec![],
       subCategory: "xxxshorthand_keyxxx".to_string(),
       template: "default".to_string(),
