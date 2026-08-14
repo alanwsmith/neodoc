@@ -3,9 +3,9 @@
 
 #![allow(warnings)]
 
-use crate::Input;
 use crate::content::Content;
 use crate::parsers::text::text;
+use crate::{Input, content};
 use anyhow::Result;
 use nom::{IResult, Parser};
 use std::collections::BTreeMap;
@@ -31,8 +31,25 @@ pub enum Callable {
 }
 
 #[derive(Debug)]
-pub enum Returnable<'a> {
-  Content(IResult<Input<'a>, Content>),
+pub struct Returnable<'a> {
+  content: Option<IResult<Input<'a>, Content>>,
+}
+
+impl<'a> Returnable<'_> {
+  pub fn content(
+    content: IResult<Input<'a>, Content>
+  ) -> Returnable {
+    Returnable {
+      content: Some(content),
+    }
+  }
+
+  pub fn is_err(&self) -> bool {
+    if let Some(result) = &self.content {
+      return result.is_err();
+    }
+    true
+  }
 }
 
 pub fn test_map() -> Result<BTreeMap<String, Callable>> {

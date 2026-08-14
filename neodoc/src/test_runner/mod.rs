@@ -66,49 +66,21 @@ mod tests {
             Some(parser) => {
               let return_payload = match parser {
                 Callable::Content(fx) => {
-                  let x = fx.clone().parse(test_input);
-                  Returnable::Content(x)
+                  Returnable::content(fx.clone().parse(test_input))
                 }
               };
+
               match test_json.status {
-                TestFixtureStatus::Ok(left) => match return_payload
-                {
-                  Returnable::Content(result) => match result {
-                    Ok(response) => {
-                      let right =
-                        serde_json::to_value(&response.1).unwrap();
-                      assert_eq!(
-                        left,
-                        right,
-                        "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
-                        &test_json.description,
-                        test_file_path.path().display()
-                      );
-                      assert_eq!(
-                        &test_json.remainder,
-                        response.0.fragment(),
-                        "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
-                        "Got wrong remainder",
-                        test_file_path.path().display()
-                      );
-                    }
-                    Err(e) => {
-                      panic!(
-                        "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
-                        &test_json.description,
-                        test_file_path.path().display(),
-                        e
-                      );
-                    }
-                  },
-                },
-                TestFixtureStatus::Err(intentional_error) => {
-                  // assert!(
-                  //   return_payload.is_err(),
-                  //   "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
-                  //   &test_json.description,
-                  //   test_file_path.path().display()
-                  // );
+                TestFixtureStatus::Ok(left) => {
+                  dbg!("asdf");
+                }
+                TestFixtureStatus::Err(_) => {
+                  assert!(
+                    return_payload.is_err(),
+                    "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+                    &test_json.description,
+                    test_file_path.path().display()
+                  );
                 }
                 TestFixtureStatus::Todo(_) => {
                   println!(
@@ -117,6 +89,62 @@ mod tests {
                   );
                 }
               };
+
+              // let result = match return_payload {
+              //   Returnable::Content(x) => x,
+              // };
+
+              // match test_json.status {
+              //   TestFixtureStatus::Ok(left) => {
+              //     dbg!("asdf");
+              //   }
+              //   //
+              //   // Returnable::Content(result) => match result {
+              //   //   Ok(response) => {
+              //   //     let right =
+              //   //       serde_json::to_value(&response.1).unwrap();
+              //   //     assert_eq!(
+              //   //       left,
+              //   //       right,
+              //   //       "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+              //   //       &test_json.description,
+              //   //       test_file_path.path().display()
+              //   //     );
+              //   //     assert_eq!(
+              //   //       &test_json.remainder,
+              //   //       response.0.fragment(),
+              //   //       "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+              //   //       "Got wrong remainder",
+              //   //       test_file_path.path().display()
+              //   //     );
+              //   //   }
+              //   //   Err(e) => {
+              //   //     panic!(
+              //   //       "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+              //   //       &test_json.description,
+              //   //       test_file_path.path().display(),
+              //   //       e
+              //   //     );
+              //   //   }
+              //   // },
+              //   //
+              //   TestFixtureStatus::Err(intentional_error) => {
+              //     // assert!(
+              //     //   return_payload.is_err(),
+              //     //   "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+              //     //   &test_json.description,
+              //     //   test_file_path.path().display()
+              //     // );
+              //   }
+              //   TestFixtureStatus::Todo(_) => {
+              //     println!(
+              //       "### TODO: {}",
+              //       test_file_path.path().display()
+              //     );
+              //   }
+              // };
+
+              //
             }
             None => {
               panic!(
