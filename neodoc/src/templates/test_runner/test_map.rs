@@ -23,7 +23,6 @@ pub enum Callable {
 #[derive(Debug)]
 pub enum Returnable<'a> {
   Content(IResult<Input<'a>, Content>),
-  None,
 }
 
 pub fn test_map() -> Result<BTreeMap<String, Callable>> {

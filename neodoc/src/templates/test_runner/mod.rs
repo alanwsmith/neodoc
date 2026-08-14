@@ -26,8 +26,6 @@ mod tests {
     parser: String,
     remainder: String,
     status: TestFixtureStatus,
-    skip: bool,
-    solo: bool,
   }
 
   #[derive(Debug, Deserialize)]
@@ -72,7 +70,6 @@ mod tests {
                   Returnable::Content(x)
                 }
               };
-
               match test_json.status {
                 TestFixtureStatus::Ok(left) => match return_payload
                 {
@@ -104,14 +101,6 @@ mod tests {
                       );
                     }
                   },
-                  Returnable::None => {
-                    panic!(
-                      "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
-                      &test_json.description,
-                      test_file_path.path().display(),
-                      "TODO: Document this error"
-                    );
-                  }
                 },
                 TestFixtureStatus::Err(intentional_error) => {
                   // assert!(
@@ -136,7 +125,6 @@ mod tests {
               );
             }
           }
-
           test_count += 1;
         }
         Err(e) => {
