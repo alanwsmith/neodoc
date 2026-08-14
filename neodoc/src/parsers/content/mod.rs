@@ -1,4 +1,5 @@
 pub mod metadata;
+pub mod shorthand;
 
 use crate::parsers::content::metadata::ContentMetadata;
 use serde::{Deserialize, Serialize};

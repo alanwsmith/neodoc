@@ -18,7 +18,7 @@ pub fn make_shorthand_mod_file(config: &NeoConfig) -> Result<()> {
     .unwrap();
   // dbg!(&content);
   let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("../neodoc/src/parsers/shorthand/mod.rs");
+    .join("../neodoc/src/parsers/content/shorthand/mod.rs");
   // dbg!(&path);
   write_file_with_mkdir(&path, &content)?;
   Ok(())
