@@ -9,6 +9,7 @@ use crate::parsers::block_auto::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::content::text_auto::text;
+use crate::parsers::section::section;
 use crate::report::report;
 use crate::{Input, content};
 use anyhow::{Error, Result, anyhow};
@@ -114,6 +115,8 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
 
   test_map.insert("text".to_string(), Callable::Content(text));
   test_map.insert("block".to_string(), Callable::Container(block));
+  test_map
+    .insert("section".to_string(), Callable::Container(section));
 
   Ok(test_map)
 }

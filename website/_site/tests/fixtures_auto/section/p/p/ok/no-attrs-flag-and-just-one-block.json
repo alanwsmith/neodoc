@@ -1,7 +1,7 @@
 {
   "description": "One block, no attrs, no flags",
   "given": "-- p\n\nalfa bravo charlie",
-  "parser": "text",
+  "parser": "section",
   "status": {
     "ok": {
       "payload": "alfa",
