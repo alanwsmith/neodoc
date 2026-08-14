@@ -9,7 +9,7 @@ use crate::characters::escaped_backslash_character::escaped_backslash_character;
 use crate::characters::escaped_extra_character::escaped_extra_character;
 use crate::characters::escaped_shorthand_character::escaped_shorthand_character;
 use crate::characters::single_shorthand_character::single_shorthand_character;
-use crate::content::Content;
+use crate::parsers::content::Content;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
@@ -35,12 +35,13 @@ pub fn footnote_shorthand(
   .parse(input)?;
   Ok((
     input,
-    Content::Span {
+    Content::Shorthand {
       attrs: vec![],
+      category: "shorthand".to_string(),
+      container: "content".to_string(),
       content,
       flags: vec![],
-      subType: "footnote".to_string(),
-      r#type: "shorthand".to_string(),
+      subCategory: "footnote".to_string(),
       template: "default".to_string(),
     },
   ))

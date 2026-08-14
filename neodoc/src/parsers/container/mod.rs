@@ -1,22 +1,56 @@
 pub mod metadata;
 
-use crate::parsers::container::metadata::ContainerMetadata;
+use crate::parsers::container::metadata::Metadata;
+use crate::parsers::content::Content;
 use crate::parsers::section::bound::SectionBound;
 use serde::{Deserialize, Serialize};
 
 #[allow(non_snake_case)]
 #[derive(Debug, Deserialize, PartialEq, Serialize)]
-#[serde(untagged)]
 pub enum Container {
   Section {
-    attrs: Vec<ContainerMetadata>,
+    attrs: Vec<Metadata>,
     bound: SectionBound,
-    content: Vec<Container>,
-    flags: Vec<ContainerMetadata>,
-    r#type: String,
-    subType: String,
+    category: String,
+    flags: Vec<Metadata>,
+    subCategory: String,
     template: String,
   },
-  Wrapper,
-  Block,
+  Wrapper {
+    category: String,
+    payload: Vec<Container>,
+    subCategory: String,
+    template: String,
+  },
+  Block {
+    category: String,
+    payload: Vec<Container>,
+    subCategory: String,
+    template: String,
+  },
+  Content(Content),
 }
+
+/*
+
+/CONTAINER/CATEGORY/SUBCATEGORY/TEMPLATE
+
+/section/p/p/default
+/section/p/my-thing/default
+
+/wrapper/list/item/default
+/wrapper/numbered/item/default
+/wrapper/description/term/default
+/wrapper/description/details/default
+
+/block/p/basic/default
+/block/raw/basic/default
+
+/content/text/normal/default
+/content/text/escaped/default
+/content/shorthand/emphasis/default
+/content/shorthand/code/default
+/content/span/del/default
+/content/span/ins/default
+
+*/

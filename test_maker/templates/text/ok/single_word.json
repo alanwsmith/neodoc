@@ -4,6 +4,8 @@
   "given": "alfa",
   "status": {
     "ok": {
+      "container": "content",
+      "category": "text",
       "content": "alfa",
       "subType": "normal",
       "template": "default",

@@ -3,7 +3,7 @@
 
 #![allow(warnings)]
 
-use crate::content::Content;
+use crate::parsers::content::Content;
 use crate::parsers::text::text;
 use crate::{Input, content};
 use anyhow::{Result, anyhow};

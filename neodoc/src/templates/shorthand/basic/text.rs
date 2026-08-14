@@ -7,7 +7,7 @@ use crate::characters::escaped_backslash_character::escaped_backslash_character;
 use crate::characters::escaped_extra_character::escaped_extra_character;
 use crate::characters::escaped_shorthand_character::escaped_shorthand_character;
 use crate::characters::single_shorthand_character::single_shorthand_character;
-use crate::content::Content;
+use crate::parsers::content::Content;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
@@ -27,9 +27,10 @@ pub fn xxxshorthand_keyxxx_shorthand_text(
   .parse(input)?;
   let (input, content) = is_not("xxxshorthand_close_tokenxxx")
     .map(|x: Input| Content::Text {
+      category: "text".to_string(),
+      container: "content".to_string(),
       content: x.to_string(),
-      subType: "normal".to_string(),
-      r#type: "text".to_string(),
+      subCategory: "normal".to_string(),
       template: "default".to_string(),
     })
     .parse(input)?;

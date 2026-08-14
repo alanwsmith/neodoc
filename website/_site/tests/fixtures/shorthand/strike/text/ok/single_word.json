@@ -4,10 +4,11 @@
   "given": "alfa",
   "status": {
     "ok": {
+      "category": "text",
+      "container": "content",
       "content": "alfa",
-      "subType": "normal",
-      "template": "default",
-      "type": "text"
+      "subCategory": "normal",
+      "template": "default"
     }
   },
   "remainder": ""
