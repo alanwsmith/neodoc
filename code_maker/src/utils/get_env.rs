@@ -1,11 +1,9 @@
-use crate::utils::get_files_with_extensions;
 use crate::utils::get_files_with_extensions::get_files_with_extensions;
 use anyhow::Result;
+use minijinja::Environment;
 use minijinja::syntax::SyntaxConfig;
-use minijinja::{Environment, path_loader};
 use std::fs;
 use std::path::PathBuf;
-use walkdir::WalkDir;
 
 pub fn get_env() -> Result<Environment<'static>> {
   let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -46,7 +44,7 @@ pub fn get_env() -> Result<Environment<'static>> {
     env.add_template_owned(
       template_key.display().to_string(),
       content,
-    );
+    )?;
   }
   Ok(env)
 }

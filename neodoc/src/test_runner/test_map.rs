@@ -5,6 +5,7 @@
 
 use crate::Input;
 use crate::content::Content;
+use crate::parsers::text::text;
 use anyhow::Result;
 use nom::{IResult, Parser};
 use std::collections::BTreeMap;
@@ -93,6 +94,9 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
    "underline_shorthand_text".to_string(),
    Callable::Shorthand(underline_shorthand_text),
   );
+
+  test_map.insert("text".to_string(), Callable::Shorthand(text));
+
   Ok(test_map)
 }
 

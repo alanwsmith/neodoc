@@ -7,6 +7,7 @@ pub mod test_map;
 mod tests {
 
   #![allow(warnings)]
+  use crate::Input;
   use crate::test_runner::test_map::{Callable, test_map};
   use serde::Deserialize;
   use serde_json::Value;
@@ -58,8 +59,21 @@ mod tests {
             "{}: {} - {}",
             test_count, &test_json.parser, &test_json.description
           );
-          //        let test_input =
-          //          Input::new_extra(&test_json.given, vec![]);
+          let test_input =
+            Input::new_extra(&test_json.given, vec![]);
+          match test_map.get(&test_json.parser) {
+            Some(parser) => {
+              dbg!("got prarser");
+            }
+            None => {
+              println!("Throw error here when ready");
+              panic!(
+                "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
+                test_json.parser
+              );
+            }
+          }
+
           //        if let Some(container) = f_map.get(&test_json.parser) {
           //          let function_result = match container {
           //            Callable::Shorthand(fx) => {

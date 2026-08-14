@@ -1,10 +1,10 @@
-#![allow(unused)]
 pub mod shorthand;
 pub mod test_runner;
+pub mod text;
 pub mod utils;
 
 use anyhow::Result;
-use neodoc_config_maker::{NeoConfig, shorthand_token};
+use neodoc_config_maker::NeoConfig;
 
 fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
@@ -13,6 +13,7 @@ fn main() -> Result<()> {
   shorthand::make_shorthand_mod_file(&config)?;
   shorthand::basic::make_basic_shorthands(&config)?;
   test_runner::test_map::make_test_map(&config)?;
+  text::make_text_mod_file(&config)?;
   println!("Process complete.");
   Ok(())
 }
