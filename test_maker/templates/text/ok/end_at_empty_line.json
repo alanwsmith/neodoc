@@ -1,0 +1,14 @@
+{
+  "description": "End at empty line",
+  "given": "alfa\n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "content": "alfa",
+      "subType": "normal",
+      "template": "default",
+      "type": "text"
+    }
+  },
+  "remainder": "\n\n"
+}

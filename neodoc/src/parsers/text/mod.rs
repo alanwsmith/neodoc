@@ -1,14 +1,24 @@
 #![allow(warnings)]
 use crate::Input;
+use crate::characters::single_newline_to_space::single_newline_to_space;
+use crate::characters::space_before_empty_line::space_before_empty_line;
+use crate::characters::space_not_before_empty_line::space_not_before_empty_line;
 use crate::content::Content;
+use nom::branch::alt;
 use nom::bytes::complete::is_not;
-use nom::character::complete::line_ending;
+use nom::character::complete::{line_ending, space1};
 use nom::multi::many1;
 use nom::{IResult, Parser};
 
 pub fn text(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("text");
-  let (input, snippets) = many1(is_not("\n")).parse(input)?;
+  let (input, snippets) = many1(alt((
+    space_not_before_empty_line,
+    is_not(" \n"),
+    single_newline_to_space,
+    space_before_empty_line,
+  )))
+  .parse(input)?;
   let content = snippets
     .iter()
     .map(|x| *x.fragment())
