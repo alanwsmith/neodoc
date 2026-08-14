@@ -37,15 +37,6 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   //xxx  Callable::Shorthand(xxxshorthand_keyxxx_shorthand_text),
   //xxx );
   //xxx == endfor
-
-  // f_map.insert(
-  //   "code_shorthand".to_string(),
-  //   Callable::Shorthand(code_shorthand),
-  // );
-  // f_map.insert(
-  //   "strong_shorthand".to_string(),
-  //   Callable::Shorthand(strong_shorthand),
-  // );
   Ok(test_map)
 }
 

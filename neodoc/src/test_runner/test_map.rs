@@ -93,15 +93,6 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
    "underline_shorthand_text".to_string(),
    Callable::Shorthand(underline_shorthand_text),
   );
-
-  // f_map.insert(
-  //   "code_shorthand".to_string(),
-  //   Callable::Shorthand(code_shorthand),
-  // );
-  // f_map.insert(
-  //   "strong_shorthand".to_string(),
-  //   Callable::Shorthand(strong_shorthand),
-  // );
   Ok(test_map)
 }
 
