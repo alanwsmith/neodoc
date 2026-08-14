@@ -12,6 +12,7 @@ mod tests {
     Callable, Returnable, test_map,
   };
   use nom::{IResult, Parser};
+  use pretty_assertions::assert_eq;
   use serde::Deserialize;
   use serde_json::Value;
   use std::ffi::OsStr;
@@ -64,7 +65,7 @@ mod tests {
             Input::new_extra(&test_json.given, vec![]);
           match test_map.get(&test_json.parser) {
             Some(parser) => {
-              let return_payload = match parser {
+              let result = match parser {
                 Callable::Content(fx) => {
                   Returnable::content(fx.clone().parse(test_input))
                 }
@@ -72,11 +73,18 @@ mod tests {
 
               match test_json.status {
                 TestFixtureStatus::Ok(left) => {
-                  dbg!("asdf");
+                  let right = result.json().unwrap();
+                  assert_eq!(
+                    left,
+                    right,
+                    "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+                    &test_json.description,
+                    test_file_path.path().display()
+                  );
                 }
                 TestFixtureStatus::Err(_) => {
                   assert!(
-                    return_payload.is_err(),
+                    result.is_err(),
                     "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
                     &test_json.description,
                     test_file_path.path().display()
@@ -90,14 +98,6 @@ mod tests {
                 }
               };
 
-              // let result = match return_payload {
-              //   Returnable::Content(x) => x,
-              // };
-
-              // match test_json.status {
-              //   TestFixtureStatus::Ok(left) => {
-              //     dbg!("asdf");
-              //   }
               //   //
               //   // Returnable::Content(result) => match result {
               //   //   Ok(response) => {
@@ -142,7 +142,51 @@ mod tests {
               //       test_file_path.path().display()
               //     );
               //   }
-              // };
+
+              //   //
+              //   // Returnable::Content(result) => match result {
+              //   //   Ok(response) => {
+              //   //     let right =
+              //   //       serde_json::to_value(&response.1).unwrap();
+              //   //     assert_eq!(
+              //   //       left,
+              //   //       right,
+              //   //       "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+              //   //       &test_json.description,
+              //   //       test_file_path.path().display()
+              //   //     );
+              //   //     assert_eq!(
+              //   //       &test_json.remainder,
+              //   //       response.0.fragment(),
+              //   //       "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+              //   //       "Got wrong remainder",
+              //   //       test_file_path.path().display()
+              //   //     );
+              //   //   }
+              //   //   Err(e) => {
+              //   //     panic!(
+              //   //       "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+              //   //       &test_json.description,
+              //   //       test_file_path.path().display(),
+              //   //       e
+              //   //     );
+              //   //   }
+              //   // },
+              //   //
+              //   TestFixtureStatus::Err(intentional_error) => {
+              //     // assert!(
+              //     //   return_payload.is_err(),
+              //     //   "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+              //     //   &test_json.description,
+              //     //   test_file_path.path().display()
+              //     // );
+              //   }
+              //   TestFixtureStatus::Todo(_) => {
+              //     println!(
+              //       "### TODO: {}",
+              //       test_file_path.path().display()
+              //     );
+              //   }
 
               //
             }

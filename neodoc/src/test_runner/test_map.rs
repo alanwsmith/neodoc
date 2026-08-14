@@ -6,8 +6,9 @@
 use crate::content::Content;
 use crate::parsers::text::text;
 use crate::{Input, content};
-use anyhow::Result;
+use anyhow::{Result, anyhow};
 use nom::{IResult, Parser};
+use serde_json::Value;
 use std::collections::BTreeMap;
 
 use crate::parsers::shorthand::emphasis::text::emphasis_shorthand_text;
@@ -49,6 +50,15 @@ impl<'a> Returnable<'_> {
       return result.is_err();
     }
     true
+  }
+
+  pub fn json(&self) -> Result<Value> {
+    if let Some(result) = &self.content {
+      return Ok(
+        serde_json::to_value(result.clone().unwrap().1).unwrap(),
+      );
+    }
+    Err(anyhow!("Could not get result"))
   }
 }
 
