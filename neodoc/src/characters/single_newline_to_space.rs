@@ -10,7 +10,7 @@ pub fn single_newline_to_space(
   input: Input
 ) -> IResult<Input, Input> {
   let (input, _) = preceded(space0, line_ending).parse(input)?;
-  let (input, _) =
-    not(preceded(space0, line_ending)).parse(input)?;
+  let (input, _) = space0.parse(input)?;
+  let (input, _) = not(line_ending).parse(input)?;
   Ok((input, Input::new_extra(" ", vec![])))
 }
