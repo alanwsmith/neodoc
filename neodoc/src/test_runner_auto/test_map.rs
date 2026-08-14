@@ -5,7 +5,7 @@
 
 #![allow(warnings)]
 
-use crate::parsers::block::block;
+use crate::parsers::block_auto::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::content::text_auto::text;
