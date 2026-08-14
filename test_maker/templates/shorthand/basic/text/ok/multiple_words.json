@@ -1,6 +1,6 @@
 {
   "description": "Multiple words",
-  "type": "[@ shorthand.key @]_shorthand_text",
+  "parser": "[@ shorthand.key @]_shorthand_text",
   "given": "alfa bravo",
   "status": {
     "ok": {

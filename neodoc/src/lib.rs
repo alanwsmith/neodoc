@@ -1,9 +1,11 @@
 pub mod block;
 pub mod bound;
+pub mod characters;
 pub mod content;
 pub mod content_parts;
 pub mod metadata;
 pub mod neo_config;
+pub mod parsers;
 pub mod payload;
 pub mod report;
 pub mod section;

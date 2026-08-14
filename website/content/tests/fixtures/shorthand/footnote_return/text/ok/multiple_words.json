@@ -1,6 +1,6 @@
 {
   "description": "Multiple words",
-  "type": "footnote_return_shorthand_text",
+  "parser": "footnote_return_shorthand_text",
   "given": "alfa bravo",
   "status": {
     "ok": {

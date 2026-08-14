@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "type": "mark_shorthand_text",
+  "parser": "mark_shorthand_text",
   "given": "alfa",
   "status": {
     "ok": {

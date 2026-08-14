@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "type": "underline_shorthand_text",
+  "parser": "underline_shorthand_text",
   "given": "alfa",
   "status": {
     "ok": {

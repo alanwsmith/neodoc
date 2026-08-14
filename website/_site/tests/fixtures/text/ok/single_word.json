@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "type": "text",
+  "parser": "text",
   "given": "alfa",
   "status": {
     "ok": {
@@ -14,4 +14,3 @@
   "skip": false,
   "solo": false
 }
-

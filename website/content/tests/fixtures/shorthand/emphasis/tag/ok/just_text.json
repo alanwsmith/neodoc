@@ -1,6 +1,6 @@
 {
   "description": "Just text",
-  "type": "emphasis_shorthand",
+  "parser": "emphasis_shorthand",
   "given": ";;alfa;;",
   "status": {
     "ok": {

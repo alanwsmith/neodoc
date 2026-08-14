@@ -9,3 +9,4 @@ neodoc_config_maker = { workspace = true }
 minijinja = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+walkdir = { workspace = true }

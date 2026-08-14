@@ -1,6 +1,6 @@
 {
   "description": "Multiple words",
-  "type": "strike_shorthand_text",
+  "parser": "strike_shorthand_text",
   "given": "alfa bravo",
   "status": {
     "ok": {

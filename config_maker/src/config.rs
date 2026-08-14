@@ -5,7 +5,7 @@ use crate::extra_character::ExtraCharacter;
 use std::path::PathBuf;
 
 impl NeoConfig {
-  pub fn new(working_root: Option<&str>) -> NeoConfig {
+  pub fn new() -> NeoConfig {
     let backslash_character =
       ExtraCharacter::new("backslash", "\\\\");
 
@@ -68,7 +68,6 @@ impl NeoConfig {
       backslash_character,
       extra_characters,
       shorthands,
-      working_root: working_root.map(PathBuf::from),
     }
   }
 }

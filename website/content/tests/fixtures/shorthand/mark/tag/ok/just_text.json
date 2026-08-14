@@ -1,6 +1,6 @@
 {
   "description": "Just text",
-  "type": "mark_shorthand",
+  "parser": "mark_shorthand",
   "given": "!!alfa!!",
   "status": {
     "ok": {

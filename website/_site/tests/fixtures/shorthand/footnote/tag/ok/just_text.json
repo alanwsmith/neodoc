@@ -1,6 +1,6 @@
 {
   "description": "Just text",
-  "type": "footnote_shorthand",
+  "parser": "footnote_shorthand",
   "given": "^^alfa^^",
   "status": {
     "ok": {

@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "type": "footnote_shorthand_text",
+  "parser": "footnote_shorthand_text",
   "given": "alfa",
   "status": {
     "ok": {

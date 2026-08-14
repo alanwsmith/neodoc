@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "type": "[@ shorthand.key @]_shorthand_text",
+  "parser": "[@ shorthand.key @]_shorthand_text",
   "given": "alfa",
   "status": {
     "ok": {

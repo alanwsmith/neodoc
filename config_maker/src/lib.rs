@@ -12,12 +12,10 @@ pub mod utils;
 use crate::extra_character::ExtraCharacter;
 use crate::shorthand::Shorthand;
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct NeoConfig {
   pub backslash_character: ExtraCharacter,
   pub extra_characters: Vec<ExtraCharacter>,
   pub shorthands: Vec<Shorthand>,
-  pub working_root: Option<PathBuf>,
 }

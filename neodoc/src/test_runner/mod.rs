@@ -38,11 +38,11 @@ mod tests {
   struct TestFixture {
     description: String,
     given: String,
+    parser: String,
     remainder: String,
     status: TestFixtureStatus,
     skip: bool,
     solo: bool,
-    r#type: String,
   }
 
   #[derive(Debug, Deserialize)]
@@ -91,7 +91,7 @@ mod tests {
           test_count += 1;
           let test_input =
             Input::new_extra(&test_json.given, vec![]);
-          if let Some(container) = f_map.get(&test_json.r#type) {
+          if let Some(container) = f_map.get(&test_json.parser) {
             let function_result = match container {
               Callable::Shorthand(fx) => {
                 let x = fx.clone().parse(test_input);

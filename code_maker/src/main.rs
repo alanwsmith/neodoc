@@ -7,7 +7,7 @@ use neodoc_config_maker::NeoConfig;
 
 fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
-  let config = NeoConfig::new(Some("../neodoc/src"));
+  let config = NeoConfig::new();
 
   shorthand::basic::make_basic_shorthands(&config)?;
 

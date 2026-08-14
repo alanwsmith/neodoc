@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "type": "emphasis_shorthand_text",
+  "parser": "emphasis_shorthand_text",
   "given": "alfa",
   "status": {
     "ok": {

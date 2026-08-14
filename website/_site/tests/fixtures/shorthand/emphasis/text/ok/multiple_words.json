@@ -1,6 +1,6 @@
 {
   "description": "Multiple words",
-  "type": "emphasis_shorthand_text",
+  "parser": "emphasis_shorthand_text",
   "given": "alfa bravo",
   "status": {
     "ok": {

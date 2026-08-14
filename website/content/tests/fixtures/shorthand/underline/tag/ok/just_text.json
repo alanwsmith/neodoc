@@ -1,6 +1,6 @@
 {
   "description": "Just text",
-  "type": "underline_shorthand",
+  "parser": "underline_shorthand",
   "given": "__alfa__",
   "status": {
     "ok": {

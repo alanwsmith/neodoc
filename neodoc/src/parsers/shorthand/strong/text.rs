@@ -18,9 +18,9 @@ use nom::multi::many1;
 use nom::combinator::not;
 
 
-pub fn [@ shorthand.key @]_shorthand_text(mut input: Input) -> IResult<Input, Content> {
-  let (input, _) = not(pair(tag("[@ shorthand.open_token @]"), tag("[@ shorthand.open_token @]"))).parse(input)?;
-  let (input, content) = is_not("[@ shorthand.close_token @]").map(|x: Input| 
+pub fn strong_shorthand_text(mut input: Input) -> IResult<Input, Content> {
+  let (input, _) = not(pair(tag("*"), tag("*"))).parse(input)?;
+  let (input, content) = is_not("*").map(|x: Input| 
     Content::Text {
     content: x.to_string(),
     subType: "normal".to_string(),

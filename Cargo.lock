@@ -351,6 +351,7 @@ dependencies = [
  "neodoc_config_maker",
  "serde",
  "serde_json",
+ "walkdir",
 ]
 
 [[package]]

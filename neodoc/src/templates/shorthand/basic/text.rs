@@ -1,0 +1,34 @@
+#![allow(warnings)]
+use crate::Input;
+use crate::content::Content;
+use crate::text::escaped_backslash_character::escaped_backslash_character;
+use crate::text::escaped_extra_character::escaped_extra_character;
+use crate::text::escaped_shorthand_character::escaped_shorthand_character;
+use crate::text::single_shorthand_character::single_shorthand_character;
+use nom::branch::alt;
+use nom::bytes::complete::is_not;
+use nom::bytes::complete::tag;
+use nom::combinator::not;
+use nom::multi::many0;
+use nom::multi::many1;
+use nom::sequence::pair;
+use nom::{IResult, Parser};
+
+pub fn xxxshorthand_keyxxx_shorthand_text(
+  mut input: Input
+) -> IResult<Input, Content> {
+  let (input, _) = not(pair(
+    tag("xxxshorthand_open_tokenxxx"),
+    tag("xxxshorthand_open_tokenxxx"),
+  ))
+  .parse(input)?;
+  let (input, content) = is_not("xxxshorthand_close_tokenxxx")
+    .map(|x: Input| Content::Text {
+      content: x.to_string(),
+      subType: "normal".to_string(),
+      r#type: "text".to_string(),
+      template: "default".to_string(),
+    })
+    .parse(input)?;
+  Ok((input, content))
+}
