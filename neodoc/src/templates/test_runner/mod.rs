@@ -66,9 +66,8 @@ mod tests {
               dbg!("got prarser");
             }
             None => {
-              println!("Throw error here when ready");
               panic!(
-                "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
+                "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find test_map key:\n{}\x1b[0m\n\n",
                 test_json.parser
               );
             }
