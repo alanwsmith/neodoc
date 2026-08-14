@@ -5,28 +5,31 @@
   "status": {
     "ok": {
       "attrs": [],
-      "content": [
+      "payload": [
         {
-          "content": "alfa",
-          "subType": "normal",
+          "payload": "alfa",
+          "subCategory": "normal",
           "template": "default",
-          "type": "text"
+          "category": "text",
+"container": "content"
         },
         {
-          "content": "[@ character @]",
-          "subType": "escaped",
+          "payload": "[@ character @]",
+          "subCategory": "escaped",
           "template": "default",
-          "type": "text"
+          "category": "text",
+"container": "content"
         },
         {
-          "content": "[@ character @]bravo",
-          "subType": "normal",
+          "payload": "[@ character @]bravo",
+          "subCategory": "normal",
           "template": "default",
-          "type": "text"
+          "category": "text",
+"container": "content"
         }
       ],
       "flags": [],
-      "subType": "[@ shorthand @]",
+      "subCategory": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }

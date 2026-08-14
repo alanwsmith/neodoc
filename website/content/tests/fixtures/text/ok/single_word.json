@@ -6,10 +6,11 @@
     "ok": {
       "container": "content",
       "category": "text",
-      "content": "alfa",
-      "subType": "normal",
+      "payload": "alfa",
+      "subCategory": "normal",
       "template": "default",
-      "type": "text"
+      "category": "text",
+"container": "content"
     }
   },
   "remainder": ""

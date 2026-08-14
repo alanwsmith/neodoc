@@ -5,16 +5,17 @@
   "status": {
     "ok": {
       "attrs": [],
-      "content": [
+      "payload": [
         {
-          "content": "alfa[@ character @]bravo",
-          "subType": "normal",
+          "payload": "alfa[@ character @]bravo",
+          "subCategory": "normal",
           "template": "default",
-          "type": "text"
+          "category": "text",
+"container": "content"
         }
       ],
       "flags": [],
-      "subType": "[@ shorthand @]",
+      "subCategory": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }

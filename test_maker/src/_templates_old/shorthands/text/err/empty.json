@@ -4,10 +4,11 @@
   "given": "",
   "status": {
     "ok": {
-      "content": [],
-      "subType": "normal",
+      "payload": [],
+      "subCategory": "normal",
       "template": "default",
-      "type": "text"
+      "category": "text",
+"container": "content"
     }
   },
   "remainder": "",

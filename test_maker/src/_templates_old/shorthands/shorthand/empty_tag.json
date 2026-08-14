@@ -5,9 +5,9 @@
   "status": {
     "ok": {
       "attrs": [],
-      "content": [],
+      "payload": [],
       "flags": [],
-      "subType": "[@ shorthand @]",
+      "subCategory": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }
