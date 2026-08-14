@@ -9,8 +9,7 @@ fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
   let config = NeoConfig::new();
   utils::empty_dirs::empty_dirs()?;
-
-  // shorthand::basic::make_basic_shorthands(&config)?;
+  //  shorthand::basic::make_basic_shorthands(&config)?;
   println!("Process complete.");
   Ok(())
 }
