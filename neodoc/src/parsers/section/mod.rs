@@ -17,6 +17,7 @@ use nom::{IResult, Parser};
 
 pub fn section(mut input: Input) -> IResult<Input, Container> {
   input.extra.push("section");
+  let (input, _) = tag("-- p").parse(input)?;
   let (input, payload) = many1(block).parse(input)?;
   Ok((
     input,
