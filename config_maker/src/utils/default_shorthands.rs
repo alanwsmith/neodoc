@@ -1,5 +1,6 @@
 use crate::{NeoConfig, shorthand::Shorthand};
 
+// Return the collection of basic shorthands
 impl NeoConfig {
   pub fn default_shorthands(&self) -> Vec<Shorthand> {
     let included = [

@@ -2,6 +2,8 @@ use crate::NeoConfig;
 use std::path::PathBuf;
 use walkdir::WalkDir;
 
+// Returns the list of all the templates in the
+// templates dir for when the website root is set.
 impl NeoConfig {
   pub fn template_list(
     &self,

@@ -10,13 +10,13 @@ pub fn make_basic_shorthand_tests(
 ) -> Result<()> {
   let key = "basic";
   let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("templates/shorthands")
+    .join("templates/shorthand")
     .join(key);
   let env = get_env()?;
   for shorthand in config.default_shorthands().iter() {
     for template_key in config.template_list(&template_root) {
       let template_id =
-        format!("shorthands/{}/{}", key, template_key.display());
+        format!("shorthand/{}/{}", key, template_key.display());
       let template = env.get_template(&template_id).unwrap();
       let content =
         template.render(context!(shorthand, shorthand)).unwrap();

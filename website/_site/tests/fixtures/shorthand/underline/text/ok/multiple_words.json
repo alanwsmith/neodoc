@@ -1,6 +1,6 @@
 {
-  "description": "[@ shorthand @]_shorthand_text - Multiple words",
-  "type": "[@ shorthand @]_shorthand_text",
+  "description": "Multiple words",
+  "type": "underline_shorthand_text",
   "given": "alfa bravo",
   "status": {
     "ok": {

@@ -25,7 +25,7 @@ id = "01/n7/gk/a8"
             == for status_dir in foldersInFolder(part_dir, full=true)
             <details><summary>[@ stem(status_dir) @]</summary>
               == for test in filesInFolder(status_dir, full=true)
-              <details><summary>[@ d[test].type @] - [@ d[test].description @]</summary>
+              <details><summary>[@ d[test].description @]</summary>
                 <div class="h4">given</div>
                   == filter highlight("neo")
 [@- d[test].given|safe -@]

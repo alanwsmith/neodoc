@@ -1,4 +1,5 @@
 use crate::{NeoConfig, shorthand::Shorthand};
+pub mod token_list;
 
 // REMINDER: This provides a list of the
 // shorthands that all have the same basic

@@ -1,10 +1,10 @@
 pub mod config;
 pub mod extra_character;
 pub mod shorthand;
+pub mod shorthand_token;
 pub mod utils;
 // pub mod shorthand_list;
 // pub mod shorthand_lists;
-// pub mod shorthand_token;
 // pub mod template_list;
 // pub mod token_list;
 //pub mod tokens_for_shorthand;
