@@ -9,8 +9,9 @@ use crate::parsers::block::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::text::text;
+use crate::report::report;
 use crate::{Input, content};
-use anyhow::{Result, anyhow};
+use anyhow::{Error, Result, anyhow};
 use nom::{IResult, Parser};
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -56,6 +57,18 @@ impl<'a> Returnable<'_> {
       return result.is_err();
     }
     true
+  }
+
+  pub fn error(&self) -> Error {
+    if let Some(result) = &self.content {
+      let e = result.clone().unwrap_err();
+      report(e);
+    }
+    if let Some(result) = &self.container {
+      let e = result.clone().unwrap_err();
+      report(e);
+    }
+    anyhow!("Didn't get a proper error")
   }
 
   pub fn json(&self) -> Result<Value> {

@@ -78,6 +78,15 @@ mod tests {
 
               match test_json.status {
                 TestFixtureStatus::Ok(left) => {
+                  if result.is_err() {
+                    result.error();
+
+                    panic!(
+                      "\n\n\x1b[31mERROR: Unexpected failure {}\x1b[0m\n{}",
+                      &test_json.description,
+                      test_file_path.path().display()
+                    );
+                  }
                   let right = result.json().unwrap();
                   assert_eq!(
                     left,
