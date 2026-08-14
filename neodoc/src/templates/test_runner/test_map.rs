@@ -1,3 +1,6 @@
+//MESSAGE1
+//MESSAGE2
+
 #![allow(warnings)]
 
 // use crate::shorthand::code::code_shorthand;

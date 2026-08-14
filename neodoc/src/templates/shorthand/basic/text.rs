@@ -1,3 +1,6 @@
+//MESSAGE1
+//MESSAGE2
+
 #![allow(warnings)]
 use crate::Input;
 use crate::characters::escaped_backslash_character::escaped_backslash_character;

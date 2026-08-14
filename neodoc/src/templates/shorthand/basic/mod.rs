@@ -1,5 +1,5 @@
-//message1
-//message2
+//MESSAGE1
+//MESSAGE2
 
 #![allow(warnings)]
 pub mod text;
