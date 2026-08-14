@@ -81,6 +81,13 @@ mod tests {
                     &test_json.description,
                     test_file_path.path().display()
                   );
+                  assert_eq!(
+                    test_json.remainder,
+                    result.remainder().unwrap(),
+                    "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+                    "Got wrong remainder",
+                    test_file_path.path().display()
+                  );
                 }
                 TestFixtureStatus::Err(_) => {
                   assert!(

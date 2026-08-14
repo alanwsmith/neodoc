@@ -50,6 +50,13 @@ impl<'a> Returnable<'_> {
     }
     Err(anyhow!("Could not get result"))
   }
+
+  pub fn remainder(&self) -> Result<String> {
+    if let Some(result) = &self.content {
+      return Ok(result.clone().unwrap().0.to_string());
+    }
+    Err(anyhow!("Could not unwrap remainder"))
+  }
 }
 
 pub fn test_map() -> Result<BTreeMap<String, Callable>> {
