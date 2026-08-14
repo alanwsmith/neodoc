@@ -15,12 +15,35 @@ id = "01/n7/gk/a8"
 == set rootDir = dir("/fixtures") 
 
 <ul>
-== for type_dir in foldersInFolder(rootDir, full=true) 
+== for base_type_dir in foldersInFolder(rootDir, full=true) 
   <li>
-    <details><summary>[@ stem(type_dir) @]</summary>
-      == for status_dir in foldersInFolder(type_dir, full = true)
-        <details><summary>[@ stem(status_dir) @]</summary>
-          == for test in filesInFolder(status_dir, full=true)
+    <details><summary>[@ stem(base_type_dir) @]</summary>
+      == for sub_type_dir in foldersInFolder(base_type_dir, full = true)
+        <details><summary>[@ stem(sub_type_dir) @]</summary>
+          == for part_dir in foldersInFolder(sub_type_dir, full=true)
+          <details><summary>[@ stem(part_dir) @]</summary>
+            == for status_dir in foldersInFolder(part_dir, full=true)
+            <details><summary>[@ stem(status_dir) @]</summary>
+              == for test in filesInFolder(status_dir, full=true)
+              <details><summary>[@ d[test].type @] - [@ d[test].description @]</summary>
+
+              </details>
+              == endfor
+            </details>
+            == endfor
+          </details>
+          == endfor
+        </details>
+      == endfor
+    </details>
+  </li>
+== endfor
+</ul>
+
+== endblock 
+
+
+[#
             <details><summary>[@ d[test].description @]</summary>
             <div class="h4">given</div>
             == filter highlight("neo")
@@ -44,22 +67,10 @@ id = "01/n7/gk/a8"
 [@ d[test].remainder|safe @]
               == endfilter
             == endif
-
           <details><summary>full json</summary>
               == filter highlight("json")
 [@ rawFile(test) @]
               == endfilter
           </details>
-
             </details>
-          == endfor
-        </details>
-      == endfor
-    </details>
-  </li>
-== endfor
-</ul>
-
-== endblock 
-
-
+#]
