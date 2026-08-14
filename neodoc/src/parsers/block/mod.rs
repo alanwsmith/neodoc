@@ -9,7 +9,7 @@ use crate::characters::basic::single_newline_to_space::single_newline_to_space;
 use crate::characters::basic::space_before_empty_line::space_before_empty_line;
 use crate::characters::basic::space_not_before_empty_line::space_not_before_empty_line;
 use crate::parsers::container::Container;
-use crate::parsers::text::text;
+use crate::parsers::content::text_auto::text;
 use nom::branch::alt;
 use nom::bytes::complete::{is_not, tag};
 use nom::character::complete::{line_ending, space1};

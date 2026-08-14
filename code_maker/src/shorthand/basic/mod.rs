@@ -22,7 +22,7 @@ pub fn make_basic_shorthands(config: &NeoConfig) -> Result<()> {
         .unwrap()
         .to_owned();
       let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../neodoc/src/parsers/content/shorthand")
+        .join("../neodoc/src/parsers/content/shorthand_auto")
         .join(&shorthand.key)
         .join(&file_name);
       // dbg!(&path);

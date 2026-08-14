@@ -22,7 +22,7 @@ pub fn make_text_mod_file(config: &NeoConfig) -> Result<()> {
     let file_name =
       PathBuf::from(&template_key).file_name().unwrap().to_owned();
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("../neodoc/src/parsers/text")
+      .join("../neodoc/src/parsers/content/text_auto")
       .join(&file_name);
     // dbg!(&path);
     write_file_with_mkdir(&path, &content)?;
