@@ -8,7 +8,10 @@ mod tests {
 
   #![allow(warnings)]
   use crate::Input;
-  use crate::test_runner::test_map::{Callable, test_map};
+  use crate::test_runner::test_map::{
+    Callable, Returnable, test_map,
+  };
+  use nom::{IResult, Parser};
   use serde::Deserialize;
   use serde_json::Value;
   use std::ffi::OsStr;
@@ -63,7 +66,59 @@ mod tests {
             Input::new_extra(&test_json.given, vec![]);
           match test_map.get(&test_json.parser) {
             Some(parser) => {
-              dbg!("got prarser");
+              let return_payload = match parser {
+                Callable::Content(fx) => {
+                  let x = fx.clone().parse(test_input);
+                  Returnable::Content(x)
+                }
+              };
+
+              match test_json.status {
+                TestFixtureStatus::Ok(left) => {
+                  //       match function_result {
+                  //         Ok(response) => {
+                  //           let right =
+                  //             serde_json::to_value(&response.1).unwrap();
+                  //           assert_eq!(
+                  //             left,
+                  //             right,
+                  //             "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+                  //             &test_json.description,
+                  //             f.path().display()
+                  //           );
+                  //           assert_eq!(
+                  //             &test_json.remainder,
+                  //             response.0.fragment(),
+                  //             "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+                  //             "Got wrong remainder",
+                  //             f.path().display()
+                  //           );
+                  //         }
+                  //         Err(e) => {
+                  //           panic!(
+                  //             "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+                  //             &test_json.description,
+                  //             f.path().display(),
+                  //             e
+                  //           );
+                  //         }
+                  //       }
+                }
+                TestFixtureStatus::Err(intentional_error) => {
+                  //       assert!(
+                  //         function_result.is_err(),
+                  //         "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+                  //         &test_json.description,
+                  //         f.path().display()
+                  //       );
+                }
+                TestFixtureStatus::Todo(_) => {
+                  println!(
+                    "### TODO: {}",
+                    test_file_path.path().display()
+                  );
+                }
+              };
             }
             None => {
               panic!(
@@ -73,67 +128,6 @@ mod tests {
             }
           }
 
-          //        if let Some(container) = f_map.get(&test_json.parser) {
-          //          let function_result = match container {
-          //            Callable::Shorthand(fx) => {
-          //              let x = fx.clone().parse(test_input);
-          //              Returnable::Shorthand(x)
-          //            }
-          //            _ => Returnable::None,
-          //          };
-          //          //   let function_result = runner.parse(test_input);
-          //          //   match test_json.status {
-          //          //     TestFixtureStatus::Ok(left) => {
-          //          //       match function_result {
-          //          //         Ok(response) => {
-          //          //           let right =
-          //          //             serde_json::to_value(&response.1).unwrap();
-          //          //           assert_eq!(
-          //          //             left,
-          //          //             right,
-          //          //             "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
-          //          //             &test_json.description,
-          //          //             f.path().display()
-          //          //           );
-          //          //           assert_eq!(
-          //          //             &test_json.remainder,
-          //          //             response.0.fragment(),
-          //          //             "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
-          //          //             "Got wrong remainder",
-          //          //             f.path().display()
-          //          //           );
-          //          //         }
-          //          //         Err(e) => {
-          //          //           panic!(
-          //          //             "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
-          //          //             &test_json.description,
-          //          //             f.path().display(),
-          //          //             e
-          //          //           );
-          //          //         }
-          //          //       }
-          //          //     }
-          //          //     TestFixtureStatus::Err(intentional_error) => {
-          //          //       assert!(
-          //          //         function_result.is_err(),
-          //          //         "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
-          //          //         &test_json.description,
-          //          //         f.path().display()
-          //          //       );
-          //          //     }
-          //          //     TestFixtureStatus::Todo(_) => {
-          //          //       println!("### TODO: {}", f.path().display());
-          //          //     }
-          //          //   };
-          //          //
-          //        } else {
-          //          println!("Throw error here when ready");
-          //          // panic!(
-          //          //   "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
-          //          //   test_json.r#type
-          //          // );
-          //        }
-          //        //
           test_count += 1;
         }
         Err(e) => {

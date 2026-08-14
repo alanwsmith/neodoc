@@ -27,12 +27,12 @@ use crate::parsers::shorthand::underline::underline_shorthand;
 
 #[derive(Debug)]
 pub enum Callable {
-  Shorthand(fn(Input) -> IResult<Input, Content>),
+  Content(fn(Input) -> IResult<Input, Content>),
 }
 
 #[derive(Debug)]
 pub enum Returnable<'a> {
-  Shorthand(IResult<Input<'a>, Content>),
+  Content(IResult<Input<'a>, Content>),
   None,
 }
 
@@ -40,62 +40,62 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   let mut test_map: BTreeMap<String, Callable> = BTreeMap::new();
   test_map.insert(
   "emphasis_shorthand".to_string(),
-   Callable::Shorthand(emphasis_shorthand),
+   Callable::Content(emphasis_shorthand),
   );
   test_map.insert(
    "emphasis_shorthand_text".to_string(),
-   Callable::Shorthand(emphasis_shorthand_text),
+   Callable::Content(emphasis_shorthand_text),
   );
   test_map.insert(
   "footnote_shorthand".to_string(),
-   Callable::Shorthand(footnote_shorthand),
+   Callable::Content(footnote_shorthand),
   );
   test_map.insert(
    "footnote_shorthand_text".to_string(),
-   Callable::Shorthand(footnote_shorthand_text),
+   Callable::Content(footnote_shorthand_text),
   );
   test_map.insert(
   "footnote_return_shorthand".to_string(),
-   Callable::Shorthand(footnote_return_shorthand),
+   Callable::Content(footnote_return_shorthand),
   );
   test_map.insert(
    "footnote_return_shorthand_text".to_string(),
-   Callable::Shorthand(footnote_return_shorthand_text),
+   Callable::Content(footnote_return_shorthand_text),
   );
   test_map.insert(
   "mark_shorthand".to_string(),
-   Callable::Shorthand(mark_shorthand),
+   Callable::Content(mark_shorthand),
   );
   test_map.insert(
    "mark_shorthand_text".to_string(),
-   Callable::Shorthand(mark_shorthand_text),
+   Callable::Content(mark_shorthand_text),
   );
   test_map.insert(
   "strong_shorthand".to_string(),
-   Callable::Shorthand(strong_shorthand),
+   Callable::Content(strong_shorthand),
   );
   test_map.insert(
    "strong_shorthand_text".to_string(),
-   Callable::Shorthand(strong_shorthand_text),
+   Callable::Content(strong_shorthand_text),
   );
   test_map.insert(
   "strike_shorthand".to_string(),
-   Callable::Shorthand(strike_shorthand),
+   Callable::Content(strike_shorthand),
   );
   test_map.insert(
    "strike_shorthand_text".to_string(),
-   Callable::Shorthand(strike_shorthand_text),
+   Callable::Content(strike_shorthand_text),
   );
   test_map.insert(
   "underline_shorthand".to_string(),
-   Callable::Shorthand(underline_shorthand),
+   Callable::Content(underline_shorthand),
   );
   test_map.insert(
    "underline_shorthand_text".to_string(),
-   Callable::Shorthand(underline_shorthand_text),
+   Callable::Content(underline_shorthand_text),
   );
 
-  test_map.insert("text".to_string(), Callable::Shorthand(text));
+  test_map.insert("text".to_string(), Callable::Content(text));
 
   Ok(test_map)
 }

@@ -17,12 +17,12 @@ use std::collections::BTreeMap;
 
 #[derive(Debug)]
 pub enum Callable {
-  Shorthand(fn(Input) -> IResult<Input, Content>),
+  Content(fn(Input) -> IResult<Input, Content>),
 }
 
 #[derive(Debug)]
 pub enum Returnable<'a> {
-  Shorthand(IResult<Input<'a>, Content>),
+  Content(IResult<Input<'a>, Content>),
   None,
 }
 
@@ -31,15 +31,15 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   //xxx == for shorthand in shorthands
   //xxx test_map.insert(
   //xxx "xxxshorthand_keyxxx_shorthand".to_string(),
-  //xxx  Callable::Shorthand(xxxshorthand_keyxxx_shorthand),
+  //xxx  Callable::Content(xxxshorthand_keyxxx_shorthand),
   //xxx );
   //xxx test_map.insert(
   //xxx  "xxxshorthand_keyxxx_shorthand_text".to_string(),
-  //xxx  Callable::Shorthand(xxxshorthand_keyxxx_shorthand_text),
+  //xxx  Callable::Content(xxxshorthand_keyxxx_shorthand_text),
   //xxx );
   //xxx == endfor
 
-  test_map.insert("text".to_string(), Callable::Shorthand(text));
+  test_map.insert("text".to_string(), Callable::Content(text));
 
   Ok(test_map)
 }
