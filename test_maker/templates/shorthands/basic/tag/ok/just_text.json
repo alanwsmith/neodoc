@@ -1,7 +1,7 @@
 {
-  "description": "[@ shorthand @]_shorthand - Just text",
-  "type": "[@ shorthand @]_shorthand",
-  "given": "[@ tokens[0] @]alfa[@ end_token @]",
+  "description": "Just text",
+  "type": "[@ shorthand.key @]_shorthand",
+  "given": "[@ shorthand.open_tag @]alfa[@ shorthand.close_tag @]",
   "status": {
     "ok": {
       "attrs": [],
@@ -14,7 +14,7 @@
         }
       ],
       "flags": [],
-      "subType": "[@ shorthand @]",
+      "subType": "[@ shorthand.key @]",
       "template": "default",
       "type": "shorthand"
     }

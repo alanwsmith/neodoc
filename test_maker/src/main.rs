@@ -1,4 +1,3 @@
-#![allow(unused)]
 pub mod shorthands;
 pub mod utils;
 
