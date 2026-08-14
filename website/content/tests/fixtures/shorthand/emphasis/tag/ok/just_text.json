@@ -10,8 +10,9 @@
       "payload": [
         {
           "category": "text",
+          "container": "content",
           "payload": "alfa",
-          "subType": "normal",
+          "subCategory": "normal",
           "template": "default"
         }
       ],

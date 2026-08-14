@@ -6,7 +6,7 @@
     "ok": {
       "category": "text",
       "container": "content",
-      "content": "alfa bravo",
+      "payload": "alfa bravo",
       "subCategory": "normal",
       "template": "default"
     }
