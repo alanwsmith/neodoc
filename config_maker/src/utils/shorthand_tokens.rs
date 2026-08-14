@@ -1,3 +1,4 @@
+#![allow(warnings)]
 use crate::{NeoConfig, shorthand_token::ShorthandToken};
 use std::collections::BTreeSet;
 

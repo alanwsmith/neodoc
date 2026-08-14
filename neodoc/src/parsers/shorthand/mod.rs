@@ -5,4 +5,3 @@ pub mod mark;
 pub mod strike;
 pub mod strong;
 pub mod underline;
-
