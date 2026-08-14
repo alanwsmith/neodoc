@@ -10,7 +10,8 @@ use nom::{IResult, Parser};
 use std::collections::BTreeMap;
 
 //xxx == for shorthand in shorthands
-use crate::parsers::shorthand::xxxshorthand_keyxxx::xxxshorthand_keyxxx_shorthand;
+//xxx use crate::parsers::shorthand::xxxshorthand_keyxxx::text::xxxshorthand_keyxxx_shorthand_text;
+//xxx use crate::parsers::shorthand::xxxshorthand_keyxxx::xxxshorthand_keyxxx_shorthand;
 //xxx == endfor
 
 #[derive(Debug)]
@@ -27,10 +28,14 @@ pub enum Returnable<'a> {
 pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   let mut test_map: BTreeMap<String, Callable> = BTreeMap::new();
   //xxx == for shorthand in shorthands
-  test_map.insert(
-    "xxxshorthand_keyxxx_shorthand".to_string(),
-    Callable::Shorthand(xxxshorthand_keyxxx_shorthand),
-  );
+  //xxx test_map.insert(
+  //xxx "xxxshorthand_keyxxx_shorthand".to_string(),
+  //xxx  Callable::Shorthand(xxxshorthand_keyxxx_shorthand),
+  //xxx );
+  //xxx test_map.insert(
+  //xxx  "xxxshorthand_keyxxx_shorthand_text".to_string(),
+  //xxx  Callable::Shorthand(xxxshorthand_keyxxx_shorthand_text),
+  //xxx );
   //xxx == endfor
 
   // f_map.insert(

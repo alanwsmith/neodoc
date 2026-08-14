@@ -9,6 +9,7 @@ pub mod parsers;
 pub mod payload;
 pub mod report;
 pub mod section;
+pub mod templates;
 pub mod test_runner;
 
 use nom_locate::LocatedSpan;
