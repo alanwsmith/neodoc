@@ -5,6 +5,8 @@
 
 #![allow(warnings)]
 
+use crate::parsers::block::block;
+use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::text::text;
 use crate::{Input, content};
@@ -31,11 +33,13 @@ use crate::parsers::shorthand::underline::underline_shorthand;
 #[derive(Debug)]
 pub enum Callable {
   Content(fn(Input) -> IResult<Input, Content>),
+  Container(fn(Input) -> IResult<Input, Container>),
 }
 
 #[derive(Debug)]
 pub struct Returnable<'a> {
   content: Option<IResult<Input<'a>, Content>>,
+  container: Option<IResult<Input<'a>, Container>>,
 }
 
 impl<'a> Returnable<'_> {
@@ -44,6 +48,16 @@ impl<'a> Returnable<'_> {
   ) -> Returnable {
     Returnable {
       content: Some(content),
+      container: None,
+    }
+  }
+
+  pub fn container(
+    container: IResult<Input<'a>, Container>
+  ) -> Returnable {
+    Returnable {
+      container: Some(container),
+      content: None,
     }
   }
 
@@ -60,11 +74,19 @@ impl<'a> Returnable<'_> {
         serde_json::to_value(result.clone().unwrap().1).unwrap(),
       );
     }
+    if let Some(result) = &self.container {
+      return Ok(
+        serde_json::to_value(result.clone().unwrap().1).unwrap(),
+      );
+    }
     Err(anyhow!("Could not get result"))
   }
 
   pub fn remainder(&self) -> Result<String> {
     if let Some(result) = &self.content {
+      return Ok(result.clone().unwrap().0.to_string());
+    }
+    if let Some(result) = &self.container {
       return Ok(result.clone().unwrap().0.to_string());
     }
     Err(anyhow!("Could not unwrap remainder"))
@@ -131,31 +153,7 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   );
 
   test_map.insert("text".to_string(), Callable::Content(text));
+  test_map.insert("block".to_string(), Callable::Container(block));
 
   Ok(test_map)
 }
-
-// use crate::shorthand::code::code_shorthand;
-// use crate::shorthand::emphasis::emphasis_shorthand;
-// use crate::shorthand::emphasis::text::emphasis_shorthand_text;
-// use crate::shorthand::footnote::footnote_shorthand;
-// use crate::shorthand::footnote::text::footnote_shorthand_text;
-// use crate::shorthand::footnote_return::footnote_return_shorthand;
-// use crate::shorthand::footnote_return::text::footnote_return_shorthand_text;
-// use crate::shorthand::mark::mark_shorthand;
-// use crate::shorthand::mark::text::mark_shorthand_text;
-// use crate::shorthand::strike::strike_shorthand;
-// use crate::shorthand::strike::text::strike_shorthand_text;
-// use crate::shorthand::strong::strong_shorthand;
-// use crate::shorthand::strong::text::strong_shorthand_text;
-// use crate::shorthand::underline::text::underline_shorthand_text;
-// use crate::shorthand::underline::underline_shorthand;
-// use crate::{Input, content_parts};
-// use crate::{content::test_text_span, metadata::Metadata};
-// use pretty_assertions::assert_eq;
-// use rstest::rstest;
-// use serde::Deserialize;
-// use serde_json::Value;
-// use std::fs;
-// use std::{ffi::OsStr, path::PathBuf};
-// use walkdir::WalkDir;

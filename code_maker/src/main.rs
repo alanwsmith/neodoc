@@ -1,3 +1,4 @@
+pub mod block;
 pub mod shorthand;
 pub mod test_runner;
 pub mod text;
@@ -14,6 +15,7 @@ fn main() -> Result<()> {
   shorthand::basic::make_basic_shorthands(&config)?;
   test_runner::test_map::make_test_map(&config)?;
   text::make_text_mod_file(&config)?;
+  block::make_block_mod_file(&config)?;
   println!("Process complete.");
   Ok(())
 }

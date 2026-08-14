@@ -1,0 +1,15 @@
+{
+  "description": "Single Line",
+  "parser": "block",
+  "given": "alfa bravo charlie",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "alfa",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

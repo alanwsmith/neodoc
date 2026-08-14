@@ -1,3 +1,4 @@
+pub mod block;
 pub mod shorthand;
 pub mod text;
 pub mod utils;
@@ -27,6 +28,7 @@ fn main() -> Result<()> {
   empty_dir(&PathBuf::from("../website/content/tests/fixtures"))?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;
   text::make_text_tests(&config)?;
+  block::make_block_tests(&config)?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 

@@ -71,6 +71,9 @@ mod tests {
                 Callable::Content(fx) => {
                   Returnable::content(fx.clone().parse(test_input))
                 }
+                Callable::Container(fx) => Returnable::container(
+                  fx.clone().parse(test_input),
+                ),
               };
 
               match test_json.status {

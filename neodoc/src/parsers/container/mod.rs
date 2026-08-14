@@ -6,7 +6,7 @@ use crate::parsers::section::bound::SectionBound;
 use serde::{Deserialize, Serialize};
 
 #[allow(non_snake_case)]
-#[derive(Debug, Deserialize, PartialEq, Serialize)]
+#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 pub enum Container {
   Section {
     container: String,
@@ -46,7 +46,7 @@ pub enum Container {
 /wrapper/description/term/default
 /wrapper/description/details/default
 
-/block/p/basic/default
+/block/content/basic/default
 /block/raw/basic/default
 
 /content/text/normal/default

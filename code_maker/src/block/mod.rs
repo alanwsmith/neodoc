@@ -5,12 +5,12 @@ use minijinja::context;
 use neodoc_config_maker::NeoConfig;
 use std::path::PathBuf;
 
-pub fn make_text_mod_file(config: &NeoConfig) -> Result<()> {
+pub fn make_block_mod_file(config: &NeoConfig) -> Result<()> {
   let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("../neodoc/src/templates/text");
+    .join("../neodoc/src/templates/block");
   let env = get_env()?;
   for template_key in config.template_list(&template_root) {
-    let template_id = format!("text/{}", &template_key.display());
+    let template_id = format!("block/{}", &template_key.display());
     // dbg!(&template_id);
     let template = env.get_template(&template_id).unwrap();
     let content = template
@@ -22,10 +22,10 @@ pub fn make_text_mod_file(config: &NeoConfig) -> Result<()> {
     let file_name =
       PathBuf::from(&template_key).file_name().unwrap().to_owned();
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("../neodoc/src/parsers/text")
+      .join("../neodoc/src/parsers/block")
       .join(&file_name);
-    // dbg!(&path);
-    //    write_file_with_mkdir(&path, &content)?;
+    dbg!(&path);
+    write_file_with_mkdir(&path, &content)?;
   }
   Ok(())
 }
