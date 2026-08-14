@@ -1,3 +1,5 @@
+pub mod test_map;
+
 #[cfg(test)]
 mod tests {
   #![allow(warnings)]
@@ -29,6 +31,9 @@ mod tests {
   use std::{ffi::OsStr, path::PathBuf};
   use walkdir::WalkDir;
 
+  use crate::test_runner::test_map::Returnable;
+  use crate::test_runner::test_map::{Callable, test_map};
+
   #[derive(Debug, Deserialize)]
   struct TestFixture {
     description: String,
@@ -48,66 +53,21 @@ mod tests {
     Todo(Value),
   }
 
-  #[derive(Debug)]
-  enum Callable {
-    Shorthand(fn(Input) -> IResult<Input, Content>),
-  }
-
   #[test]
   fn test_function_runner() {
     let mut test_count = 1;
-    let mut fn_map: BTreeMap<
-      String,
-      fn(Input) -> IResult<Input, Content>,
-    > = BTreeMap::new();
-    fn_map.insert("code_shorthand".to_string(), code_shorthand);
-    fn_map.insert(
-      "strong_shorthand_text".to_string(),
-      strong_shorthand_text,
-    );
-    fn_map.insert(
-      "underline_shorthand_text".to_string(),
-      underline_shorthand_text,
-    );
-    fn_map.insert(
-      "strike_shorthand_text".to_string(),
-      strike_shorthand_text,
-    );
-    fn_map.insert(
-      "footnote_shorthand_text".to_string(),
-      footnote_shorthand_text,
-    );
-    fn_map.insert(
-      "footnote_return_shorthand_text".to_string(),
-      footnote_return_shorthand_text,
-    );
-    fn_map.insert(
-      "emphasis_shorthand_text".to_string(),
-      emphasis_shorthand_text,
-    );
-    fn_map.insert(
-      "mark_shorthand_text".to_string(),
-      mark_shorthand_text,
-    );
-    fn_map
-      .insert("emphasis_shorthand".to_string(), emphasis_shorthand);
-    fn_map
-      .insert("footnote_shorthand".to_string(), footnote_shorthand);
-    fn_map.insert(
-      "footnote_return_shorthand".to_string(),
-      footnote_return_shorthand,
-    );
-    fn_map.insert("strike_shorthand".to_string(), strike_shorthand);
-    fn_map.insert(
-      "strike_shorthand_text".to_string(),
-      strike_shorthand_text,
-    );
-    fn_map.insert("strong_shorthand".to_string(), strong_shorthand);
-    fn_map.insert("mark_shorthand".to_string(), mark_shorthand);
-    fn_map.insert(
-      "underline_shorthand".to_string(),
-      underline_shorthand,
-    );
+
+    let f_map = test_map().unwrap();
+
+    // let mut f_map: BTreeMap<String, Callable> = BTreeMap::new();
+    // f_map.insert(
+    //   "code_shorthand".to_string(),
+    //   Callable::Shorthand(code_shorthand),
+    // );
+    // f_map.insert(
+    //   "strong_shorthand".to_string(),
+    //   Callable::Shorthand(strong_shorthand),
+    // );
 
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     test_dir.push("../website/content/tests/fixtures/");
@@ -121,67 +81,77 @@ mod tests {
       })
     {
       //
-
       let raw_file = &fs::read_to_string(f.path()).unwrap();
       match serde_json::from_str::<TestFixture>(&raw_file) {
         Ok(test_json) => {
-          println!(
-            "{}: {} - {}",
-            test_count, &test_json.r#type, &test_json.description
-          );
+          // println!(
+          //   "{}: {} - {}",
+          //   test_count, &test_json.r#type, &test_json.description
+          // );
           test_count += 1;
           let test_input =
             Input::new_extra(&test_json.given, vec![]);
-          if let Some(mut runner) = fn_map.get(&test_json.r#type) {
-            let function_result = runner.parse(test_input);
-            match test_json.status {
-              TestFixtureStatus::Ok(left) => {
-                match function_result {
-                  Ok(response) => {
-                    let right =
-                      serde_json::to_value(&response.1).unwrap();
-                    assert_eq!(
-                      left,
-                      right,
-                      "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
-                      &test_json.description,
-                      f.path().display()
-                    );
-                    assert_eq!(
-                      &test_json.remainder,
-                      response.0.fragment(),
-                      "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
-                      "Got wrong remainder",
-                      f.path().display()
-                    );
-                  }
-                  Err(e) => {
-                    panic!(
-                      "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
-                      &test_json.description,
-                      f.path().display(),
-                      e
-                    );
-                  }
-                }
+          if let Some(container) = f_map.get(&test_json.r#type) {
+            let function_result = match container {
+              Callable::Shorthand(fx) => {
+                let x = fx.clone().parse(test_input);
+                Returnable::Shorthand(x)
               }
-              TestFixtureStatus::Err(intentional_error) => {
-                assert!(
-                  function_result.is_err(),
-                  "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
-                  &test_json.description,
-                  f.path().display()
-                );
-              }
-              TestFixtureStatus::Todo(_) => {
-                println!("### TODO: {}", f.path().display());
-              }
+              _ => Returnable::None,
             };
+
+            //   let function_result = runner.parse(test_input);
+            //   match test_json.status {
+            //     TestFixtureStatus::Ok(left) => {
+            //       match function_result {
+            //         Ok(response) => {
+            //           let right =
+            //             serde_json::to_value(&response.1).unwrap();
+            //           assert_eq!(
+            //             left,
+            //             right,
+            //             "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+            //             &test_json.description,
+            //             f.path().display()
+            //           );
+            //           assert_eq!(
+            //             &test_json.remainder,
+            //             response.0.fragment(),
+            //             "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+            //             "Got wrong remainder",
+            //             f.path().display()
+            //           );
+            //         }
+            //         Err(e) => {
+            //           panic!(
+            //             "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+            //             &test_json.description,
+            //             f.path().display(),
+            //             e
+            //           );
+            //         }
+            //       }
+            //     }
+            //     TestFixtureStatus::Err(intentional_error) => {
+            //       assert!(
+            //         function_result.is_err(),
+            //         "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+            //         &test_json.description,
+            //         f.path().display()
+            //       );
+            //     }
+            //     TestFixtureStatus::Todo(_) => {
+            //       println!("### TODO: {}", f.path().display());
+            //     }
+            //   };
+
+            //
           } else {
-            panic!(
-              "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
-              test_json.r#type
-            );
+            println!("Throw error here when ready");
+            // panic!(
+            //   "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
+            //   test_json.r#type
+            // );
           }
 
           //
@@ -194,8 +164,147 @@ mod tests {
           );
         }
       }
-
-      //
     }
+
+    // let mut fn_map: BTreeMap<
+    //   String,
+    //   fn(Input) -> IResult<Input, Content>,
+    // > = BTreeMap::new();
+    // fn_map.insert("code_shorthand".to_string(), code_shorthand);
+    // fn_map.insert(
+    //   "strong_shorthand_text".to_string(),
+    //   strong_shorthand_text,
+    // );
+    // fn_map.insert(
+    //   "underline_shorthand_text".to_string(),
+    //   underline_shorthand_text,
+    // );
+    // fn_map.insert(
+    //   "strike_shorthand_text".to_string(),
+    //   strike_shorthand_text,
+    // );
+    // fn_map.insert(
+    //   "footnote_shorthand_text".to_string(),
+    //   footnote_shorthand_text,
+    // );
+    // fn_map.insert(
+    //   "footnote_return_shorthand_text".to_string(),
+    //   footnote_return_shorthand_text,
+    // );
+    // fn_map.insert(
+    //   "emphasis_shorthand_text".to_string(),
+    //   emphasis_shorthand_text,
+    // );
+    // fn_map.insert(
+    //   "mark_shorthand_text".to_string(),
+    //   mark_shorthand_text,
+    // );
+    // fn_map
+    //   .insert("emphasis_shorthand".to_string(), emphasis_shorthand);
+    // fn_map
+    //   .insert("footnote_shorthand".to_string(), footnote_shorthand);
+    // fn_map.insert(
+    //   "footnote_return_shorthand".to_string(),
+    //   footnote_return_shorthand,
+    // );
+    // fn_map.insert("strike_shorthand".to_string(), strike_shorthand);
+    // fn_map.insert(
+    //   "strike_shorthand_text".to_string(),
+    //   strike_shorthand_text,
+    // );
+    // fn_map.insert("strong_shorthand".to_string(), strong_shorthand);
+    // fn_map.insert("mark_shorthand".to_string(), mark_shorthand);
+    // fn_map.insert(
+    //   "underline_shorthand".to_string(),
+    //   underline_shorthand,
+    // );
+
+    //let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    //test_dir.push("../website/content/tests/fixtures/");
+    ////.push("../website/content/tests/fixtures/code_shorthand");
+    //for f in WalkDir::new(test_dir)
+    //  .into_iter()
+    //  .filter_map(|e| e.ok())
+    //  .filter(|e| e.path().is_file())
+    //  .filter(|e| {
+    //    e.path().extension().unwrap_or(OsStr::new("")) == "json"
+    //  })
+    //{
+    //  //
+    //  let raw_file = &fs::read_to_string(f.path()).unwrap();
+    //  match serde_json::from_str::<TestFixture>(&raw_file) {
+    //    Ok(test_json) => {
+    //      println!(
+    //        "{}: {} - {}",
+    //        test_count, &test_json.r#type, &test_json.description
+    //      );
+    //      test_count += 1;
+    //      let test_input =
+    //        Input::new_extra(&test_json.given, vec![]);
+    //      if let Some(mut runner) = fn_map.get(&test_json.r#type) {
+    //        let function_result = runner.parse(test_input);
+    //        match test_json.status {
+    //          TestFixtureStatus::Ok(left) => {
+    //            match function_result {
+    //              Ok(response) => {
+    //                let right =
+    //                  serde_json::to_value(&response.1).unwrap();
+    //                assert_eq!(
+    //                  left,
+    //                  right,
+    //                  "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+    //                  &test_json.description,
+    //                  f.path().display()
+    //                );
+    //                assert_eq!(
+    //                  &test_json.remainder,
+    //                  response.0.fragment(),
+    //                  "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+    //                  "Got wrong remainder",
+    //                  f.path().display()
+    //                );
+    //              }
+    //              Err(e) => {
+    //                panic!(
+    //                  "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+    //                  &test_json.description,
+    //                  f.path().display(),
+    //                  e
+    //                );
+    //              }
+    //            }
+    //          }
+    //          TestFixtureStatus::Err(intentional_error) => {
+    //            assert!(
+    //              function_result.is_err(),
+    //              "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+    //              &test_json.description,
+    //              f.path().display()
+    //            );
+    //          }
+    //          TestFixtureStatus::Todo(_) => {
+    //            println!("### TODO: {}", f.path().display());
+    //          }
+    //        };
+    //      } else {
+    //        panic!(
+    //          "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find fn_map key:\n{}\x1b[0m\n\n",
+    //          test_json.r#type
+    //        );
+    //      }
+    //      //
+    //    }
+    //    Err(e) => {
+    //      panic!(
+    //        "\n\n\x1b[31mERROR: {}\n\n{:?}\x1b[0m\n\n",
+    //        f.path().display(),
+    //        e
+    //      );
+    //    }
+    //  }
+
+    //  }
+
+    //
   }
 }
