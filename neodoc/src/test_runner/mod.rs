@@ -74,43 +74,52 @@ mod tests {
               };
 
               match test_json.status {
-                TestFixtureStatus::Ok(left) => {
-                  //       match function_result {
-                  //         Ok(response) => {
-                  //           let right =
-                  //             serde_json::to_value(&response.1).unwrap();
-                  //           assert_eq!(
-                  //             left,
-                  //             right,
-                  //             "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
-                  //             &test_json.description,
-                  //             f.path().display()
-                  //           );
-                  //           assert_eq!(
-                  //             &test_json.remainder,
-                  //             response.0.fragment(),
-                  //             "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
-                  //             "Got wrong remainder",
-                  //             f.path().display()
-                  //           );
-                  //         }
-                  //         Err(e) => {
-                  //           panic!(
-                  //             "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
-                  //             &test_json.description,
-                  //             f.path().display(),
-                  //             e
-                  //           );
-                  //         }
-                  //       }
-                }
+                TestFixtureStatus::Ok(left) => match return_payload
+                {
+                  Returnable::Content(result) => match result {
+                    Ok(response) => {
+                      let right =
+                        serde_json::to_value(&response.1).unwrap();
+                      assert_eq!(
+                        left,
+                        right,
+                        "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
+                        &test_json.description,
+                        test_file_path.path().display()
+                      );
+                      assert_eq!(
+                        &test_json.remainder,
+                        response.0.fragment(),
+                        "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+                        "Got wrong remainder",
+                        test_file_path.path().display()
+                      );
+                    }
+                    Err(e) => {
+                      panic!(
+                        "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+                        &test_json.description,
+                        test_file_path.path().display(),
+                        e
+                      );
+                    }
+                  },
+                  Returnable::None => {
+                    panic!(
+                      "\n\n\x1b[31mERROR: {}\n{}\n\n{:?}\x1b[0m\n\n",
+                      &test_json.description,
+                      test_file_path.path().display(),
+                      "TODO: Document this error"
+                    );
+                  }
+                },
                 TestFixtureStatus::Err(intentional_error) => {
-                  //       assert!(
-                  //         function_result.is_err(),
-                  //         "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
-                  //         &test_json.description,
-                  //         f.path().display()
-                  //       );
+                  // assert!(
+                  //   return_payload.is_err(),
+                  //   "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+                  //   &test_json.description,
+                  //   test_file_path.path().display()
+                  // );
                 }
                 TestFixtureStatus::Todo(_) => {
                   println!(
