@@ -1,0 +1,25 @@
+{
+  "description": "Just text",
+  "type": "strike_shorthand",
+  "given": "~~alfa~~",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "content": [
+        {
+          "content": "alfa",
+          "subType": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "flags": [],
+      "subType": "strike",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}

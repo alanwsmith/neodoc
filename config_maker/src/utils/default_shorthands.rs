@@ -7,8 +7,8 @@ impl NeoConfig {
       "footnote",
       "footnote_return",
       "mark",
+      "strike",
       "strong",
-      "strile",
       "underline",
     ];
     self

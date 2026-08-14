@@ -4,6 +4,8 @@ pub mod utils;
 use anyhow::Result;
 use neodoc_config_maker::NeoConfig;
 
+use crate::utils::empty_dir::empty_dir;
+
 // pub mod escaped_embedded_shorthand_characters;
 // pub mod escaped_multi_shorthand_characters;
 // pub mod escaped_stand_alone_shorthand_characters;
@@ -22,6 +24,7 @@ use neodoc_config_maker::NeoConfig;
 fn main() -> Result<()> {
   let config =
     NeoConfig::new(Some("../website/content/tests/fixtures"));
+  empty_dir(config.working_root.as_ref().unwrap())?;
 
   shorthands::basic::make_basic_shorthand_tests(&config)?;
 

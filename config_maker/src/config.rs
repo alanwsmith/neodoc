@@ -39,7 +39,7 @@ impl NeoConfig {
         "at_symbol",
       ),
       Shorthand::new(
-        "highlight",
+        "mark",
         "!",
         "exclamation_point",
         "!",

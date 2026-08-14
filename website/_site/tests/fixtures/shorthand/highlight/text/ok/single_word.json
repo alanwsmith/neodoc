@@ -1,0 +1,16 @@
+{
+  "description": "Single word",
+  "type": "highlight_shorthand_text",
+  "given": "alfa",
+  "status": {
+    "ok": {
+      "content": "alfa",
+      "subType": "normal",
+      "template": "default",
+      "type": "text"
+    }
+  },
+  "remainder": "",
+  "skip": false,
+  "solo": false
+}
