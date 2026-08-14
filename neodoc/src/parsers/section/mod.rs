@@ -3,9 +3,9 @@
 pub mod bound;
 
 use crate::Input;
-use crate::characters::basic::single_newline_to_space::single_newline_to_space;
-use crate::characters::basic::space_before_empty_line::space_before_empty_line;
-use crate::characters::basic::space_not_before_empty_line::space_not_before_empty_line;
+use crate::parsers::support::single_newline_to_space::single_newline_to_space;
+use crate::parsers::support::space_before_empty_line::space_before_empty_line;
+use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
 use crate::parsers::block_auto::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::text_auto::text;
