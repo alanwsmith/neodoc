@@ -8,10 +8,12 @@ use nom::{IResult, Parser};
 
 pub fn text(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("text");
-  let (input, snippets) =
-    many1(is_not("\n").map(|x: Input| x.to_string()))
-      .parse(input)?;
-  let content = snippets.join("");
+  let (input, snippets) = many1(is_not("\n")).parse(input)?;
+  let content = snippets
+    .iter()
+    .map(|x| *x.fragment())
+    .collect::<Vec<_>>()
+    .join("");
   Ok((
     input,
     Content::Text {
