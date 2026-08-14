@@ -23,7 +23,7 @@ pub fn make_test_map(config: &NeoConfig) -> Result<()> {
     let file_name =
       PathBuf::from(&template_key).file_name().unwrap().to_owned();
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("../neodoc/src/test_runner")
+      .join("../neodoc/src/test_runner_auto")
       .join(&file_name);
     //    dbg!(&path);
     write_file_with_mkdir(&path, &content)?;

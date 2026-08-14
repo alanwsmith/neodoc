@@ -10,7 +10,7 @@ mod tests {
 
   #![allow(warnings)]
   use crate::Input;
-  use crate::test_runner::test_map::{
+  use crate::test_runner_auto::test_map::{
     Callable, Returnable, test_map,
   };
   use nom::{IResult, Parser};

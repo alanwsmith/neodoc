@@ -10,7 +10,7 @@ pub mod payload;
 pub mod report;
 pub mod section;
 pub mod templates;
-pub mod test_runner;
+pub mod test_runner_auto;
 
 use nom_locate::LocatedSpan;
 
