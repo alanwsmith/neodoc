@@ -1,0 +1,15 @@
+{
+  "description": "End at empty line",
+  "given": "alfa\n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "alfa",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+      "container": "content"
+    }
+  },
+  "remainder": "\n\n"
+}

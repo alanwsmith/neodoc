@@ -14,7 +14,7 @@ pub fn make_block_tests(config: &NeoConfig) -> Result<()> {
     let template = env.get_template(&template_id).unwrap();
     let content = template.render(context!()).unwrap();
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("../website/content/tests/fixtures/block")
+      .join("../website/content/tests/fixtures_auto/block")
       .join(&template_key);
     // dbg!(&path);
     write_file_with_mkdir(&path, &content)?;

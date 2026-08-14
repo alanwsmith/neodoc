@@ -14,7 +14,7 @@ pub fn make_text_tests(config: &NeoConfig) -> Result<()> {
     let template = env.get_template(&template_id).unwrap();
     let content = template.render(context!()).unwrap();
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("../website/content/tests/fixtures/text")
+      .join("../website/content/tests/fixtures_auto/text")
       .join(&template_key);
     //dbg!(&path);
     write_file_with_mkdir(&path, &content)?;

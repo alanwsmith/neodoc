@@ -1,0 +1,15 @@
+{
+  "description": "Trailing space is collapsed",
+  "given": "alfa    ",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "alfa ",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+"container": "content"
+    }
+  },
+  "remainder": ""
+}

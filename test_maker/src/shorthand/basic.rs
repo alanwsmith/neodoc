@@ -20,7 +20,7 @@ pub fn make_basic_shorthand_tests(
       let template = env.get_template(&template_id).unwrap();
       let content = template.render(context!(shorthand)).unwrap();
       let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../website/content/tests/fixtures/shorthand")
+        .join("../website/content/tests/fixtures_auto/shorthand")
         .join(&shorthand.key)
         .join(&template_key);
       // dbg!(&path);

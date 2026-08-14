@@ -1,4 +1,5 @@
 pub mod block;
+pub mod section;
 pub mod shorthand;
 pub mod text;
 pub mod utils;
@@ -25,10 +26,13 @@ use std::path::PathBuf;
 
 fn main() -> Result<()> {
   let config = NeoConfig::new();
-  empty_dir(&PathBuf::from("../website/content/tests/fixtures"))?;
+  empty_dir(&PathBuf::from(
+    "../website/content/tests/fixtures_auto",
+  ))?;
+  block::make_block_tests(&config)?;
+  section::make_section_tests(&config)?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;
   text::make_text_tests(&config)?;
-  block::make_block_tests(&config)?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 

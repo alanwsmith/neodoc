@@ -1,0 +1,15 @@
+{
+  "description": "Space before empty line is removed",
+  "given": "alfa    \n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "alfa",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+"container": "content"
+    }
+  },
+  "remainder": "\n\n"
+}

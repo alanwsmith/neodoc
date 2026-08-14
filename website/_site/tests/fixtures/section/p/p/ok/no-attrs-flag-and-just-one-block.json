@@ -1,0 +1,15 @@
+{
+  "description": "One block, no attrs, no flags",
+  "given": "-- p\n\nalfa bravo charlie",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "alfa",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+      "container": "content"
+    }
+  },
+  "remainder": "\n\n"
+}
