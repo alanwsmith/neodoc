@@ -1,3 +1,3 @@
-//xxx == for section in sections
-//xxx pub mod xxxsection_keyxxx
+//xxx == for shorthand in shorthands
+//xxx pub mod xxxshorthand_keyxxx;
 //xxx == endfor

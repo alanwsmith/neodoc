@@ -7,12 +7,12 @@ use std::path::PathBuf;
 
 pub fn make_basic_shorthands(config: &NeoConfig) -> Result<()> {
   let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("../neodoc/src/templates/shorthand");
+    .join("../neodoc/src/templates/shorthand/basic");
   let env = get_env()?;
-  for shorthand in config.default_shorthands().iter() {
+  for shorthand in config.basic_shorthands().iter() {
     for template_key in config.template_list(&template_root) {
       let template_id =
-        format!("shorthand/{}", &template_key.display());
+        format!("shorthand/basic/{}", &template_key.display());
       dbg!(&template_id);
       let template = env.get_template(&template_id).unwrap();
       let content = template.render(context!(shorthand)).unwrap();
@@ -25,7 +25,7 @@ pub fn make_basic_shorthands(config: &NeoConfig) -> Result<()> {
         .join("../neodoc/src/parsers/shorthand")
         .join(&shorthand.key)
         .join(&file_name);
-      // dbg!(&path);
+      dbg!(&path);
       write_file_with_mkdir(&path, &content)?;
     }
   }

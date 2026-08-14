@@ -3,13 +3,14 @@ pub mod shorthand;
 pub mod utils;
 
 use anyhow::Result;
-use neodoc_config_maker::NeoConfig;
+use neodoc_config_maker::{NeoConfig, shorthand_token};
 
 fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
   let config = NeoConfig::new();
   utils::empty_dirs::empty_dirs()?;
-  //  shorthand::basic::make_basic_shorthands(&config)?;
+  shorthand::make_shorthand_mod_file(&config)?;
+  shorthand::basic::make_basic_shorthands(&config)?;
   println!("Process complete.");
   Ok(())
 }
