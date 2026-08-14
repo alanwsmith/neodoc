@@ -1,10 +1,16 @@
 #![allow(unused)]
+pub mod shorthand;
+pub mod utils;
+
 use anyhow::Result;
 use neodoc_config_maker::NeoConfig;
 
 fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
   let config = NeoConfig::new(Some("../neodoc/src"));
+
+  shorthand::basic::make_basic_shorthands(&config)?;
+
   println!("Process complete.");
   Ok(())
 }

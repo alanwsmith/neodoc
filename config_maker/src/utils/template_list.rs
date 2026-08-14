@@ -4,6 +4,7 @@ use walkdir::WalkDir;
 
 // Returns the list of all the templates in the
 // templates dir for when the website root is set.
+// Returns both json and rust files.
 impl NeoConfig {
   pub fn template_list(
     &self,
@@ -15,6 +16,7 @@ impl NeoConfig {
       .filter(|e| e.path().is_file())
       .filter(|e| {
         e.path().extension().unwrap().to_str().unwrap() == "json"
+          || e.path().extension().unwrap().to_str().unwrap() == "rs"
       })
       .filter(|e| {
         !e.file_name()

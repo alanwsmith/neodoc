@@ -18,8 +18,7 @@ pub fn make_basic_shorthand_tests(
       let template_id =
         format!("shorthand/{}/{}", key, template_key.display());
       let template = env.get_template(&template_id).unwrap();
-      let content =
-        template.render(context!(shorthand, shorthand)).unwrap();
+      let content = template.render(context!(shorthand)).unwrap();
       let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join(config.working_root.as_ref().unwrap())
         .join("shorthand")
