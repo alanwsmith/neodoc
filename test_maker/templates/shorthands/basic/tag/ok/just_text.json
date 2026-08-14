@@ -1,7 +1,7 @@
 {
   "description": "[@ shorthand @]_shorthand - Just text",
   "type": "[@ shorthand @]_shorthand",
-  "given": "[@ start_token @]alfa[@ end_token @]",
+  "given": "[@ tokens[0] @]alfa[@ end_token @]",
   "status": {
     "ok": {
       "attrs": [],

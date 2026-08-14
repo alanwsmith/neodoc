@@ -64,7 +64,6 @@ impl NeoConfig {
         "underline",
       ),
     ];
-
     NeoConfig {
       backslash_character,
       extra_characters,

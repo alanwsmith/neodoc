@@ -1,19 +1,31 @@
+// DEPRECATED: Delete next time you see this.
+//
 use crate::NeoConfig;
 use anyhow::{Result, anyhow};
+use serde::{Deserialize, Serialize};
 
-impl NeoConfig {
-  pub fn tokens_for_shorthand(
-    &self,
-    key: &str,
-  ) -> Result<(String, String)> {
-    for shorthand in self.shorthands.iter() {
-      if shorthand.key == key {
-        return Ok((
-          shorthand.open_token.character.clone(),
-          shorthand.close_token.character.clone(),
-        ));
-      }
-    }
-    Err(anyhow!("Could not find shorthand"))
-  }
+#[derive(Debug, Deserialize, Serialize)]
+pub struct ShorthandToken {
+  open_char: String,
+  close_char: String,
+  open_tag: String,
+  close_tag: String,
 }
+
+// impl NeoConfig {
+//   pub fn tokens_for_shorthand(
+//     &self,
+//     key: &str,
+//   ) -> Result<ShorthandToken> {
+//     for shorthand in self.shorthands.iter() {
+//       if shorthand.key == key {
+//         let st = ShorthandToken {
+//           open_tag: format!("{}{}", shorthand.);
+//         }
+//         return Ok(
+//         );
+//       }
+//     }
+//     Err(anyhow!("Could not find shorthand"))
+//   }
+// }

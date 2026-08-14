@@ -15,12 +15,19 @@ pub fn make_basic_shorthand_tests(
   //
   let env = get_env()?;
   for shorthand in config.default_shorthands().iter() {
-    for template_key in config.template_list(&template_root) {
-      let template_id =
-        format!("shorthands/{}/{}", key, template_key.display());
-      let template = env.get_template(&template_id).unwrap();
-      dbg!(&template_id);
-    }
+    dbg!(shorthand);
+    // let tokens = config.tokens_for_shorthand(shorthand).unwrap();
+    // // let start_token =wrapper_tokens.0, wrapper_tokens.0);
+    // // let end_token =
+    // //   format!("{}{}", wrapper_tokens.1, wrapper_tokens.1);
+    // for template_key in config.template_list(&template_root) {
+    //   let template_id =
+    //     format!("shorthands/{}/{}", key, template_key.display());
+    //   let template = env.get_template(&template_id).unwrap();
+    //   let output =
+    //     template.render(context!(shorthand, tokens)).unwrap();
+    //   println!("{}", output);
+    // }
   }
   Ok(())
 }
