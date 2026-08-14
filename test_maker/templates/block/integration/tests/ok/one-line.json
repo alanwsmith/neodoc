@@ -4,10 +4,16 @@
   "given": "alfa bravo charlie",
   "status": {
     "ok": {
-      "category": "text",
-      "container": "content",
-      "payload": "alfa",
-      "subCategory": "normal",
+      "category": "p",
+      "container": "block",
+      "payload": [{
+        "category": "text",
+        "container": "content",
+        "payload": "alfa bravo charlie",
+        "subCategory": "normal",
+        "template": "default"
+      }],
+      "subCategory": "basic",
       "template": "default"
     }
   },
