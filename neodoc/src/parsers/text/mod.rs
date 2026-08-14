@@ -1,8 +1,8 @@
 #![allow(warnings)]
 use crate::Input;
-use crate::characters::single_newline_to_space::single_newline_to_space;
-use crate::characters::space_before_empty_line::space_before_empty_line;
-use crate::characters::space_not_before_empty_line::space_not_before_empty_line;
+use crate::characters::basic::single_newline_to_space::single_newline_to_space;
+use crate::characters::basic::space_before_empty_line::space_before_empty_line;
+use crate::characters::basic::space_not_before_empty_line::space_not_before_empty_line;
 use crate::content::Content;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
