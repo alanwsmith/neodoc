@@ -1,15 +1,21 @@
+#![allow(warnings)]
 use crate::Input;
 use crate::content::Content;
 use nom::bytes::complete::is_not;
+use nom::character::complete::line_ending;
+use nom::multi::many1;
 use nom::{IResult, Parser};
 
 pub fn text(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("text");
-  let (input, _) = is_not(" ").parse(input)?;
+  let (input, snippets) =
+    many1(is_not("\n").map(|x: Input| x.to_string()))
+      .parse(input)?;
+  let content = snippets.join("");
   Ok((
     input,
     Content::Text {
-      content: "alfa".to_string(),
+      content,
       template: "default".to_string(),
       subType: "normal".to_string(),
       r#type: "text".to_string(),

@@ -1,0 +1,14 @@
+{
+  "description": "Multiple words",
+  "given": "alfa bravo",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "content": "alfa bravo",
+      "subType": "normal",
+      "template": "default",
+      "type": "text"
+    }
+  },
+  "remainder": ""
+}
