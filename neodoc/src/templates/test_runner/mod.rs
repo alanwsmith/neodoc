@@ -80,7 +80,6 @@ mod tests {
                 TestFixtureStatus::Ok(left) => {
                   if result.is_err() {
                     result.error();
-
                     panic!(
                       "\n\n\x1b[31mERROR: Unexpected failure {}\x1b[0m\n{}",
                       &test_json.description,

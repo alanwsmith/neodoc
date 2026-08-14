@@ -66,6 +66,9 @@ impl<'a> Returnable<'_> {
     if let Some(result) = &self.content {
       return result.is_err();
     }
+    if let Some(result) = &self.container {
+      return result.is_err();
+    }
     true
   }
 

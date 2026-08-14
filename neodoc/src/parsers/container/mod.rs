@@ -27,7 +27,7 @@ pub enum Container {
   Block {
     container: String,
     category: String,
-    payload: Vec<Container>,
+    payload: Vec<Content>,
     subCategory: String,
     template: String,
   },
