@@ -3,6 +3,7 @@ pub mod section;
 pub mod sections;
 pub mod shorthand;
 pub mod text;
+pub mod text_shorthand_character;
 pub mod utils;
 
 use crate::utils::empty_dir::empty_dir;
@@ -35,6 +36,9 @@ fn main() -> Result<()> {
   block::make_block_tests(&config)?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;
   text::make_text_tests(&config)?;
+  text_shorthand_character::make_text_shorthand_character_tests(
+    &config,
+  )?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 

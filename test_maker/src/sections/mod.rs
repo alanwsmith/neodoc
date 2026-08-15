@@ -17,7 +17,6 @@ pub fn make_sections_tests(config: &NeoConfig) -> Result<()> {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
       .join("../website/content/tests/fixtures_auto/sections")
       .join(&template_key);
-    // dbg!(&path);
     write_file_with_mkdir(&path, &content)?;
   }
   Ok(())

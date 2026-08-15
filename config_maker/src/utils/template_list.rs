@@ -2,9 +2,9 @@ use crate::NeoConfig;
 use std::path::PathBuf;
 use walkdir::WalkDir;
 
-// Returns the list of all the templates in the
-// templates dir for when the website root is set.
-// Returns both json and rust files.
+// A convenience function to get the
+// list of json and rust template files
+// from a given directory.
 impl NeoConfig {
   pub fn template_list(
     &self,
