@@ -42,4 +42,3 @@ pub fn text(mut input: Input) -> IResult<Input, Content> {
     },
   ))
 }
-
