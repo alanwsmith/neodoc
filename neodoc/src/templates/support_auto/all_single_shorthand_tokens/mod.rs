@@ -21,18 +21,6 @@ pub fn all_single_shorthand_tokens(
     //xxx */
   ))
   .parse(input)?;
-
-  /*
-    let (input, token) = alt((
-  //xxx == for token in tokens
-  //xxx tag("[@ token.name @]"),
-  //xxx == endfor
-      ))
-    .parse(input)?;
-
-
-  let (input, token) = alt((tag("asdf"),)).parse(input)?;
-  */
   Ok((input, token))
 }
 

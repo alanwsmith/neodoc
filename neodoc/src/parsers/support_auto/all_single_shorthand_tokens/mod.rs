@@ -31,28 +31,6 @@ pub fn all_single_shorthand_tokens(
     */
   ))
   .parse(input)?;
-
-  /*
-    let (input, token) = alt((
-  tag("exclamation_point"),
-  tag("open_paren"),
-  tag("close_paren"),
-  tag("asterisk"),
-  tag("plus_sign"),
-  tag("semicolon"),
-  tag("less_than"),
-  tag("greater_than"),
-  tag("at_symbol"),
-  tag("caret"),
-  tag("underscore"),
-  tag("backtick"),
-  tag("tilde"),
-      ))
-    .parse(input)?;
-
-
-  let (input, token) = alt((tag("asdf"),)).parse(input)?;
-  */
   Ok((input, token))
 }
 
