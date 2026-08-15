@@ -8,9 +8,9 @@
 use crate::parsers::block_auto::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::Content;
-use crate::parsers::content::text_auto::text;
 use crate::parsers::section::section;
 use crate::parsers::sections::sections;
+use crate::parsers::text_auto::text;
 use crate::report::report;
 use crate::{Input, content};
 use anyhow::{Error, Result, anyhow};

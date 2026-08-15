@@ -5,4 +5,5 @@ pub mod section;
 pub mod sections;
 pub mod support;
 pub mod support_auto;
+pub mod text_auto;
 pub mod wrapper;

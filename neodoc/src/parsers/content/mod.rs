@@ -1,6 +1,5 @@
 pub mod metadata;
 pub mod shorthand_auto;
-pub mod text_auto;
 
 use crate::parsers::content::metadata::ContentMetadata;
 use serde::{Deserialize, Serialize};
