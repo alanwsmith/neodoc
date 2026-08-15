@@ -1,0 +1,15 @@
+{
+  "description": "Single word",
+  "parser": "normal_text",
+  "given": "alfa",
+  "status": {
+    "ok": {
+      "container": "content",
+      "category": "text",
+      "payload": "alfa",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

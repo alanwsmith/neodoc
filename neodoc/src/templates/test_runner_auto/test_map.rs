@@ -10,6 +10,7 @@ use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::section::section;
 use crate::parsers::sections::sections;
+use crate::parsers::text_auto::normal::normal_text;
 use crate::parsers::text_auto::text;
 use crate::report::report;
 use crate::{Input, content};
@@ -115,6 +116,11 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   //xxx == endfor
 
   test_map.insert("text".to_string(), Callable::Content(text));
+  test_map.insert(
+    "normal_text".to_string(),
+    Callable::Content(normal_text),
+  );
+
   test_map.insert("block".to_string(), Callable::Container(block));
   test_map
     .insert("section".to_string(), Callable::Container(section));

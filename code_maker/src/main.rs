@@ -16,6 +16,8 @@ fn main() -> Result<()> {
   shorthand_auto::basic::make_basic_shorthands(&config)?;
   test_runner_auto::test_map::make_test_map(&config)?;
   text_auto::make_text_mod_file(&config)?;
+  text_auto::make_text_normal_file(&config)?;
+  text_auto::make_text_escaped_file(&config)?;
   block_auto::make_block_mod_file(&config)?;
   support_auto::make_all_single_shorthand_tokens::make_all_single_shorthand_tokens(&config)?;
   println!("Process complete.");

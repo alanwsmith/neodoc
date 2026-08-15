@@ -1,6 +1,6 @@
 {
   "description": "Single word",
-  "parser": "text",
+  "parser": "normal_text",
   "given": "alfa",
   "status": {
     "ok": {
@@ -8,9 +8,7 @@
       "category": "text",
       "payload": "alfa",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-"container": "content"
+      "template": "default"
     }
   },
   "remainder": ""
