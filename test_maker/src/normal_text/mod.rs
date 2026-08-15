@@ -31,54 +31,33 @@ pub fn ok_tests(config: &NeoConfig) -> Result<()> {
 pub fn single_shorthand_character(
   config: &NeoConfig
 ) -> Result<()> {
+  let input_base = "normal_text/auto/shorthand-characters";
+  let output_base = "normal_text/auto";
+  let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+    .join("templates")
+    .join(input_base);
   let env = get_env()?;
-  let template = env
-    .get_template(
-      "normal_text/auto/single-shorthand-character-at-eof.json",
-    )
-    .unwrap();
-  for token in config.all_shorthand_tokens().iter() {
-    let content = template.render(context!(token)).unwrap();
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join(
-        "../website/content/tests/fixtures_auto/normal_text/auto/",
-      )
-      .join(format!(
-        "single-shorthand-character-at-eof-{}.json",
+  for template_key in config.template_list(&template_root) {
+    let template = env
+      .get_template(&format!(
+        "{}/{}",
+        input_base,
+        template_key.display()
+      ))
+      .unwrap();
+    for token in config.all_shorthand_tokens().iter() {
+      let content = template.render(context!(token)).unwrap();
+      let file_name = format!(
+        "{}-{}.json",
+        PathBuf::from(&template_key).file_stem().unwrap().display(),
         token.name
-      ));
-    write_file_with_mkdir(&path, &content)?;
+      );
+      let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../website/content/tests/fixtures_auto/")
+        .join(output_base)
+        .join(file_name);
+      write_file_with_mkdir(&path, &content)?;
+    }
   }
-
-  // let content = template
-  //   .render(context!(
-  //     shorthands => config.basic_shorthands()
-  //   ))
-  //   .unwrap();
-  // let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-  //   .join("../neodoc/src/parsers/text_auto/normal.rs");
-
-  // let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-  //   .join("templates/text_shorthand_character");
-  // for token in config.all_shorthand_tokens().iter() {
-  //   for template_key in config.template_list(&template_root) {
-  //     let template_id = format!(
-  //       "text_shorthand_character/{}",
-  //       template_key.display()
-  //     );
-  //     let template = env.get_template(&template_id).unwrap();
-  //     let content = template.render(context!(token)).unwrap();
-  //     let ok_or_err = template_key.parent().unwrap();
-  //     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-  //       .join("../website/content/tests/fixtures_auto/text/")
-  //       .join(ok_or_err.display().to_string())
-  //       .join(format!(
-  //         "single-character-at-eof-{}.json",
-  //         token.name
-  //       ));
-  //     write_file_with_mkdir(&path, &content)?;
-  //   }
-  // }
-
   Ok(())
 }

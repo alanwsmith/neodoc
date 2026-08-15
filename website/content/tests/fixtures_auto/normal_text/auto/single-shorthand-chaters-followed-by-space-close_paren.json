@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character followed by space: close_paren",
+  "given": ") ",
+  "parser": "normal_text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": ")",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}
