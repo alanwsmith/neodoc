@@ -1,5 +1,3 @@
-pub mod make_all_single_shorthand_tokens;
-
 use crate::utils::get_env::get_env;
 use crate::utils::write_file_with_mkdir::write_file_with_mkdir;
 use anyhow::Result;

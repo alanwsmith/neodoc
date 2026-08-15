@@ -1,5 +1,6 @@
 pub mod block;
 pub mod shorthand;
+pub mod support_auto;
 pub mod test_runner;
 pub mod text;
 pub mod utils;
@@ -16,6 +17,7 @@ fn main() -> Result<()> {
   test_runner::test_map::make_test_map(&config)?;
   text::make_text_mod_file(&config)?;
   block::make_block_mod_file(&config)?;
+  support_auto::make_all_single_shorthand_tokens::make_all_single_shorthand_tokens(&config)?;
   println!("Process complete.");
   Ok(())
 }

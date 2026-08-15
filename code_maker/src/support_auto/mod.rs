@@ -1,0 +1,1 @@
+pub mod make_all_single_shorthand_tokens;
