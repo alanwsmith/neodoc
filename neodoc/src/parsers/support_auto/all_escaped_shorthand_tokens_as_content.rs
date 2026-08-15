@@ -48,6 +48,7 @@ pub fn escaped_exclamation_point(
     },
   ))
 }
+
 pub fn escaped_open_paren(
   input: Input
 ) -> IResult<Input, Content> {
@@ -64,6 +65,7 @@ pub fn escaped_open_paren(
     },
   ))
 }
+
 pub fn escaped_close_paren(
   input: Input
 ) -> IResult<Input, Content> {
@@ -80,6 +82,7 @@ pub fn escaped_close_paren(
     },
   ))
 }
+
 pub fn escaped_asterisk(
   input: Input
 ) -> IResult<Input, Content> {
@@ -96,6 +99,7 @@ pub fn escaped_asterisk(
     },
   ))
 }
+
 pub fn escaped_plus_sign(
   input: Input
 ) -> IResult<Input, Content> {
@@ -112,6 +116,7 @@ pub fn escaped_plus_sign(
     },
   ))
 }
+
 pub fn escaped_semicolon(
   input: Input
 ) -> IResult<Input, Content> {
@@ -128,6 +133,7 @@ pub fn escaped_semicolon(
     },
   ))
 }
+
 pub fn escaped_less_than(
   input: Input
 ) -> IResult<Input, Content> {
@@ -144,6 +150,7 @@ pub fn escaped_less_than(
     },
   ))
 }
+
 pub fn escaped_greater_than(
   input: Input
 ) -> IResult<Input, Content> {
@@ -160,6 +167,7 @@ pub fn escaped_greater_than(
     },
   ))
 }
+
 pub fn escaped_at_symbol(
   input: Input
 ) -> IResult<Input, Content> {
@@ -176,6 +184,7 @@ pub fn escaped_at_symbol(
     },
   ))
 }
+
 pub fn escaped_caret(
   input: Input
 ) -> IResult<Input, Content> {
@@ -192,6 +201,7 @@ pub fn escaped_caret(
     },
   ))
 }
+
 pub fn escaped_underscore(
   input: Input
 ) -> IResult<Input, Content> {
@@ -208,6 +218,7 @@ pub fn escaped_underscore(
     },
   ))
 }
+
 pub fn escaped_backtick(
   input: Input
 ) -> IResult<Input, Content> {
@@ -224,6 +235,7 @@ pub fn escaped_backtick(
     },
   ))
 }
+
 pub fn escaped_tilde(
   input: Input
 ) -> IResult<Input, Content> {
@@ -240,3 +252,4 @@ pub fn escaped_tilde(
     },
   ))
 }
+
