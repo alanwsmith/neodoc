@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character followed by tab: [@ token.name @]",
+  "given": "[@ token.character @]\t",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "[@ token.character @] ",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}
