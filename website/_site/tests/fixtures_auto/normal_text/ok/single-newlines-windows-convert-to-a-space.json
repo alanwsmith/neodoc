@@ -1,0 +1,15 @@
+{
+  "description": "Single newlines (\\r\\n) convert to a space",
+  "given": "alfa\r\nbravo",
+  "parser": "normal_text",
+  "status": {
+    "ok": {
+      "payload": "alfa bravo",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+      "container": "content"
+    }
+  },
+  "remainder": ""
+}

@@ -28,7 +28,6 @@ pub fn normal_text(mut input: Input) -> IResult<Input, Content> {
     all_single_shorthand_tokens,
   )))
   .parse(input)?;
-  dbg!(&input);
   let payload = snippets
     .iter()
     .map(|x| *x.fragment())
