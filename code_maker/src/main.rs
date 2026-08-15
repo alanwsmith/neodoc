@@ -11,16 +11,14 @@ use neodoc_config_maker::NeoConfig;
 fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
   let config = NeoConfig::new();
-  utils::empty_dirs::empty_dirs()?;
-  shorthand_auto::make_shorthand_mod_file(&config)?;
-  shorthand_auto::basic::make_basic_shorthands(&config)?;
+  block_auto::make_block_mod_file(&config)?;
   test_runner_auto::test_map::make_test_map(&config)?;
   text_auto::make_text_mod_file(&config)?;
   text_auto::make_text_normal_file(&config)?;
   text_auto::make_text_escaped_file(&config)?;
-  block_auto::make_block_mod_file(&config)?;
-  support_auto::make_all_single_shorthand_tokens::make_all_single_shorthand_tokens(&config)?;
-  support_auto::make_normal_text_characters::make_normal_text_characters(&config)?;
+  shorthand_auto::make_shorthand_mod_file(&config)?;
+  shorthand_auto::basic::make_basic_shorthands(&config)?;
+  support_auto::load_support_auto(&config)?;
   println!("Process complete.");
   Ok(())
 }
