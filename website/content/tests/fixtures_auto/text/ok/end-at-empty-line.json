@@ -1,5 +1,5 @@
 {
-  "description": "End at empty line",
+  "description": "End at empty line (\\n\\n)",
   "given": "alfa\n\n",
   "parser": "text",
   "status": {
