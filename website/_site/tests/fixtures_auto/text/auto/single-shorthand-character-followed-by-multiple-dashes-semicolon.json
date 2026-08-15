@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character followed by multiple dashes: semicolon",
+  "given": ";--",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": ";--",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}
