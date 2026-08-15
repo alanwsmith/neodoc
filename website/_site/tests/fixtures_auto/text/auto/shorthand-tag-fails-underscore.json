@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tags fail: underscore",
+  "description": "Shorthand tag fails: underscore",
   "given": "__",
   "parser": "text",
   "status": {

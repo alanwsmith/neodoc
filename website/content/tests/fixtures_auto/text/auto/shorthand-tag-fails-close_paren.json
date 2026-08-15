@@ -1,0 +1,8 @@
+{
+  "description": "Shorthand tag fails: close_paren",
+  "given": "))",
+  "parser": "text",
+  "status": {
+    "err": {}
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tags fail: backtick",
+  "description": "Shorthand tag fails: backtick",
   "given": "``",
   "parser": "text",
   "status": {

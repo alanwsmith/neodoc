@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tags fail: asterisk",
+  "description": "Shorthand tag fails: asterisk",
   "given": "**",
   "parser": "text",
   "status": {

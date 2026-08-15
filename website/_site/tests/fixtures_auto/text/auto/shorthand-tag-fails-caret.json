@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tags fail: caret",
+  "description": "Shorthand tag fails: caret",
   "given": "^^",
   "parser": "text",
   "status": {

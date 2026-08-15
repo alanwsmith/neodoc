@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tags fail: [@ token.name @]",
+  "description": "Shorthand tag fails: [@ token.name @]",
   "given": "[@ token.character @][@ token.character @]",
   "parser": "text",
   "status": {
