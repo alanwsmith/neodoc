@@ -1,0 +1,9 @@
+{
+  "description": "Shorthand tags fail: tilde",
+  "given": "~~",
+  "parser": "text",
+  "status": {
+    "err": {}
+  },
+  "remainder": "~~"
+}
