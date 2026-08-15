@@ -1,12 +1,12 @@
 {
-  "description": "Single escaped shothand character at eof: plus_sign",
-  "given": "\\+",
+  "description": "Escaped shothand character at eof: tilde",
+  "given": "\\~",
   "parser": "text",
   "status": {
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "+",
+      "payload": "~",
       "subCategory": "escaped",
       "template": "default"
     }

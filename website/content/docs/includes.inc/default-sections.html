@@ -27,6 +27,10 @@ The sections are:
 
 - article [p]
 
+  Wraps its content in an 
+  article tag instead of a
+  section tag. 
+
 - aside [p]
 
 - audio [p]
@@ -34,10 +38,9 @@ The sections are:
 - block [p]
 
   wraps content in a div block
+  instead of a section tag.
 
 - blockquote [p]
-
-  alias for quote
 
 - canvas
 
@@ -45,15 +48,21 @@ The sections are:
 
 - cli [raw]
 
-  alias for command-line
+  For command line input examples. 
 
 - code [raw]
 
-- command-line
-
-  For command line examples
-
 - comment
+
+  Apps are not require to remove
+  the output of comment sections
+  from the final output. The 
+  default templates do that, but
+  there is no expectation that
+  content from a comment section
+  won't be included either hidden
+  of visible in the generated 
+  output. 
 
 - content-warning [p]
 
@@ -62,11 +71,6 @@ The sections are:
   a `-- label` tag should be
   included. 
 
-- css [raw]
-
-  alias for style
-
-
 - csv [csv]
 
   CSV data that's available on the page
@@ -74,12 +78,16 @@ The sections are:
   Include default `-- headers: ` that is
   the number of header rows. 
 
+  Note that CSV to table conversion 
+  is app specific. Mating the 
+  specific table output is not
+  required for compliant output. 
+
 - cw [p]
 
   alias for content-warning
 
-
-- definitions / dl [definitions]
+- definitions [definitions]
 
 - details
 
@@ -89,15 +97,8 @@ The sections are:
 
 - div [p]
 
-  alias for block
-
-- embed [p]
-
-  TBD on section content
-  and if it should be displayed
-  by default. Could be used
-  for the title attribute.
-
+  Wraps content in a div instead
+  of a section tag. 
 
 - endnote [p]
 
@@ -115,60 +116,28 @@ The sections are:
 
 - footnote [p]
 
-- head-html [raw]
-
-  content for inserting raw text into
-  the head of the document. 
-
-  This is primarily meant to be used
-  when generating full HTML page. 
-
-  There is no expectation that apps
-  will use this if the content is
-  being included on another page
-  instead of being a fully independent 
-  page. 
-
-- head-link [raw]
-
-  Attrs get put directly in link
-  tags in the head when the output
-  is a full document
-
-  Ignored when the file content is
-  used as an include on other
-  pages.
-
-  If there's content in the 
-  body of the section it's added
-  in HTML comments in the output. 
-
-
-- head-metatag [raw]
-
-  for adding metatags
-  to pages. Expectiation is this
-  is for full pages. Not
-  expecatation for being used
-  when the full content of the
-  file is being used as an
-  include on other pages. 
-
-  If there's content in the 
-  body of the section it's added
-  in HTML comments in the output. 
-
 - header [p]
 
-- h1 - h6 [p]
+- h1 [p]
 
-- hgroup [p]
+- h2 [p]
+
+- h3 [p]
+
+- h4 [p]
+
+- h5 [p]
+
+- h6 [p]
 
 - hr [p]
 
 - html [raw]
 
-- iframe [p]
+  Apps are not required to render
+  `-- html` sections. Doing so
+  opens security considerations that
+  apps must address independently. 
 
 - image [p]
 
@@ -197,18 +166,13 @@ The sections are:
 
   For info boxes
 
-- li [li]
+- input [raw]
+
+  Pre formatted text in a
+  section with a `class="neo-input"`
+  attribute. 
 
 - list [li]
-
-- javascript [raw]
-
-  alias for script
-
-- json [raw]
-
-  for JSON data that's
-  made available on the page
 
 - main [p]
 
@@ -225,7 +189,58 @@ The sections are:
 
 - math [math]
 
-- metadata [p] 
+- menu [list]
+
+- nav [list]
+
+- neo-head [raw]
+
+  content for inserting raw text into
+  the head of the document. 
+
+  This is primarily meant to be used
+  when generating full HTML page. 
+
+  There is no expectation that apps
+  will use this if the content is
+  being included on another page
+  instead of being a fully independent 
+  page. 
+
+- neo-head-link [raw]
+
+  Attrs get put directly in link
+  tags in the head when the output
+  is a full document
+
+  Ignored when the file content is
+  used as an include on other
+  pages.
+
+  If there's content in the 
+  body of the section it's added
+  in HTML comments in the output. 
+
+- neo-head-metatag [raw]
+
+  for adding metatags
+  to pages. Expectiation is this
+  is for full pages. Not
+  expecatation for being used
+  when the full content of the
+  file is being used as an
+  include on other pages. 
+
+  If there's content in the 
+  body of the section it's added
+  in HTML comments in the output. 
+
+- neo-json [raw]
+
+  for JSON data that's
+  made available on the page
+
+- neo-metadata [p] 
 
   page metadata.
 
@@ -248,41 +263,13 @@ The sections are:
   The `-- square-image: ` attribute is for
   a square preview image
 
-- menu [list]
+- neo-plugin [raw]
 
-- nav [list]
+  For connecting to app specific plugins.
+  There is no output from `neo-plugin`
+  sections by default.
 
-- noscript [p]
-
-- notes [list]
-
-- numbered / ol [numbered]
-
-- object [p]
-
-- output [raw]
-
-  For output from a program
-
-- picture [p]
-
-- pre [raw]
-
-  pre formatted text
-
-- preface [p]
-
-- quote [p]
-
-  outputs a blockquote
-
-- raw [raw]
-
-- ref [p] 
-
-  TBD on this one
-
-- refs [p]
+- neo-refs [p]
 
   Not shows by default. 
 
@@ -293,17 +280,98 @@ The sections are:
   For example: `-- link1: IMAGE_KEY` can be
   accessed with `>>some text|:link1>>`
 
-- results [p]
+- neo-script [raw]
 
-  for outputting results from a process 
+  NOTE: Apps are not required to 
+  include scripts in output. Doing
+  so opens security considerations
+  that each app must consider
+  and address on their own. 
 
-- script [raw]
+  For adding scripts to the head of 
+  the document. 
 
-  for script tag content
+  Default to `type="module"`. A
+  section attribute can be used
+  to override it. 
+
+  The default template doesn't render
+  the script on the page. 
+
+  Templates can be used to render
+  it inline in a code block.
+  A default one is supplied. 
+
+  The reference output from 
+  the formatter includes 
+  classes for syntax highlighting
+  but that's not required
+  from other outputs. 
+  (i.e. the contents of the
+  pre tag are up to the 
+  individual generator)
+
+  There are non templates 
+  to render inline in the
+  body of the document.
+  That can be done by making
+  a custom section (e.g.
+  `-- javascript`) with
+  it's own templates to
+  perform the output.
+
+- neo-style [raw]
+
+  NOTE: Apps are not required
+  to include style output. 
+
+  Works the same as script
+  by for css. 
+
+- neo-template [raw]
+
+  for storing templates for the
+  page that the rendering engine can use
+  if the app allows it. An ``id`` fields
+  must exist for the engine to pick it up. 
+  
+  The format is NeoJinja
+
+- neo-yaml [yaml]
+
+  for YAML data that's
+  made available on the page. 
+
+- noscript [p]
+
+- notes [list]
+
+- numbered [numbered]
+
+- output [raw]
+
+  Displays contents in a section
+  with a `class="neo-output" attribute.
+
+  NOTE: This does not use the 
+  `<output>` html element. That
+  element has specific usage
+  related for forms and 
+  aria implications. 
+
+- picture [p]
+
+- pre [raw]
+
+  pre formatted text
+
+- preface [p]
+
+- raw [raw]
+
+- reference [p] 
 
 - section [p]
-
-- source [p]
 
 - spoiler [p]
 
@@ -311,11 +379,6 @@ The sections are:
 
   for setting up
   spoiler covered sections
-
-- style [p]
-
-  for css that goes
-  into style tags. 
 
 - svg [raw]
 
@@ -341,21 +404,6 @@ The sections are:
   that allows for more functionality
   (e.g. col/rowspans)
 
-
-- template [raw]
-
-  for storing templates for the
-  page that the rendering engine can use
-  if the app allows it. An ``id`` fields
-  must exist for the engine to pick it up. 
-  
-  The format is NeoJinja
-
-
-- textarea [raw]
-
-
-
 - title [p] 
 
   Title section for the page. 
@@ -366,27 +414,13 @@ The sections are:
   added which will populate in the
   hgroup as well. 
 
-
 - tldr [p]
 
 - todo [checklist]
 
-- track [p]
-
-  TBD on what to do with the content
-  section or if it should be 
-  displayed by default. 
-
 - video [p]
 
-
 - warning [p]
-
-- yaml [yaml]
-
-  for YAML data that's
-  made available on the page. 
-
 
 - youtube [p]
 
@@ -405,6 +439,56 @@ The sections are:
   recommended templates
   with the expectation that
   they may change over time.
+
+
+### Excluded Tags
+
+The following are HTML tags that
+represent sections that don't have
+default NeoDoc sections that
+correspond to them:
+
+- hgroup - hgroups are the 
+responsibility of output
+templates. 
+
+- embed - The `-- html` section
+type can be used if an 
+embed is needed. 
+
+- form
+
+- iframe - iframes can be added
+inside `-- html` sections if
+they are required. 
+
+- object
+
+- source - Used inside video
+tags, etc.. If that's necessary
+`-- html` sections can be used. 
+
+- textarea 
+
+- track
+
+  TBD on what to do with the content
+  section or if it should be 
+  displayed by default. 
+  Or if this should simply 
+  be an attribute (e.g of video)
+  and not its own section type. 
+
+### Under Consideration
+
+These section types are under
+consideration but not currently
+included. 
+
+- path - for outputting
+a file path
+
+
 
 
 == endfilter

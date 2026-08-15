@@ -58,6 +58,29 @@ organization. I'm simply throwing
 stuff at the top of the list as they 
 come do mind.
 
+[] Use ``html-ATTR`` namespace in section
+and span attributes. Anything with
+the leading ``html-`` will be added into
+the output of the corresponding element
+as an attribute. (Some things like
+``class`` and ``id`` without the 
+``html-`` prefix are already added
+by default. But other things like
+``template`` aren't. The ``html-``
+prefix allows for adding anything. 
+
+It works with both flag and attribute
+(e.g. ``-- html-checked`` will add 
+a ``checked`` boolean flag/attr to
+an element. 
+
+[] Use ``-- neo-`` as a prefix for
+neo related sections (e.g.
+``-- neo-plugin`` and 
+``-- neo-template``).
+
+
+
 [] Use either JSON5 or JSONC or whatever
 that makes JSON less fiddly. 
 
