@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character at eof: [@ token.name @]",
+  "given": "[@ token.character @]",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "[@ token.character @]",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

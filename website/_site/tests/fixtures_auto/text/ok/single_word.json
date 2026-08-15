@@ -1,5 +1,5 @@
 {
-  "description": "Single word",
+  "description": "Single word at eof",
   "parser": "text",
   "given": "alfa",
   "status": {
@@ -8,9 +8,7 @@
       "category": "text",
       "payload": "alfa",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-"container": "content"
+      "template": "default"
     }
   },
   "remainder": ""

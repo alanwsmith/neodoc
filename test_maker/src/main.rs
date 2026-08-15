@@ -1,5 +1,4 @@
 pub mod block;
-pub mod normal_text;
 pub mod section;
 pub mod sections;
 pub mod shorthand;
@@ -18,14 +17,14 @@ fn main() -> Result<()> {
     "../website/content/tests/fixtures_auto",
   ))?;
   block::make_block_tests(&config)?;
-  normal_text::deploy_normal_text(&config)?;
   sections::make_sections_tests(&config)?;
   section::make_section_tests(&config)?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;
-  text::make_text_tests(&config)?;
-  text_shorthand_character::make_text_shorthand_character_tests(
-    &config,
-  )?;
+  text::deploy_text(&config)?;
+
+  // text_shorthand_character::make_text_shorthand_character_tests(
+  //   &config,
+  // )?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 

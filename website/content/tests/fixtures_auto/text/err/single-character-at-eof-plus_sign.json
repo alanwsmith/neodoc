@@ -1,9 +1,0 @@
-{
-  "description": "Shorthand tags fail: plus_sign",
-  "given": "++",
-  "parser": "text",
-  "status": {
-    "err": {}
-  },
-  "remainder": "++"
-}

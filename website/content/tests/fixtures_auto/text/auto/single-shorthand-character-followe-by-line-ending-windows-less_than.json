@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character followed by line_ending (\\r\\n): less_than",
+  "given": "<\r\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "< ",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

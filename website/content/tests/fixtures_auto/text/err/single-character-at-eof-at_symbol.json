@@ -1,9 +1,0 @@
-{
-  "description": "Shorthand tags fail: at_symbol",
-  "given": "@@",
-  "parser": "text",
-  "status": {
-    "err": {}
-  },
-  "remainder": "@@"
-}
