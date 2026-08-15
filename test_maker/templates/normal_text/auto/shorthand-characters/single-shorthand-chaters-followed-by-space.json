@@ -6,7 +6,7 @@
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "[@ token.character @]",
+      "payload": "[@ token.character @] ",
       "subCategory": "normal",
       "template": "default"
     }

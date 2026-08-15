@@ -6,7 +6,7 @@
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "`",
+      "payload": "` ",
       "subCategory": "normal",
       "template": "default"
     }
