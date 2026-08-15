@@ -1,10 +1,10 @@
 {
-  "description": "Single shothand character [@ token.name @]",
-  "given": "[@ token.character @]",
+  "description": "Single shothand character at eof: backtick",
+  "given": "`",
   "parser": "text",
   "status": {
     "ok": {
-      "payload": "x",
+      "payload": "`",
       "subCategory": "normal",
       "template": "default",
       "category": "text",

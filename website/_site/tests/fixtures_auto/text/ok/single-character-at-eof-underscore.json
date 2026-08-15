@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character at eof: underscore",
+  "given": "_",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "_",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+      "container": "content"
+    }
+  },
+  "remainder": ""
+}

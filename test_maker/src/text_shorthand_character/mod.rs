@@ -19,7 +19,15 @@ pub fn make_text_shorthand_character_tests(
       );
       let template = env.get_template(&template_id).unwrap();
       let content = template.render(context!(token)).unwrap();
-      println!("{}", &content);
+      let ok_or_err = template_key.parent().unwrap();
+      let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../website/content/tests/fixtures_auto/text/")
+        .join(ok_or_err.display().to_string())
+        .join(format!(
+          "single-character-at-eof-{}.json",
+          token.name
+        ));
+      write_file_with_mkdir(&path, &content)?;
     }
   }
   Ok(())
