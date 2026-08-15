@@ -1,12 +1,12 @@
 {
-  "description": "Single shothand character followed by tab: exclamation_point",
-  "given": "!\t",
+  "description": "Single shothand character followed by pipe: exclamation_point",
+  "given": "!|",
   "parser": "text",
   "status": {
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "! ",
+      "payload": "!|",
       "subCategory": "normal",
       "template": "default"
     }

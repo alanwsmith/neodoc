@@ -1,12 +1,12 @@
 {
-  "description": "Single shothand character followed by tab: [@ token.name @]",
-  "given": "[@ token.character @]\t",
+  "description": "Single shothand character followed by pipe: [@ token.name @]",
+  "given": "[@ token.character @]|",
   "parser": "text",
   "status": {
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "[@ token.character @] ",
+      "payload": "[@ token.character @]|",
       "subCategory": "normal",
       "template": "default"
     }
