@@ -1,4 +1,4 @@
-pub mod block;
+pub mod block_auto;
 pub mod support_auto;
-pub mod test_runner;
+pub mod test_runner_auto;
 pub mod text_auto;

@@ -19,8 +19,8 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 
 //xxx == for shorthand in shorthands
-//xxx use crate::parsers::content::shorthand_auto::xxxshorthand_keyxxx::text::xxxshorthand_keyxxx_shorthand_text;
-//xxx use crate::parsers::content::shorthand_auto::xxxshorthand_keyxxx::xxxshorthand_keyxxx_shorthand;
+//xxx use crate::parsers::shorthand_auto::xxxshorthand_keyxxx::text::xxxshorthand_keyxxx_shorthand_text;
+//xxx use crate::parsers::shorthand_auto::xxxshorthand_keyxxx::xxxshorthand_keyxxx_shorthand;
 //xxx == endfor
 
 #[derive(Debug)]

@@ -3,6 +3,7 @@ pub mod container;
 pub mod content;
 pub mod section;
 pub mod sections;
+pub mod shorthand_auto;
 pub mod support;
 pub mod support_auto;
 pub mod text_auto;

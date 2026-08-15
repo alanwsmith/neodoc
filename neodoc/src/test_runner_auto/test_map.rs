@@ -18,20 +18,20 @@ use nom::{IResult, Parser};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
-use crate::parsers::content::shorthand_auto::emphasis::text::emphasis_shorthand_text;
-use crate::parsers::content::shorthand_auto::emphasis::emphasis_shorthand;
-use crate::parsers::content::shorthand_auto::footnote::text::footnote_shorthand_text;
-use crate::parsers::content::shorthand_auto::footnote::footnote_shorthand;
-use crate::parsers::content::shorthand_auto::footnote_return::text::footnote_return_shorthand_text;
-use crate::parsers::content::shorthand_auto::footnote_return::footnote_return_shorthand;
-use crate::parsers::content::shorthand_auto::mark::text::mark_shorthand_text;
-use crate::parsers::content::shorthand_auto::mark::mark_shorthand;
-use crate::parsers::content::shorthand_auto::strong::text::strong_shorthand_text;
-use crate::parsers::content::shorthand_auto::strong::strong_shorthand;
-use crate::parsers::content::shorthand_auto::strike::text::strike_shorthand_text;
-use crate::parsers::content::shorthand_auto::strike::strike_shorthand;
-use crate::parsers::content::shorthand_auto::underline::text::underline_shorthand_text;
-use crate::parsers::content::shorthand_auto::underline::underline_shorthand;
+use crate::parsers::shorthand_auto::emphasis::text::emphasis_shorthand_text;
+use crate::parsers::shorthand_auto::emphasis::emphasis_shorthand;
+use crate::parsers::shorthand_auto::footnote::text::footnote_shorthand_text;
+use crate::parsers::shorthand_auto::footnote::footnote_shorthand;
+use crate::parsers::shorthand_auto::footnote_return::text::footnote_return_shorthand_text;
+use crate::parsers::shorthand_auto::footnote_return::footnote_return_shorthand;
+use crate::parsers::shorthand_auto::mark::text::mark_shorthand_text;
+use crate::parsers::shorthand_auto::mark::mark_shorthand;
+use crate::parsers::shorthand_auto::strong::text::strong_shorthand_text;
+use crate::parsers::shorthand_auto::strong::strong_shorthand;
+use crate::parsers::shorthand_auto::strike::text::strike_shorthand_text;
+use crate::parsers::shorthand_auto::strike::strike_shorthand;
+use crate::parsers::shorthand_auto::underline::text::underline_shorthand_text;
+use crate::parsers::shorthand_auto::underline::underline_shorthand;
 
 #[derive(Debug)]
 pub enum Callable {

@@ -7,11 +7,11 @@ use std::path::PathBuf;
 
 pub fn make_test_map(config: &NeoConfig) -> Result<()> {
   let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("../neodoc/src/templates/test_runner");
+    .join("../neodoc/src/templates/test_runner_auto");
   let env = get_env()?;
   for template_key in config.template_list(&template_root) {
     let template_id =
-      format!("test_runner/{}", &template_key.display());
+      format!("test_runner_auto/{}", &template_key.display());
     //  dbg!(&template_id);
     let template = env.get_template(&template_id).unwrap();
     let content = template

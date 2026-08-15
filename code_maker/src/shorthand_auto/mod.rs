@@ -8,16 +8,14 @@ use std::path::PathBuf;
 
 pub fn make_shorthand_mod_file(config: &NeoConfig) -> Result<()> {
   let env = get_env()?;
-  let template = env.get_template("shorthand/mod.rs").unwrap();
+  let template = env.get_template("shorthand_auto/mod.rs").unwrap();
   let content = template
     .render(context!(
       shorthands => config.basic_shorthands()
     ))
     .unwrap();
-  // dbg!(&content);
   let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("../neodoc/src/parsers/content/shorthand_auto/mod.rs");
-  // dbg!(&path);
+    .join("../neodoc/src/parsers/shorthand_auto/mod.rs");
   write_file_with_mkdir(&path, &content)?;
   Ok(())
 }
