@@ -1,0 +1,15 @@
+{
+  "description": "Multiple trailing spaces are merged",
+  "given": "alfa    ",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "alfa ",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

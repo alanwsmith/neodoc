@@ -1,0 +1,15 @@
+{
+  "description": "Leading spaces and single newlines (\\n) are merged",
+  "given": "  \n  alfa",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": " alfa",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

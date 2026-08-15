@@ -1,0 +1,15 @@
+{
+  "description": "Single newlines (\\n) padded by spaces are merged to a single space",
+  "given": "alfa  \n  bravo",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "alfa bravo",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+      "container": "content"
+    }
+  },
+  "remainder": ""
+}

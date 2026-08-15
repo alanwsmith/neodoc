@@ -27,7 +27,7 @@ mod tests {
     description: String,
     given: String,
     parser: String,
-    remainder: String,
+    remainder: Option<String>,
     status: TestFixtureStatus,
   }
 
@@ -94,7 +94,7 @@ mod tests {
                     test_file_path.path().display()
                   );
                   assert_eq!(
-                    test_json.remainder,
+                    test_json.remainder.unwrap(),
                     result.remainder().unwrap(),
                     "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
                     "Got wrong remainder",

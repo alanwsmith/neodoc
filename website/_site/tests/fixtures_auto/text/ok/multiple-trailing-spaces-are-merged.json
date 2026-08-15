@@ -1,14 +1,14 @@
 {
-  "description": "Trailing space is collapsed",
+  "description": "Multiple trailing spaces are merged",
   "given": "alfa    ",
   "parser": "text",
   "status": {
     "ok": {
+      "category": "text",
+      "container": "content",
       "payload": "alfa ",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-"container": "content"
+      "template": "default"
     }
   },
   "remainder": ""
