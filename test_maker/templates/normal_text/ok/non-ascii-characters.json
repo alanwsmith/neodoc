@@ -1,0 +1,15 @@
+{
+  "description": "Non-ASCII characters",
+  "given": "テスト",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "テスト",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}
