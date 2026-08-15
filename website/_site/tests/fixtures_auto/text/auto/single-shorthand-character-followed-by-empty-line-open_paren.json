@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character followed by empty line (\\n): open_paren",
+  "given": "(\n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "(",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "\n\n"
+}
