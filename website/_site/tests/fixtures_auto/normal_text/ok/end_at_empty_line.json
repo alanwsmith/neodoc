@@ -4,11 +4,11 @@
   "parser": "text",
   "status": {
     "ok": {
+      "category": "text",
+      "container": "content",
       "payload": "alfa",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-      "container": "content"
+      "template": "default"
     }
   },
   "remainder": "\n\n"

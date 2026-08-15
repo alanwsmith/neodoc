@@ -1,14 +1,14 @@
 {
   "description": "Leading space is preserved",
   "given": " alfa",
-  "parser": "text",
+  "parser": "normal_text",
   "status": {
     "ok": {
+      "category": "text",
+      "container": "content",
       "payload": " alfa",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-"container": "content"
+      "template": "default"
     }
   },
   "remainder": ""

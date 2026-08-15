@@ -1,15 +1,15 @@
 {
-  "description": "Leading space is preserved",
-  "given": " alfa",
+  "description": "Space before empty line is removed",
+  "given": "alfa    \n\n",
   "parser": "text",
   "status": {
     "ok": {
-      "payload": " alfa",
+      "payload": "alfa",
       "subCategory": "normal",
       "template": "default",
       "category": "text",
 "container": "content"
     }
   },
-  "remainder": ""
+  "remainder": "\n\n"
 }

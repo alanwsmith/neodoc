@@ -1,10 +1,10 @@
 {
-  "description": "Leading space is collapsed",
-  "given": "   alfa",
+  "description": "Trailing space is collapsed",
+  "given": "alfa    ",
   "parser": "text",
   "status": {
     "ok": {
-      "payload": " alfa",
+      "payload": "alfa ",
       "subCategory": "normal",
       "template": "default",
       "category": "text",
