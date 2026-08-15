@@ -1,12 +1,12 @@
 {
-  "description": "Single shothand character followed by multiple dashes: underscore",
-  "given": "_--",
+  "description": "Single shothand character followed by section token: underscore",
+  "given": "_-- ",
   "parser": "text",
   "status": {
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "_--",
+      "payload": "_-- ",
       "subCategory": "normal",
       "template": "default"
     }

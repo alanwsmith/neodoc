@@ -1,12 +1,12 @@
 {
-  "description": "Single shothand character followed by multiple dashes: tilde",
-  "given": "~--",
+  "description": "Single shothand character followed by section token: [@ token.name @]",
+  "given": "[@ token.character @]-- ",
   "parser": "text",
   "status": {
     "ok": {
       "category": "text",
       "container": "content",
-      "payload": "~--",
+      "payload": "[@ token.character @]-- ",
       "subCategory": "normal",
       "template": "default"
     }
