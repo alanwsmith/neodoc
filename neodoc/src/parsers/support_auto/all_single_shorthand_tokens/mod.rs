@@ -3,8 +3,160 @@
 // DO NOT EDIT IT MANUALLY
 ///////////////////////////////////////////////
 
-use anyhow::Result;
+use crate::Input;
+use nom::branch::alt;
+use nom::bytes::complete::tag;
+use nom::combinator::not;
+use nom::{IResult, Parser};
 
-pub fn all_single_shorthand_tokens() -> Result<()> {
-  Ok(())
+pub fn all_single_shorthand_tokens(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = alt((
+    single_exclamation_point,
+    single_open_paren,
+    single_close_paren,
+    single_asterisk,
+    single_plus_sign,
+    single_semicolon,
+    single_less_than,
+    single_greater_than,
+    single_at_symbol,
+    single_caret,
+    single_underscore,
+    single_backtick,
+    single_tilde,
+    /*
+    tag("this-allows-the-template-to-have-auto-complete"),
+    */
+  ))
+  .parse(input)?;
+
+  /*
+    let (input, token) = alt((
+  tag("exclamation_point"),
+  tag("open_paren"),
+  tag("close_paren"),
+  tag("asterisk"),
+  tag("plus_sign"),
+  tag("semicolon"),
+  tag("less_than"),
+  tag("greater_than"),
+  tag("at_symbol"),
+  tag("caret"),
+  tag("underscore"),
+  tag("backtick"),
+  tag("tilde"),
+      ))
+    .parse(input)?;
+
+
+  let (input, token) = alt((tag("asdf"),)).parse(input)?;
+  */
+  Ok((input, token))
+}
+
+pub fn single_exclamation_point(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("!").parse(input)?;
+  let (input, _) =
+    not(tag("!")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_open_paren(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("(").parse(input)?;
+  let (input, _) =
+    not(tag("(")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_close_paren(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag(")").parse(input)?;
+  let (input, _) =
+    not(tag(")")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_asterisk(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("*").parse(input)?;
+  let (input, _) =
+    not(tag("*")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_plus_sign(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("+").parse(input)?;
+  let (input, _) =
+    not(tag("+")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_semicolon(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag(";").parse(input)?;
+  let (input, _) =
+    not(tag(";")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_less_than(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("<").parse(input)?;
+  let (input, _) =
+    not(tag("<")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_greater_than(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag(">").parse(input)?;
+  let (input, _) =
+    not(tag(">")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_at_symbol(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("@").parse(input)?;
+  let (input, _) =
+    not(tag("@")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_caret(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("^").parse(input)?;
+  let (input, _) =
+    not(tag("^")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_underscore(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("_").parse(input)?;
+  let (input, _) =
+    not(tag("_")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_backtick(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("`").parse(input)?;
+  let (input, _) =
+    not(tag("`")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_tilde(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("~").parse(input)?;
+  let (input, _) =
+    not(tag("~")).parse(input)?;
+  Ok((input, token))
 }

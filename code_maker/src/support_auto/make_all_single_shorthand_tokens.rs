@@ -14,7 +14,7 @@ pub fn make_all_single_shorthand_tokens(
   let template = env.get_template(template_id).unwrap();
   let content = template
     .render(context!(
-      shorthands => config.basic_shorthands()
+      tokens => config.all_shorthand_tokens()
     ))
     .unwrap();
   let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))

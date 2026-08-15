@@ -38,6 +38,8 @@ pub fn get_env() -> Result<Environment<'static>> {
         "xxxshorthand_close_tokenxxx",
         "[@ shorthand.close_token @]",
       )
+      .replace("xxxtoken_namexxx", "[@ token.name @]")
+      .replace("xxxtoken_characterxxx", "[@ token.character @]")
       .replace("//xxx ", "");
     let template_key =
       template_path.strip_prefix(&template_root).unwrap();
