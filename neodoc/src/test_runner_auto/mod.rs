@@ -75,7 +75,6 @@ mod tests {
                   fx.clone().parse(test_input),
                 ),
               };
-
               match test_json.status {
                 TestFixtureStatus::Ok(left) => {
                   if result.is_err() {

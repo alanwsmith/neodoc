@@ -1,5 +1,6 @@
 pub mod block;
 pub mod section;
+pub mod sections;
 pub mod shorthand;
 pub mod text;
 pub mod utils;
@@ -29,8 +30,9 @@ fn main() -> Result<()> {
   empty_dir(&PathBuf::from(
     "../website/content/tests/fixtures_auto",
   ))?;
-  block::make_block_tests(&config)?;
+  sections::make_sections_tests(&config)?;
   section::make_section_tests(&config)?;
+  block::make_block_tests(&config)?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;
   text::make_text_tests(&config)?;
 

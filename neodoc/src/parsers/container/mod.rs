@@ -9,6 +9,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 #[serde(untagged)]
 pub enum Container {
+  Sections {
+    payload: Vec<Container>,
+  },
   Section {
     container: String,
     attrs: Vec<Metadata>,

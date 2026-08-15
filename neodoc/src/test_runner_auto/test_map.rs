@@ -10,6 +10,7 @@ use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::content::text_auto::text;
 use crate::parsers::section::section;
+use crate::parsers::sections::sections;
 use crate::report::report;
 use crate::{Input, content};
 use anyhow::{Error, Result, anyhow};
@@ -49,8 +50,8 @@ impl<'a> Returnable<'_> {
     content: IResult<Input<'a>, Content>
   ) -> Returnable {
     Returnable {
-      content: Some(content),
       container: None,
+      content: Some(content),
     }
   }
 
@@ -58,8 +59,8 @@ impl<'a> Returnable<'_> {
     container: IResult<Input<'a>, Container>
   ) -> Returnable {
     Returnable {
-      container: Some(container),
       content: None,
+      container: Some(container),
     }
   }
 
@@ -173,6 +174,8 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   test_map.insert("block".to_string(), Callable::Container(block));
   test_map
     .insert("section".to_string(), Callable::Container(section));
+  test_map
+    .insert("sections".to_string(), Callable::Container(sections));
 
   Ok(test_map)
 }
