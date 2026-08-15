@@ -4,15 +4,14 @@
 ///////////////////////////////////////////////
 
 use crate::Input;
-use nom::bytes::is_not;
+use nom::bytes::complete::is_not;
+use nom::bytes::complete::tag;
 use nom::{IResult, Parser};
 
 pub fn normal_text_characters(
-  input: Input
+  mut input: Input
 ) -> IResult<Input, Input> {
-  let (input, token) = is_not(
-    "!()*+;<>@^_`~"
-  )
-  .parse(input)?;
-  Ok((input, token))
+  input.extra.push("normal_text_characters");
+  let (input, snippet) = is_not("@`~!^*()_<>;+ \n").parse(input)?;
+  Ok((input, snippet))
 }
