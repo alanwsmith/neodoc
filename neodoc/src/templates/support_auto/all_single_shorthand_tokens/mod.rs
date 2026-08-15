@@ -16,9 +16,9 @@ pub fn all_single_shorthand_tokens(
     //xxx == for token in tokens
     //xxx single_[@ token.name @],
     //xxx == endfor
-    //xxx /*
+    //xxx [# /*
     tag("this-allows-the-template-to-have-auto-complete"),
-    //xxx */
+    //xxx */ #]
   ))
   .parse(input)?;
   Ok((input, token))

@@ -26,9 +26,7 @@ pub fn all_single_shorthand_tokens(
     single_underscore,
     single_backtick,
     single_tilde,
-    /*
-    tag("this-allows-the-template-to-have-auto-complete"),
-    */
+    
   ))
   .parse(input)?;
   Ok((input, token))
