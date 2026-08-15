@@ -1,1 +1,2 @@
 pub mod make_all_single_shorthand_tokens;
+pub mod make_normal_text_characters;

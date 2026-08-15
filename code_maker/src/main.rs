@@ -20,6 +20,7 @@ fn main() -> Result<()> {
   text_auto::make_text_escaped_file(&config)?;
   block_auto::make_block_mod_file(&config)?;
   support_auto::make_all_single_shorthand_tokens::make_all_single_shorthand_tokens(&config)?;
+  support_auto::make_normal_text_characters::make_normal_text_characters(&config)?;
   println!("Process complete.");
   Ok(())
 }
