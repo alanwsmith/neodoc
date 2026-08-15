@@ -1,14 +1,14 @@
 {
   "description": "Single shothand character at eof: underscore",
   "given": "_",
-  "parser": "text",
+  "parser": "normal_text",
   "status": {
     "ok": {
+      "category": "text",
+      "container": "content",
       "payload": "_",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-      "container": "content"
+      "template": "default"
     }
   },
   "remainder": ""

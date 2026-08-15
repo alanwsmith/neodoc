@@ -18,7 +18,7 @@ fn main() -> Result<()> {
     "../website/content/tests/fixtures_auto",
   ))?;
   block::make_block_tests(&config)?;
-  normal_text::make_normal_text_ok_tests(&config)?;
+  normal_text::deploy_normal_text(&config)?;
   sections::make_sections_tests(&config)?;
   section::make_section_tests(&config)?;
   shorthand::basic::make_basic_shorthand_tests(&config)?;

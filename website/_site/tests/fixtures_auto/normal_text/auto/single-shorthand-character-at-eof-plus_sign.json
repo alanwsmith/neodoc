@@ -1,14 +1,14 @@
 {
   "description": "Single shothand character at eof: plus_sign",
   "given": "+",
-  "parser": "text",
+  "parser": "normal_text",
   "status": {
     "ok": {
+      "category": "text",
+      "container": "content",
       "payload": "+",
       "subCategory": "normal",
-      "template": "default",
-      "category": "text",
-      "container": "content"
+      "template": "default"
     }
   },
   "remainder": ""
