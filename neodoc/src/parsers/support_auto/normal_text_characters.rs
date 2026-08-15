@@ -12,6 +12,6 @@ pub fn normal_text_characters(
 ) -> IResult<Input, Input> {
   input.extra.push("normal_text_characters");
   let (input, snippet) =
-    is_not("@`~!^*()_<>;+ \r\n").parse(input)?;
+    is_not("@`~!^*()_<>;+ \r\n\t\\").parse(input)?;
   Ok((input, snippet))
 }

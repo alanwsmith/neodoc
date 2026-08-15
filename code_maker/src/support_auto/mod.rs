@@ -14,6 +14,7 @@ pub fn load_support_auto(config: &NeoConfig) -> Result<()> {
   for file in [
     "mod.rs",
     "all_single_shorthand_tokens.rs",
+    "all_escaped_shorthand_tokens_as_content.rs",
     "normal_text_characters.rs",
   ]
   .iter()

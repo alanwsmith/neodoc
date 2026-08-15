@@ -1,0 +1,15 @@
+{
+  "description": "Single escaped shothand character at eof: underscore",
+  "given": "\\_",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "_",
+      "subCategory": "escaped",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

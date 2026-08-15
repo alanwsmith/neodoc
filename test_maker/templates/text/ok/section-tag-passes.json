@@ -1,5 +1,5 @@
 {
-  "description": "Section/attribute tokens pass",
+  "description": "Section/attribute tokens are valid text",
   "comment": "It's the responsibiilty of parent parsers to handle section breaks. Section/attribute tokens are valid inside blocks.",
   "given": "-- ",
   "parser": "text",

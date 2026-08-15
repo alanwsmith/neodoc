@@ -1,0 +1,15 @@
+{
+  "description": "Single escaped backslash at eof",
+  "given": "\\\\",
+  "parser": "text",
+  "status": {
+    "todo": {
+      "category": "text",
+      "container": "content",
+      "payload": "\\",
+      "subCategory": "escaped",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

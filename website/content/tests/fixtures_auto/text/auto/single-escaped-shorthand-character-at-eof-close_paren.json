@@ -1,0 +1,15 @@
+{
+  "description": "Single escaped shothand character at eof: close_paren",
+  "given": "\\)",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": ")",
+      "subCategory": "escaped",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}
