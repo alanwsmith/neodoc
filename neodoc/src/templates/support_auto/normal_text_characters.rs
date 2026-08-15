@@ -5,7 +5,6 @@
 
 use crate::Input;
 use nom::bytes::complete::is_not;
-use nom::bytes::complete::tag;
 use nom::{IResult, Parser};
 
 pub fn normal_text_characters(

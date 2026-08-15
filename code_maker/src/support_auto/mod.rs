@@ -31,17 +31,3 @@ pub fn load_support_auto(config: &NeoConfig) -> Result<()> {
   }
   Ok(())
 }
-
-// fn mod_file(config: &NeoConfig) -> Result<()> {
-//   let template_id = "text_auto/mod.rs";
-//   let template = env.get_template(template_id).unwrap();
-//   let content = template
-//     .render(context!(
-//       shorthands => config.basic_shorthands()
-//     ))
-//     .unwrap();
-//   let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-//     .join("../neodoc/src/parsers/text_auto/mod.rs");
-//   //  write_file_with_mkdir(&path, &content)?;
-//   Ok(())
-// }
