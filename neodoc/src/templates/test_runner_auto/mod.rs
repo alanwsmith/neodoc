@@ -10,6 +10,7 @@ mod tests {
 
   #![allow(warnings)]
   use crate::Input;
+  use crate::render::render;
   use crate::test_runner_auto::test_map::{
     Callable, Returnable, test_map,
   };
@@ -92,7 +93,7 @@ mod tests {
                   let right = result.json().unwrap();
                   assert_eq!(
                     left,
-                    right,
+                    right.clone(),
                     "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
                     &test_json.description,
                     test_file_path.path().display()
@@ -104,6 +105,16 @@ mod tests {
                     "Got wrong remainder",
                     test_file_path.path().display()
                   );
+                  let request = format!(
+                    r#"{{
+                  "payloads": [{{
+                    "key": "",
+                    "input": {}
+                  }}]
+                  }}"#,
+                    &right
+                  );
+                  let html = render(&request);
                 }
                 TestFixtureStatus::Err(_) => {
                   assert!(
@@ -112,6 +123,8 @@ mod tests {
                     &test_json.description,
                     test_file_path.path().display()
                   );
+                  // TODO: Add check to make sure HTML
+                  // is also err here.
                 }
                 TestFixtureStatus::Todo(_) => {
                   println!(

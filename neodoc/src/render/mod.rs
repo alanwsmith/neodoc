@@ -1,10 +1,22 @@
+pub mod utils;
+
 use crate::state::State;
 use anyhow::Result;
-use include_dir::{Dir, include_dir};
+use utils::get_env::get_env;
 
-static DEFAULT_TEMPLATES: Dir<'_> =
-  include_dir!("$CARGO_MANIFEST_DIR/src/html_templates");
-
-pub fn render(state: State) -> Result<State> {
+pub fn render(input: &str) -> Result<State> {
+  let mut state: State = serde_json::from_str(input)?;
+  let _env = get_env()?;
+  for payload in state.payloads.iter_mut() {
+    let _template_key = format!(
+      "{}/{}/{}/{}.neoj",
+      payload.input.get("container").unwrap(),
+      payload.input.get("category").unwrap(),
+      payload.input.get("subCategory").unwrap(),
+      payload.input.get("template").unwrap(),
+    );
+    // dbg!(&template_key);
+    // dbg!(&payload);
+  }
   Ok(state)
 }
