@@ -25,7 +25,7 @@ pub fn block(mut input: Input) -> IResult<Input, Container> {
       category: "p".to_string(),
       container: "block".to_string(),
       payload,
-      subCategory: "basic".to_string(),
+      subCategory: "default".to_string(),
       template: "default".to_string(),
     },
   ))

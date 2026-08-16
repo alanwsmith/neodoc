@@ -27,7 +27,6 @@ pub fn load_support_auto(config: &NeoConfig) -> Result<()> {
       ))
       .unwrap();
     let path = output_dir.join(file);
-    dbg!(&path);
     write_file_with_mkdir(&path, &content)?;
   }
   Ok(())

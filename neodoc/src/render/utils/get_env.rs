@@ -3,7 +3,7 @@ use include_dir::{Dir, include_dir};
 use minijinja::Environment;
 use minijinja::syntax::SyntaxConfig;
 
-static DEFAULT_TEMPLATES: Dir<'_> =
+static DEFAULT_TEMPLATES: include_dir::Dir<'_> =
   include_dir!("$CARGO_MANIFEST_DIR/src/html_templates");
 
 pub fn get_env() -> Result<Environment<'static>> {
@@ -18,7 +18,10 @@ pub fn get_env() -> Result<Environment<'static>> {
       .build()
       .unwrap(),
   );
-  for file in DEFAULT_TEMPLATES.files() {
+
+  let glob = "**/*.neoj";
+  for entry in DEFAULT_TEMPLATES.find(glob).unwrap() {
+    let file = DEFAULT_TEMPLATES.get_file(entry.path()).unwrap();
     let template_key =
       file.path().with_extension("").display().to_string();
     env.add_template_owned(

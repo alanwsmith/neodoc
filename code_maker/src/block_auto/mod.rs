@@ -7,10 +7,11 @@ use std::path::PathBuf;
 
 pub fn make_block_mod_file(config: &NeoConfig) -> Result<()> {
   let template_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-    .join("../neodoc/src/templates/block");
+    .join("../neodoc/src/templates/block_auto");
   let env = get_env()?;
   for template_key in config.template_list(&template_root) {
-    let template_id = format!("block/{}", &template_key.display());
+    let template_id =
+      format!("block_auto/{}", &template_key.display());
     let template = env.get_template(&template_id).unwrap();
     let content = template
       .render(context!(
@@ -22,6 +23,7 @@ pub fn make_block_mod_file(config: &NeoConfig) -> Result<()> {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
       .join("../neodoc/src/parsers/block_auto")
       .join(&file_name);
+    dbg!(&path);
     write_file_with_mkdir(&path, &content)?;
   }
   Ok(())
