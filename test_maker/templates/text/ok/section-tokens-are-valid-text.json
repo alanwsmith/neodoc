@@ -1,0 +1,18 @@
+{
+  "description": "Section/attribute tokens are valid text",
+  "notes": [
+    "It's the responsibiilty of parent parsers to handle section breaks. Section/attribute tokens are valid inside blocks."
+  ],
+  "given": "-- ",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "-- ",
+      "subCategory": "normal",
+      "template": "default",
+      "category": "text",
+      "container": "content"
+    }
+  },
+  "remainder": ""
+}

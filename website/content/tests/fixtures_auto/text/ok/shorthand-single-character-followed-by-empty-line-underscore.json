@@ -1,0 +1,15 @@
+{
+  "description": "Shorthand single character followed by empty line (\\n): underscore",
+  "given": "_\n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "_",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "\n\n"
+}

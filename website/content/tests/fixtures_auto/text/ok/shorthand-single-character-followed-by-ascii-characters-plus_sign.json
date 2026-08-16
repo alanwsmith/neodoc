@@ -1,0 +1,15 @@
+{
+  "description": "Shorthand single character followed by ascii characters: plus_sign",
+  "given": "+alfa",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "+alfa",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

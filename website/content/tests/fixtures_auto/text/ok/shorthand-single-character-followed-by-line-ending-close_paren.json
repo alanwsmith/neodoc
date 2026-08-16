@@ -1,0 +1,15 @@
+{
+  "description": "Shorthand single character followed by line_ending (\\n): close_paren",
+  "given": ")\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": ") ",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

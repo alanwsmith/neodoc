@@ -1,0 +1,15 @@
+{
+  "description": "Shorthand single character followed by empty line (\\r\\n): at_symbol",
+  "given": "@\r\n\r\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "@",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "\r\n\r\n"
+}
