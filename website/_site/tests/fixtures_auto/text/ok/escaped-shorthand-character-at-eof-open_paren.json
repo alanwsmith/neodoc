@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: open_paren",
+  "description": "Shorthand escaped character at eof: open_paren",
   "given": "\\(",
   "parser": "text",
   "status": {

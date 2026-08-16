@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: at_symbol",
+  "description": "Shorthand escaped character at eof: at_symbol",
   "given": "\\@",
   "parser": "text",
   "status": {

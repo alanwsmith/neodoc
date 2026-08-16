@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: less_than",
+  "description": "Shorthand escaped character at eof: less_than",
   "given": "\\<",
   "parser": "text",
   "status": {

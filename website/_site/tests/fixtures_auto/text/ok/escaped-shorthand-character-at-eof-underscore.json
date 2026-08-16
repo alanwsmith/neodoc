@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: underscore",
+  "description": "Shorthand escaped character at eof: underscore",
   "given": "\\_",
   "parser": "text",
   "status": {

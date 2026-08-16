@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: [@ token.name @]",
+  "description": "Shorthand escaped character at eof: [@ token.name @]",
   "given": "\\[@ token.character @]",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: tilde",
+  "description": "Shorthand escaped character at eof: tilde",
   "given": "\\~",
   "parser": "text",
   "status": {

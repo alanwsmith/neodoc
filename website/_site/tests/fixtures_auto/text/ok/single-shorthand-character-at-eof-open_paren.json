@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character at eof: open_paren",
+  "description": "Shorthand single character at eof: open_paren",
   "given": "(",
   "parser": "text",
   "status": {

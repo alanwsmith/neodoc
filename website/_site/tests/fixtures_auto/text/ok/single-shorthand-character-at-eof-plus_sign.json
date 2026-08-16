@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character at eof: plus_sign",
+  "description": "Shorthand single character at eof: plus_sign",
   "given": "+",
   "parser": "text",
   "status": {

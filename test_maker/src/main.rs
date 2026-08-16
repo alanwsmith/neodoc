@@ -1,4 +1,5 @@
 pub mod err_tests;
+pub mod ok_auto_shorthand_tests;
 pub mod ok_tests;
 pub mod utils;
 
@@ -23,8 +24,9 @@ fn main() -> Result<()> {
     "wrapper",
   ];
 
-  ok_tests::deploy(&config, &keys)?;
   err_tests::deploy(&config, &keys)?;
+  ok_tests::deploy(&config, &keys)?;
+  ok_auto_shorthand_tests::deploy(&config, &keys)?;
 
   // block::deploy_block(&config)?;
   // sections::make_sections_tests(&config)?;

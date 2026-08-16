@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: semicolon",
+  "description": "Shorthand escaped character at eof: semicolon",
   "given": "\\;",
   "parser": "text",
   "status": {

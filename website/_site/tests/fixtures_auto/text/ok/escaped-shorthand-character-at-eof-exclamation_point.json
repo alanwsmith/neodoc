@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: exclamation_point",
+  "description": "Shorthand escaped character at eof: exclamation_point",
   "given": "\\!",
   "parser": "text",
   "status": {

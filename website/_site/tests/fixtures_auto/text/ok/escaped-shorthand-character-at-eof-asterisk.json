@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: asterisk",
+  "description": "Shorthand escaped character at eof: asterisk",
   "given": "\\*",
   "parser": "text",
   "status": {

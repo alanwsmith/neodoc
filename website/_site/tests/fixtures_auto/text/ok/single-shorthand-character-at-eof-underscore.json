@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character at eof: underscore",
+  "description": "Shorthand single character at eof: underscore",
   "given": "_",
   "parser": "text",
   "status": {

@@ -1,0 +1,15 @@
+{
+  "description": "Single shothand character followed by ascii characters: underscore",
+  "given": "_alfa",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "_alfa",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

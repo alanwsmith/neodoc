@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character at eof: asterisk",
+  "description": "Shorthand single character at eof: asterisk",
   "given": "*",
   "parser": "text",
   "status": {

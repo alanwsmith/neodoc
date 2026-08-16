@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character at eof: exclamation_point",
+  "description": "Shorthand single character at eof: exclamation_point",
   "given": "!",
   "parser": "text",
   "status": {

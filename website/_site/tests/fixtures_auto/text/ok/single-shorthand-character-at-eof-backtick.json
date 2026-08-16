@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character at eof: backtick",
+  "description": "Shorthand single character at eof: backtick",
   "given": "`",
   "parser": "text",
   "status": {

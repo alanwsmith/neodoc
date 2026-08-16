@@ -1,5 +1,5 @@
 {
-  "description": "Escaped shothand character at eof: plus_sign",
+  "description": "Shorthand escaped character at eof: plus_sign",
   "given": "\\+",
   "parser": "text",
   "status": {
