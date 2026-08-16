@@ -1,7 +1,7 @@
 pub mod bound;
 pub mod neo_config;
 pub mod parsers;
-pub mod render_ast;
+pub mod render;
 pub mod report;
 pub mod state;
 pub mod templates;

@@ -39,8 +39,12 @@ mod tests {
     Todo(Value),
   }
 
-  #[test] //xxx /*
-  #[ignore] //xxx */
+  #[test]
+  //xxx /* REMINDER: This prevents tests from attempting
+  //xxx    to run in the template before it's been
+  //xxx    filled in.
+  #[ignore]
+  //xxx */
   fn test_function_runner() {
     let mut test_count = 1;
     let test_map = test_map().unwrap();
