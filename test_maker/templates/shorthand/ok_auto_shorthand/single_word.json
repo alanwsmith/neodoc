@@ -1,0 +1,26 @@
+{
+  "description": "Single word: [@ shorthand.key @]",
+  "parser": "shorthand",
+  "given": "[@ shorthand.open_tag @]alfa[@ shorthand.close_tag @]",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "category": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "category": "text",
+          "container": "content",
+          "payload": "alfa",
+          "subCategory": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subCategory": "[@ shorthand.key @]",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html":""
+}

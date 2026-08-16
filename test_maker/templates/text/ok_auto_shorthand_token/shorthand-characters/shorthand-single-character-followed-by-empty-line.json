@@ -1,0 +1,16 @@
+{
+  "description": "Shorthand single character followed by empty line (\\n): [@ token.name @]",
+  "given": "[@ token.character @]\n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "[@ token.character @]",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "\n\n",
+  "html":""
+}

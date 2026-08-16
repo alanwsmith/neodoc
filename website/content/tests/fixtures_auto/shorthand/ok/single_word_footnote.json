@@ -1,0 +1,26 @@
+{
+  "description": "Single word: footnote",
+  "parser": "shorthand",
+  "given": "^^alfa^^",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "category": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "category": "text",
+          "container": "content",
+          "payload": "alfa",
+          "subCategory": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subCategory": "footnote",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html":""
+}
