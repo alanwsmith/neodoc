@@ -5,6 +5,7 @@
 
 #![allow(warnings)]
 
+use crate::Input;
 use crate::parsers::block_auto::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::Content;
@@ -14,7 +15,6 @@ use crate::parsers::shorthand_auto::shorthand;
 use crate::parsers::text_auto::normal::normal_text;
 use crate::parsers::text_auto::text;
 use crate::report::report;
-use crate::{Input, content};
 use anyhow::{Error, Result, anyhow};
 use nom::{IResult, Parser};
 use serde_json::Value;

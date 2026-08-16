@@ -5,13 +5,8 @@
 pub mod text;
 
 use crate::Input;
-use crate::characters::escaped_backslash_character::escaped_backslash_character;
-use crate::characters::escaped_extra_character::escaped_extra_character;
-use crate::characters::escaped_shorthand_character::escaped_shorthand_character;
-use crate::characters::single_shorthand_character::single_shorthand_character;
 use crate::parsers::content::Content;
 use nom::branch::alt;
-use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
 use nom::multi::many0;
 use nom::sequence::pair;
