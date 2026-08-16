@@ -7,6 +7,7 @@ pub mod metadata;
 pub mod neo_config;
 pub mod parsers;
 pub mod payload;
+pub mod render_ast;
 pub mod report;
 pub mod section;
 pub mod templates;
