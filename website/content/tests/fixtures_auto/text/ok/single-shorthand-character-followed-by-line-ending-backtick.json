@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by line_ending (\\n): backtick",
+  "description": "Shorthand single character followed by line_ending (\\n): backtick",
   "given": "`\n",
   "parser": "text",
   "status": {

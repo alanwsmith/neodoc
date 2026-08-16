@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by empty line (\\n): underscore",
+  "description": "Shorthand single character followed by empty line (\\n): underscore",
   "given": "_\n\n",
   "parser": "text",
   "status": {

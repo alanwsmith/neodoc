@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by pipe: semicolon",
+  "description": "Shorthand single character followed by pipe: semicolon",
   "given": ";|",
   "parser": "text",
   "status": {

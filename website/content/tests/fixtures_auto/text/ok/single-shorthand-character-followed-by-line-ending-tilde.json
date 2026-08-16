@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by line_ending (\\n): tilde",
+  "description": "Shorthand single character followed by line_ending (\\n): tilde",
   "given": "~\n",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by pipe: exclamation_point",
+  "description": "Shorthand single character followed by pipe: exclamation_point",
   "given": "!|",
   "parser": "text",
   "status": {

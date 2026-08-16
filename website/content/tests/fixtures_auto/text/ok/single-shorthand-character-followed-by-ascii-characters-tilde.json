@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by ascii characters: tilde",
+  "description": "Shorthand single character followed by ascii characters: tilde",
   "given": "~alfa",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by pipe: [@ token.name @]",
+  "description": "Shorthand single character followed by pipe: [@ token.name @]",
   "given": "[@ token.character @]|",
   "parser": "text",
   "status": {

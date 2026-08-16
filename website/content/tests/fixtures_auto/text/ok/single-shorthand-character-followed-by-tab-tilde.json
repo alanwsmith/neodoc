@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by pipe: tilde",
+  "description": "Shorthand single character followed by pipe: tilde",
   "given": "~|",
   "parser": "text",
   "status": {

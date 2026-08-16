@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by pipe: caret",
+  "description": "Shorthand single character followed by pipe: caret",
   "given": "^|",
   "parser": "text",
   "status": {

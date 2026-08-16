@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: caret",
+  "description": "Shorthand single character followed by non-ascii characters: caret",
   "given": "^テスト",
   "parser": "text",
   "status": {

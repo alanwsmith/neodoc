@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by colon: underscore",
+  "description": "Shorthand single character followed by colon: underscore",
   "given": "_:",
   "parser": "text",
   "status": {

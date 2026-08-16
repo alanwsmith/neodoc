@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by line_ending (\\r\\n): [@ token.name @]",
+  "description": "Shorthand single character followed by line_ending (\\r\\n): [@ token.name @]",
   "given": "[@ token.character @]\r\n",
   "parser": "text",
   "status": {

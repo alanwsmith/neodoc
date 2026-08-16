@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: tilde",
+  "description": "Shorthand single character followed by non-ascii characters: tilde",
   "given": "~テスト",
   "parser": "text",
   "status": {

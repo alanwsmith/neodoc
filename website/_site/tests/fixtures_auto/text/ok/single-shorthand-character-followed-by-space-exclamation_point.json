@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by space: exclamation_point",
+  "description": "Shorthand single character followed by space: exclamation_point",
   "given": "! ",
   "parser": "text",
   "status": {

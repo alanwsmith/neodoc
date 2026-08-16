@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by ascii characters: caret",
+  "description": "Shorthand single character followed by ascii characters: caret",
   "given": "^alfa",
   "parser": "text",
   "status": {

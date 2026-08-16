@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: underscore",
+  "description": "Shorthand single character followed by non-ascii characters: underscore",
   "given": "_テスト",
   "parser": "text",
   "status": {

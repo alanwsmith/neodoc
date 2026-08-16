@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: exclamation_point",
+  "description": "Shorthand single character followed by non-ascii characters: exclamation_point",
   "given": "!テスト",
   "parser": "text",
   "status": {

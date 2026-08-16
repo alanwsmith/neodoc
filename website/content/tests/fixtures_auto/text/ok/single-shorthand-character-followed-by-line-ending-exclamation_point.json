@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by line_ending (\\n): exclamation_point",
+  "description": "Shorthand single character followed by line_ending (\\n): exclamation_point",
   "given": "!\n",
   "parser": "text",
   "status": {

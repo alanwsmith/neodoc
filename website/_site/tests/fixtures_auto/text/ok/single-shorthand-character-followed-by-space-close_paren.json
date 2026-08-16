@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by space: close_paren",
+  "description": "Shorthand single character followed by space: close_paren",
   "given": ") ",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by colon: open_paren",
+  "description": "Shorthand single character followed by colon: open_paren",
   "given": "(:",
   "parser": "text",
   "status": {

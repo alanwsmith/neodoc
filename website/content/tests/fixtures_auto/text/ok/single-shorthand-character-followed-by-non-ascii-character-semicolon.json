@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: semicolon",
+  "description": "Shorthand single character followed by non-ascii characters: semicolon",
   "given": ";テスト",
   "parser": "text",
   "status": {

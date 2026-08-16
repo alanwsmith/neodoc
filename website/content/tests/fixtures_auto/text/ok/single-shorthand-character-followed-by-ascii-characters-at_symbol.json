@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by ascii characters: at_symbol",
+  "description": "Shorthand single character followed by ascii characters: at_symbol",
   "given": "@alfa",
   "parser": "text",
   "status": {

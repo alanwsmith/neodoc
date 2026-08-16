@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by section token: at_symbol",
+  "description": "Shorthand single character followed by section token: at_symbol",
   "given": "@-- ",
   "parser": "text",
   "status": {

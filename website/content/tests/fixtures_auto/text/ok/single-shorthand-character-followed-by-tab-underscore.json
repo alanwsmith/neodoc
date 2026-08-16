@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by pipe: underscore",
+  "description": "Shorthand single character followed by pipe: underscore",
   "given": "_|",
   "parser": "text",
   "status": {

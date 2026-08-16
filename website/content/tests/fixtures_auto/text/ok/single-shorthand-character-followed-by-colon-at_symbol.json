@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by colon: at_symbol",
+  "description": "Shorthand single character followed by colon: at_symbol",
   "given": "@:",
   "parser": "text",
   "status": {

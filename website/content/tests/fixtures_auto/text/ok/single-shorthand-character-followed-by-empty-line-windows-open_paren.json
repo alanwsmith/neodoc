@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by empty line (\\r\\n): open_paren",
+  "description": "Shorthand single character followed by empty line (\\r\\n): open_paren",
   "given": "(\r\n\r\n",
   "parser": "text",
   "status": {

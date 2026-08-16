@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by section token: greater_than",
+  "description": "Shorthand single character followed by section token: greater_than",
   "given": ">-- ",
   "parser": "text",
   "status": {

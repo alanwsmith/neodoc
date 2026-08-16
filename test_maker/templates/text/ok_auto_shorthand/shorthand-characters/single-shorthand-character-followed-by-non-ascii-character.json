@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: [@ token.name @]",
+  "description": "Shorthand single character followed by non-ascii characters: [@ token.name @]",
   "given": "[@ token.character @]テスト",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by section token: [@ token.name @]",
+  "description": "Shorthand single character followed by section token: [@ token.name @]",
   "given": "[@ token.character @]-- ",
   "parser": "text",
   "status": {

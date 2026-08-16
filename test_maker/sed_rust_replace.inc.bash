@@ -7,6 +7,6 @@
 
 find "/Users/alan/workshop/neodoc/test_maker/" \
   -type f \( -iname "*.rs" -o -iname "*.json" \) -print0 | xargs -0 sed -E -i "" \
-  's|"container": "payload"|"container": "content"|g'
+  's|Single shothand|Shorthand single|g'
 
 

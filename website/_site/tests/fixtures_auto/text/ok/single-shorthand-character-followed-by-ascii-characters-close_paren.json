@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by ascii characters: close_paren",
+  "description": "Shorthand single character followed by ascii characters: close_paren",
   "given": ")alfa",
   "parser": "text",
   "status": {

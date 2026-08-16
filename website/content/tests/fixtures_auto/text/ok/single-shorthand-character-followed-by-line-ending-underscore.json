@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by line_ending (\\n): underscore",
+  "description": "Shorthand single character followed by line_ending (\\n): underscore",
   "given": "_\n",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by section token: open_paren",
+  "description": "Shorthand single character followed by section token: open_paren",
   "given": "(-- ",
   "parser": "text",
   "status": {

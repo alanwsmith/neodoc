@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by section token: caret",
+  "description": "Shorthand single character followed by section token: caret",
   "given": "^-- ",
   "parser": "text",
   "status": {

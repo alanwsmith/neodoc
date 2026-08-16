@@ -1,5 +1,5 @@
 {
-  "description": "Single shothand character followed by non-ascii characters: backtick",
+  "description": "Shorthand single character followed by non-ascii characters: backtick",
   "given": "`テスト",
   "parser": "text",
   "status": {
