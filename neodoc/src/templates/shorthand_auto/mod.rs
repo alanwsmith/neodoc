@@ -12,18 +12,28 @@
 
 use crate::Input;
 use crate::parsers::content::Content;
+//xxx  /*
+// REMINDER: This bock is required to allow template
+// auto complete to work. Without it, the
+// template isn't valid before the content
+// is put in.
 use crate::parsers::shorthand_auto::underline::underline_shorthand;
+//xxx */
 use nom::branch::alt;
-use nom::bytes::complete::tag;
 use nom::{IResult, Parser};
 
 pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
+  input.extra.push("shorthand");
   let (input, payload) = alt((
     //xxx == for shorthand in shorthands
     //xxx xxxshorthand_keyxxx_shorthand,
     //xxx == endfor
 
     //xxx  /*
+    // REMINDER: This bock is required to allow template
+    // auto complete to work. Without it, the
+    // template isn't valid before the content
+    // is put in.
     underline_shorthand,
     //xxx */
   ))
