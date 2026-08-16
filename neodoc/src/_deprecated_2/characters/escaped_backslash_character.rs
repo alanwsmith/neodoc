@@ -7,13 +7,19 @@ use nom::{
   IResult, Parser, bytes::complete::tag, sequence::preceded,
 };
 
-pub fn escaped_backslash_character(input: Input) -> IResult<Input, Content> {
+pub fn escaped_backslash_character(
+  input: Input
+) -> IResult<Input, Content> {
   let (input, character) =
     preceded(tag("\\"), tag("\\")).parse(input)?;
-  Ok((input, Content::Text {
-    content: character.to_string(),
-    subType: "escaped".to_string(),
-    template: "default".to_string(),
-    r#type: "text".to_string()
-  }))
+  Ok((
+    input,
+    Content::Text {
+      content: character.to_string(),
+      subType: "escaped".to_string(),
+      template: "default".to_string(),
+      r#type: "text".to_string(),
+    },
+  ))
 }
+
