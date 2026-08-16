@@ -18,7 +18,7 @@ fn main() -> Result<()> {
   block::make_block_tests(&config)?;
   sections::make_sections_tests(&config)?;
   section::make_section_tests(&config)?;
-  shorthand::basic::make_basic_shorthand_tests(&config)?;
+  shorthand::deploy_shorthand(&config)?;
   text::deploy_text(&config)?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;

@@ -10,6 +10,7 @@ use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::section::section;
 use crate::parsers::sections::sections;
+use crate::parsers::shorthand_auto::shorthand;
 use crate::parsers::text_auto::normal::normal_text;
 use crate::parsers::text_auto::text;
 use crate::report::report;
@@ -18,11 +19,6 @@ use anyhow::{Error, Result, anyhow};
 use nom::{IResult, Parser};
 use serde_json::Value;
 use std::collections::BTreeMap;
-
-//xxx == for shorthand in shorthands
-//xxx use crate::parsers::shorthand_auto::xxxshorthand_keyxxx::text::xxxshorthand_keyxxx_shorthand_text;
-//xxx use crate::parsers::shorthand_auto::xxxshorthand_keyxxx::xxxshorthand_keyxxx_shorthand;
-//xxx == endfor
 
 #[derive(Debug)]
 pub enum Callable {
@@ -104,17 +100,6 @@ impl<'a> Returnable<'_> {
 
 pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   let mut test_map: BTreeMap<String, Callable> = BTreeMap::new();
-  //xxx == for shorthand in shorthands
-  //xxx test_map.insert(
-  //xxx "xxxshorthand_keyxxx_shorthand".to_string(),
-  //xxx  Callable::Content(xxxshorthand_keyxxx_shorthand),
-  //xxx );
-  //xxx test_map.insert(
-  //xxx  "xxxshorthand_keyxxx_shorthand_text".to_string(),
-  //xxx  Callable::Content(xxxshorthand_keyxxx_shorthand_text),
-  //xxx );
-  //xxx == endfor
-
   test_map.insert("text".to_string(), Callable::Content(text));
   test_map.insert(
     "normal_text".to_string(),
@@ -122,6 +107,8 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   );
 
   test_map.insert("block".to_string(), Callable::Container(block));
+  test_map
+    .insert("shorthand".to_string(), Callable::Content(shorthand));
   test_map
     .insert("section".to_string(), Callable::Container(section));
   test_map

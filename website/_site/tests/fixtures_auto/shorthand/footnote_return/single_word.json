@@ -1,0 +1,15 @@
+{
+  "description": "Single word",
+  "parser": "footnote_return_shorthand_text",
+  "given": "alfa",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "alfa",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

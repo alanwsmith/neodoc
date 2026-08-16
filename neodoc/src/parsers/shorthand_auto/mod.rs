@@ -8,3 +8,37 @@ pub mod mark;
 pub mod strong;
 pub mod strike;
 pub mod underline;
+//
+
+use emphasis::*;
+use footnote::*;
+use footnote_return::*;
+use mark::*;
+use strong::*;
+use strike::*;
+use underline::*;
+
+use crate::Input;
+use crate::parsers::content::Content;
+use crate::parsers::shorthand_auto::underline::underline_shorthand;
+use nom::branch::alt;
+use nom::bytes::complete::tag;
+use nom::{IResult, Parser};
+
+pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
+  let (input, payload) = alt((
+    emphasis_shorthand,
+    footnote_shorthand,
+    footnote_return_shorthand,
+    mark_shorthand,
+    strong_shorthand,
+    strike_shorthand,
+    underline_shorthand,
+
+     /*
+    underline_shorthand,
+    */
+  ))
+  .parse(input)?;
+  Ok((input, payload))
+}

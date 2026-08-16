@@ -1,0 +1,15 @@
+{
+  "description": "Multiple words: footnote_return",
+  "parser": "shorthand",
+  "given": "@@alfa bravo@@",
+  "status": {
+    "ok": {
+      "category": "text",
+      "container": "content",
+      "payload": "alfa bravo",
+      "subCategory": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

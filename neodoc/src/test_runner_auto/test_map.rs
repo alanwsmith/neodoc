@@ -10,6 +10,7 @@ use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::section::section;
 use crate::parsers::sections::sections;
+use crate::parsers::shorthand_auto::shorthand;
 use crate::parsers::text_auto::normal::normal_text;
 use crate::parsers::text_auto::text;
 use crate::report::report;
@@ -18,21 +19,6 @@ use anyhow::{Error, Result, anyhow};
 use nom::{IResult, Parser};
 use serde_json::Value;
 use std::collections::BTreeMap;
-
-use crate::parsers::shorthand_auto::emphasis::text::emphasis_shorthand_text;
-use crate::parsers::shorthand_auto::emphasis::emphasis_shorthand;
-use crate::parsers::shorthand_auto::footnote::text::footnote_shorthand_text;
-use crate::parsers::shorthand_auto::footnote::footnote_shorthand;
-use crate::parsers::shorthand_auto::footnote_return::text::footnote_return_shorthand_text;
-use crate::parsers::shorthand_auto::footnote_return::footnote_return_shorthand;
-use crate::parsers::shorthand_auto::mark::text::mark_shorthand_text;
-use crate::parsers::shorthand_auto::mark::mark_shorthand;
-use crate::parsers::shorthand_auto::strong::text::strong_shorthand_text;
-use crate::parsers::shorthand_auto::strong::strong_shorthand;
-use crate::parsers::shorthand_auto::strike::text::strike_shorthand_text;
-use crate::parsers::shorthand_auto::strike::strike_shorthand;
-use crate::parsers::shorthand_auto::underline::text::underline_shorthand_text;
-use crate::parsers::shorthand_auto::underline::underline_shorthand;
 
 #[derive(Debug)]
 pub enum Callable {
@@ -114,63 +100,6 @@ impl<'a> Returnable<'_> {
 
 pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   let mut test_map: BTreeMap<String, Callable> = BTreeMap::new();
-  test_map.insert(
-  "emphasis_shorthand".to_string(),
-   Callable::Content(emphasis_shorthand),
-  );
-  test_map.insert(
-   "emphasis_shorthand_text".to_string(),
-   Callable::Content(emphasis_shorthand_text),
-  );
-  test_map.insert(
-  "footnote_shorthand".to_string(),
-   Callable::Content(footnote_shorthand),
-  );
-  test_map.insert(
-   "footnote_shorthand_text".to_string(),
-   Callable::Content(footnote_shorthand_text),
-  );
-  test_map.insert(
-  "footnote_return_shorthand".to_string(),
-   Callable::Content(footnote_return_shorthand),
-  );
-  test_map.insert(
-   "footnote_return_shorthand_text".to_string(),
-   Callable::Content(footnote_return_shorthand_text),
-  );
-  test_map.insert(
-  "mark_shorthand".to_string(),
-   Callable::Content(mark_shorthand),
-  );
-  test_map.insert(
-   "mark_shorthand_text".to_string(),
-   Callable::Content(mark_shorthand_text),
-  );
-  test_map.insert(
-  "strong_shorthand".to_string(),
-   Callable::Content(strong_shorthand),
-  );
-  test_map.insert(
-   "strong_shorthand_text".to_string(),
-   Callable::Content(strong_shorthand_text),
-  );
-  test_map.insert(
-  "strike_shorthand".to_string(),
-   Callable::Content(strike_shorthand),
-  );
-  test_map.insert(
-   "strike_shorthand_text".to_string(),
-   Callable::Content(strike_shorthand_text),
-  );
-  test_map.insert(
-  "underline_shorthand".to_string(),
-   Callable::Content(underline_shorthand),
-  );
-  test_map.insert(
-   "underline_shorthand_text".to_string(),
-   Callable::Content(underline_shorthand_text),
-  );
-
   test_map.insert("text".to_string(), Callable::Content(text));
   test_map.insert(
     "normal_text".to_string(),
@@ -178,6 +107,8 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
   );
 
   test_map.insert("block".to_string(), Callable::Container(block));
+  test_map
+    .insert("shorthand".to_string(), Callable::Content(shorthand));
   test_map
     .insert("section".to_string(), Callable::Container(section));
   test_map

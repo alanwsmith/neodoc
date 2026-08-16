@@ -1,0 +1,25 @@
+{
+  "description": "Just text",
+  "parser": "strong_shorthand",
+  "given": "**alfa**",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "category": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "category": "text",
+          "container": "content",
+          "payload": "alfa",
+          "subCategory": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subCategory": "strong",
+      "template": "default"
+    }
+  },
+  "remainder": ""
+}

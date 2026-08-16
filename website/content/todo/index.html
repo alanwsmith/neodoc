@@ -58,6 +58,31 @@ organization. I'm simply throwing
 stuff at the top of the list as they 
 come do mind.
 
+[] Create ``[[ ]]`` sections in the
+parser that are for instruction blocks. 
+Pulled is a pre formatted text, 
+the idea is that an engine will
+process anything in them directly 
+in NeoJinja without introducing 
+other blocks into a section
+for output. 
+
+The default is two brackets for the
+opening and closing. More brackets
+can be used to make multiple passes
+during processing (e.g. ``[[[ ]]]``
+would be processed on the second
+template pass). This lets
+sites load data from existing pages
+during one pass that can be
+included in across the site
+in future passes. 
+
+
+
+
+
+
 [] Use ``html-ATTR`` namespace in section
 and span attributes. Anything with
 the leading ``html-`` will be added into
@@ -80,6 +105,11 @@ neo related sections (e.g.
 ``-- neo-template``).
 
 
+[] Set up a follow up processors for
+if content fails to parse that
+goes as far as it can and returns
+that payload then appends what it
+can't do after that. 
 
 [] Use either JSON5 or JSONC or whatever
 that makes JSON less fiddly. 
