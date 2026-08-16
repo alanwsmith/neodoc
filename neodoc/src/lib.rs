@@ -10,6 +10,7 @@ pub mod payload;
 pub mod render_ast;
 pub mod report;
 pub mod section;
+pub mod state;
 pub mod templates;
 pub mod test_runner_auto;
 
