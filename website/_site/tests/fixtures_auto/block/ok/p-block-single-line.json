@@ -1,5 +1,5 @@
 {
-  "description": "Single Line",
+  "description": "P block - single line",
   "parser": "block",
   "given": "alfa bravo charlie",
   "status": {

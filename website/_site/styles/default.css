@@ -28,7 +28,7 @@ body {
   background-color: black;
   color: var(--default-base-color);
   font-family: system-ui, sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   line-height: 1.96rem;
 }
 
@@ -64,7 +64,7 @@ details > :where(:not(summary)) {
 }
 
 footer.default {
-  max-width: min(46rem, calc(100vw - 3rem));
+  max-width: min(38rem, calc(100vw - 3rem));
   margin: auto;
   color: var(--faded-reverse-color);
   text-align: center;
@@ -89,7 +89,7 @@ h3 {
 }
 
 header.default {
-  max-width: min(46rem, calc(100vw - 3rem));
+  max-width: min(38rem, calc(100vw - 3rem));
   margin: auto;
   margin-top: 1rem;
   a {
@@ -114,7 +114,7 @@ li > :where(:not(:first-child)) {
 }
 
 main.default {
-  max-width: min(46rem, calc(100vw - 3rem));
+  max-width: min(38rem, calc(100vw - 3rem));
   margin-inline: auto;
   margin-top: 4rem;
 }

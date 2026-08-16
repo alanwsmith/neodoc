@@ -10,20 +10,43 @@ id = "01/n7/gk/a8"
 == endblock
 
 == block content
+== filter md
 
-<h2>Work-In-Progress</h2>
+## Work-In-Progress
 
-<p>
-  This page contains the current set
-  of test fixtures for NeoDoc's 
-  parser. New tests are still being
-  added as the work to extract the
-  parser from the static site
-  builder its embedded in continues. 
-</p>
+This page contains the current set
+of test fixtures for NeoDoc's 
+parser. New tests are still being
+added as the work to extract the
+parser from the static site
+builder its embedded in continues. 
 
+The test layout looks like this:
 
-<h2>Parsers</h2>
+- Tests are divided into seven
+categories. Each category corresponds
+to one of the seven parsers 
+responsible for a different level/type
+of content. 
+
+- There are two subcategories  
+under each parser: 
+_ok_, _err_. 
+
+  ok: test where the content
+  passed to the parser is able 
+  to be parsed.
+
+  err: tests where the content 
+  passed to the parser can not
+  be parsed. 
+
+- 
+
+## Parsers
+
+== endfilter
+
 == set rootDir = dir("/fixtures_auto") 
 
 == for parser_dir in foldersInFolder(rootDir, full=true) 

@@ -1,8 +1,5 @@
-pub mod block;
-pub mod section;
-pub mod sections;
-pub mod shorthand;
-pub mod text;
+pub mod err_tests;
+pub mod ok_tests;
 pub mod utils;
 
 use crate::utils::empty_dir::empty_dir;
@@ -15,11 +12,25 @@ fn main() -> Result<()> {
   empty_dir(&PathBuf::from(
     "../website/content/tests/fixtures_auto",
   ))?;
-  block::make_block_tests(&config)?;
-  sections::make_sections_tests(&config)?;
-  section::make_section_tests(&config)?;
-  shorthand::deploy_shorthand(&config)?;
-  text::deploy_text(&config)?;
+
+  let keys = vec![
+    "block",
+    "section",
+    "setions",
+    "shorthand",
+    "span",
+    "text",
+    "wrapper",
+  ];
+
+  ok_tests::deploy(&config, &keys)?;
+  err_tests::deploy(&config, &keys)?;
+
+  // block::deploy_block(&config)?;
+  // sections::make_sections_tests(&config)?;
+  // section::make_section_tests(&config)?;
+  // shorthand::deploy_shorthand(&config)?;
+  // text::deploy_text(&config)?;
 
   //  shorthands::basic::make_basic_shorthand_tests(&config)?;
 
