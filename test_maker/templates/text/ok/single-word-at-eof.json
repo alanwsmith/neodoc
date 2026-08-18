@@ -5,9 +5,9 @@
   "status": {
     "ok": {
       "container": "content",
-      "category": "text",
+      "type": "text",
       "payload": "alfa",
-      "subCategory": "normal",
+      "subType": "normal",
       "template": "default"
     }
   },

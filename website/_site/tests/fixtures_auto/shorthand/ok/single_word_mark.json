@@ -5,19 +5,19 @@
   "status": {
     "ok": {
       "attrs": [],
-      "category": "shorthand",
+      "type": "shorthand",
       "container": "content",
       "payload": [
         {
-          "category": "text",
+          "type": "text",
           "container": "content",
           "payload": "alfa",
-          "subCategory": "normal",
+          "subType": "normal",
           "template": "default"
         }
       ],
       "flags": [],
-      "subCategory": "mark",
+      "subType": "mark",
       "template": "default"
     }
   },

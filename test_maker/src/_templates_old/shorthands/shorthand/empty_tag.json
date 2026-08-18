@@ -7,7 +7,7 @@
       "attrs": [],
       "payload": [],
       "flags": [],
-      "subCategory": "[@ shorthand @]",
+      "subType": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }

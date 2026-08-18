@@ -6,9 +6,9 @@
     "ok": {
       "payload":
       {
-        "category": "top|root|shell|capsule|package|envelope|group|collection"
+        "type": "top|root|shell|capsule|package|envelope|group|collection"
       "container": "sections", 
-        "subCategory": "bundle",
+        "subType": "bundle",
         "template": "default"
 
     }
@@ -16,27 +16,27 @@
         {
           "attrs": [],
           "bound": "full",
-          "category": "p",
+          "type": "p",
           "container": "section",
           "flags": [],
           "payload": [
             {
-              "category": "p",
+              "type": "p",
               "container": "block",
               "payload": [
                 {
                   "payload": "alfa bravo charlie",
-                  "subCategory": "normal",
+                  "subType": "normal",
                   "template": "default",
-                  "category": "text",
+                  "type": "text",
                   "container": "content"
                 }
               ],
-              "subCategory": "basic",
+              "subType": "basic",
               "template": "default"
             }
           ],
-          "subCategory": "basic",
+          "subType": "basic",
           "template": "default"
         }
       ]

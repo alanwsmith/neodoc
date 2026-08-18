@@ -4,10 +4,10 @@
   "parser": "text",
   "status": {
     "todo": {
-      "category": "text",
+      "type": "text",
       "container": "content",
       "payload": "\\",
-      "subCategory": "escaped",
+      "subType": "escaped",
       "template": "default"
     }
   },

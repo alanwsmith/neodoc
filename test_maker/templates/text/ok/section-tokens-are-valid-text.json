@@ -8,9 +8,9 @@
   "status": {
     "ok": {
       "payload": "-- ",
-      "subCategory": "normal",
+      "subType": "normal",
       "template": "default",
-      "category": "text",
+      "type": "text",
       "container": "content"
     }
   },

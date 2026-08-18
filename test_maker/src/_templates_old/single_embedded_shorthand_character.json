@@ -8,14 +8,14 @@
       "payload": [
         {
           "payload": "alfa[@ character @]bravo",
-          "subCategory": "normal",
+          "subType": "normal",
           "template": "default",
-          "category": "text",
+          "type": "text",
 "container": "content"
         }
       ],
       "flags": [],
-      "subCategory": "[@ shorthand @]",
+      "subType": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }

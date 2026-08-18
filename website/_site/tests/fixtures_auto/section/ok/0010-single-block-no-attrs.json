@@ -6,27 +6,27 @@
     "ok": {
       "attrs": [],
       "bound": "full",
-      "category": "p",
+      "type": "p",
       "container": "section",
       "flags": [],
       "payload": [
         {
-          "category": "p",
+          "type": "p",
           "container": "block",
           "payload": [
             {
               "payload": "alfa bravo charlie",
-              "subCategory": "normal",
+              "subType": "normal",
               "template": "default",
-              "category": "text",
+              "type": "text",
               "container": "content"
             }
           ],
-          "subCategory": "default",
+          "subType": "default",
           "template": "default"
         }
       ],
-      "subCategory": "basic",
+      "subType": "basic",
       "template": "default"
     }
   },

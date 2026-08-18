@@ -4,10 +4,10 @@
   "parser": "text",
   "status": {
     "ok": {
-      "category": "text",
+      "type": "text",
       "container": "content",
       "payload": "`|",
-      "subCategory": "normal",
+      "subType": "normal",
       "template": "default"
     }
   },

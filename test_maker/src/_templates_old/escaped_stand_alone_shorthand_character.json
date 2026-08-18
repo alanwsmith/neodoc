@@ -8,14 +8,14 @@
       "payload": [
         {
           "payload": "[@ character @]",
-          "subCategory": "escaped",
+          "subType": "escaped",
           "template": "default",
-          "category": "text",
+          "type": "text",
 "container": "content"
         }
       ],
       "flags": [],
-      "subCategory": "[@ shorthand @]",
+      "subType": "[@ shorthand @]",
       "template": "default",
       "type": "shorthand"
     }
