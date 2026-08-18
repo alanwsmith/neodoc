@@ -1,5 +1,6 @@
 pub mod bound;
 pub mod neo_config;
+pub mod neo_error;
 pub mod parsers;
 pub mod render;
 pub mod report;

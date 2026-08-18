@@ -1,12 +1,13 @@
-use anyhow::Result;
 use include_dir::{Dir, include_dir};
 use minijinja::Environment;
 use minijinja::syntax::SyntaxConfig;
 
+use crate::neo_error::NeoError;
+
 static DEFAULT_TEMPLATES: Dir<'_> =
   include_dir!("$CARGO_MANIFEST_DIR/src/html_templates");
 
-pub fn get_env() -> Result<Environment<'static>> {
+pub fn get_env() -> Result<Environment<'static>, NeoError> {
   let mut env = Environment::new();
   env.set_debug(true);
   env.set_syntax(

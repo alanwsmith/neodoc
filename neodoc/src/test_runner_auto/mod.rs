@@ -114,9 +114,27 @@ mod tests {
                   }}"#,
                     &right
                   );
-                  let html = render(&request);
 
-                  dbg!(html);
+                  let state = render(&request);
+                  dbg!(&state.payloads[0].output);
+
+                  // if let Ok(state) = render(&request) {
+
+                  // if let Ok(state) = render(&request) {
+                  //   dbg!(&state);
+                  // }
+
+                  // let html = match render(&request) {
+                  //   Some(x) => dbg!(x),
+                  //   None => panic!("should not be none"),
+                  // };
+
+                  // let right2 = html.as_ref().unwrap().payloads[0]
+                  //   .output
+                  //   .as_ref()
+                  //   .unwrap()
+                  //   .unwrap();
+                  // dbg!(&right2);
                 }
                 TestFixtureStatus::Err(_) => {
                   assert!(
