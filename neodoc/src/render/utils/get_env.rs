@@ -22,13 +22,14 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
 
   let glob = "**/*.neoj";
   for entry in DEFAULT_TEMPLATES.find(glob).unwrap() {
-    let file = DEFAULT_TEMPLATES.get_file(entry.path()).unwrap();
-    let template_key =
-      file.path().with_extension("").display().to_string();
-    env.add_template_owned(
-      template_key,
-      file.contents_utf8().unwrap(),
-    )?;
+    if let Some(file) = DEFAULT_TEMPLATES.get_file(entry.path()) {
+      let template_key =
+        file.path().with_extension("").display().to_string();
+      env.add_template_owned(
+        template_key,
+        file.contents_utf8().unwrap(),
+      )?;
+    }
   }
   Ok(env)
 }

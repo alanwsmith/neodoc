@@ -14,17 +14,8 @@ pub fn all_single_shorthand_tokens(
 ) -> IResult<Input, Input> {
   let (input, token) = alt((
     single_exclamation_point,
-    single_open_paren,
-    single_close_paren,
     single_asterisk,
-    single_plus_sign,
     single_semicolon,
-    single_less_than,
-    single_greater_than,
-    single_at_symbol,
-    single_caret,
-    single_underscore,
-    single_backtick,
     single_tilde,
     
   ))
@@ -40,22 +31,6 @@ pub fn single_exclamation_point(
     not(tag("!")).parse(input)?;
   Ok((input, token))
 }
-pub fn single_open_paren(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("(").parse(input)?;
-  let (input, _) =
-    not(tag("(")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_close_paren(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag(")").parse(input)?;
-  let (input, _) =
-    not(tag(")")).parse(input)?;
-  Ok((input, token))
-}
 pub fn single_asterisk(
   input: Input
 ) -> IResult<Input, Input> {
@@ -64,68 +39,12 @@ pub fn single_asterisk(
     not(tag("*")).parse(input)?;
   Ok((input, token))
 }
-pub fn single_plus_sign(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("+").parse(input)?;
-  let (input, _) =
-    not(tag("+")).parse(input)?;
-  Ok((input, token))
-}
 pub fn single_semicolon(
   input: Input
 ) -> IResult<Input, Input> {
   let (input, token) = tag(";").parse(input)?;
   let (input, _) =
     not(tag(";")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_less_than(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("<").parse(input)?;
-  let (input, _) =
-    not(tag("<")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_greater_than(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag(">").parse(input)?;
-  let (input, _) =
-    not(tag(">")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_at_symbol(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("@").parse(input)?;
-  let (input, _) =
-    not(tag("@")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_caret(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("^").parse(input)?;
-  let (input, _) =
-    not(tag("^")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_underscore(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("_").parse(input)?;
-  let (input, _) =
-    not(tag("_")).parse(input)?;
-  Ok((input, token))
-}
-pub fn single_backtick(
-  input: Input
-) -> IResult<Input, Input> {
-  let (input, token) = tag("`").parse(input)?;
-  let (input, _) =
-    not(tag("`")).parse(input)?;
   Ok((input, token))
 }
 pub fn single_tilde(

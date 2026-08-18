@@ -17,7 +17,7 @@ use crate::parsers::content::Content;
 // auto complete to work. Without it, the
 // template isn't valid before the content
 // is put in.
-use crate::parsers::shorthand_auto::underline::underline_shorthand;
+use crate::parsers::shorthand_auto::strike::strike_shorthand;
 //xxx */
 use nom::branch::alt;
 use nom::{IResult, Parser};
@@ -34,7 +34,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
     // auto complete to work. Without it, the
     // template isn't valid before the content
     // is put in.
-    underline_shorthand,
+    strike_shorthand,
     //xxx */
   ))
   .parse(input)?;

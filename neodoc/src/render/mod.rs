@@ -8,8 +8,11 @@ use utils::get_env::get_env;
 pub fn render(input: &str) -> State {
   // TODO: Update this to accept JSON5
   let mut state = serde_json::from_str::<State>(input).unwrap();
+  dbg!("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
+
   match get_env() {
     Ok(env) => {
+      dbg!("ASDASD");
       for payload in state.payloads.iter_mut() {
         let template_key = format!(
           "{}/{}/{}/{}",
@@ -18,11 +21,22 @@ pub fn render(input: &str) -> State {
           payload.input.get("subType").unwrap().as_str().unwrap(),
           payload.input.get("template").unwrap().as_str().unwrap(),
         );
-        if let Ok(template) = env.get_template(&template_key)
-          && let Ok(content) =
-            template.render(context!(item => payload.input))
-        {
-          payload.output = Some(Ok(content));
+        dbg!(&template_key);
+        match env.get_template(&template_key) {
+          Ok(template) => {
+            dbg!("HERE");
+            match template.render(context!(item => payload.input)) {
+              Ok(content) => {
+                payload.output = Some(Ok(content));
+              }
+              Err(_) => {
+                return State::panic(NeoError::Unknown);
+              }
+            }
+          }
+          Err(_) => {
+            return State::panic(NeoError::Unknown);
+          }
         }
       }
     }

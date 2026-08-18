@@ -128,22 +128,30 @@ mod tests {
                   let state = render(&request);
                   match test_json.html.unwrap() {
                     HTMLStatus::Ok(target_html) => {
-                      let result_html = &state.payloads[0]
-                        .output
-                        .as_ref()
-                        .unwrap()
-                        .as_ref()
-                        .unwrap();
-                      assert_eq!(
-                        target_html
-                          .to_lowercase()
-                          .replace(" ", "")
-                          .replace("\n", ""),
-                        result_html
-                          .to_lowercase()
-                          .replace(" ", "")
-                          .replace("\n", "")
-                      );
+                      if state.payloads.len() > 0 {
+                        dbg!(&state.payloads[0]);
+                        let result_html = &state.payloads[0]
+                          .output
+                          .as_ref()
+                          .unwrap()
+                          .as_ref()
+                          .unwrap();
+                        assert_eq!(
+                          target_html
+                            .to_lowercase()
+                            .replace(" ", "")
+                            .replace("\n", ""),
+                          result_html
+                            .to_lowercase()
+                            .replace(" ", "")
+                            .replace("\n", "")
+                        );
+                      } else {
+                        panic!(
+                          "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nState did not load properly:\n{:?}\x1b[0m\n\n",
+                          &state
+                        );
+                      }
                     }
                     HTMLStatus::Todo() => panic!("TODO HTMLStatus"),
                     HTMLStatus::Err(_e) => {
