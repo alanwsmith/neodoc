@@ -2,17 +2,30 @@ pub mod utils;
 
 use crate::neo_error::NeoError;
 use crate::state::State;
-// use minijinja::Error;
 use minijinja::context;
 use utils::get_env::get_env;
 
-use serde_json::Value;
-
 pub fn render(input: &str) -> State {
-  let mut state = serde_json::from_str::<State>(&input).unwrap();
+  // TODO: Update this to accept JSON5
+  let mut state = serde_json::from_str::<State>(input).unwrap();
   match get_env() {
-    Ok(env) => {}
-    Err(e) => {
+    Ok(env) => {
+      for payload in state.payloads.iter_mut() {
+        let template_key = format!(
+          "{}/{}/{}/{}",
+          payload.input.get("container").unwrap().as_str().unwrap(),
+          payload.input.get("type").unwrap().as_str().unwrap(),
+          payload.input.get("subType").unwrap().as_str().unwrap(),
+          payload.input.get("template").unwrap().as_str().unwrap(),
+        );
+        if let Ok(template) = env.get_template(&template_key)
+          && let Ok(content) = template.render(context!())
+        {
+          payload.output = Some(Ok(content));
+        }
+      }
+    }
+    Err(_e) => {
       // TODO: Improve this messaging
       return State::panic(NeoError::Unknown);
     }

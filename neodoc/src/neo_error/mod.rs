@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
-#[derive(Error, Debug, Deserialize, Serialize)]
+#[derive(Debug, Deserialize, Error, Serialize)]
 pub enum NeoError {
   #[error("neojinja error")]
   NeoJinja(String),

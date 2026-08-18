@@ -27,6 +27,7 @@ mod tests {
   struct TestFixture {
     description: String,
     given: String,
+    html: Option<HTMLStatus>,
     parser: String,
     remainder: Option<String>,
     status: TestFixtureStatus,
@@ -38,6 +39,14 @@ mod tests {
     Ok(Value),
     Err(Value),
     Todo(Value),
+  }
+
+  #[derive(Debug, Deserialize)]
+  #[serde(rename_all = "lowercase")]
+  enum HTMLStatus {
+    Ok(String),
+    Err(Value),
+    Todo(),
   }
 
   #[test]
@@ -115,8 +124,23 @@ mod tests {
                     &right
                   );
 
+                  // TODO: Handle missing stuff and errors here.
                   let state = render(&request);
-                  dbg!(&state.payloads[0].output);
+                  match test_json.html.unwrap() {
+                    HTMLStatus::Ok(target_html) => {
+                      let result_html = &state.payloads[0]
+                        .output
+                        .as_ref()
+                        .unwrap()
+                        .as_ref()
+                        .unwrap();
+                      assert_eq!(target_html, **result_html);
+                    }
+                    HTMLStatus::Todo() => panic!("TODO HTMLStatus"),
+                    HTMLStatus::Err(_e) => {
+                      panic!("HTMLStatus Error")
+                    }
+                  }
 
                   // if let Ok(state) = render(&request) {
 
