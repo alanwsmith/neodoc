@@ -129,7 +129,6 @@ mod tests {
                   match test_json.html.unwrap() {
                     HTMLStatus::Ok(target_html) => {
                       if state.payloads.len() > 0 {
-                        dbg!(&state.payloads[0]);
                         let result_html = &state.payloads[0]
                           .output
                           .as_ref()
