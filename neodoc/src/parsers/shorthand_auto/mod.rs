@@ -34,7 +34,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("shorthand");
   let (input, payload) = alt((
     emphasis_shorthand,
-    // TODO: footnote_link_shorthand,
+    footnote_link_shorthand,
     footnote_return_shorthand,
     mark_shorthand,
     strong_shorthand,

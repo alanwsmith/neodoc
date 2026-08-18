@@ -15,11 +15,7 @@ use nom::{IResult, Parser};
 pub fn footnote_link_shorthand_text(
   mut input: Input
 ) -> IResult<Input, Content> {
-  let (input, _) = not(pair(
-    tag("^"),
-    tag("^"),
-  ))
-  .parse(input)?;
+  let (input, _) = not(pair(tag("^"), tag("^"))).parse(input)?;
   let (input, payload) = is_not("^")
     .map(|x: Input| Content::Text {
       r#type: "text".to_string(),
@@ -31,3 +27,4 @@ pub fn footnote_link_shorthand_text(
     .parse(input)?;
   Ok((input, payload))
 }
+
