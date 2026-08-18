@@ -6,12 +6,10 @@
     "ok": {
       "attrs": [],
       "bound": "full",
-      "type": "p",
       "container": "section",
       "flags": [],
       "payload": [
         {
-          "type": "p",
           "container": "block",
           "payload": [
             {
@@ -23,13 +21,17 @@
             }
           ],
           "subType": "normal",
-          "template": "default"
+          "template": "default",
+          "type": "p"
         }
       ],
       "subType": "normal",
-      "template": "default"
+      "template": "default",
+      "type": "p"
     }
   },
   "remainder": "",
-  "html": { "ok": "" }
+  "html": {
+    "ok": "<p class=\"neo-block-container neo-p-type neo-normal-subtype neo-default-template\">alfa bravo charlie</p>"
+  }
 }
