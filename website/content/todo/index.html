@@ -58,6 +58,46 @@ organization. I'm simply throwing
 stuff at the top of the list as they 
 come do mind.
 
+[] Use ``-- neo-vars`` to store
+key values that go int ``::VAR::``
+shorthands. 
+
+The section should process as
+JSON to allow variables to be
+defined that way. 
+
+It should also allow them to be
+stored as basic section attrs. 
+(e.g. ``-- VAR: some value``)
+
+Shorthand variables in the content
+are replaced with the content. 
+Additional flags/attrs passed
+into the var are ignored 
+(i.e. ``::VAR::`` and ``::VAR|whatever::``
+produce the same thing).
+
+
+[] Make the inline templates on 
+the page ``-- neo-template``
+with an ``-- id`` that matches
+the section name that it 
+should apply to 
+
+
+[] Create ``-- audio`` and 
+``-- video``, and ``-- loop`` 
+that work the same way as image
+where they pull files by name
+only. 
+
+
+[] Use json5 for the json sections. 
+
+[] Use ``-- template: neo-page``
+for a default render with a full
+HTML headers, etc...
+
 [] Create ``[[ ]]`` sections in the
 parser that are for instruction blocks. 
 Pulled is a pre formatted text, 

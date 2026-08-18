@@ -28,7 +28,7 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style" />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260816114205" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260818084216" />
 
 
 
@@ -79,26 +79,219 @@
     <h1>NeoDoc</h1>
   </hgroup>
 
-<p>portable, plain text for the atmosphere</p>
+<p>portable plain text for the web</p>
+
 
 <h2>Overview</h2>
-<p><strong>NeoDoc</strong> is a plain-text format for creating,
-storing, and querying content. It's easy to write without
-sacrificing the power to make full-featured
-posts and pages. Basically, it's
-<em>markdown</em> on steroids
-with a free-form database thrown in for good measure.</p>
-<p>NeoDoc provides a clean separation of concerns
-between layouts and content. Individual apps
-are in complete control over what they render.
-Everything becomes extremely portable as a result.
-Even better, the content is organized into sections
-with optional attributes. The combination provides
-the foundation of a queryable interface.</p>
-<p>Apps can make custom displays of individual posts or
-aggregate content from across the atmosphere to
-provide unique views of the world.</p>
+<p><strong>NeoDoc</strong> is a plain text format for creating,
+storing, and organizing content. It's easy to write
+without sacrificing the power to make full-featured
+posts and pages. Basically, it's <em>Markdown</em> on steroids.
+(It's also the foundation for a free-form database, but
+will get to that in a minute.)</p>
+<p>The format looks like this:</p>
+<div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span>Review: The Matrix
+<span class="line-marker" data-line="4"></span>
+<span class="line-marker" data-line="5"></span>It&#39;s 27 years old now. Seems like a good 
+<span class="line-marker" data-line="6"></span>time to finally write a review.</span></pre></div></div>
+Which turns into:
 
+<div class="example-block">
+<div class="title">Review: The Matrix</div>
+<p>It's 27 years old now. Seems 
+like a good time to finally write
+  a review.</p>
+</div>
+
+
+<h3>Sections</h3>
+<p>NeoDoc content is comprised of sections. Each one
+starts with two dashes and a name (e.g. <code>-- title</code>
+from above). Several pre-defined
+sections come built-in. <em>spoiler</em> is one
+of them.</p>
+<div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span>Review: The Matrix
+<span class="line-marker" data-line="4"></span>
+<span class="line-marker" data-line="5"></span>It&#39;s 27 years old now. Seems like a good 
+<span class="line-marker" data-line="6"></span>time to finally write a review. 
+<span class="line-marker" data-line="7"></span>
+<span class="line-marker" data-line="8"></span>-- spoiler
+<span class="line-marker" data-line="9"></span>
+<span class="line-marker" data-line="10"></span>The &quot;she got out&quot; line makes way more
+<span class="line-marker" data-line="11"></span>sense on a re-watch.</span></pre></div></div>
+It appears like this:
+
+
+<div class="example-block">
+<div class="title">Review: The Matrix</div>
+  <p>
+    It's 27 years old now. Seems like a good 
+    time to finally write a review.
+  </p>
+  <details><summary>Spoiler</summary>
+    <p>
+      The "she got out" line makes way more
+      sense on a re-watch.
+    </p>
+  </details>
+</div>
+
+
+<h3>Attributes</h3>
+<p>Sections can have attributes. They're defined
+by adding more lines that start with two
+dashes to the section. For example, this
+<em>spoiler</em> section has a
+<em>label</em> attribute.</p>
+<div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span>Review: The Matrix
+<span class="line-marker" data-line="4"></span>
+<span class="line-marker" data-line="5"></span>It&#39;s 27 years old now. Seems like a good 
+<span class="line-marker" data-line="6"></span>time to finally write a review. 
+<span class="line-marker" data-line="7"></span>
+<span class="line-marker" data-line="8"></span>-- spoiler
+<span class="line-marker" data-line="9"></span>-- label: Open after the phone booth
+<span class="line-marker" data-line="10"></span>
+<span class="line-marker" data-line="11"></span>The &quot;she got out&quot; line makes way more
+<span class="line-marker" data-line="12"></span>sense on a re-watch.</span></pre></div></div>
+It changes the text to open the spoiler
+like this:
+
+<div class="example-block">
+<div class="title">Review: The Matrix</div>
+  <p>
+    It's 27 years old now. Seems like a good 
+    time to finally write a review.
+  </p>
+  <details><summary>Open after the phone booth</summary>
+    <p>
+      The "she got out" line makes way more
+      sense on a re-watch.
+    </p>
+  </details>
+</div>
+
+
+<h3>Custom Sections</h3>
+<p>NeoDocs aren't limited to the pre-defined
+sections and attributes. You can
+make new ones with whatever names
+you like:</p>
+<div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- film-review
+<span class="line-marker" data-line="2"></span>-- released: 1999
+<span class="line-marker" data-line="3"></span>-- directedBy: The Wachowskis
+<span class="line-marker" data-line="4"></span>-- image: matrix-poster.jpg
+<span class="line-marker" data-line="5"></span>
+<span class="line-marker" data-line="6"></span>Review: The Matrix
+<span class="line-marker" data-line="7"></span>
+<span class="line-marker" data-line="8"></span>It&#39;s 27 years old now. Seems like a good 
+<span class="line-marker" data-line="9"></span>time to finally write a review.</span></pre></div></div>
+<h3>Templates</h3>
+<p>Apps use templates to format the content.
+They provide a complete separation of
+concerns between the content and the
+layout. So, an app can change a design
+from this:</p>
+
+<style>
+.example-1 img {
+  width: 7rem;
+}
+.example-1 {
+  display: grid;
+  grid-template-columns: 1fr 8rem;
+  gap: 1rem;
+}
+</style>
+<div class="example-block example-1">
+  <div class="default-flow">
+    <div>
+      <div class="title">Review: The Matrix</div>
+      <div>The Wachowskis (1999)</div>
+    </div>
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
+  </div>
+  <div style="--default-flow: 0">
+    <img  src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
+  </div>
+</div>
+
+<p>To this:</p>
+
+<style>
+.example-2 img {
+  width: 7rem;
+}
+.example-2 {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.3rem;
+}
+.example-2 .title {
+  text-decoration: underline;
+}
+
+.example-2 .year {
+  color: var(--faded-default-color);
+  opacity: 0.6;
+}
+
+.example-2 .image-div {
+  display: flex;
+  align-items: stretch;
+}
+
+.example-2 .image-div .directed-by {
+  display: flex;
+  justify-content: end;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  border-left: var(--faded-reverse-border);
+  font-weight: 900;
+}
+
+</style>
+<div class="example-block example-2">
+  <div class="image-div">
+    <div class="directed-by">The Wachowskis</div>
+    <img  src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
+  </div>
+  <div class="default-flow" style="--default-flow: 0">
+    <div>
+      <div class="title">Review: The Matrix</div>
+      <div class="year">1999</div>
+    </div>
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
+  </div>
+</div>
+
+<p>without having to touch the content.</p>
+<h3>The Ad Hoc Database</h3>
+<p>Apps can use the section names and attributes
+for more than just display. They
+can be used as the keys to access content
+like a database.</p>
+<p>For example, a site made from NeoDoc
+files could have film reviews scattered
+across it. A single page could be
+set up with links to all of them.
+They could go further by grouping
+files by their directors. Or,
+creating a page for each director
+with a listing of all their
+films.</p>
 <h2>How It Works</h2>
 <h3>Content and Templates</h3>
 <p>For a quick example, here's a NeoDoc for

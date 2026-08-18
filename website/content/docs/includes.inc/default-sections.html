@@ -24,7 +24,6 @@ of the docs)
 
 The sections are:
 
-
 - article [p]
 
   Wraps its content in an 
@@ -42,6 +41,13 @@ The sections are:
 
 - blockquote [p]
 
+  Attributes:
+  
+  - by
+  - byURL
+  - source
+  - sourceURL
+
 - canvas
 
 - checklist [checklist]
@@ -51,6 +57,10 @@ The sections are:
   For command line input examples. 
 
 - code [raw]
+
+  - First flag is the language passed to
+    the syntax highlighter
+  - fileName
 
 - comment
 
@@ -95,6 +105,11 @@ The sections are:
 
 - dialog [p]
 
+  TODO: Figure out more about how this works
+  if it should be included as default and
+  what attributes need to be included
+  by default. 
+
 - div [p]
 
   Wraps content in a div instead
@@ -102,7 +117,13 @@ The sections are:
 
 - endnote [p]
 
-  maybe, maybe not
+- error 
+
+  for error message boxes. 
+
+- example
+
+  For examples. 
 
 - figure [p]
 
@@ -167,6 +188,16 @@ The sections are:
   For info boxes
 
 - input [raw]
+  
+  Not sure about this one. The general idea
+  is to be used as a corresponding thing
+  for output so you can do: 
+
+  input - code - output
+
+  That feels like it makes sense. just
+  a little weird since `input` is
+  also a category of native html tags. 
 
   Pre formatted text in a
   section with a `class="neo-input"`
@@ -174,14 +205,11 @@ The sections are:
 
 - list [li]
 
+- loop [p]
+
+  For GIFs and other looping assets. 
+
 - main [p]
-
-- map [p]
-
-  TBD on what to do with the content
-  area. Probably the expectation
-  is that there is no output 
-  by default. 
 
 - markdown [raw]
 
@@ -269,17 +297,6 @@ The sections are:
   There is no output from `neo-plugin`
   sections by default.
 
-- neo-refs [p]
-
-  Not shows by default. 
-
-  Used to store attributes with
-  strings that can be referenced
-  by spans in the rest of the content.
-
-  For example: `-- link1: IMAGE_KEY` can be
-  accessed with `>>some text|:link1>>`
-
 - neo-script [raw]
 
   NOTE: Apps are not required to 
@@ -337,6 +354,17 @@ The sections are:
   
   The format is NeoJinja
 
+- neo-vars [p]
+
+  Not shows by default. 
+
+  Used to store attributes with
+  strings that can be referenced
+  by spans in the rest of the content.
+
+  For example: `-- link1: IMAGE_KEY` can be
+  accessed with `>>some text|:link1>>`
+
 - neo-yaml [yaml]
 
   for YAML data that's
@@ -347,6 +375,20 @@ The sections are:
 - notes [list]
 
 - numbered [numbered]
+
+  includes a `-- start: `
+  attribute to set the starting number
+  (TBD on how that works. 
+
+  includes a `-- reversed`
+  flag
+
+  includes a `-- type: ` attr
+  that expects "a", "A", "i",
+  "I", or "1" to set the 
+  typ of identifier
+  
+
 
 - output [raw]
 
@@ -461,6 +503,11 @@ embed is needed.
 - iframe - iframes can be added
 inside `-- html` sections if
 they are required. 
+
+- map - for image maps. Use
+`-- html` sections instead
+if thise is needed.
+  
 
 - object
 

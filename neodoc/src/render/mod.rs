@@ -19,9 +19,7 @@ pub fn render(input: &str) -> Result<State> {
 
     let template = env.get_template(&template_key).unwrap();
     let content = template.render(context!()).unwrap();
-    dbg!(content);
-    // dbg!(&template_key);
-    // dbg!(&payload);
+    payload.output = Some(content);
   }
   Ok(state)
 }

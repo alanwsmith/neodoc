@@ -1,39 +1,268 @@
 == filter md
-portable, plain text for the atmosphere 
+portable plain text for the web 
 == endfilter
+
 
 == filter md
 ## Overview
 
-**NeoDoc** is a plain-text format for creating,
-storing, and querying content. It's easy to write without
-sacrificing the power to make full-featured 
-posts and pages. Basically, it's 
-_markdown_ on steroids
-with a free-form database thrown in for good measure. 
+**NeoDoc** is a plain text format for creating,
+storing, and organizing content. It's easy to write 
+without sacrificing the power to make full-featured 
+posts and pages. Basically, it's _Markdown_ on steroids.
+(It's also the foundation for a free-form database, but
+will get to that in a minute.)
 
-NeoDoc provides a clean separation of concerns 
-between layouts and content. Individual apps
-are in complete control over what they render. 
-Everything becomes extremely portable as a result.
-Even better, the content is organized into sections
-with optional attributes. The combination provides
-the foundation of a queryable interface.
+The format looks like this:
 
-Apps can make custom displays of individual posts or 
-aggregate content from across the atmosphere to 
-provide unique views of the world. 
- 
+== filter highlight("neo", class="code-block")
+-- title
+
+Review: The Matrix
+
+It's 27 years old now. Seems like a good 
+time to finally write a review.
 == endfilter
 
-[#
-  <div class="inline-footnote">
-    <sup>1</sup> the neodoc parser already exists. 
-    It's embedded in my static site generator and
-    takes care of the <a href="https://www.alanwsmith.com/neo-files/report">roughly
-      three thousand posts on my site</a>.
-    I'm pulling it out to create a stand-alone library
-    for the reference implementation to use
-    for the lexicon.
+Which turns into:
+
+== endfilter
+
+<div class="example-block">
+<div class="title">Review: The Matrix</div>
+<p>It's 27 years old now. Seems 
+like a good time to finally write
+  a review.</p>
+</div>
+
+
+== filter md
+
+### Sections
+
+NeoDoc content is comprised of sections. Each one
+starts with two dashes and a name (e.g. `-- title` 
+from above). Several pre-defined
+sections come built-in. <em>spoiler</em> is one
+of them.
+
+
+== filter highlight("neo", class="code-block")
+-- title
+
+Review: The Matrix
+
+It's 27 years old now. Seems like a good 
+time to finally write a review. 
+
+-- spoiler
+
+The "she got out" line makes way more
+sense on a re-watch.
+== endfilter
+
+It appears like this:
+
+
+== endfilter
+
+
+<div class="example-block">
+<div class="title">Review: The Matrix</div>
+  <p>
+    It's 27 years old now. Seems like a good 
+    time to finally write a review.
+  </p>
+  <details><summary>Spoiler</summary>
+    <p>
+      The "she got out" line makes way more
+      sense on a re-watch.
+    </p>
+  </details>
+</div>
+
+
+== filter md
+
+### Attributes
+
+Sections can have attributes. They're defined
+by adding more lines that start with two 
+dashes to the section. For example, this
+<em>spoiler</em> section has a 
+<em>label</em> attribute. 
+
+== filter highlight("neo", class="code-block")
+-- title
+
+Review: The Matrix
+
+It's 27 years old now. Seems like a good 
+time to finally write a review. 
+
+-- spoiler
+-- label: Open after the phone booth
+
+The "she got out" line makes way more
+sense on a re-watch.
+== endfilter
+
+It changes the text to open the spoiler
+like this:
+== endfilter
+
+<div class="example-block">
+<div class="title">Review: The Matrix</div>
+  <p>
+    It's 27 years old now. Seems like a good 
+    time to finally write a review.
+  </p>
+  <details><summary>Open after the phone booth</summary>
+    <p>
+      The "she got out" line makes way more
+      sense on a re-watch.
+    </p>
+  </details>
+</div>
+
+
+== filter md
+
+### Custom Sections 
+
+NeoDocs aren't limited to the pre-defined
+sections and attributes. You can 
+make new ones with whatever names 
+you like:
+
+
+== filter highlight("neo", class="code-block")
+-- film-review
+-- released: 1999
+-- directedBy: The Wachowskis
+-- image: matrix-poster.jpg
+
+Review: The Matrix
+
+It's 27 years old now. Seems like a good 
+time to finally write a review. 
+== endfilter
+
+
+### Templates 
+
+Apps use templates to format the content.
+They provide a complete separation of
+concerns between the content and the
+layout. So, an app can change a design
+from this:
+
+== endfilter
+
+<style>
+.example-1 img {
+  width: 7rem;
+}
+.example-1 {
+  display: grid;
+  grid-template-columns: 1fr 8rem;
+  gap: 1rem;
+}
+</style>
+<div class="example-block example-1">
+  <div class="default-flow">
+    <div>
+      <div class="title">Review: The Matrix</div>
+      <div>The Wachowskis (1999)</div>
+    </div>
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
   </div>
-#]
+  <div style="--default-flow: 0">
+    <img  src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
+  </div>
+</div>
+
+== filter md
+
+To this:
+
+== endfilter
+
+<style>
+.example-2 img {
+  width: 7rem;
+}
+.example-2 {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.3rem;
+}
+.example-2 .title {
+  text-decoration: underline;
+}
+
+.example-2 .year {
+  color: var(--faded-default-color);
+  opacity: 0.6;
+}
+
+.example-2 .image-div {
+  display: flex;
+  align-items: stretch;
+}
+
+.example-2 .image-div .directed-by {
+  display: flex;
+  justify-content: end;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  border-left: var(--faded-reverse-border);
+  font-weight: 900;
+}
+
+</style>
+<div class="example-block example-2">
+  <div class="image-div">
+    <div class="directed-by">The Wachowskis</div>
+    <img  src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
+  </div>
+  <div class="default-flow" style="--default-flow: 0">
+    <div>
+      <div class="title">Review: The Matrix</div>
+      <div class="year">1999</div>
+    </div>
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
+  </div>
+</div>
+
+== filter md
+
+without having to touch the content. 
+
+### The Ad Hoc Database
+
+Apps can use the section names and attributes
+for more than just display. They
+can be used as the keys to access content
+like a database. 
+
+For example, a site made from NeoDoc
+files could have film reviews scattered
+across it. A single page could be
+set up with links to all of them. 
+They could go further by grouping
+files by their directors. Or,
+creating a page for each director
+with a listing of all their
+films.
+
+
+ 
+== endfilter

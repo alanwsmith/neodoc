@@ -4,7 +4,15 @@
   "parser": "sections",
   "status": {
     "ok": {
-      "payload": [
+      "payload":
+      {
+        "category": "top|root|shell|capsule|package|envelope|group|collection"
+      "container": "sections", 
+        "subCategory": "bundle",
+        "template": "default"
+
+    }
+      [
         {
           "attrs": [],
           "bound": "full",

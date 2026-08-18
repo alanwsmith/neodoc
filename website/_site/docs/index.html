@@ -29,7 +29,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;docs/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260816114206" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260818084216" />
 
 
 
@@ -176,6 +176,13 @@ instead of a section tag.</p>
 </li>
 <li>
 <p>blockquote [p]</p>
+<p>Attributes:</p>
+<ul>
+<li>by</li>
+<li>byURL</li>
+<li>source</li>
+<li>sourceURL</li>
+</ul>
 </li>
 <li>
 <p>canvas</p>
@@ -189,6 +196,11 @@ instead of a section tag.</p>
 </li>
 <li>
 <p>code [raw]</p>
+<ul>
+<li>First flag is the language passed to
+the syntax highlighter</li>
+<li>fileName</li>
+</ul>
 </li>
 <li>
 <p>comment</p>
@@ -231,6 +243,10 @@ required for compliant output.</p>
 </li>
 <li>
 <p>dialog [p]</p>
+<p>TODO: Figure out more about how this works
+if it should be included as default and
+what attributes need to be included
+by default.</p>
 </li>
 <li>
 <p>div [p]</p>
@@ -239,7 +255,14 @@ of a section tag.</p>
 </li>
 <li>
 <p>endnote [p]</p>
-<p>maybe, maybe not</p>
+</li>
+<li>
+<p>error</p>
+<p>for error message boxes.</p>
+</li>
+<li>
+<p>example</p>
+<p>For examples.</p>
 </li>
 <li>
 <p>figure [p]</p>
@@ -308,6 +331,13 @@ paragraph content to alt tags.</p>
 </li>
 <li>
 <p>input [raw]</p>
+<p>Not sure about this one. The general idea
+is to be used as a corresponding thing
+for output so you can do:</p>
+<p>input - code - output</p>
+<p>That feels like it makes sense. just
+a little weird since <code>input</code> is
+also a category of native html tags.</p>
 <p>Pre formatted text in a
 section with a <code>class=&quot;neo-input&quot;</code>
 attribute.</p>
@@ -316,14 +346,11 @@ attribute.</p>
 <p>list [li]</p>
 </li>
 <li>
-<p>main [p]</p>
+<p>loop [p]</p>
+<p>For GIFs and other looping assets.</p>
 </li>
 <li>
-<p>map [p]</p>
-<p>TBD on what to do with the content
-area. Probably the expectation
-is that there is no output
-by default.</p>
+<p>main [p]</p>
 </li>
 <li>
 <p>markdown [raw]</p>
@@ -405,15 +432,6 @@ There is no output from <code>neo-plugin</code>
 sections by default.</p>
 </li>
 <li>
-<p>neo-refs [p]</p>
-<p>Not shows by default.</p>
-<p>Used to store attributes with
-strings that can be referenced
-by spans in the rest of the content.</p>
-<p>For example: <code>-- link1: IMAGE_KEY</code> can be
-accessed with <code>&gt;&gt;some text|:link1&gt;&gt;</code></p>
-</li>
-<li>
 <p>neo-script [raw]</p>
 <p>NOTE: Apps are not required to
 include scripts in output. Doing
@@ -463,6 +481,15 @@ must exist for the engine to pick it up.</p>
 <p>The format is NeoJinja</p>
 </li>
 <li>
+<p>neo-vars [p]</p>
+<p>Not shows by default.</p>
+<p>Used to store attributes with
+strings that can be referenced
+by spans in the rest of the content.</p>
+<p>For example: <code>-- link1: IMAGE_KEY</code> can be
+accessed with <code>&gt;&gt;some text|:link1&gt;&gt;</code></p>
+</li>
+<li>
 <p>neo-yaml [yaml]</p>
 <p>for YAML data that's
 made available on the page.</p>
@@ -475,6 +502,15 @@ made available on the page.</p>
 </li>
 <li>
 <p>numbered [numbered]</p>
+<p>includes a <code>-- start: </code>
+attribute to set the starting number
+(TBD on how that works.</p>
+<p>includes a <code>-- reversed</code>
+flag</p>
+<p>includes a <code>-- type: </code> attr
+that expects &quot;a&quot;, &quot;A&quot;, &quot;i&quot;,
+&quot;I&quot;, or &quot;1&quot; to set the
+typ of identifier</p>
 </li>
 <li>
 <p>output [raw]</p>
@@ -596,6 +632,11 @@ embed is needed.</p>
 <p>iframe - iframes can be added
 inside <code>-- html</code> sections if
 they are required.</p>
+</li>
+<li>
+<p>map - for image maps. Use
+<code>-- html</code> sections instead
+if thise is needed.</p>
 </li>
 <li>
 <p>object</p>

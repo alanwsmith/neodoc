@@ -29,7 +29,7 @@ body {
   color: var(--default-base-color);
   font-family: system-ui, sans-serif;
   font-size: 1.1rem;
-  line-height: 1.96rem;
+  line-height: 1.58rem;
 }
 
 a {
@@ -42,10 +42,10 @@ a:hover {
 }
 
 .code-block {
-  background-color: #222;
+  background-color: var(--faded-warning-color);
   border: var(--default-accent-border);
   border-radius: var(--default-border-radius);
-  font-size: 1.1rem;
+  font-size: 0.93rem;
   margin: var(--default-margin);
   padding: var(--default-padding);
 }
@@ -62,6 +62,26 @@ details > :where(:not(summary)) {
 details > :where(:not(summary)) {
   padding-inline: 1.2rem;
 }
+
+
+.example-block {
+  background-color: var(--faded-warning-color);
+  border: var(--default-accent-border);
+  border-radius: var(--default-border-radius);
+  font-size: 0.93rem;
+  margin: var(--default-margin);
+  padding: var(--default-padding);
+  & .title {
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+
+  > :where(:not(:first-child)) {
+    margin-top: var(--flow-space, var(--default-flow));
+  }
+}
+
+
 
 footer.default {
   max-width: min(38rem, calc(100vw - 3rem));
@@ -85,7 +105,7 @@ h2 {
 }
 
 h3 {
-  text-decoration: none;
+  border-bottom: var(--default-base-border);
 }
 
 header.default {

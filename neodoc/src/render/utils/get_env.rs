@@ -3,7 +3,7 @@ use include_dir::{Dir, include_dir};
 use minijinja::Environment;
 use minijinja::syntax::SyntaxConfig;
 
-static DEFAULT_TEMPLATES: include_dir::Dir<'_> =
+static DEFAULT_TEMPLATES: Dir<'_> =
   include_dir!("$CARGO_MANIFEST_DIR/src/html_templates");
 
 pub fn get_env() -> Result<Environment<'static>> {
