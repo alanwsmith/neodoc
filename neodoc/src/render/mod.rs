@@ -19,7 +19,8 @@ pub fn render(input: &str) -> State {
           payload.input.get("template").unwrap().as_str().unwrap(),
         );
         if let Ok(template) = env.get_template(&template_key)
-          && let Ok(content) = template.render(context!())
+          && let Ok(content) =
+            template.render(context!(payload => payload.input))
         {
           payload.output = Some(Ok(content));
         }

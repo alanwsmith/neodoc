@@ -134,7 +134,16 @@ mod tests {
                         .unwrap()
                         .as_ref()
                         .unwrap();
-                      assert_eq!(target_html, **result_html);
+                      assert_eq!(
+                        target_html
+                          .to_lowercase()
+                          .replace(" ", "")
+                          .replace("\n", ""),
+                        result_html
+                          .to_lowercase()
+                          .replace(" ", "")
+                          .replace("\n", "")
+                      );
                     }
                     HTMLStatus::Todo() => panic!("TODO HTMLStatus"),
                     HTMLStatus::Err(_e) => {

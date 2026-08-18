@@ -9,28 +9,28 @@
         {
           "attrs": [],
           "bound": "full",
-          "type": "p",
           "container": "section",
           "flags": [],
           "payload": [
             {
-              "type": "p",
               "container": "block",
               "payload": [
                 {
+                  "container": "content",
                   "payload": "alfa bravo charlie",
                   "subType": "normal",
                   "template": "default",
-                  "type": "text",
-                  "container": "content"
+                  "type": "text"
                 }
               ],
               "subType": "normal",
-              "template": "default"
+              "template": "default",
+              "type": "p"
             }
           ],
           "subType": "normal",
-          "template": "default"
+          "template": "default",
+          "type": "p"
         }
       ],
       "subType": "normal",
@@ -39,5 +39,7 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "xxx" }
+  "html": {
+    "ok": "<div class=\"neo-section-container neo-p-type neo-normal-subtype neo-default-template\"><p class=\"neo-block-container neo-p-type neo-normal-subtype neo-default-template\">alfa bravo charlie</p></div>"
+  }
 }
