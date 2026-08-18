@@ -5,7 +5,7 @@ impl NeoConfig {
   pub fn basic_shorthands(&self) -> Vec<Shorthand> {
     let included = [
       "emphasis",
-      "footnote",
+      "footnote_link",
       "footnote_return",
       "mark",
       "strike",

@@ -1,5 +1,5 @@
 {
-  "description": "Single word: footnote",
+  "description": "Single word: footnote_link",
   "parser": "shorthand",
   "given": "^^alfa^^",
   "status": {
@@ -17,10 +17,12 @@
         }
       ],
       "flags": [],
-      "subType": "footnote",
+      "subType": "footnote_link",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "<strike>alfa</strike>" }
+  "html": {
+    "ok": "<footnote-link>alfa</footnote-link>"
+  }
 }

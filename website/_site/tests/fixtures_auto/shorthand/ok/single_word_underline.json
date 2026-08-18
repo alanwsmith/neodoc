@@ -22,5 +22,7 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "<strike>alfa</strike>" }
+  "html": {
+    "ok": "<span style=\"text-decoration: underline\" class=\"neo-underline\">alfa</span>"
+  }
 }

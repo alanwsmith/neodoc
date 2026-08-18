@@ -22,5 +22,7 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "<strike>alfa</strike>" }
+  "html": {
+    "ok": "<[@ shorthand.html_tag @][! if shorthand.html_attrs !][@ shorthand.html_attrs @][! endif !]>alfa</[@ shorthand.html_tag @]>"
+  }
 }

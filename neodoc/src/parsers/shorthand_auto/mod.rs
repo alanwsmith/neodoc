@@ -2,25 +2,25 @@
 // DO NOT EDIT IT MANUALLY
 
 pub mod emphasis;
-pub mod footnote;
+pub mod footnote_link;
 pub mod footnote_return;
 pub mod mark;
-pub mod strong;
 pub mod strike;
+pub mod strong;
 pub mod underline;
 //
 
 use emphasis::*;
-use footnote::*;
+use footnote_link::*;
 use footnote_return::*;
 use mark::*;
-use strong::*;
 use strike::*;
+use strong::*;
 use underline::*;
 
 use crate::Input;
 use crate::parsers::content::Content;
- /*
+/*
 // REMINDER: This bock is required to allow template
 // auto complete to work. Without it, the
 // template isn't valid before the content
@@ -34,14 +34,13 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("shorthand");
   let (input, payload) = alt((
     emphasis_shorthand,
-    footnote_shorthand,
+    // TODO: footnote_link_shorthand,
     footnote_return_shorthand,
     mark_shorthand,
     strong_shorthand,
     strike_shorthand,
     underline_shorthand,
-
-     /*
+    /*
     // REMINDER: This bock is required to allow template
     // auto complete to work. Without it, the
     // template isn't valid before the content
@@ -52,3 +51,4 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
   .parse(input)?;
   Ok((input, payload))
 }
+

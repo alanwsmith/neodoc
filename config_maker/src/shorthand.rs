@@ -13,6 +13,8 @@ pub struct Shorthand {
   pub close_token: String,
   pub close_tag: String,
   pub close_name: String,
+  pub html_tag: Option<String>,
+  pub html_attrs: Option<String>,
 }
 
 impl Shorthand {
@@ -22,6 +24,8 @@ impl Shorthand {
     open_name: &str,
     close_token: &str,
     close_name: &str,
+    html_tag: Option<&str>,
+    html_attrs: Option<&str>,
   ) -> Shorthand {
     Shorthand {
       key: key.to_string(),
@@ -31,6 +35,8 @@ impl Shorthand {
       close_token: close_token.to_string(),
       close_name: close_name.to_string(),
       close_tag: format!("{}{}", close_token, close_token),
+      html_tag: html_tag.map(|t| t.to_string()),
+      html_attrs: html_attrs.map(|t| t.to_string()),
     }
   }
 }

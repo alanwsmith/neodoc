@@ -22,5 +22,6 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "<strike>alfa</strike>" }
+  "html": { "ok": "<>alfa</>" },
+  "asdf": {"close_name": "caret", "close_tag": "^^", "close_token": "^", "key": "footnote", "open_name": "caret", "open_tag": "^^", "open_token": "^"}
 }

@@ -7,6 +7,6 @@
 
 find "/Users/alan/workshop/neodoc/test_maker/" \
   -type f \( -iname "*.rs" -o -iname "*.json" \) -print0 | xargs -0 sed -E -i "" \
-  's|"subType": "basic"|"subType": "normal"|g'
+  's|neodoc::neo_config|neodoc_config_maker|g'
 
 

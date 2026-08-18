@@ -6,7 +6,8 @@ pub struct Shorthand {
   pub key: String,
   pub open_token: ShorthandToken,
   pub close_token: ShorthandToken,
-  pub tag: Option<String>,
+  /// pub tag: Option<String>,
+  pub tag: String,
 }
 
 impl Shorthand {
@@ -28,7 +29,7 @@ impl Shorthand {
         name: close_name.to_string(),
         character: close_character.to_string(),
       },
-      tag: tag.map(|t| t.to_string()),
+      tag: "asdf".to_string(),
     }
   }
 }

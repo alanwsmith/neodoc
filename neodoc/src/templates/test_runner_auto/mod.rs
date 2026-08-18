@@ -290,7 +290,8 @@ mod tests {
         }
         Err(e) => {
           panic!(
-            "\n\n\x1b[31mERROR: {}\n\n{:?}\x1b[0m\n\n",
+            "\n\n\x1b[31mERROR: {}\n\n{:?}\n\n{}\x1b[0m\n\n",
+            &test_file_contents,
             test_file_path.path().display(),
             e
           );

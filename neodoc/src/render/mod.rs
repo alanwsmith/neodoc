@@ -20,7 +20,7 @@ pub fn render(input: &str) -> State {
         );
         if let Ok(template) = env.get_template(&template_key)
           && let Ok(content) =
-            template.render(context!(payload => payload.input))
+            template.render(context!(item => payload.input))
         {
           payload.output = Some(Ok(content));
         }

@@ -21,6 +21,7 @@ pub fn deploy(
         format!("{}/{}", input_base, template_key.display());
       let template = env.get_template(&template_id).unwrap();
       for shorthand in config.basic_shorthands().iter() {
+        dbg!(&shorthand);
         let output_file_name = format!(
           "{}_{}.json",
           template_key.file_stem().unwrap().display(),
