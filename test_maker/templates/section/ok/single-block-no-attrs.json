@@ -22,7 +22,7 @@
           ],
           "subType": "normal",
           "template": "default",
-          "type": "p"
+          "type": "paragraph"
         }
       ],
       "subType": "normal",
@@ -32,6 +32,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<p class=\"neo-block-container neo-p-type neo-normal-subtype neo-default-template\">alfa bravo charlie</p>"
+    "ok": "<p>alfa bravo charlie</p>"
   }
 }

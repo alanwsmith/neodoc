@@ -1,16 +1,16 @@
 {
-  "description": "Shorthand single character followed by pipe: [@ token.name @]",
-  "given": "[@ token.character @]|",
+  "description": "Shorthand single character followed by tab: [@ token.name @]",
+  "given": "[@ token.character @]\t",
   "parser": "text",
   "status": {
     "ok": {
       "type": "text",
       "container": "content",
-      "payload": "[@ token.character @]|",
+      "payload": "[@ token.character @] ",
       "subType": "normal",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "" }
+  "html": { "ok": "[@ token.character @] " }
 }

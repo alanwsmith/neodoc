@@ -135,16 +135,7 @@ mod tests {
                           .unwrap()
                           .as_ref()
                           .unwrap();
-                        assert_eq!(
-                          target_html
-                            .to_lowercase()
-                            .replace(" ", "")
-                            .replace("\n", ""),
-                          result_html
-                            .to_lowercase()
-                            .replace(" ", "")
-                            .replace("\n", "")
-                        );
+                        assert_eq!(target_html, **result_html);
                       } else {
                         // TODO: Add tests here for malformed templates
                         // causing errors loading the NeoJinja environment.

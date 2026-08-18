@@ -4,13 +4,13 @@
   "parser": "text",
   "status": {
     "ok": {
+      "container": "content",
       "payload": "alfa ",
       "subType": "normal",
-      "template": "default",
       "type": "text",
-"container": "content"
+      "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "" }
+  "html": { "ok": "alfa " }
 }

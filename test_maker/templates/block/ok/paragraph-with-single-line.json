@@ -4,7 +4,6 @@
   "given": "alfa bravo charlie",
   "status": {
     "ok": {
-      "type": "p",
       "container": "block",
       "payload": [{
         "type": "text",
@@ -14,9 +13,10 @@
         "template": "default"
       }],
       "subType": "normal",
-      "template": "default"
+      "template": "default",
+      "type": "paragraph"
     }
   },
   "remainder": "",
-  "html": { "ok": "" }
+  "html": { "ok": "<p>alfa bravo charlie</p>" }
 }
