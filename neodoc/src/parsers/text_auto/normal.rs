@@ -44,4 +44,3 @@ pub fn normal_text(mut input: Input) -> IResult<Input, Content> {
     },
   ))
 }
-

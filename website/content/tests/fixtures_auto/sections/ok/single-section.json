@@ -4,10 +4,7 @@
   "parser": "sections",
   "status": {
     "ok": {
-      "type": "group",
       "container": "sections",
-      "subType": "normal",
-      "template": "default",
       "payload": [
         {
           "attrs": [],
@@ -35,7 +32,10 @@
           "subType": "normal",
           "template": "default"
         }
-      ]
+      ],
+      "subType": "normal",
+      "template": "default",
+      "type": "package"
     }
   },
   "remainder": "",
