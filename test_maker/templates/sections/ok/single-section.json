@@ -4,15 +4,11 @@
   "parser": "sections",
   "status": {
     "ok": {
-      "payload":
-      {
-        "type": "top|root|shell|capsule|package|envelope|group|collection"
-      "container": "sections", 
-        "subType": "bundle",
-        "template": "default"
-
-    }
-      [
+      "type": "group",
+      "container": "sections",
+      "subType": "normal",
+      "template": "default",
+      "payload": [
         {
           "attrs": [],
           "bound": "full",
@@ -32,11 +28,11 @@
                   "container": "content"
                 }
               ],
-              "subType": "basic",
+              "subType": "normal",
               "template": "default"
             }
           ],
-          "subType": "basic",
+          "subType": "normal",
           "template": "default"
         }
       ]

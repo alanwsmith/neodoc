@@ -10,31 +10,35 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum Container {
   Sections {
+    container: String,
     payload: Vec<Container>,
+    subType: String,
+    template: String,
+    r#type: String,
   },
   Section {
     container: String,
     attrs: Vec<Metadata>,
     bound: SectionBound,
-    r#type: String,
     flags: Vec<Metadata>,
     payload: Vec<Container>,
     subType: String,
     template: String,
+    r#type: String,
   },
   Wrapper {
     container: String,
-    r#type: String,
     payload: Vec<Container>,
     subType: String,
     template: String,
+    r#type: String,
   },
   Block {
     container: String,
-    r#type: String,
     payload: Vec<Content>,
     subType: String,
     template: String,
+    r#type: String,
   },
   Content(Content),
 }

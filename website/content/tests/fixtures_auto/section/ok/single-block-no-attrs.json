@@ -1,0 +1,35 @@
+{
+  "description": "Single block, no attrs, no flags",
+  "given": "-- p\n\nalfa bravo charlie",
+  "parser": "section",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "bound": "full",
+      "type": "p",
+      "container": "section",
+      "flags": [],
+      "payload": [
+        {
+          "type": "p",
+          "container": "block",
+          "payload": [
+            {
+              "payload": "alfa bravo charlie",
+              "subType": "normal",
+              "template": "default",
+              "type": "text",
+              "container": "content"
+            }
+          ],
+          "subType": "normal",
+          "template": "default"
+        }
+      ],
+      "subType": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "" }
+}

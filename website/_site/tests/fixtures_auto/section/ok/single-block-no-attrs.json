@@ -22,11 +22,11 @@
               "container": "content"
             }
           ],
-          "subType": "default",
+          "subType": "normal",
           "template": "default"
         }
       ],
-      "subType": "basic",
+      "subType": "normal",
       "template": "default"
     }
   },

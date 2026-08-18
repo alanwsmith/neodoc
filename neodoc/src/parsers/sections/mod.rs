@@ -7,5 +7,14 @@ use nom::{IResult, Parser};
 pub fn sections(mut input: Input) -> IResult<Input, Container> {
   input.extra.push("sections");
   let (input, payload) = many1(section).parse(input)?;
-  Ok((input, Container::Sections { payload }))
+  Ok((
+    input,
+    Container::Sections {
+      container: "sections".to_string(),
+      r#type: "group".to_string(),
+      subType: "normal".to_string(),
+      payload,
+      template: "default".to_string(),
+    },
+  ))
 }

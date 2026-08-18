@@ -114,8 +114,9 @@ mod tests {
                   }}"#,
                     &right
                   );
-                  let html = render(&request);
-                  dbg!(html);
+                  //let html = render(&request);
+
+                  //dbg!(html);
                 }
                 TestFixtureStatus::Err(_) => {
                   assert!(

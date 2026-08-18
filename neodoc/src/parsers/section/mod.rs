@@ -30,7 +30,7 @@ pub fn section(mut input: Input) -> IResult<Input, Container> {
       container: "section".to_string(),
       payload,
       flags: vec![],
-      subType: "basic".to_string(),
+      subType: "normal".to_string(),
       template: "default".to_string(),
     },
   ))

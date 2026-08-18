@@ -19,7 +19,7 @@ fn main() -> Result<()> {
   let keys = vec![
     "block",
     "section",
-    "setions",
+    "sections",
     "shorthand",
     "span",
     "text",
