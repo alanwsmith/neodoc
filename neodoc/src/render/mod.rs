@@ -12,8 +12,8 @@ pub fn render(input: &str) -> Result<State> {
     let template_key = format!(
       "{}/{}/{}/{}",
       payload.input.get("container").unwrap().as_str().unwrap(),
-      payload.input.get("category").unwrap().as_str().unwrap(),
-      payload.input.get("subCategory").unwrap().as_str().unwrap(),
+      payload.input.get("type").unwrap().as_str().unwrap(),
+      payload.input.get("subType").unwrap().as_str().unwrap(),
       payload.input.get("template").unwrap().as_str().unwrap(),
     );
 

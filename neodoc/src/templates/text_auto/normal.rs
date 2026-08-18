@@ -36,11 +36,11 @@ pub fn normal_text(mut input: Input) -> IResult<Input, Content> {
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload,
       template: "default".to_string(),
-      subCategory: "normal".to_string(),
+      subType: "normal".to_string(),
     },
   ))
 }

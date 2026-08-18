@@ -40,11 +40,11 @@ pub fn escaped_exclamation_point(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -57,11 +57,11 @@ pub fn escaped_open_paren(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -74,11 +74,11 @@ pub fn escaped_close_paren(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -91,11 +91,11 @@ pub fn escaped_asterisk(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -108,11 +108,11 @@ pub fn escaped_plus_sign(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -125,11 +125,11 @@ pub fn escaped_semicolon(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -142,11 +142,11 @@ pub fn escaped_less_than(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -159,11 +159,11 @@ pub fn escaped_greater_than(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -176,11 +176,11 @@ pub fn escaped_at_symbol(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -193,11 +193,11 @@ pub fn escaped_caret(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -210,11 +210,11 @@ pub fn escaped_underscore(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -227,11 +227,11 @@ pub fn escaped_backtick(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }
@@ -244,11 +244,11 @@ pub fn escaped_tilde(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }

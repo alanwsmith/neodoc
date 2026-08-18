@@ -26,11 +26,11 @@ pub fn section(mut input: Input) -> IResult<Input, Container> {
     Container::Section {
       attrs: vec![],
       bound: bound::SectionBound::Full,
-      category: "p".to_string(),
+      r#type: "p".to_string(),
       container: "section".to_string(),
       payload,
       flags: vec![],
-      subCategory: "basic".to_string(),
+      subType: "basic".to_string(),
       template: "default".to_string(),
     },
   ))

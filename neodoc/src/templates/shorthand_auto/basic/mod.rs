@@ -32,11 +32,11 @@ pub fn xxxshorthand_keyxxx_shorthand(
     input,
     Content::Shorthand {
       attrs: vec![],
-      category: "shorthand".to_string(),
+      r#type: "shorthand".to_string(),
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subCategory: "xxxshorthand_keyxxx".to_string(),
+      subType: "xxxshorthand_keyxxx".to_string(),
       template: "default".to_string(),
     },
   ))

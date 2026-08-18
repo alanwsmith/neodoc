@@ -19,12 +19,12 @@ pub fn all_escaped_shorthand_tokens_as_content(
     //xxx [# /*
     tag("this-allows-the-template-to-have-auto-complete").map(
       |_| Content::Text {
-        category: "text".to_string(),
+        r#type: "text".to_string(),
         container: "content".to_string(),
         payload: "this-allows-the-template-to-have-auto-complete"
           .to_string(),
         template: "default".to_string(),
-        subCategory: "escaped".to_string(),
+        subType: "escaped".to_string(),
       },
     ),
     //xxx */ #]
@@ -42,11 +42,11 @@ pub fn escaped_xxxtoken_namexxx(
   Ok((
     input,
     Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subCategory: "escaped".to_string(),
+      subType: "escaped".to_string(),
     },
   ))
 }

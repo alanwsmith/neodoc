@@ -8,30 +8,30 @@ use serde::{Deserialize, Serialize};
 pub enum Content {
   #[allow(non_snake_case)]
   Span {
-    category: String,
+    r#type: String,
     container: String,
     attrs: Vec<ContentMetadata>,
     payload: Vec<Content>,
     flags: Vec<ContentMetadata>,
-    subCategory: String,
+    subType: String,
     template: String,
   },
   #[allow(non_snake_case)]
   Shorthand {
-    category: String,
+    r#type: String,
     container: String,
     attrs: Vec<ContentMetadata>,
     payload: Vec<Content>,
     flags: Vec<ContentMetadata>,
-    subCategory: String,
+    subType: String,
     template: String,
   },
   #[allow(non_snake_case)]
   Text {
     container: String,
     payload: String,
-    subCategory: String,
+    subType: String,
     template: String,
-    category: String,
+    r#type: String,
   },
 }

@@ -32,11 +32,11 @@ pub fn emphasis_shorthand(
     input,
     Content::Shorthand {
       attrs: vec![],
-      category: "shorthand".to_string(),
+      r#type: "shorthand".to_string(),
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subCategory: "emphasis".to_string(),
+      subType: "emphasis".to_string(),
       template: "default".to_string(),
     },
   ))

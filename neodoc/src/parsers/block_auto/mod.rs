@@ -22,10 +22,10 @@ pub fn block(mut input: Input) -> IResult<Input, Container> {
   Ok((
     input,
     Container::Block {
-      category: "p".to_string(),
+      r#type: "p".to_string(),
       container: "block".to_string(),
       payload,
-      subCategory: "default".to_string(),
+      subType: "default".to_string(),
       template: "default".to_string(),
     },
   ))

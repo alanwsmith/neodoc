@@ -22,10 +22,10 @@ pub fn strike_shorthand_text(
   .parse(input)?;
   let (input, payload) = is_not("~")
     .map(|x: Input| Content::Text {
-      category: "text".to_string(),
+      r#type: "text".to_string(),
       container: "content".to_string(),
       payload: x.to_string(),
-      subCategory: "normal".to_string(),
+      subType: "normal".to_string(),
       template: "default".to_string(),
     })
     .parse(input)?;

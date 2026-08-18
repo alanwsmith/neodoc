@@ -32,11 +32,11 @@ pub fn footnote_return_shorthand(
     input,
     Content::Shorthand {
       attrs: vec![],
-      category: "shorthand".to_string(),
+      r#type: "shorthand".to_string(),
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subCategory: "footnote_return".to_string(),
+      subType: "footnote_return".to_string(),
       template: "default".to_string(),
     },
   ))

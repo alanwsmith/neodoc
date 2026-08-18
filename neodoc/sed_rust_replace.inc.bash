@@ -7,6 +7,6 @@
 
 find "/Users/alan/workshop/neodoc/neodoc/src" \
   -type f \( -iname "*.rs" \) -print0 | xargs -0 sed -E -i "" \
-  's|characters::basic|parsers::support|g'
+  's|category|r#type|g'
 
 

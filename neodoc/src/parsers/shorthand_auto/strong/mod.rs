@@ -32,11 +32,11 @@ pub fn strong_shorthand(
     input,
     Content::Shorthand {
       attrs: vec![],
-      category: "shorthand".to_string(),
+      r#type: "shorthand".to_string(),
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subCategory: "strong".to_string(),
+      subType: "strong".to_string(),
       template: "default".to_string(),
     },
   ))
