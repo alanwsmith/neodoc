@@ -147,6 +147,8 @@ mod tests {
                             .replace("\n", "")
                         );
                       } else {
+                        // TODO: Add tests here for malformed templates
+                        // causing errors loading the NeoJinja environment.
                         panic!(
                           "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nState did not load properly:\n{:?}\x1b[0m\n\n",
                           &state

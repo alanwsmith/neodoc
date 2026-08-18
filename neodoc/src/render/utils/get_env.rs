@@ -19,16 +19,22 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
       .build()
       .unwrap(),
   );
-
   let glob = "**/*.neoj";
   for entry in DEFAULT_TEMPLATES.find(glob).unwrap() {
     if let Some(file) = DEFAULT_TEMPLATES.get_file(entry.path()) {
       let template_key =
         file.path().with_extension("").display().to_string();
-      env.add_template_owned(
+      match env.add_template_owned(
         template_key,
         file.contents_utf8().unwrap(),
-      )?;
+      ) {
+        Ok(()) => {
+          // TODO: nothing here
+        }
+        Err(_e) => {
+          // TODO: Signal error up the chain
+        }
+      }
     }
   }
   Ok(env)
