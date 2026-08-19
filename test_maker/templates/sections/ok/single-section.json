@@ -40,6 +40,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<div class=\"neo-section-container neo-p-type neo-normal-subtype neo-default-template\">\n<p>alfa bravo charlie</p>\n</div>"
+    "ok": "<div class=\"neo-section-container neo-p-type neo-normal-subtype neo-default-template\"><p>alfa bravo charlie</p></div>"
   }
 }

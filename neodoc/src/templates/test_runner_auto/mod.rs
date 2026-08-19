@@ -151,8 +151,8 @@ mod tests {
                           target_frag.select(&selector).enumerate()
                         {
                           assert_eq!(
-                            left.html(),
-                            result_vec[indx].html()
+                            left.inner_html(),
+                            result_vec[indx].inner_html()
                           );
                         }
 
