@@ -59,6 +59,30 @@ stuff at the top of the list as they
 come do mind.
 
 
+[] Consider making ``comment`` 
+it's own top level and setting
+the expectation that anything
+inside should not be show in
+out but make it clear that it's
+still available? I worry that'll
+catch some folks off guard, but
+comments need to exist and 
+will at the secondary level
+so maybe it makes sense to 
+move them to the top?
+
+That would let you do 
+``-- custom-type comment``.
+
+But, the more I think about that
+it just adds complexity. Probably
+best to stick with comment just
+being a raw parse with 
+a template that has no output. 
+
+
+
+
 [] Use ``data.`` for the data being
 passed into the template. 
 

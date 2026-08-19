@@ -1,3 +1,5 @@
 <div class="neo-section-container neo-p-type neo-normal-subtype neo-default-template">
+[!- for section in data.payload !]
 <p>alfa bravo charlie</p>
+[!- endfor !]
 </div>

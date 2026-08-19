@@ -16,6 +16,7 @@ mod tests {
   };
   use nom::{IResult, Parser};
   use pretty_assertions::assert_eq;
+  use scraper::{Html, Selector};
   use serde::Deserialize;
   use serde_json::Value;
   use std::ffi::OsStr;
@@ -57,6 +58,7 @@ mod tests {
   //xxx */
   fn test_function_runner() {
     let mut test_count = 1;
+    let selector = Selector::parse("*").unwrap();
     let test_map = test_map().unwrap();
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
       .join("../website/content/tests/fixtures_auto/");
@@ -129,13 +131,51 @@ mod tests {
                   match test_json.html.unwrap() {
                     HTMLStatus::Ok(target_html) => {
                       if state.payloads.len() > 0 {
+                        let target_frag =
+                          Html::parse_fragment(&target_html);
                         let result_html = &state.payloads[0]
                           .output
                           .as_ref()
                           .unwrap()
                           .as_ref()
                           .unwrap();
-                        assert_eq!(target_html, **result_html);
+                        let result_frag =
+                          Html::parse_fragment(&result_html);
+                        // newlines and spaces are replaced with
+                        // dots to make comparison easier.
+                        // TODO: Use something better than this.
+
+                        let result_vec: Vec<_> =
+                          result_frag.select(&selector).collect();
+                        for (indx, left) in
+                          target_frag.select(&selector).enumerate()
+                        {
+                          assert_eq!(
+                            left.html(),
+                            result_vec[indx].html()
+                          );
+                        }
+
+                        // assert_eq!(
+                        //   target_frag
+                        //     .select(&selector)
+                        //     .next()
+                        //     .unwrap()
+                        //     .html(),
+                        //   result_frag
+                        //     .select(&selector)
+                        //     .next()
+                        //     .unwrap()
+                        //     .html()
+                        // );
+
+                        // for left in target_frag.select(&selector) {
+                        //   let right = result_frag
+                        //     .select(&selector)
+                        //     .next()
+                        //     .unwrap();
+                        //   assert_eq!(left.html(), right.html());
+                        // }
                       } else {
                         // TODO: Add tests here for malformed templates
                         // causing errors loading the NeoJinja environment.
