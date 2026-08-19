@@ -32,7 +32,7 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
         Ok(_) => {
           // TODO: nothing here
         }
-        Err(e) => {
+        Err(_e) => {
           // dbg!(e);
           // TODO: Signal error up the chain
         }

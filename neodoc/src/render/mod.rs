@@ -21,7 +21,9 @@ pub fn render(input: &str) -> State {
         );
         match env.get_template(&template_key) {
           Ok(template) => {
-            match template.render(context!(data => payload.input)) {
+            match template
+              .render(context!(current => payload.input))
+            {
               Ok(content) => {
                 payload.output = Some(Ok(content));
               }
