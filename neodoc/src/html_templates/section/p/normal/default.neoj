@@ -1,3 +1,5 @@
 [!- for block in current.payload -!]
-<p>alfa bravo charlie</p>
+[!- set current = block -!]
+[!- set path = current.container + "/" + current.type + "/" + current.subType + "/" + current.template -!]
+[!- include path -!]
 [!- endfor -!]
