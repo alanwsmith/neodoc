@@ -8,7 +8,6 @@ use utils::get_env::get_env;
 pub fn render(input: &str) -> State {
   // TODO: Update this to accept JSON5
   let mut state = serde_json::from_str::<State>(input).unwrap();
-  dbg!(&state);
   match get_env() {
     Ok(env) => {
       for payload in state.payloads.iter_mut() {

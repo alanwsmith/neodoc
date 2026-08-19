@@ -32,6 +32,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<p>alfa bravo charlie</p>"
+    "ok": "<div class=\"neo-section-container neo-p-type neo-normal-subtype neo-default-template\"><p>alfa bravo charlie</p></div>"
   }
 }

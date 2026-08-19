@@ -1,4 +1,4 @@
-<div class="neo-section-container neo-p-type neo-normal-subtype neo-default-template">
+<div class="neo-[@ current.container @]-container neo-[@ current.type @]-type neo-[@ current.subType @]-subtype neo-[@ current.template @]-template">
 [!- for section in current.payload -!]
 [!- set current = section -!]
 [!- set path = current.container + "/" + current.type + "/" + current.subType + "/" + current.template -!]
