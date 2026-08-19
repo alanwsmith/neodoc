@@ -52,7 +52,7 @@ pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
     attrs: metadatas.attrs,
     content: contents,
     flags: vec![],
-    subType: "code".to_string(),
+    subtype: "code".to_string(),
     r#type: "shorthand".to_string(),
     template: "default".to_string(),
   };

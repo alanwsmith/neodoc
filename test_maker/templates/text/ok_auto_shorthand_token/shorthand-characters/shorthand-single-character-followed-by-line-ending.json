@@ -7,7 +7,7 @@
       "type": "text",
       "container": "content",
       "payload": "[@ token.character @] ",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default"
     }
   },

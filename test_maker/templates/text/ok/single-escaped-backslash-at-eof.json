@@ -7,7 +7,7 @@
       "type": "text",
       "container": "content",
       "payload": "\\",
-      "subType": "escaped",
+      "subtype": "escaped",
       "template": "default"
     }
   },

@@ -41,7 +41,7 @@ pub fn section_metadata_text_span(
   }
   let output = Content::Text {
     content,
-    subType: "normal".to_string(),
+    subtype: "normal".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string(),
   };
@@ -107,7 +107,7 @@ mod tests {
     let result = section_metadata_text_span.parse(input).unwrap();
     let left = Content::Text {
       content: expected.to_string(),
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       template: "default".to_string(),
       r#type: "text".to_string(),
     };

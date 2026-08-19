@@ -14,18 +14,18 @@
           "payload": [
             {
               "payload": "alfa bravo charlie",
-              "subType": "normal",
+              "subtype": "normal",
               "template": "default",
               "type": "text",
               "container": "content"
             }
           ],
-          "subType": "normal",
+          "subtype": "normal",
           "template": "default",
           "type": "paragraph"
         }
       ],
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default",
       "type": "p"
     }

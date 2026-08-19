@@ -21,7 +21,7 @@ pub fn escaped_backslash(input: Input) -> IResult<Input, Content> {
     preceded(tag("\\"), tag("\\")).parse(input)?;
   Ok((input, Content::Text {
     content: character.to_string(),
-    subType: "normal".to_string(),
+    subtype: "normal".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string()
   }))
@@ -32,7 +32,7 @@ pub fn escaped_colon(input: Input) -> IResult<Input, Content> {
     preceded(tag("\\"), tag(":")).parse(input)?;
   Ok((input, Content::Text {
     content: character.to_string(),
-    subType: "normal".to_string(),
+    subtype: "normal".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string()
   }))
@@ -43,7 +43,7 @@ pub fn escaped_pipe(input: Input) -> IResult<Input, Content> {
     preceded(tag("\\"), tag("|")).parse(input)?;
   Ok((input, Content::Text {
     content: character.to_string(),
-    subType: "normal".to_string(),
+    subtype: "normal".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string()
   }))

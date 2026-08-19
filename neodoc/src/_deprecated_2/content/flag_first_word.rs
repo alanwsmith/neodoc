@@ -18,7 +18,7 @@ pub fn flag_first_word(input: Input) -> IResult<Input, Content> {
     input,
     Content::Text {
       content: text.to_string(),
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       template: "default".to_string(),
       r#type: "text".to_string(),
     },

@@ -24,7 +24,7 @@ pub fn all_escaped_shorthand_tokens_as_content(
         payload: "this-allows-the-template-to-have-auto-complete"
           .to_string(),
         template: "default".to_string(),
-        subType: "escaped".to_string(),
+        subtype: "escaped".to_string(),
       },
     ),
     //xxx */ #]
@@ -46,7 +46,7 @@ pub fn escaped_xxxtoken_namexxx(
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
     },
   ))
 }

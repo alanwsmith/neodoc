@@ -23,7 +23,7 @@ pub fn escaped_colon(input: Input) -> IResult<Input, Content> {
     input,
     Content::Text {
       content: character.to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
       template: "default".to_string(),
       r#type: "text".to_string(),
     },
@@ -36,7 +36,7 @@ pub fn escaped_pipe(input: Input) -> IResult<Input, Content> {
     input,
     Content::Text {
       content: character.to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
       template: "default".to_string(),
       r#type: "text".to_string(),
     },

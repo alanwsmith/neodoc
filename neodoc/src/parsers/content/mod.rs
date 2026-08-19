@@ -13,7 +13,7 @@ pub enum Content {
     attrs: Vec<ContentMetadata>,
     payload: Vec<Content>,
     flags: Vec<ContentMetadata>,
-    subType: String,
+    subtype: String,
     template: String,
   },
   #[allow(non_snake_case)]
@@ -23,14 +23,14 @@ pub enum Content {
     attrs: Vec<ContentMetadata>,
     payload: Vec<Content>,
     flags: Vec<ContentMetadata>,
-    subType: String,
+    subtype: String,
     template: String,
   },
   #[allow(non_snake_case)]
   Text {
     container: String,
     payload: String,
-    subType: String,
+    subtype: String,
     template: String,
     r#type: String,
   },

@@ -40,7 +40,7 @@ pub fn normal_content(mut input: Input) -> IResult<Input, Content> {
     input,
     Content::Text {
       content,
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       template: "default".to_string(),
       r#type: "text".to_string(),
     },
@@ -108,7 +108,7 @@ mod tests {
     let result = normal_content.parse(input).unwrap();
     let left = Content::Text {
       content: expected.to_string(),
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       template: "default".to_string(),
       r#type: "text".to_string(),
     };

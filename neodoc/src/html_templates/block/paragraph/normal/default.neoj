@@ -1,7 +1,7 @@
 <p>
 [!- for content in current.payload -!]
 [!- set current = content -!]
-[!- set path = current.container + "/" + current.type + "/" + current.subType + "/" + current.template -!]
+[!- set path = current.container + "/" + current.type + "/" + current.subtype + "/" + current.template -!]
 [!- include path -!]
 [!- endfor -!]
 </p>

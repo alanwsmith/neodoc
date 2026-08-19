@@ -119,7 +119,7 @@ mod tests {
       key: target1.to_string(),
       value: vec![Content::Text {
         content: target2.to_string(),
-        subType: "normal".to_string(),
+        subtype: "normal".to_string(),
         r#type: "text".to_string(),
         template: "default".to_string(),
       }],
@@ -140,7 +140,7 @@ mod tests {
       key: target1.to_string(),
       value: vec![Content::Text {
         content: target2.to_string(),
-        subType: "normal".to_string(),
+        subtype: "normal".to_string(),
         r#type: "text".to_string(),
         template: "default".to_string(),
       }],
@@ -162,7 +162,7 @@ mod tests {
       key: target1.to_string(),
       value: vec![Content::Text {
         content: target2.to_string(),
-        subType: "normal".to_string(),
+        subtype: "normal".to_string(),
         r#type: "text".to_string(),
         template: "default".to_string(),
       }],

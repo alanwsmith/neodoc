@@ -36,7 +36,7 @@ pub fn underline_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "underline".to_string(),
+      subtype: "underline".to_string(),
       template: "default".to_string(),
     },
   ))

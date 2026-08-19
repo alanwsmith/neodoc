@@ -36,7 +36,7 @@ pub fn mark_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "mark".to_string(),
+      subtype: "mark".to_string(),
       template: "default".to_string(),
     },
   ))

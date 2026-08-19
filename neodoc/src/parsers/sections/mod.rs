@@ -12,7 +12,7 @@ pub fn sections(mut input: Input) -> IResult<Input, Container> {
     Container::Sections {
       container: "sections".to_string(),
       r#type: "group".to_string(),
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       payload,
       template: "default".to_string(),
     },

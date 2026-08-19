@@ -36,7 +36,7 @@ pub fn strong_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "strong".to_string(),
+      subtype: "strong".to_string(),
       template: "default".to_string(),
     },
   ))

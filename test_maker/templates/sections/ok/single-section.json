@@ -18,22 +18,22 @@
                 {
                   "container": "content",
                   "payload": "alfa bravo charlie",
-                  "subType": "normal",
+                  "subtype": "normal",
                   "template": "default",
                   "type": "text"
                 }
               ],
-              "subType": "normal",
+              "subtype": "normal",
               "template": "default",
               "type": "paragraph"
             }
           ],
-          "subType": "normal",
+          "subtype": "normal",
           "template": "default",
           "type": "p"
         }
       ],
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default",
       "type": "group"
     }

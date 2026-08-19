@@ -23,7 +23,7 @@ pub fn strong_shorthand_text(mut input: Input) -> IResult<Input, Content> {
   let (input, content) = is_not("*").map(|x: Input| 
     Content::Text {
     content: x.to_string(),
-    subType: "normal".to_string(),
+    subtype: "normal".to_string(),
     r#type: "text".to_string(),
     template: "default".to_string(),
   }).parse(input)?;

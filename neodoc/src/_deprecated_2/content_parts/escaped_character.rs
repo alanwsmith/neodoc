@@ -28,7 +28,7 @@ pub fn escaped_character(
   .parse(input)?;
   let content = Content::Text {
     content: character.to_string(),
-    subType: "escaped".to_string(),
+    subtype: "escaped".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string(),
   };

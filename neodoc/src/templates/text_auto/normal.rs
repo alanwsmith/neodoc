@@ -40,7 +40,7 @@ pub fn normal_text(mut input: Input) -> IResult<Input, Content> {
       container: "content".to_string(),
       payload,
       template: "default".to_string(),
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
     },
   ))
 }

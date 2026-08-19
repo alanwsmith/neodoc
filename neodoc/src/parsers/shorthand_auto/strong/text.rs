@@ -25,7 +25,7 @@ pub fn strong_shorthand_text(
       r#type: "text".to_string(),
       container: "content".to_string(),
       payload: x.to_string(),
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       template: "default".to_string(),
     })
     .parse(input)?;

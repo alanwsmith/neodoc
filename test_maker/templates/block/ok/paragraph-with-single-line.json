@@ -9,10 +9,10 @@
         "type": "text",
         "container": "content",
         "payload": "alfa bravo charlie",
-        "subType": "normal",
+        "subtype": "normal",
         "template": "default"
       }],
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default",
       "type": "paragraph"
     }

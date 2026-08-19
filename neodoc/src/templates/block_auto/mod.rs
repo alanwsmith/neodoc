@@ -24,7 +24,7 @@ pub fn block(mut input: Input) -> IResult<Input, Container> {
     Container::Block {
       container: "block".to_string(),
       payload,
-      subType: "normal".to_string(),
+      subtype: "normal".to_string(),
       template: "default".to_string(),
       r#type: "paragraph".to_string(),
     },

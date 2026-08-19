@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use stand_alone::*;
 
 // Section Kinds (which will be renamed
-// to ``type`` with ``subType`` becoming
+// to ``type`` with ``subtype`` becoming
 // the second level
 //
 // [] Checklist
@@ -51,7 +51,7 @@ pub enum Section {
     content: Vec<Section>,
     flags: Vec<Metadata>,
     r#type: String,
-    subType: String,
+    subtype: String,
     template: String,
   },
   #[serde(rename = "standAlone")]
@@ -66,7 +66,7 @@ pub enum Section {
   #[serde(rename = "block")]
   DefaultBlock {
     content: Vec<Content>,
-    subType: String,
+    subtype: String,
     template: String,
     r#type: String,
   },

@@ -8,7 +8,7 @@
   "status": {
     "ok": {
       "payload": "-- ",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default",
       "type": "text",
       "container": "content"

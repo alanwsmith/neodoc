@@ -27,7 +27,7 @@ pub fn emphasis_shorthand(mut input: Input) -> IResult<Input, Content> {
     attrs: vec![],
     content,
     flags: vec![],
-    subType: "emphasis".to_string(),
+    subtype: "emphasis".to_string(),
     r#type: "shorthand".to_string(),
     template: "default".to_string(),
   }))

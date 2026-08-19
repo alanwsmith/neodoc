@@ -36,7 +36,7 @@ pub fn footnote_link_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "footnote_link".to_string(),
+      subtype: "footnote_link".to_string(),
       template: "default".to_string(),
     },
   ))

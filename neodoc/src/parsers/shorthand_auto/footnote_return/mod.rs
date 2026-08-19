@@ -36,7 +36,7 @@ pub fn footnote_return_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "footnote_return".to_string(),
+      subtype: "footnote_return".to_string(),
       template: "default".to_string(),
     },
   ))

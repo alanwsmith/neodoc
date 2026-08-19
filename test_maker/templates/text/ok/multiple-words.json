@@ -5,7 +5,7 @@
   "status": {
     "ok": {
       "payload": "alfa bravo",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default",
       "type": "text",
       "container": "content"

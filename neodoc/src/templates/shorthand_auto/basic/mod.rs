@@ -36,7 +36,7 @@ pub fn xxxshorthand_keyxxx_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "xxxshorthand_keyxxx".to_string(),
+      subtype: "xxxshorthand_keyxxx".to_string(),
       template: "default".to_string(),
     },
   ))

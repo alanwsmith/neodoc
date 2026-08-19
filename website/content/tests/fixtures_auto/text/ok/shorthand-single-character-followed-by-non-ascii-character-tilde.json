@@ -7,7 +7,7 @@
       "type": "text",
       "container": "content",
       "payload": "~テスト",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default"
     }
   },

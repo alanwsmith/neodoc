@@ -36,7 +36,7 @@ pub fn strike_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "strike".to_string(),
+      subtype: "strike".to_string(),
       template: "default".to_string(),
     },
   ))

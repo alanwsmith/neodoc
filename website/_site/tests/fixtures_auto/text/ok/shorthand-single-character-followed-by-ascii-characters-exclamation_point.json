@@ -7,7 +7,7 @@
       "type": "text",
       "container": "content",
       "payload": "!alfa",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default"
     }
   },

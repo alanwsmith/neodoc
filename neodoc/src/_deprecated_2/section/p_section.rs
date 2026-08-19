@@ -26,7 +26,7 @@ pub fn p_section(mut input: Input) -> IResult<Input, Section> {
       bound,
       content,
       flags: metadata.flags,
-      subType: name.to_string(),
+      subtype: name.to_string(),
       template,
       r#type: "p".to_string(),
     },
@@ -60,19 +60,19 @@ mod tests {
           "content": [ 
             {
               "content": "alfa", 
-              "subType": "normal", 
+              "subtype": "normal", 
               "type": "text", 
               "template": "default"
             } 
           ],
-          "subType": "p",
+          "subtype": "p",
           "type": "block",
           "template": "default"
         }
       ],
       "flags": [], 
       "type": "p", 
-      "subType": "p",
+      "subtype": "p",
       "template": "default"
     }"#
   )]
@@ -87,12 +87,12 @@ mod tests {
           "content": [ 
             { 
               "content": "alfa bravo charlie delta", 
-              "subType": "normal", 
+              "subtype": "normal", 
               "type": "text", 
               "template": "default"
             }
           ],
-          "subType": "p",
+          "subtype": "p",
           "type": "block",
           "template": "default"
         },
@@ -100,19 +100,19 @@ mod tests {
           "content": [ 
             { 
               "content": "echo foxtrot golf hotel", 
-              "subType": "normal", 
+              "subtype": "normal", 
               "type": "text", 
               "template": "default"
             }
           ],
-          "subType": "p",
+          "subtype": "p",
           "type": "block",
           "template": "default"
         }
       ],
       "flags": [], 
       "type": "p", 
-      "subType": "p",
+      "subtype": "p",
       "template": "default"
     }"#
   )]
@@ -127,14 +127,14 @@ mod tests {
         [ 
           { 
             "content": "alfa", 
-            "subType": "normal", 
+            "subtype": "normal", 
             "type": "text", 
             "template": "default" 
           } 
         ]
       ], 
       "type": "p", 
-      "subType": "p",
+      "subtype": "p",
       "template": "default"
     }"#
   )]
@@ -149,12 +149,12 @@ mod tests {
           "content": [
             { 
               "content": "bravo", 
-              "subType": "normal", 
+              "subtype": "normal", 
               "type": "text", 
               "template": "default" 
             }
           ],
-          "subType": "p",
+          "subtype": "p",
           "type": "block",
           "template": "default"
         }
@@ -163,14 +163,14 @@ mod tests {
         [
           { 
             "content": "alfa", 
-            "subType": "normal", 
+            "subtype": "normal", 
             "type": "text", 
             "template": "default" 
           }
         ]
       ],
       "type": "p",
-      "subType": "p",
+      "subtype": "p",
       "template": "default"
     }"#
   )]

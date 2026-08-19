@@ -19,7 +19,7 @@ pub fn flag_first_word_escaped(
     alt((escaped_extra_character,)).parse(input)?;
   // let content = Content::Text {
   //   content: result.to_string(),
-  //   subType: "escaped".to_string(),
+  //   subtype: "escaped".to_string(),
   //   template: "default".to_string(),
   //   r#type: "text".to_string(),
   // };

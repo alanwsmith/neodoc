@@ -36,7 +36,7 @@ pub fn emphasis_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subType: "emphasis".to_string(),
+      subtype: "emphasis".to_string(),
       template: "default".to_string(),
     },
   ))

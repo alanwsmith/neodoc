@@ -27,7 +27,7 @@ pub fn mark_shorthand(mut input: Input) -> IResult<Input, Content> {
     attrs: vec![],
     content,
     flags: vec![],
-    subType: "mark".to_string(),
+    subtype: "mark".to_string(),
     r#type: "shorthand".to_string(),
     template: "default".to_string(),
   }))

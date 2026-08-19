@@ -35,7 +35,7 @@ pub fn escaped_exclamation_point(
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
     },
   ))
 }
@@ -52,7 +52,7 @@ pub fn escaped_asterisk(
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
     },
   ))
 }
@@ -69,7 +69,7 @@ pub fn escaped_semicolon(
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
     },
   ))
 }
@@ -86,7 +86,7 @@ pub fn escaped_tilde(
       container: "content".to_string(),
       payload: token.to_string(),
       template: "default".to_string(),
-      subType: "escaped".to_string(),
+      subtype: "escaped".to_string(),
     },
   ))
 }

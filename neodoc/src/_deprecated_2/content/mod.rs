@@ -15,14 +15,14 @@ pub enum Content {
     attrs: Vec<Metadata>,
     content: Vec<Content>,
     flags: Vec<Metadata>,
-    subType: String,
+    subtype: String,
     template: String,
     r#type: String,
   },
   Text {
     content: String,
     template: String,
-    subType: String,
+    subtype: String,
     r#type: String,
   },
 }
@@ -30,7 +30,7 @@ pub enum Content {
 pub fn test_text_span(input: &str) -> Content {
   Content::Text {
     content: input.to_string(),
-    subType: "normal".to_string(),
+    subtype: "normal".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string(),
   }
@@ -39,7 +39,7 @@ pub fn test_text_span(input: &str) -> Content {
 pub fn test_escaped_span(input: &str) -> Content {
   Content::Text {
     content: input.to_string(),
-    subType: "escaped".to_string(),
+    subtype: "escaped".to_string(),
     template: "default".to_string(),
     r#type: "text".to_string(),
   }

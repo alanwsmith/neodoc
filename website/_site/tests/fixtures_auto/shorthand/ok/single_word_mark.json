@@ -12,12 +12,12 @@
           "type": "text",
           "container": "content",
           "payload": "alfa",
-          "subType": "normal",
+          "subtype": "normal",
           "template": "default"
         }
       ],
       "flags": [],
-      "subType": "mark",
+      "subtype": "mark",
       "template": "default"
     }
   },

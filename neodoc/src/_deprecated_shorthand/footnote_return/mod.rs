@@ -27,7 +27,7 @@ pub fn footnote_return_shorthand(mut input: Input) -> IResult<Input, Content> {
     attrs: vec![],
     content,
     flags: vec![],
-    subType: "footnote_return".to_string(),
+    subtype: "footnote_return".to_string(),
     r#type: "shorthand".to_string(),
     template: "default".to_string(),
   }))

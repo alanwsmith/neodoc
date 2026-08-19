@@ -15,7 +15,7 @@ pub fn render(input: &str) -> State {
           "{}/{}/{}/{}",
           payload.input.get("container").unwrap().as_str().unwrap(),
           payload.input.get("type").unwrap().as_str().unwrap(),
-          payload.input.get("subType").unwrap().as_str().unwrap(),
+          payload.input.get("subtype").unwrap().as_str().unwrap(),
           payload.input.get("template").unwrap().as_str().unwrap(),
         );
         match env.get_template(&template_key) {

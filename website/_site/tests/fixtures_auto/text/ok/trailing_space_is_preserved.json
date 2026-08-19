@@ -6,7 +6,7 @@
     "ok": {
       "container": "content",
       "payload": "alfa ",
-      "subType": "normal",
+      "subtype": "normal",
       "type": "text",
       "template": "default"
     }
