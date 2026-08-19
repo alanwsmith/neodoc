@@ -1,4 +1,5 @@
 <div class="neo-section-container neo-p-type neo-normal-subtype neo-default-template">[!- for section in data.payload -!]
-<p>alfa bravo charlie</p>
+[!- set path = section.container + "/" + section.type + "/" + section.subType + "/" + section.template -!]
+[!- include path -!]
 [!- endfor -!]
 </div>

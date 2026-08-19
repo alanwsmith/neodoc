@@ -24,14 +24,16 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
     if let Some(file) = DEFAULT_TEMPLATES.get_file(entry.path()) {
       let template_key =
         file.path().with_extension("").display().to_string();
+      // dbg!(&template_key);
       match env.add_template_owned(
         template_key,
         file.contents_utf8().unwrap(),
       ) {
-        Ok(()) => {
+        Ok(_) => {
           // TODO: nothing here
         }
-        Err(_e) => {
+        Err(e) => {
+          // dbg!(e);
           // TODO: Signal error up the chain
         }
       }
