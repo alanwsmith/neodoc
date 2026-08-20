@@ -1,0 +1,67 @@
+:root {
+  --small-font-size: 1.4rem;
+  --default-font-size: 2.3rem;
+  --large-font-size: 3.4rem;
+  --xlarge-font-size: 4.5rem;
+  --xxlarge-font-size: 8.5rem;
+}
+
+*, 
+*::before, 
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: var(--default-font-size);
+}
+
+a, .default-link-color {
+  color: #ccc;
+  text-decoration: none;
+}
+
+a:hover, a:active {
+  color: #ccc;
+}
+
+
+.default-flow > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, 1em);
+}
+
+header {
+  width: calc(100vw - 10rem);
+  margin-inline: auto;
+  margin-top: 0.4rem;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+}
+
+h1 {
+  font-size: var(--xxlarge-font-size);
+  font-weight: 900;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+main {
+  width: calc(100vw - 10rem);
+  margin-inline: auto;
+}
+
+
+.nav {
+  font-size: var(--small-font-size);
+}
+

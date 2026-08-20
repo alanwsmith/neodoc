@@ -54,19 +54,17 @@ _ok_, _err_.
   == for status_dir in foldersInFolder(parser_dir, full=true) 
   <details><summary>[@ stem(status_dir) @]</summary>
       == for test in filesInFolder(status_dir, full=true)
-      <details><summary>
-      [@ d[test].description @]
-
-      == if d[test].parser != stem(parser_dir)
-      <span style="color: red;">filed under wrong parser</span>
-      == endif
-
-    </summary>
+      <details>
+        <summary>[@ d[test].description @]
+        == if d[test].parser != stem(parser_dir)
+        <span style="color: red;">filed under wrong parser</span>
+        == endif
+        </summary>
         <div class="h4">given</div>
           == filter highlight("neo")
 [@- d[test].given|safe -@]
           == endfilter
-         <div class="h4">expect [parser]</div>
+        <div class="h4">expect</div>
           == if d[test].status.ok
             == filter highlight("json")
               == if d[test].status.ok 
@@ -84,6 +82,17 @@ _ok_, _err_.
 [@ d[test].remainder|safe @]
             == endfilter
           == endif
+
+        <div class="h4">default html</div>
+
+            == filter highlight("html")
+              == if d[test].html and d[test].html.ok
+                [@- d[test].html.ok|safe -@]
+              == endif
+            == endfilter
+
+
+
         <details><summary>full json</summary>
           == filter highlight("json")
 [@- rawFile(test) -@]
@@ -91,7 +100,6 @@ _ok_, _err_.
         </details>
       </details>
       == endfor
-
 
   </details>
 

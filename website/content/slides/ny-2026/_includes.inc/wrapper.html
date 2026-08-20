@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    == include "/slides/ny-2026/_includes.inc/styles.css"
+    </style>
+
+    <script type="module" src="[@ d["/site.json"].bittyURL @]"></script>
+    == include "/templates.inc/metadata/default.html"
+
+  </head>
+  <body>
+    <header class="nav">
+      <span>
+        [! set previous = none !]
+        [! for link in filesInFolder(p.dir) !]
+          [! if link == p.file_name !]
+            [! if previous != none !]
+              <a href="[@ previous @]">previous</a>
+            [! else !]
+              <span class="default-link-color">&nbsp;</span>
+            [! endif !]
+          [! endif !]
+          [! set previous = link !]
+        [! endfor !]
+      </span>
+
+      <span>Next: 
+      [! for link in filesInFolder(p.dir) !]
+      <a href="[@ link @]">[@ link @]</a>
+      [! endfor !]
+      </span>
+
+    </header>
+    <main class="default-flow">
+      [! block main !][! endblock !]
+    </main>
+    <div class="page-templates" hidden></div>
+  </body>
+</html>

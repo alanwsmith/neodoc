@@ -1,7 +1,8 @@
 {
   "description": "Single word: [@ shorthand.key @]",
   "parser": "shorthand",
-  "given": "[@ shorthand.open_tag @]alfa[@ shorthand.close_tag @]",
+  "given": [@ shorthand @],
+  "_given": "[@ shorthand.open_tag @]alfa[@ shorthand.close_tag @]",
   "status": {
     "ok": {
       "attrs": [],

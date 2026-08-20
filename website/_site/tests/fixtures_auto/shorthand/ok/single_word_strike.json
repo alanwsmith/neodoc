@@ -1,7 +1,8 @@
 {
   "description": "Single word: strike",
   "parser": "shorthand",
-  "given": "~~alfa~~",
+  "given": {"close_name": "tilde", "close_tag": "~~", "close_token": "~", "key": "strike", "kind": {"html_tag": "strike", "type": "default"}, "open_name": "tilde", "open_tag": "~~", "open_token": "~"},
+  "_given": "~~alfa~~",
   "status": {
     "ok": {
       "attrs": [],
@@ -23,6 +24,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<strike>alfa</strike>"
+    "ok": "<>alfa</>"
   }
 }

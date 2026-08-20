@@ -7,10 +7,10 @@
       "type": "text",
       "container": "content",
       "payload": "`alfa",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "" }
+  "html": { "ok": "`alfa" }
 }

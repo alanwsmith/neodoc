@@ -1,0 +1,29 @@
+:root {
+  --default-font-size: 1.4rem;
+}
+
+*, 
+*::before, 
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: var(--default-font-size);
+}
+
+header {
+  width: 100vw - 4rem;
+  margin-inline: auto;
+}

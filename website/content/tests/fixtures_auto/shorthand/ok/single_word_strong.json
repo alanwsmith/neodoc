@@ -1,7 +1,8 @@
 {
   "description": "Single word: strong",
   "parser": "shorthand",
-  "given": "**alfa**",
+  "given": {"close_name": "asterisk", "close_tag": "**", "close_token": "*", "key": "strong", "kind": {"html_tag": "strong", "type": "default"}, "open_name": "asterisk", "open_tag": "**", "open_token": "*"},
+  "_given": "**alfa**",
   "status": {
     "ok": {
       "attrs": [],
@@ -23,6 +24,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<strong>alfa</strong>"
+    "ok": "<>alfa</>"
   }
 }

@@ -7,10 +7,10 @@
       "type": "text",
       "container": "content",
       "payload": "`",
-      "subType": "escaped",
+      "subtype": "escaped",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "" }
+  "html": { "ok": "`" }
 }
