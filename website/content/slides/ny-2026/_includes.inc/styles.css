@@ -1,6 +1,6 @@
 :root {
   --small-font-size: 1.4rem;
-  --default-font-size: 2.3rem;
+  --default-font-size: 2.6rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --xxlarge-font-size: 8.5rem;
@@ -52,6 +52,7 @@ h1 {
 
 img {
   max-width: 100%;
+  max-height: 80vh;
   display: block;
 }
 
