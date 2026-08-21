@@ -1,0 +1,17 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Markdown Content</h1>
+<div class="two-columns">
+  <pre class="small-neo-block">
+    [!- include dir("/includes/md-sample.txt") -!]
+  </pre>
+  <pre class="small-neo-block">
+  [!- filter highlight("html") !]
+    [!- filter md !]
+    [!- include dir("/includes/md-sample.txt") -!]
+    [!- endfilter !]
+    [!- endfilter !]
+  </pre>
+</div>
+== endblock

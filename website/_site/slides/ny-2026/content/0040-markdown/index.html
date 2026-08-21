@@ -5,11 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
 :root {
-  --small-font-size: 1.4rem;
+  --xxsmall-font-size: 0.9rem;
+  --xsmall-font-size: 1.1rem;
+  --small-font-size: 1.9rem;
   --default-font-size: 2.6rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --xxlarge-font-size: 8.5rem;
+  --default-image-border-color: #aaa;
+  --default-image-border-radius: 0.6rem;
+
+  --faded-base-color: #ccc;
+
 }
 
 *, 
@@ -22,14 +29,13 @@
   margin: 0;
 }
 
-
 body {
   font-family: system-ui, sans-serif;
   font-size: var(--default-font-size);
 }
 
+
 a, .default-link-color {
-  color: #ccc;
   text-decoration: none;
 }
 
@@ -37,15 +43,32 @@ a:hover, a:active {
   color: #ccc;
 }
 
+.body-wrapper {
+  min-height: 98vh;
+  min-height: 98dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
 
 .default-flow > :where(:not(:first-child)) {
-  margin-top: var(--flow-space, 1em);
+  margin-top: var(--flow-space, 0.7em);
+}
+
+.faded-base-color {
+  color: var(--faded-base-color);
+}
+
+footer {
+  width: calc(100vw - 10rem);
+  margin-inline: auto;
+  margin-bottom: 0.5rem;
+  margin-top: 0.9rem;
 }
 
 header {
   width: calc(100vw - 10rem);
   margin-inline: auto;
-  margin-top: 0.4rem;
+  margin-top: 0.2rem;
   display: flex;
   flex-flow: row wrap;
   justify-content: space-between;
@@ -56,9 +79,16 @@ h1 {
   font-weight: 900;
 }
 
-img {
+h2 {
+  font-size: var(--xlarge-font-size);
+  font-weight: 900;
+}
+
+img.default {
+  border-radius: var(--default-image-border-radius);
+  border: 2px solid var(--default-image-border-color);
   max-width: 100%;
-  max-height: 80vh;
+  max-height: 60vh;
   display: block;
 }
 
@@ -67,11 +97,35 @@ main {
   margin-inline: auto;
 }
 
-
 .nav {
   font-size: var(--small-font-size);
+  a {
+    color: var(--faded-base-color);;
+  }
 }
-    </style>
+
+.small-font-size {
+  font-size: var(--small-font-size);
+}
+
+.text-align-center {
+  text-align: center;
+}
+
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6rem;
+}
+
+.xsmall-font-size {
+  font-size: var(--xsmall-font-size);
+}
+
+.xxsmall-font-size {
+  font-size: var(--xxsmall-font-size);
+}    </style>
 
     <script type="module" src="&#x2f;scripts.raw&#x2f;bitty&#x2f;bitty-9.0.0-beta1.source.js"></script>
 
@@ -89,7 +143,7 @@ main {
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;slides&#x2f;ny-2026&#x2f;content&#x2f;0040-markdown/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260820140531" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260820154448" />
 
 
 
@@ -102,7 +156,7 @@ main {
 <meta name="apple-mobile-web-app-title" content="neodoc.style" />
 
   </head>
-  <body>
+  <body class="body-wrapper">
 
     <header class="nav">
       <span>
@@ -118,8 +172,11 @@ main {
           
         
           
+          
+        
+          
             
-              <a href="/slides/ny-2026/content/0030-typo">previous</a>
+              <a href="/slides/ny-2026/content/0030-cms-history">previous</a>
             
           
           
@@ -127,6 +184,11 @@ main {
       </span>
       <span>
         
+        
+          
+          
+            
+          
         
           
           
@@ -151,11 +213,14 @@ main {
       </span>
     </header>
 
-
     <main class="default-flow">
       <h1>Markdown</h1>
 
     </main>
-    <div class="page-templates" hidden></div>
+
+    <footer>
+      <div class="xxsmall-font-size faded-base-color text-align-center">0040-markdown</div>
+      <div class="page-templates" hidden></div>
+    </footer>
   </body>
 </html>

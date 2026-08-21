@@ -1,0 +1,230 @@
+article [p]
+aside [p]
+audio [p]
+block [p]
+blockquote [p]
+canvas
+checklist [checklist]
+cli [raw]
+code [raw]
+comment
+content-warning [p]
+csv [csv]
+cw [p]
+definitions [definitions]
+details
+dialog [p]
+div [p]
+endnote [p]
+error
+example
+figure [p]
+footer [p]
+footnote [p]
+header [p]
+h1 [p]
+h2 [p]
+h3 [p]
+h4 [p]
+h5 [p]
+h6 [p]
+hr [p]
+html [raw]
+
+Apps are not required to render -- html sections. Doing so opens security considerations that apps must address independently.
+
+image [p]
+
+for images
+
+first flag is the image url/path/key
+
+apps are responsible for mapping the url/path/key to the image
+
+ideally, the image can be defined by the filename in a case insensitive way without requiring the file extension
+
+content of the section is used for the alt text.
+
+content should not have other tags in it.
+
+TBD of how to transform multi paragraph content to alt tags.
+
+info [p]
+
+For info boxes
+
+input [raw]
+
+Not sure about this one. The general idea is to be used as a corresponding thing for output so you can do:
+
+input - code - output
+
+That feels like it makes sense. just a little weird since input is also a category of native html tags.
+
+Pre formatted text in a section with a class="neo-input" attribute.
+
+list [li]
+
+loop [p]
+
+For GIFs and other looping assets.
+
+main [p]
+
+markdown [raw]
+
+for markdown content
+
+math [math]
+
+menu [list]
+
+nav [list]
+
+neo-head [raw]
+
+content for inserting raw text into the head of the document.
+
+This is primarily meant to be used when generating full HTML page.
+
+There is no expectation that apps will use this if the content is being included on another page instead of being a fully independent page.
+
+neo-head-link [raw]
+
+Attrs get put directly in link tags in the head when the output is a full document
+
+Ignored when the file content is used as an include on other pages.
+
+If there's content in the body of the section it's added in HTML comments in the output.
+
+neo-head-metatag [raw]
+
+for adding metatags to pages. Expectiation is this is for full pages. Not expecatation for being used when the full content of the file is being used as an include on other pages.
+
+If there's content in the body of the section it's added in HTML comments in the output.
+
+neo-json [raw]
+
+for JSON data that's made available on the page
+
+neo-metadata [p]
+
+page metadata.
+
+The -- template: attr will override the default processing template.
+
+The body of this section is used for the blur/description of the page. The expecation is that it's not displayed on the page itself but can be used by other content to display a short piece of text about what the page is about.
+
+The content should only be paragraph text with no nested sections or inline images.
+
+The -- image: attribute is for the open graph image.
+
+The -- square-image: attribute is for a square preview image
+
+neo-plugin [raw]
+
+For connecting to app specific plugins. There is no output from neo-plugin sections by default.
+
+neo-script [raw]
+
+NOTE: Apps are not required to include scripts in output. Doing so opens security considerations that each app must consider and address on their own.
+
+For adding scripts to the head of the document.
+
+Default to type="module". A section attribute can be used to override it.
+
+The default template doesn't render the script on the page.
+
+Templates can be used to render it inline in a code block. A default one is supplied.
+
+The reference output from the formatter includes classes for syntax highlighting but that's not required from other outputs. (i.e. the contents of the pre tag are up to the individual generator)
+
+There are non templates to render inline in the body of the document. That can be done by making a custom section (e.g. -- javascript) with it's own templates to perform the output.
+
+neo-style [raw]
+
+NOTE: Apps are not required to include style output.
+
+Works the same as script by for css.
+
+neo-template [raw]
+
+for storing templates for the page that the rendering engine can use if the app allows it. An id fields must exist for the engine to pick it up.
+
+The format is NeoJinja
+
+neo-vars [p]
+
+Not shows by default.
+
+Used to store attributes with strings that can be referenced by spans in the rest of the content.
+
+For example: -- link1: IMAGE_KEY can be accessed with >>some text|:link1>>
+
+neo-yaml [yaml]
+
+for YAML data that's made available on the page.
+
+noscript [p]
+
+notes [list]
+
+numbered [numbered]
+
+includes a -- start: attribute to set the starting number (TBD on how that works.
+
+includes a -- reversed flag
+
+includes a -- type: attr that expects "a", "A", "i", "I", or "1" to set the typ of identifier
+
+output [raw]
+
+Displays contents in a section with a `class="neo-output" attribute.
+
+NOTE: This does not use the <output> html element. That element has specific usage related for forms and aria implications.
+
+picture [p]
+
+pre [raw]
+
+pre formatted text
+
+preface [p]
+
+raw [raw]
+
+reference [p]
+
+section [p]
+
+spoiler [p]
+
+has a default -- label attr
+
+for setting up spoiler covered sections
+
+svg [raw]
+
+table [raw]
+
+Turns JSON into a table.
+
+TODO: Default basic JSON structure.
+
+Find a balance with given some structure (e.g. header rows, and thead/tbody/tfooter), but don't get to complicated (e.g. col/rowspan). Folks can make their own templates for this. This is just to provide something so there's a default.
+
+Folks can use the table and then define other templates for different outputs.
+
+Maybe provide an advanced template that allows for more functionality (e.g. col/rowspans)
+
+title [p]
+
+Title section for the page. The first block is treated as an h1 title by default that goes inside an hgroup tag. an optional -- subtitle: attribute can be added which will populate in the hgroup as well.
+
+tldr [p]
+
+todo [checklist]
+
+video [p]
+
+warning [p]

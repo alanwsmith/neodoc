@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
+    == include "/slides/ny-2026/_includes.inc/style-colors.css"
     == include "/slides/ny-2026/_includes.inc/styles.css"
     </style>
 
@@ -11,7 +12,10 @@
     == include "/templates.inc/metadata/default.html"
 
   </head>
-  <body>
+  <body class="body-wrapper">
+
+    [! set image_dir = "/slides/ny-2026/images" !]
+    [! set includes_dir = "/slides/ny-2026/_includes.inc" !]
 
     <header class="nav">
       <span>
@@ -40,10 +44,13 @@
       </span>
     </header>
 
-
     <main class="default-flow">
       [! block main !][! endblock !]
     </main>
-    <div class="page-templates" hidden></div>
+
+    <footer>
+      <div class="xxsmall-font-size faded-base-color text-align-center">[@ stem(p.dir) @]</div>
+      <div class="page-templates" hidden></div>
+    </footer>
   </body>
 </html>

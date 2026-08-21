@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
 :root {
+  --xsmall-font-size: 1.1rem;
   --small-font-size: 1.4rem;
   --default-font-size: 2.6rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --xxlarge-font-size: 8.5rem;
+  --default-image-border-color: #aaa;
+  --default-image-border-radius: 0.6rem;
 }
 
 *, 
@@ -29,7 +32,6 @@ body {
 }
 
 a, .default-link-color {
-  color: #ccc;
   text-decoration: none;
 }
 
@@ -56,22 +58,41 @@ h1 {
   font-weight: 900;
 }
 
-img {
+h2 {
+  font-size: var(--xlarge-font-size);
+  font-weight: 900;
+}
+
+img.default {
+  border-radius: var(--default-image-border-radius);
+  border: 2px solid var(--default-image-border-color);
   max-width: 100%;
-  max-height: 80vh;
+  max-height: 60vh;
   display: block;
 }
 
 main {
   width: calc(100vw - 10rem);
   margin-inline: auto;
+  margin-top: 0.9rem;
 }
 
 
 .nav {
   font-size: var(--small-font-size);
+  a {
+    color: #ccc;
+  }
 }
-    </style>
+
+
+.small-font-size {
+  font-size: var(--small-font-size);
+}
+
+.xsmall-font-size {
+  font-size: var(--xsmall-font-size);
+}    </style>
 
     <script type="module" src="&#x2f;scripts.raw&#x2f;bitty&#x2f;bitty-9.0.0-beta1.source.js"></script>
 
@@ -89,7 +110,7 @@ main {
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;slides&#x2f;ny-2026&#x2f;content&#x2f;0020-i-alan/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260820140531" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260820145505" />
 
 
 
@@ -155,9 +176,91 @@ main {
 
 
     <main class="default-flow">
-      <h1>Hello, N.Y.</h1>
+      <h2>Hello, N.Y.</h2>
 
-https://web.archive.org/web/19991128082830/http://rolltide.com/
+<style>
+.site-image-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.4rem;
+  img {
+    max-width: 100%;
+  }
+}
+</style>
+
+<div class="center">
+  <div class="site-image-wrapper">
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/alanwsmith.com.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/all-work-no-play.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/background-texture-maker.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/bittyjs.com.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/blender-fun.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/color-explorer.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/font-and-color-picker.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/html-only-art.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/html-only-maze.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/intentonally-blank.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/jack-torrance-blog.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/low-tide-finder.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/names-of-my-new-band.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/qr-code-clock.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/svg-button-maker.png" />
+  </div>
+  
+  <div>
+      <img src="/slides/ny-2026/content/0020-i-alan/images/sites/trippy-alice-text.png" />
+  </div>
+  
+  </div>
+
+  
+
+</div>
 
     </main>
     <div class="page-templates" hidden></div>
