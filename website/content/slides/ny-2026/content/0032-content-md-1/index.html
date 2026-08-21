@@ -3,15 +3,21 @@
 == block main
 <h1>Markdown Content</h1>
 <div class="two-columns">
+  <div>
+    <span class="small-font-size">Input</span>
   <pre class="small-neo-block">
     [!- include dir("/includes/md-sample.txt") -!]
   </pre>
+</div>
+  <div>
+    <span class="small-font-size">Output</span>
   <pre class="small-neo-block">
   [!- filter highlight("html") !]
-    [!- filter md !]
+    [!- filter md -!]
     [!- include dir("/includes/md-sample.txt") -!]
-    [!- endfilter !]
-    [!- endfilter !]
+    [!- endfilter -!]
+    [!- endfilter -!]
   </pre>
+  </div>
 </div>
 == endblock
