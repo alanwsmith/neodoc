@@ -127,18 +127,16 @@
   --xxsmall-font-size: 0.9rem;
   --xsmall-font-size: 1.1rem;
   --small-font-size: 1.5rem;
-  --default-font-size: 2.2rem;
+  --default-font-size: 1.7rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --default-image-border-color: #aaa;
   --default-image-border-radius: 0.6rem;
-
   --faded-base-color: #ccc;
-
   --default-border: 1px solid #555;
   --default-border-radius: 0.6rem;
   --default-padding: 1.2rem;
-
+  --faded-warning-color: rgb(25 90 25 / 0.4);
 }
 
 *, 
@@ -189,6 +187,69 @@ a:hover, a:active {
 
 .default-flow > :where(:not(:first-child)) {
   margin-top: var(--flow-space, 0.7em);
+}
+
+.example-block {
+  border: var(--default-border);
+  background-color: var(--faded-warning-color);
+  padding: var(--default-padding);
+  border-radius: var(--default-border-radius);
+  margin: var(--default-padding);
+  display: grid;
+  max-width: 56rem;
+  grid-template-columns: 1fr 12rem;
+  gap: 1rem;
+  .title {
+    font-weight: 900;
+  }
+  img {
+    max-width: 14rem;
+  }
+}
+
+.example-block-2 {
+  border: var(--default-border);
+  background-color: var(--faded-warning-color);
+  padding: var(--default-padding);
+  border-radius: var(--default-border-radius);
+  margin: var(--default-padding);
+  display: grid;
+  max-width: 56rem;
+  grid-template-columns: 1fr 12rem;
+  gap: 1rem;
+  .title {
+    text-decoration: underline;
+    font-weight: 900;
+  }
+}
+
+.example-block-3 {
+  border: var(--default-border);
+  background-color: var(--faded-warning-color);
+  padding: var(--default-padding);
+  border-radius: var(--default-border-radius);
+  margin: var(--default-padding);
+  display: grid;
+  max-width: 56rem;
+  grid-template-columns: 16rem 1fr;
+  gap: 1rem;
+  .title {
+    text-decoration: underline;
+    font-weight: 900;
+  }
+  .image-div {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+  }
+  .directed-by {
+    display: flex;
+    justify-content: end;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    border-left: var(--default-border);
+    font-weight: 700;
+  }
 }
 
 .faded-base-color {
@@ -344,7 +405,7 @@ overscroll-behavior-x: auto;
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;slides&#x2f;ny-2026&#x2f;content&#x2f;0120-sections/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260822080646" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260822133057" />
 
 
 
@@ -472,6 +533,51 @@ overscroll-behavior-x: auto;
             
               <a href="/slides/ny-2026/content/0110-neodoc-table-1">previous</a>
             
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
           
           
         
@@ -840,13 +946,88 @@ overscroll-behavior-x: auto;
             
           
         
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
       </span>
     </header>
 
     <main class="default-flow">
       <h1>NeoDoc Sections</h1>
 <div class="center">
-  <pre class="default-neo-block"><strong>-- title</strong>
+  <pre class="small-neo-block"><strong>-- title</strong>
 
 Review: The Matrix 
 
@@ -858,7 +1039,10 @@ good time for a review.
     </main>
 
     <footer>
-      <div class="xxsmall-font-size faded-base-color text-align-center">0120-sections</div>
+      <div class="xxsmall-font-size faded-base-color text-align-center">
+        0120-sections
+        <a href="/ny-2026/">home</a>
+      </div>
       <div class="page-templates" hidden></div>
     </footer>
   </body>

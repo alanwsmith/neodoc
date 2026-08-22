@@ -8,17 +8,18 @@
     <div>
       <div class="small-font-size">NeoDoc</div>
       <pre class="small-neo-block">
-[@ rawFile(includes_dir + "/custom-section-3.neo") -@]
+[@- rawFile(includes_dir + "/custom-section-3.neo") -@]
       </pre>
     </div>
     <div>
       <div class="small-font-size">Output</div>
       <pre class="small-neo-block">
       [!- filter highlight("html") -!]
-[@ rawFile(includes_dir + "/custom-section-3a.html") -@]
+[@- rawFile(includes_dir + "/custom-section-3a.html") -@]
         [!- endfilter -!]
       </pre>
     </div>
+  </div>
 </div>
 == endblock
 
