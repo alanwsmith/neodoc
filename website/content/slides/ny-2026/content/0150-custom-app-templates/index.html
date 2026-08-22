@@ -1,0 +1,34 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>App Templates</h1>
+
+<div class="center pad-top">
+  <div class="default-flow">
+  <p>Apps can use<p>
+  <ul class="default-flow">
+    <li>
+        Built-in NeoDoc templates
+      </li>
+      <li>
+        Their own NeoJinja templates processed
+        by NeoDoc
+      </li>
+      <li>
+        Templates supplied inside the content
+        itself in a section:
+          <div>
+          <code>-- neo-template</code> 
+          </div>
+      </li>
+      <li>
+        Something other than the NeoDoc engine
+        by utilizing the AST directly.
+      </li>
+  </ul>
+  </div>
+</div>
+== endblock
+
+
+

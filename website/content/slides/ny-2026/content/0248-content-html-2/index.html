@@ -1,0 +1,21 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>HTML Content</h1>
+<div class="two-columns">
+  <div>
+    <div class="small-font-size">Original App</div>
+    <div class="small-font-size">Raw HTML</div>
+    [! filter highlight("html", class = "small-neo-block") !]
+        [!- include includes_dir + "/html-1.html" -!]
+    [! endfilter !]
+  </div>
+  <div>
+    <div class="small-font-size">Other Apps</div>
+    <div class="small-font-size">Possible but Fragile</div>
+    [! filter highlight("html", class = "small-neo-block") !]
+        [!- include includes_dir + "/html-2.html" -!]
+    [! endfilter !]
+  </div>
+</div>
+== endblock

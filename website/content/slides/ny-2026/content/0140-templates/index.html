@@ -1,0 +1,24 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>NeoJinja Templates</h1>
+
+<div class="center">
+  <div class="default-flow">
+    <div class="font-size">
+    [It's jinja but with square brackets and extra
+    support functions]
+    </div>
+    <div>
+        <pre class="default-neo-block">
+          [!- filter highlight("txt") -!]
+          [@- rawFile(includes_dir + "/templates-1.txt") -@]
+          [!- endfilter -!]
+        </pre>
+    </div>
+  </div>
+</div>
+== endblock
+
+
+

@@ -127,7 +127,7 @@
   --xxsmall-font-size: 0.9rem;
   --xsmall-font-size: 1.1rem;
   --small-font-size: 1.5rem;
-  --default-font-size: 2.6rem;
+  --default-font-size: 2.2rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --default-image-border-color: #aaa;
@@ -138,7 +138,6 @@
   --default-border: 1px solid #555;
   --default-border-radius: 0.6rem;
   --default-padding: 1.2rem;
-
 
 }
 
@@ -251,17 +250,27 @@ main {
 
 .default-neo-block {
   border: var(--default-border);
-  font-size: var(--small-font-size);
+  font-size: var(--default-font-size);
   padding-inline: 2.4rem;
   padding-block: 2.0rem;
   border-radius: 0.7rem;
 }
 
+.pad-top {
+  padding-top: 5rem;
+}
+
+pre {
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  overscroll-behavior-x: auto;
+}
+
 .small-neo-block {
   border: var(--default-border);
   font-size: var(--small-font-size);
-  padding-inline: 2.4rem;
-  padding-block: 2.0rem;
+  padding-inline: 1.2rem;
+  padding-block: 1.6rem;
   border-radius: 0.7rem;
 }
 
@@ -294,7 +303,7 @@ table.default {
 
 .two-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2.6rem;
 }
 
@@ -302,6 +311,13 @@ table.default {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
   gap: 2.6rem;
+}
+
+.wrap pre {
+white-space: pre-wrap; 
+overflow-wrap: break-word;
+overflow-x: visible;
+overscroll-behavior-x: auto;
 }
 
 .xsmall-font-size {
@@ -328,7 +344,7 @@ table.default {
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;slides&#x2f;ny-2026&#x2f;content&#x2f;1100-output-control/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260820235544" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260821215004" />
 
 
 
@@ -423,6 +439,63 @@ table.default {
           
         
           
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
             
               <a href="/slides/ny-2026/content/1090-before-after">previous</a>
             
@@ -432,12 +505,104 @@ table.default {
           
           
         
-          
-          
-        
       </span>
       <span>
         
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
         
           
           
@@ -571,11 +736,6 @@ table.default {
             
           
         
-          
-          
-            
-          
-        
       </span>
     </header>
 
@@ -596,14 +756,17 @@ table.default {
   </div>
   <div>
     <pre class="neo-block-xsmall"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">spoiler</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="2"></span>  <span class="meta tag inline form html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline form html">button</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">label</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span>    Open after the phone booth
-<span class="line-marker" data-line="4"></span>  <span class="meta tag inline form html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline form html">button</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="5"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span> <span class="entity other attribute-name html">hidden</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="6"></span>    The &quot;she got out&quot; line is one reason
-<span class="line-marker" data-line="7"></span>    for a re-watch. 
-<span class="line-marker" data-line="8"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="9"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
+<span class="line-marker" data-line="4"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span>  <span class="meta tag inline form html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline form html">button</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="6"></span>    Reveal
+<span class="line-marker" data-line="7"></span>  <span class="meta tag inline form html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline form html">button</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="8"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span> <span class="entity other attribute-name html">hidden</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="9"></span>    The &quot;she got out&quot; line is one reason
+<span class="line-marker" data-line="10"></span>    for a re-watch. 
+<span class="line-marker" data-line="11"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="12"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
   </div>
   <div>
     <pre class="neo-block-xsmall"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">dl</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">spoiler</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>

@@ -1,0 +1,25 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Markdown Flexibility</h1>
+<div class="two-columns">
+  <div>
+    <div class="small-font-size">Markdown</div>
+    <div class="small-font-size">Input</div>
+  <pre class="small-neo-block">
+  [!- filter highlight("html") !]
+    [!- include includes_dir + "/markdown-1.txt" -!]
+    [!- endfilter -!]
+  </pre>
+</div>
+  <div>
+    <div class="small-font-size">Custom Output</div>
+    <div class="small-font-size">(Custom Parser Required)</div>
+  <pre class="small-neo-block">
+  [!- filter highlight("html") !]
+    [!- include includes_dir + "/markdown-1-out-2.html" -!]
+    [!- endfilter -!]
+  </pre>
+  </div>
+</div>
+== endblock

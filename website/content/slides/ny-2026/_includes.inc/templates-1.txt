@@ -1,0 +1,5 @@
+<blockquote>
+  [!- for block in current.payload -!]
+    <p>[@ block @]</p>
+  [!- endfor -!]
+</blockquote>

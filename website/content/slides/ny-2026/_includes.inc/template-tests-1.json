@@ -1,0 +1,22 @@
+{
+  "description": "paragraph block - single line",
+  "given": "alfa bravo charlie",
+  "html": { "ok": "<p>alfa bravo charlie</p>" },
+  "parser": "block",
+  "remainder": "",
+  "status": {
+    "ok": {
+      "container": "block",
+      "payload": [{
+        "type": "text",
+        "container": "content",
+        "payload": "alfa bravo charlie",
+        "subtype": "normal",
+        "template": "default"
+      }],
+      "subtype": "normal",
+      "template": "default",
+      "type": "paragraph"
+    }
+  }
+}

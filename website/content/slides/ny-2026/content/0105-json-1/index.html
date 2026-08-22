@@ -1,0 +1,27 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+
+<h1>JSON Content</h1>
+<div class="center">
+  <div class="two-columns">
+    <div>
+      <div class="small-font-size">JSON Data</div>
+      [!- filter highlight("json", class = "xsmall-neo-block wrap") -!]
+[! include includes_dir + "/json-1.json" -!]
+        [!- endfilter -!]
+    </div>
+    <div>
+      <div class="small-font-size">Output</div>
+      <pre class="small-neo-block">
+      [!- filter highlight("html") -!]
+[@ rawFile(includes_dir + "/json-html-1.html") -@]
+        [!- endfilter -!]
+      </pre>
+    </div>
+</div>
+== endblock
+
+
+
+

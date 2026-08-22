@@ -1,0 +1,16 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>NeoDoc AST</h1>
+
+<div class="center">
+  <pre class="default-neo-block">
+    [!- filter highlight("json") -!]
+    [@- rawFile(includes_dir + "/ast-json-1.json") -@]
+    [!- endfilter -!]
+  </pre>
+</div>
+== endblock
+
+
+

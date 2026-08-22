@@ -1,0 +1,9 @@
+<details class="spoiler">
+  <summary>
+    Spoiler
+  </summary>
+  <p>
+    The "she got out" line is one reason
+    for a re-watch. 
+  </p>
+</details>

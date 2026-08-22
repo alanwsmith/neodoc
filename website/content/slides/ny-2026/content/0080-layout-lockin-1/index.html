@@ -1,0 +1,25 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Virtual Layout Lock-In</h1>
+<div class="center">
+  <div class="two-columns">
+    <div>
+      <div class="small-font-size">Original App</div>
+      <div class="small-font-size">Straight From Markdown</div>
+      <pre class="small-neo-block">
+      [!- filter highlight("html") -!]
+[! filter md !]
+[! include includes_dir + "/markdown-spoiler-1.txt" -!]
+[!- endfilter -!]
+        [!- endfilter -!]
+      </pre>
+    </div>
+    <div>
+      &nbsp;
+    </div>
+</div>
+== endblock
+
+
+
