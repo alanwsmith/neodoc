@@ -1,0 +1,24 @@
+== extends "/slides/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Section Wrappers</h1>
+<div class="two-columns">
+  <div>
+  <pre class="small-neo-block">
+    [!- include includes_dir + "/section-wrappers-2.neo" -!]
+  </pre>
+  </div>
+  <div>
+    [!- filter highlight("html", class = "small-neo-block") -!]
+    [@ rawFile( includes_dir + "/section-wrappers-2.html") @]
+    [!- endfilter -!]
+
+  </div>
+
+</div>
+== endblock
+
+
+
+
+
