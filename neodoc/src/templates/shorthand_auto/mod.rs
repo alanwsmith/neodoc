@@ -1,6 +1,15 @@
 //MESSAGE1
 //MESSAGE2
 
+//xxx  /*
+// REMINDER: This bock is required to allow template
+// auto complete to work. Without it, the
+// template isn't valid before the content
+// is put in.
+pub mod basic;
+//xxx */
+//
+
 //xxx == for shorthand in shorthands
 //xxx pub mod xxxshorthand_keyxxx;
 //xxx == endfor

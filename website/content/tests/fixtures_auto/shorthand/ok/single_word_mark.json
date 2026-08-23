@@ -1,8 +1,7 @@
 {
   "description": "Single word: mark",
   "parser": "shorthand",
-  "given": {"close_name": "exclamation_point", "close_tag": "!!", "close_token": "!", "key": "mark", "kind": {"html_tag": "mark", "type": "default"}, "open_name": "exclamation_point", "open_tag": "!!", "open_token": "!"},
-  "_given": "!!alfa!!",
+  "given": "!!alfa!!",
   "status": {
     "ok": {
       "attrs": [],
@@ -24,6 +23,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<>alfa</>"
+    "ok": "<mark>alfa</mark>"
   }
 }

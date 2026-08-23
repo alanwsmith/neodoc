@@ -17,9 +17,9 @@ impl NeoConfig {
       // footnote_return, html, image
       // link, underline
       shorthands: vec![
-        // Shorthand::new_code(
-        //   "code", "`", "backtick", "`", "backtick", "code",
-        // ),
+        Shorthand::new_code(
+          "code", "`", "backtick", "`", "backtick", "code",
+        ),
         Shorthand::new_default(
           "emphasis",
           ";",

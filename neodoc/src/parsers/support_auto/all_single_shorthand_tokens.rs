@@ -16,6 +16,7 @@ pub fn all_single_shorthand_tokens(
     single_exclamation_point,
     single_asterisk,
     single_semicolon,
+    single_backtick,
     single_tilde,
     
   ))
@@ -45,6 +46,14 @@ pub fn single_semicolon(
   let (input, token) = tag(";").parse(input)?;
   let (input, _) =
     not(tag(";")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_backtick(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("`").parse(input)?;
+  let (input, _) =
+    not(tag("`")).parse(input)?;
   Ok((input, token))
 }
 pub fn single_tilde(

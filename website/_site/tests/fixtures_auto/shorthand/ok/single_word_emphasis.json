@@ -1,8 +1,7 @@
 {
   "description": "Single word: emphasis",
   "parser": "shorthand",
-  "given": {"close_name": "semicolon", "close_tag": ";;", "close_token": ";", "key": "emphasis", "kind": {"html_tag": "em", "type": "default"}, "open_name": "semicolon", "open_tag": ";;", "open_token": ";"},
-  "_given": ";;alfa;;",
+  "given": ";;alfa;;",
   "status": {
     "ok": {
       "attrs": [],
@@ -24,6 +23,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<>alfa</>"
+    "ok": "<em>alfa</em>"
   }
 }

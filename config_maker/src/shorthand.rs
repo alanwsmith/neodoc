@@ -13,9 +13,9 @@ pub struct Shorthand {
   pub close_token: String,
   pub close_tag: String,
   pub close_name: String,
+  pub kind: ShorthandKind,
   // TODO: Move html_tag under ShorthandKind::Default
   //  pub html_tag: Option<String>,
-  pub kind: ShorthandKind,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -50,28 +50,27 @@ impl Shorthand {
     }
   }
 
-  // pub fn new_code(
-  //   key: &str,
-  //   open_token: &str,
-  //   open_name: &str,
-  //   close_token: &str,
-  //   close_name: &str,
-  //   html_tag: &str,
-  // ) -> Shorthand {
-  //   Shorthand {
-  //     key: key.to_string(),
-  //     open_token: open_token.to_string(),
-  //     open_name: open_name.to_string(),
-  //     open_tag: format!("{}{}", open_token, open_token),
-  //     close_token: close_token.to_string(),
-  //     close_name: close_name.to_string(),
-  //     close_tag: format!("{}{}", close_token, close_token),
-  //     html_tag: Some(html_tag.to_string()),
-  //     kind: ShorthandKind::Code {
-  //       html_tag: html_tag.to_string(),
-  //     },
-  //   }
-  // }
+  pub fn new_code(
+    key: &str,
+    open_token: &str,
+    open_name: &str,
+    close_token: &str,
+    close_name: &str,
+    html_tag: &str,
+  ) -> Shorthand {
+    Shorthand {
+      key: key.to_string(),
+      open_token: open_token.to_string(),
+      open_name: open_name.to_string(),
+      open_tag: format!("{}{}", open_token, open_token),
+      close_token: close_token.to_string(),
+      close_name: close_name.to_string(),
+      close_tag: format!("{}{}", close_token, close_token),
+      kind: ShorthandKind::Code {
+        html_tag: html_tag.to_string(),
+      },
+    }
+  }
 
   // pub fn new(
   //   key: &str,
