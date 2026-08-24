@@ -32,12 +32,13 @@ impl NeoConfig {
       // footnote_return, html, image
       // link, underline
       shorthands: vec![
-        // Shorthand::new_custom(
+        // Shorthand::new_named_span(
         //   "custom",
         //   "<",
         //   "less_than",
         //   ">",
         //   "greater_than",
+        //   ("`", "`", "`", "`"),
         // ),
         Shorthand::new_code(
           "code",

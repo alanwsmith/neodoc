@@ -87,7 +87,7 @@ impl Shorthand {
     }
   }
 
-  pub fn new_custom(
+  pub fn new_named_span(
     key: &str,
     open_token: &str,
     open_name: &str,
