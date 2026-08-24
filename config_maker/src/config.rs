@@ -1,31 +1,49 @@
+use std::collections::BTreeMap;
+
 use crate::NeoConfig;
 use crate::Shorthand;
-use crate::special_character::SpecialCharacter;
+// use crate::special_character::SpecialCharacter;
 
 impl NeoConfig {
   pub fn new() -> NeoConfig {
+    let mut special_characters = BTreeMap::new();
+    special_characters
+      .insert("*".to_string(), "astrisk".to_string());
+    special_characters
+      .insert("@".to_string(), "at_sign".to_string());
+    special_characters
+      .insert("\\".to_string(), "backslash".to_string());
+    special_characters
+      .insert("`".to_string(), "backtick".to_string());
+    special_characters.insert("^".to_string(), "caret".to_string());
+    special_characters
+      .insert(")".to_string(), "close_paren".to_string());
+    special_characters
+      .insert("]".to_string(), "close_square_bracked".to_string());
+    special_characters.insert(":".to_string(), "colon".to_string());
+    special_characters
+      .insert("!".to_string(), "exclamation_point".to_string());
+    special_characters
+      .insert(">".to_string(), "greater_than".to_string());
+    special_characters
+      .insert("<".to_string(), "less_than".to_string());
+    special_characters
+      .insert("#".to_string(), "octothorpe".to_string());
+    special_characters
+      .insert("(".to_string(), "open_paren".to_string());
+    special_characters
+      .insert("[".to_string(), "open_square_bracked".to_string());
+    special_characters.insert("|".to_string(), "pipe".to_string());
+    special_characters
+      .insert("+".to_string(), "plus_sign".to_string());
+    special_characters
+      .insert(";".to_string(), "semicolon".to_string());
+    special_characters.insert("~".to_string(), "tilde".to_string());
+    special_characters
+      .insert("_".to_string(), "underline".to_string());
+
     NeoConfig {
-      special_characters: vec![
-        SpecialCharacter::new("astrisk", "*"),
-        SpecialCharacter::new("at_sign", "@"),
-        SpecialCharacter::new("backslash", "\\"),
-        SpecialCharacter::new("backtick", "`"),
-        SpecialCharacter::new("caret", "^"),
-        SpecialCharacter::new("close_paren", ")"),
-        SpecialCharacter::new("close_square_bracked", "]"),
-        SpecialCharacter::new("colon", ":"),
-        SpecialCharacter::new("exclamation_point", "!"),
-        SpecialCharacter::new("greater_than", ">"),
-        SpecialCharacter::new("less_than", "<"),
-        SpecialCharacter::new("octothorpe", "#"),
-        SpecialCharacter::new("open_paren", "("),
-        SpecialCharacter::new("open_square_bracked", "["),
-        SpecialCharacter::new("pipe", "|"),
-        SpecialCharacter::new("plus_sign", "+"),
-        SpecialCharacter::new("semicolon", ";"),
-        SpecialCharacter::new("tilde", "~"),
-        SpecialCharacter::new("underline", "_"),
-      ],
+      special_characters,
 
       // TODO: Add shorthands with different outputs:
       // named/custom, footnote_link,
@@ -40,50 +58,34 @@ impl NeoConfig {
         //   "greater_than",
         //   ("`", "`", "`", "`"),
         // ),
-        Shorthand::new_code(
-          "code",
-          "`",
-          "backtick",
-          "`",
-          "backtick",
-          "code",
-          ("`", "`", "`", "`"),
-        ),
+        // Shorthand::new_code(
+        //   "code",
+        //   "`",
+        //   "backtick",
+        //   "`",
+        //   "backtick",
+        //   "code",
+        //   ("`", "`", "`", "`"),
+        // ),
         Shorthand::new_default(
           "emphasis",
-          ";",
-          "semicolon",
-          ";",
-          "semicolon",
           "em",
-          (";", ";", ";", ";"),
+          vec![";", ";", ";", ";"],
         ),
         Shorthand::new_default(
           "mark",
-          "!",
-          "exclamation_point",
-          "!",
-          "exclamation_point",
           "mark",
-          ("!", "!", "!", "!"),
+          vec!["!", "!", "!", "!"],
         ),
         Shorthand::new_default(
           "strong",
-          "*",
-          "asterisk",
-          "*",
-          "asterisk",
           "strong",
-          ("*", "*", "*", "*"),
+          vec!["*", "*", "*", "*"],
         ),
         Shorthand::new_default(
           "strike",
-          "~",
-          "tilde",
-          "~",
-          "tilde",
           "strike",
-          ("*", "*", "*", "*"),
+          vec!["~", "~", "~", "~"],
         ),
       ],
     }

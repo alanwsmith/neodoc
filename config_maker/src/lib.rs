@@ -9,12 +9,14 @@ pub mod utils;
 // pub mod token_list;
 //pub mod tokens_for_shorthand;
 
+use std::collections::BTreeMap;
+
 use crate::shorthand::Shorthand;
-use crate::special_character::SpecialCharacter;
+// use crate::special_character::SpecialCharacter;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct NeoConfig {
   pub shorthands: Vec<Shorthand>,
-  pub special_characters: Vec<SpecialCharacter>,
+  pub special_characters: BTreeMap<String, String>,
 }
