@@ -7,10 +7,10 @@
       "type": "text",
       "container": "content",
       "payload": ">",
-      "subType": "normal",
+      "subtype": "normal",
       "template": "default"
     }
   },
   "remainder": "\r\n\r\n",
-  "html": { "ok": "" }
+  "html": { "ok": ">" }
 }

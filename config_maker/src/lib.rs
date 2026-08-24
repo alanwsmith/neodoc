@@ -1,7 +1,7 @@
 pub mod config;
-pub mod extra_character;
 pub mod shorthand;
 pub mod shorthand_token;
+pub mod special_character;
 pub mod utils;
 // pub mod shorthand_list;
 // pub mod shorthand_lists;
@@ -9,13 +9,12 @@ pub mod utils;
 // pub mod token_list;
 //pub mod tokens_for_shorthand;
 
-use crate::extra_character::ExtraCharacter;
 use crate::shorthand::Shorthand;
+use crate::special_character::SpecialCharacter;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct NeoConfig {
-  pub backslash_character: ExtraCharacter,
-  pub extra_characters: Vec<ExtraCharacter>,
   pub shorthands: Vec<Shorthand>,
+  pub special_characters: Vec<SpecialCharacter>,
 }
