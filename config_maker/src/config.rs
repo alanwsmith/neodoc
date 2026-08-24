@@ -56,15 +56,11 @@ impl NeoConfig {
         //   "greater_than",
         //   ("`", "`", "`", "`"),
         // ),
-        // Shorthand::new_code(
-        //   "code",
-        //   "`",
-        //   "backtick",
-        //   "`",
-        //   "backtick",
-        //   "code",
-        //   ("`", "`", "`", "`"),
-        // ),
+        Shorthand::new_code_span(
+          "code",
+          "code",
+          vec!["`", "`", "`", "`"],
+        ),
         Shorthand::new_default(
           "emphasis",
           "em",

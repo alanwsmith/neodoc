@@ -1,0 +1,8 @@
+{
+  "description": "Shorthand tag fails: backtick",
+  "given": "``",
+  "parser": "text",
+  "status": {
+    "err": {}
+  }
+}

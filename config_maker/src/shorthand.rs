@@ -34,7 +34,7 @@ impl Shorthand {
     }
   }
 
-  pub fn new_code(
+  pub fn new_code_span(
     key: &str,
     html_tag: &str,
     tokens: Vec<&str>,
