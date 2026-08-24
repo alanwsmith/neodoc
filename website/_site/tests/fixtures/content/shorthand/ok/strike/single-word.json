@@ -1,0 +1,29 @@
+{
+  "description": "Single word in shorthand: strike",
+  "parser": "shorthand",
+  "given": "~~alfa~~",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "type": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "type": "text",
+          "container": "content",
+          "payload": "alfa",
+          "subtype": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subtype": "strike",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": {
+    "ok": "<strike>alfa</strike>"
+  }
+}
+
