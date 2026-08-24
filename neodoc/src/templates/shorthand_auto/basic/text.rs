@@ -16,11 +16,11 @@ pub fn xxxshorthand_keyxxx_shorthand_text(
   mut input: Input
 ) -> IResult<Input, Content> {
   let (input, _) = not(pair(
-    tag("xxxshorthand_open_tokenxxx"),
-    tag("xxxshorthand_open_tokenxxx"),
+    tag("xxxshorthand_token_2xxx"),
+    tag("xxxshorthand_token_3xxx"),
   ))
   .parse(input)?;
-  let (input, payload) = is_not("xxxshorthand_close_tokenxxx")
+  let (input, payload) = is_not("xxxshorthand_token_2xxx")
     .map(|x: Input| Content::Text {
       r#type: "text".to_string(),
       container: "content".to_string(),

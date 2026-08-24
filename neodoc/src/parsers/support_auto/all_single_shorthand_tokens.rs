@@ -14,8 +14,10 @@ pub fn all_single_shorthand_tokens(
 ) -> IResult<Input, Input> {
   let (input, token) = alt((
     single_exclamation_point,
-    single_asterisk,
+    single_astrisk,
     single_semicolon,
+    single_less_than,
+    single_greater_than,
     single_backtick,
     single_tilde,
     
@@ -32,7 +34,7 @@ pub fn single_exclamation_point(
     not(tag("!")).parse(input)?;
   Ok((input, token))
 }
-pub fn single_asterisk(
+pub fn single_astrisk(
   input: Input
 ) -> IResult<Input, Input> {
   let (input, token) = tag("*").parse(input)?;
@@ -46,6 +48,22 @@ pub fn single_semicolon(
   let (input, token) = tag(";").parse(input)?;
   let (input, _) =
     not(tag(";")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_less_than(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag("<").parse(input)?;
+  let (input, _) =
+    not(tag("<")).parse(input)?;
+  Ok((input, token))
+}
+pub fn single_greater_than(
+  input: Input
+) -> IResult<Input, Input> {
+  let (input, token) = tag(">").parse(input)?;
+  let (input, _) =
+    not(tag(">")).parse(input)?;
   Ok((input, token))
 }
 pub fn single_backtick(

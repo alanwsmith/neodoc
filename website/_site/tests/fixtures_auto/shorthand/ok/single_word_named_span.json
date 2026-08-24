@@ -1,0 +1,28 @@
+{
+  "description": "Single word: named_span",
+  "parser": "shorthand",
+  "given": "<<alfa>>",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "type": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "type": "text",
+          "container": "content",
+          "payload": "alfa",
+          "subtype": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subtype": "named_span",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": {
+    "ok": "<>alfa</>"
+  }
+}

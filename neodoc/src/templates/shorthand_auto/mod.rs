@@ -13,7 +13,6 @@ pub mod basic;
 //xxx == for shorthand in shorthands
 //xxx pub mod xxxshorthand_keyxxx;
 //xxx == endfor
-//
 
 //xxx == for shorthand in shorthands
 //xxx use xxxshorthand_keyxxx::*;

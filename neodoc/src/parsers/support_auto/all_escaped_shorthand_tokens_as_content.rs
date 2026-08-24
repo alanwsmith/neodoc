@@ -14,8 +14,10 @@ pub fn all_escaped_shorthand_tokens_as_content(
 ) -> IResult<Input, Content> {
   let (input, payload) = alt((
     escaped_exclamation_point,
-    escaped_asterisk,
+    escaped_astrisk,
     escaped_semicolon,
+    escaped_less_than,
+    escaped_greater_than,
     escaped_backtick,
     escaped_tilde,
     
@@ -41,7 +43,7 @@ pub fn escaped_exclamation_point(
   ))
 }
 
-pub fn escaped_asterisk(
+pub fn escaped_astrisk(
   input: Input
 ) -> IResult<Input, Content> {
   let (input, _) = tag("\\").parse(input)?;
@@ -63,6 +65,40 @@ pub fn escaped_semicolon(
 ) -> IResult<Input, Content> {
   let (input, _) = tag("\\").parse(input)?;
   let (input, token) = tag(";").parse(input)?;
+  Ok((
+    input,
+    Content::Text {
+      r#type: "text".to_string(),
+      container: "content".to_string(),
+      payload: token.to_string(),
+      template: "default".to_string(),
+      subtype: "escaped".to_string(),
+    },
+  ))
+}
+
+pub fn escaped_less_than(
+  input: Input
+) -> IResult<Input, Content> {
+  let (input, _) = tag("\\").parse(input)?;
+  let (input, token) = tag("<").parse(input)?;
+  Ok((
+    input,
+    Content::Text {
+      r#type: "text".to_string(),
+      container: "content".to_string(),
+      payload: token.to_string(),
+      template: "default".to_string(),
+      subtype: "escaped".to_string(),
+    },
+  ))
+}
+
+pub fn escaped_greater_than(
+  input: Input
+) -> IResult<Input, Content> {
+  let (input, _) = tag("\\").parse(input)?;
+  let (input, token) = tag(">").parse(input)?;
   Ok((
     input,
     Content::Text {

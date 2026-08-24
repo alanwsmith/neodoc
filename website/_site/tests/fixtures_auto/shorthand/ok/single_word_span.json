@@ -1,7 +1,7 @@
 {
-  "description": "Single word: code",
+  "description": "Single word: span",
   "parser": "shorthand",
-  "given": "``alfa``",
+  "given": "<<alfa>>",
   "status": {
     "ok": {
       "attrs": [],
@@ -17,12 +17,12 @@
         }
       ],
       "flags": [],
-      "subtype": "code",
+      "subtype": "span",
       "template": "default"
     }
   },
   "remainder": "",
   "html": {
-    "ok": "<code>alfa</code>"
+    "ok": "<>alfa</>"
   }
 }

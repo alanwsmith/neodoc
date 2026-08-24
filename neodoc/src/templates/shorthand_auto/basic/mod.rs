@@ -17,15 +17,15 @@ pub fn xxxshorthand_keyxxx_shorthand(
   mut input: Input
 ) -> IResult<Input, Content> {
   let (input, _) = pair(
-    tag("xxxshorthand_open_tokenxxx"),
-    tag("xxxshorthand_open_tokenxxx"),
+    tag("xxxshorthand_token_0xxx"),
+    tag("xxxshorthand_token_1xxx"),
   )
   .parse(input)?;
   let (input, payload) =
     many0(xxxshorthand_keyxxx_shorthand_text).parse(input)?;
   let (input, _) = pair(
-    tag("xxxshorthand_close_tokenxxx"),
-    tag("xxxshorthand_close_tokenxxx"),
+    tag("xxxshorthand_token_2xxx"),
+    tag("xxxshorthand_token_3xxx"),
   )
   .parse(input)?;
   Ok((

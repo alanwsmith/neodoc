@@ -31,12 +31,20 @@ pub fn get_env() -> Result<Environment<'static>> {
       .replace("//MESSAGE2", "// DO NOT EDIT IT MANUALLY")
       .replace("xxxshorthand_keyxxx", "[@ shorthand.key @]")
       .replace(
-        "xxxshorthand_open_tokenxxx",
-        "[@ shorthand.open_token @]",
+        "xxxshorthand_token_0xxx",
+        "[@ shorthand.tokens[0] @]",
       )
       .replace(
-        "xxxshorthand_close_tokenxxx",
-        "[@ shorthand.close_token @]",
+        "xxxshorthand_token_1xxx",
+        "[@ shorthand.tokens[1] @]",
+      )
+      .replace(
+        "xxxshorthand_token_2xxx",
+        "[@ shorthand.tokens[2] @]",
+      )
+      .replace(
+        "xxxshorthand_token_3xxx",
+        "[@ shorthand.tokens[3] @]",
       )
       .replace("xxxtoken_namexxx", "[@ token.name @]")
       .replace("xxxtoken_characterxxx", "[@ token.character @]")
