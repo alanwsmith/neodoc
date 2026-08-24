@@ -111,4 +111,3 @@ pub fn test_map() -> Result<BTreeMap<String, Callable>> {
 
   Ok(test_map)
 }
-

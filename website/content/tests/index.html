@@ -49,14 +49,18 @@ _ok_, _err_.
 
 == set rootDir = dir("/fixtures") 
 
-== for parser_dir in foldersInFolder(rootDir, full=true) 
-<details><summary>[@ stem(parser_dir) @]</summary>
-  == for status_dir in foldersInFolder(parser_dir, full=true) 
+== for status_dir in foldersInFolder(rootDir, full=true) 
+<details><summary>[@ stem(status_dir) @]</summary>
+== for container_dir in foldersInFolder(status_dir, full=true) 
+<details><summary>[@ stem(container_dir) @]</summary>
+== for type_dir in foldersInFolder(container_dir, full=true) 
+<details><summary>[@ stem(type_dir) @]</summary>
+  == for subtype_dir in foldersInFolder(type_dir, full=true) 
   <details><summary>[@ stem(status_dir) @]</summary>
-      == for test in filesInFolder(status_dir, full=true)
+      == for test in filesInFolder(subtype_dir, full=true)
       <details>
         <summary>[@ d[test].description @]
-        == if d[test].parser != stem(parser_dir)
+        == if d[test].parser != stem(container_dir)
         <span style="color: red;">filed under wrong parser</span>
         == endif
         </summary>
@@ -91,8 +95,6 @@ _ok_, _err_.
               == endif
             == endfilter
 
-
-
         <details><summary>full json</summary>
           == filter highlight("json")
 [@- rawFile(test) -@]
@@ -102,7 +104,10 @@ _ok_, _err_.
       == endfor
 
   </details>
-
+  == endfor
+  </details>
+  == endfor
+  </details>
   == endfor
 </details>
 == endfor
@@ -157,9 +162,9 @@ _ok_, _err_.
 
 <h3>Shorthand</h3>
 
-== for base_type_dir in foldersInFolder(rootDir, full=true) 
-  <details><summary>[@ stem(base_type_dir) @]</summary>
-    == for part_dir in foldersInFolder(base_type_dir, full=true)
+== for base_container_dir in foldersInFolder(rootDir, full=true) 
+  <details><summary>[@ stem(base_container_dir) @]</summary>
+    == for part_dir in foldersInFolder(base_container_dir, full=true)
     <details><summary>[@ stem(part_dir) @]</summary>
       == for status_dir in foldersInFolder(part_dir, full=true)
       <details><summary>[@ stem(status_dir) @]</summary>
