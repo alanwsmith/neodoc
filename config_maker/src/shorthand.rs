@@ -1,5 +1,4 @@
 use crate::NeoConfig;
-// use crate::shorthand_token::ShorthandToken;
 use anyhow::Result;
 use anyhow::anyhow;
 use serde::{Deserialize, Serialize};
@@ -7,15 +6,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Shorthand {
   pub key: String,
-  // pub open_token: String,
-  // pub open_tag: String,
-  // pub open_name: String,
-  // pub close_token: String,
-  // pub close_tag: String,
-  // pub close_name: String,
   pub kind: ShorthandKind,
-  pub tokens: Vec<String>, // TODO: Move html_tag under ShorthandKind::Default
-                           //  pub html_tag: Option<String>,
+  pub tokens: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -30,22 +22,11 @@ pub enum ShorthandKind {
 impl Shorthand {
   pub fn new_default(
     key: &str,
-    // open_token: &str,
-    // open_name: &str,
-    // close_token: &str,
-    // close_name: &str,
     html_tag: &str,
     tokens: Vec<&str>,
   ) -> Shorthand {
     Shorthand {
       key: key.to_string(),
-      // open_token: open_token.to_string(),
-      // open_name: open_name.to_string(),
-      // open_tag: format!("{}{}", open_token, open_token),
-      // close_token: close_token.to_string(),
-      // close_name: close_name.to_string(),
-      // close_tag: format!("{}{}", close_token, close_token),
-      //     html_tag: Some(html_tag.to_string()),
       kind: ShorthandKind::Default {
         html_tag: html_tag.to_string(),
       },
@@ -55,21 +36,11 @@ impl Shorthand {
 
   pub fn new_code(
     key: &str,
-    // open_token: &str,
-    // open_name: &str,
-    // close_token: &str,
-    // close_name: &str,
     html_tag: &str,
     tokens: Vec<&str>,
   ) -> Shorthand {
     Shorthand {
       key: key.to_string(),
-      // open_token: open_token.to_string(),
-      // open_name: open_name.to_string(),
-      // open_tag: format!("{}{}", open_token, open_token),
-      // close_token: close_token.to_string(),
-      // close_name: close_name.to_string(),
-      // close_tag: format!("{}{}", close_token, close_token),
       kind: ShorthandKind::Code {
         html_tag: html_tag.to_string(),
       },
@@ -79,20 +50,10 @@ impl Shorthand {
 
   pub fn new_named_span(
     key: &str,
-    // open_token: &str,
-    // open_name: &str,
-    // close_token: &str,
-    // close_name: &str,
     tokens: Vec<&str>,
   ) -> Shorthand {
     Shorthand {
       key: key.to_string(),
-      // open_token: open_token.to_string(),
-      // open_name: open_name.to_string(),
-      // open_tag: format!("{}{}", open_token, open_token),
-      // close_token: close_token.to_string(),
-      // close_name: close_name.to_string(),
-      // close_tag: format!("{}{}", close_token, close_token),
       kind: ShorthandKind::Named,
       tokens: tokens.iter().map(|t| t.to_string()).collect(),
     }

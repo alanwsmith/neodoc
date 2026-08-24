@@ -1,8 +1,6 @@
-use std::collections::BTreeMap;
-
 use crate::NeoConfig;
 use crate::Shorthand;
-// use crate::special_character::SpecialCharacter;
+use std::collections::BTreeMap;
 
 impl NeoConfig {
   pub fn new() -> NeoConfig {

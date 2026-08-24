@@ -15,14 +15,6 @@ impl NeoConfig {
           character: token.to_string(),
         });
       }
-      // set.insert(ShorthandToken {
-      //   name: shorthand.open_name.clone(),
-      //   character: shorthand.open_token.clone(),
-      // });
-      // set.insert(ShorthandToken {
-      //   name: shorthand.close_name.clone(),
-      //   character: shorthand.close_token.clone(),
-      // });
     }
     set
   }
