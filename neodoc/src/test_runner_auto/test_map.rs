@@ -6,14 +6,14 @@
 #![allow(warnings)]
 
 use crate::Input;
-use crate::parsers::block_auto::block;
+use crate::parsers::block::block;
 use crate::parsers::container::Container;
 use crate::parsers::content::Content;
 use crate::parsers::section::section;
 use crate::parsers::sections::sections;
-use crate::parsers::shorthand_auto::shorthand;
-use crate::parsers::text_auto::normal::normal_text;
-use crate::parsers::text_auto::text;
+use crate::parsers::shorthand::shorthand;
+use crate::parsers::text::normal::normal_text;
+use crate::parsers::text::text;
 use crate::report::report;
 use anyhow::{Error, Result, anyhow};
 use nom::{IResult, Parser};

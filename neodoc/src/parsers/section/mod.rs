@@ -3,12 +3,12 @@
 pub mod bound;
 
 use crate::Input;
-use crate::parsers::block_auto::block;
+use crate::parsers::block::block;
 use crate::parsers::container::Container;
 use crate::parsers::support::single_newline_to_space::single_newline_to_space;
 use crate::parsers::support::space_before_empty_line::space_before_empty_line;
 use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
-use crate::parsers::text_auto::text;
+use crate::parsers::text::text;
 use nom::branch::alt;
 use nom::bytes::complete::{is_not, tag};
 use nom::character::complete::{line_ending, space1};

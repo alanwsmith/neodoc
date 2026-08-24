@@ -10,12 +10,12 @@ pub mod normal;
 
 use crate::Input;
 use crate::parsers::content::Content;
+use crate::parsers::support::all_single_shorthand_tokens::all_single_shorthand_tokens;
 use crate::parsers::support::single_newline_to_space::single_newline_to_space;
 use crate::parsers::support::space_before_empty_line::space_before_empty_line;
 use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
-use crate::parsers::support_auto::all_single_shorthand_tokens::all_single_shorthand_tokens;
-use crate::parsers::text_auto::escaped::escaped_text;
-use crate::parsers::text_auto::normal::normal_text;
+use crate::parsers::text::escaped::escaped_text;
+use crate::parsers::text::normal::normal_text;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
 use nom::character::complete::{line_ending, space1};

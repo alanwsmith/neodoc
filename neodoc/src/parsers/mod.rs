@@ -1,11 +1,10 @@
-pub mod block_auto;
+pub mod block;
 pub mod container;
 pub mod content;
+pub mod named_span;
 pub mod section;
 pub mod sections;
 pub mod shorthand;
-pub mod shorthand_auto;
 pub mod support;
-pub mod support_auto;
-pub mod text_auto;
+pub mod text;
 pub mod wrapper;
