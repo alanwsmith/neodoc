@@ -1,0 +1,8 @@
+{
+  "description": "Shorthand tag fails: astrisk",
+  "given": "**",
+  "parser": "text",
+  "status": {
+    "err": {}
+  }
+}

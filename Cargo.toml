@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["neodoc", "code_maker", "config_maker", "test_maker"]
+members = ["neodoc", "test_maker"]
 
 [workspace.package]
 version = "0.1.0"
@@ -11,7 +11,6 @@ anyhow = "1.0.104"
 datatest-stable = "0.3.3"
 include_dir = {version = "0.7.4", features = ["glob"] }
 minijinja = { version = "2.23.0", features = ["custom_syntax"]}
-neodoc_config_maker = { path = "config_maker" }
 nom = "8.0.0"
 nom-language = "0.1.0"
 nom_locate = "5.0.0"

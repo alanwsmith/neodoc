@@ -1,0 +1,16 @@
+{
+  "description": "Space before empty line (\\n) is removed",
+  "given": "alfa    \n\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": "alfa",
+      "subtype": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "\n\n",
+  "html": { "ok": "alfa" }
+}

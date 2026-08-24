@@ -1,0 +1,16 @@
+{
+  "description": "Trailing space is preserved",
+  "given": "alfa ",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "container": "content",
+      "payload": "alfa ",
+      "subtype": "normal",
+      "type": "text",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "alfa " }
+}

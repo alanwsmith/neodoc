@@ -1,0 +1,16 @@
+{
+  "description": "Shorthand single character followed by non-ascii characters: less_than",
+  "given": "<テスト",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": "<テスト",
+      "subtype": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "<テスト" }
+}

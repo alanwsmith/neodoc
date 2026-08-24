@@ -1,0 +1,8 @@
+{
+  "description": "Shorthand tag fails: exclamation_point",
+  "given": "!!",
+  "parser": "text",
+  "status": {
+    "err": {}
+  }
+}
