@@ -1,5 +1,5 @@
 {
-  "description": "Single word: [@ shorthand.key @]",
+  "description": "Single word in shorthand: [@ shorthand.key @]",
   "parser": "shorthand",
   "given": "[@ shorthand.tokens[0] @][@ shorthand.tokens[1] @]alfa[@ shorthand.tokens[2] @][@ shorthand.tokens[3] @]",
   "status": {

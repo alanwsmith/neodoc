@@ -10,9 +10,7 @@ use nom::sequence::pair;
 use nom::{IResult, Parser};
 use text::*;
 
-pub fn emphasis_shorthand(
-  mut input: Input
-) -> IResult<Input, Content> {
+pub fn code_shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag("`"), tag("`")).parse(input)?;
   let (input, payload) =
     many0(emphasis_shorthand_text).parse(input)?;
@@ -25,7 +23,7 @@ pub fn emphasis_shorthand(
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subtype: "emphasis".to_string(),
+      subtype: "code".to_string(),
       template: "default".to_string(),
     },
   ))

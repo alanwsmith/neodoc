@@ -20,13 +20,7 @@ pub mod basic;
 
 use crate::Input;
 use crate::parsers::content::Content;
-//xxx  /*
-// REMINDER: This bock is required to allow template
-// auto complete to work. Without it, the
-// template isn't valid before the content
-// is put in.
-use crate::parsers::shorthand_auto::strike::strike_shorthand;
-//xxx */
+use crate::parsers::shorthand::code::code_shorthand;
 use nom::branch::alt;
 use nom::{IResult, Parser};
 
@@ -36,14 +30,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
     //xxx == for shorthand in basic_shorthands
     //xxx xxxshorthand_keyxxx_shorthand,
     //xxx == endfor
-
-    //xxx  /*
-    // REMINDER: This bock is required to allow template
-    // auto complete to work. Without it, the
-    // template isn't valid before the content
-    // is put in.
-    strike_shorthand,
-    //xxx */
+    code_shorthand,
   ))
   .parse(input)?;
   Ok((input, payload))

@@ -1,5 +1,5 @@
 {
-  "description": "Single word: strong",
+  "description": "Single word in shorthand: strong",
   "parser": "shorthand",
   "given": "**alfa**",
   "status": {

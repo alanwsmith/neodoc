@@ -1,5 +1,5 @@
 {
-  "description": "Single word: emphasis",
+  "description": "Single word in shorthand: emphasis",
   "parser": "shorthand",
   "given": ";;alfa;;",
   "status": {

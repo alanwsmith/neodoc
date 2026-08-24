@@ -22,13 +22,7 @@ use strike::*;
 
 use crate::Input;
 use crate::parsers::content::Content;
- /*
-// REMINDER: This bock is required to allow template
-// auto complete to work. Without it, the
-// template isn't valid before the content
-// is put in.
-use crate::parsers::shorthand_auto::strike::strike_shorthand;
-*/
+use crate::parsers::shorthand::code::code_shorthand;
 use nom::branch::alt;
 use nom::{IResult, Parser};
 
@@ -39,14 +33,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
     mark_shorthand,
     strong_shorthand,
     strike_shorthand,
-
-     /*
-    // REMINDER: This bock is required to allow template
-    // auto complete to work. Without it, the
-    // template isn't valid before the content
-    // is put in.
-    strike_shorthand,
-    */
+    code_shorthand,
   ))
   .parse(input)?;
   Ok((input, payload))

@@ -1,5 +1,5 @@
 {
-  "description": "Single word: strike",
+  "description": "Single word in shorthand: strike",
   "parser": "shorthand",
   "given": "~~alfa~~",
   "status": {
