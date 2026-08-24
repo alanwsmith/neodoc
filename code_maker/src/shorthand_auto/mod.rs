@@ -11,7 +11,7 @@ pub fn make_shorthand_mod_file(config: &NeoConfig) -> Result<()> {
   let template = env.get_template("shorthand_auto/mod.rs").unwrap();
   let content = template
     .render(context!(
-      shorthands => config.basic_shorthands()
+      basic_shorthands => config.basic_shorthands(),
     ))
     .unwrap();
   let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))

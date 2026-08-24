@@ -83,16 +83,16 @@ impl Shorthand {
   //
 }
 
-impl NeoConfig {
-  pub fn shorthand(
-    &self,
-    key: &str,
-  ) -> Result<Shorthand> {
-    for shorthand in self.shorthands.iter() {
-      if shorthand.key == key {
-        return Ok(shorthand.clone());
-      }
-    }
-    Err(anyhow!("Could not find shorthand"))
-  }
-}
+// impl NeoConfig {
+//   pub fn shorthand(
+//     &self,
+//     key: &str,
+//   ) -> Result<Shorthand> {
+//     for shorthand in self.shorthands.iter() {
+//       if shorthand.key == key {
+//         return Ok(shorthand.clone());
+//       }
+//     }
+//     Err(anyhow!("Could not find shorthand"))
+//   }
+// }

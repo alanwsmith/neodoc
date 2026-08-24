@@ -10,11 +10,11 @@ pub mod basic;
 //xxx */
 //
 
-//xxx == for shorthand in shorthands
+//xxx == for shorthand in basic_shorthands
 //xxx pub mod xxxshorthand_keyxxx;
 //xxx == endfor
 
-//xxx == for shorthand in shorthands
+//xxx == for shorthand in basic_shorthands
 //xxx use xxxshorthand_keyxxx::*;
 //xxx == endfor
 
@@ -33,7 +33,7 @@ use nom::{IResult, Parser};
 pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("shorthand");
   let (input, payload) = alt((
-    //xxx == for shorthand in shorthands
+    //xxx == for shorthand in basic_shorthands
     //xxx xxxshorthand_keyxxx_shorthand,
     //xxx == endfor
 
