@@ -56,7 +56,7 @@ mod tests {
     let selector = Selector::parse("*").unwrap();
     let test_map = test_map().unwrap();
     let mut test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-      .join("../website/content/tests/fixtures_auto/");
+      .join("../website/content/tests/fixtures/");
     for test_file_path in WalkDir::new(test_dir)
       .into_iter()
       .filter_map(|e| e.ok())

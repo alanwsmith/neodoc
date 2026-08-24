@@ -1,6 +1,6 @@
 {
-  "description": "End at empty line (\\n\\n)",
-  "given": "alfa\n\n",
+  "description": "End at empty line (\\r\\n\\r\\n)",
+  "given": "alfa\r\n\r\n",
   "parser": "text",
   "status": {
     "ok": {
@@ -11,6 +11,6 @@
       "template": "default"
     }
   },
-  "remainder": "\n\n",
+  "remainder": "\r\n\r\n",
   "html": { "ok": "alfa" }
 }

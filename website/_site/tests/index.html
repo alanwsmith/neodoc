@@ -29,7 +29,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;tests/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260824183410" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260824184258" />
 
 
 
@@ -112,16 +112,95 @@ be parsed.</p>
 <h2>Parsers</h2>
 
 
-<details><summary>block</summary>
-  <details><summary>paragraph</summary>
+<details><summary>errors</summary>
+  <details><summary>text</summary>
+      <details>
+        <summary>Empty line (\n) fails
+        <span style="color: red;">filed under wrong parser</span>
+        </summary>
+        <div class="h4">given</div>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre></pre></div></div>        <div class="h4">expect</div>
+        <pre class="code-block">ERROR</pre>
+
+        <div class="h4">default html</div>
+
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre></pre></div></div>
+
+
+        <details><summary>full json</summary>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>description<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Empty line (<span class="constant character escape json">\\</span>n) fails<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>given<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span><span class="constant character escape json">\n</span><span class="constant character escape json">\n</span><span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="4"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>parser<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>text<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="5"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>status<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="6"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>err<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="7"></span>  </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="8"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>        </details>
+      </details>
+      <details>
+        <summary>Empty line (\r\n) fails
+        <span style="color: red;">filed under wrong parser</span>
+        </summary>
+        <div class="h4">given</div>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre></pre></div></div>        <div class="h4">expect</div>
+        <pre class="code-block">ERROR</pre>
+
+        <div class="h4">default html</div>
+
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre></pre></div></div>
+
+
+        <details><summary>full json</summary>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>description<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Empty line (<span class="constant character escape json">\\</span>r<span class="constant character escape json">\\</span>n) fails<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>given<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span><span class="constant character escape json">\r</span><span class="constant character escape json">\n</span><span class="constant character escape json">\r</span><span class="constant character escape json">\n</span><span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="4"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>parser<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>text<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="5"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>status<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="6"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>err<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="7"></span>  </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="8"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>        </details>
+      </details>
+      <details>
+        <summary>End of file (eof) fails
+        <span style="color: red;">filed under wrong parser</span>
+        </summary>
+        <div class="h4">given</div>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre></pre></div></div>        <div class="h4">expect</div>
+        <pre class="code-block">ERROR</pre>
+
+        <div class="h4">default html</div>
+
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre></pre></div></div>
+
+
+        <details><summary>full json</summary>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>description<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>End of file (eof) fails<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>given<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span><span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="4"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>parser<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>text<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="5"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>status<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="6"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>err<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="7"></span>  </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="8"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>        </details>
+      </details>
 
   </details>
 
 </details>
-<details><summary>content</summary>
-</details>
-<details><summary>section</summary>
-  <details><summary>p</summary>
+<details><summary>ok</summary>
+  <details><summary>block</summary>
+
+  </details>
+
+  <details><summary>content</summary>
+
+  </details>
+
+  <details><summary>section</summary>
+
+  </details>
+
+  <details><summary>sections</summary>
 
   </details>
 
