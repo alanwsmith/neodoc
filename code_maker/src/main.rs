@@ -5,11 +5,13 @@ pub mod test_runner_auto;
 pub mod text_auto;
 pub mod utils;
 
+use crate::utils::empty_dirs::empty_dirs;
 use anyhow::Result;
 use neodoc_config_maker::NeoConfig;
 
 fn main() -> Result<()> {
   println!("Code Maker - Commencing Run");
+  empty_dirs()?;
   let config = NeoConfig::new();
   block_auto::make_block_mod_file(&config)?;
   test_runner_auto::test_map::make_test_map(&config)?;
