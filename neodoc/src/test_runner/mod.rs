@@ -67,7 +67,7 @@ mod tests {
           // REMINDER: Use this to solo tests based
           // on their given values.
           if &test_json.given
-            == ";;alfa \n | \n bravo|charlie: delta|echo|foxtrot: golf;;"
+            == ";;alfa \n | \n bravo \n |charlie: delta|echo|foxtrot: golf;;"
           {
             println!(
               "{}: {} - {}",
