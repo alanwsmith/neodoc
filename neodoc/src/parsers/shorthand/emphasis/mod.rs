@@ -14,7 +14,7 @@ use nom::sequence::pair;
 use nom::{IResult, Parser};
 
 // TESTS TODO
-// [] whitespace before metadata pipe
+// [x] whitespace before metadata pipe
 // [] whitespace after metadata pipe
 // [] whitespace after attr key
 //
@@ -75,7 +75,14 @@ pub fn emphasis_metadata(
 
 pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_attr");
+  dbg!(&input);
   let (input, _) = tag("|").parse(input)?;
+  dbg!(&input);
+  let (input, _) = opt({
+    |src| whitespace_not_before_pipe_or_close_tag(src, ";")
+  })
+  .parse(input)?;
+  dbg!(&input);
   let (input, key) = is_not(" :|;\n\r\t\\").parse(input)?;
   let (input, _) = tag(":").parse(input)?;
   // TODO: Set up this space so it can cross a single newline
@@ -93,7 +100,14 @@ pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
 
 pub fn emphasis_flag(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_flag");
+  dbg!(&input);
   let (input, _) = tag("|").parse(input)?;
+  dbg!(&input);
+  let (input, _) = opt({
+    |src| whitespace_not_before_pipe_or_close_tag(src, ";")
+  })
+  .parse(input)?;
+  dbg!(&input);
   let (input, payload) =
     many1(emphasis_shorthand_text).parse(input)?;
   Ok((input, Content::Flag { payload }))

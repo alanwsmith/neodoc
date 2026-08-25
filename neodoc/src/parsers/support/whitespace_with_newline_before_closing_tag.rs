@@ -1,3 +1,7 @@
+// TODO: See if this can be deprecated to a
+// generic one that covers new lines in
+// an optional way
+
 use crate::Input;
 use nom::{
   IResult, Parser,
