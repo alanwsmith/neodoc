@@ -123,9 +123,19 @@ fn make_shorthand_chars_for_shorthands(
         start_path.file_stem().unwrap().display().to_string(),
         shorthand.name
       ));
-      let content = template.render(context!(shorthand))?;
-      dbg!(content);
-      //    write_with_mkdir(&path, &content)?;
+      let current_target = path
+        .parent()
+        .unwrap()
+        .parent()
+        .unwrap()
+        .file_name()
+        .unwrap()
+        .display()
+        .to_string();
+      if shorthand.name != current_target {
+        let content = template.render(context!(shorthand))?;
+        write_with_mkdir(&path, &content)?;
+      }
     }
   }
 

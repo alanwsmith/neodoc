@@ -40,6 +40,15 @@ pub fn emphasis_shorthand_text(
   input.extra.push("emphasis_shorthand_text");
   let (input, _) = not(pair(tag(";"), tag(";"))).parse(input)?;
   let (input, snippets) = many1(alt((
+    single_astrisk,
+    single_at_symbol,
+    single_backtick,
+    single_caret,
+    single_exclamation_point,
+    single_greater_than,
+    single_plus_sign,
+    single_tilde,
+    single_underscore,
     normal_text_characters,
     |src| whitespace_with_newline_not_before_close_tag(src, ";"),
     |src| whitespace_without_newline_not_before_close_tag(src, ";"),

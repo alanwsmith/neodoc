@@ -17,12 +17,12 @@
         }
       ],
       subtype: "emphasis",
-      template: "default"
+      template: "default",
       type: "shorthand",
     }
   },
   remainder: "",
   html: {
-    ok: "<em>[@ shorthand.token_as_html @]</em>"
+    ok: "<em>[@ shorthand.token_html @]</em>"
   }
 }
