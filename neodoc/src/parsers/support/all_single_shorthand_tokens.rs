@@ -29,11 +29,13 @@ pub fn single_at_symbol(input: Input) -> IResult<Input, Input> {
   let (input, _) = not(tag("@")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_caret(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("^").parse(input)?;
   let (input, _) = not(tag("^")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_exclamation_point(
   input: Input
 ) -> IResult<Input, Input> {
@@ -41,36 +43,43 @@ pub fn single_exclamation_point(
   let (input, _) = not(tag("!")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_astrisk(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("*").parse(input)?;
   let (input, _) = not(tag("*")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_semicolon(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag(";").parse(input)?;
   let (input, _) = not(tag(";")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_plus_sign(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("+").parse(input)?;
   let (input, _) = not(tag("+")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_greater_than(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag(">").parse(input)?;
   let (input, _) = not(tag(">")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_backtick(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("`").parse(input)?;
   let (input, _) = not(tag("`")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_tilde(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("~").parse(input)?;
   let (input, _) = not(tag("~")).parse(input)?;
   Ok((input, token))
 }
+
 pub fn single_underscore(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("_").parse(input)?;
   let (input, _) = not(tag("_")).parse(input)?;

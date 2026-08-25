@@ -6,6 +6,7 @@ use crate::parsers::support::single_newline_to_space::single_newline_to_space;
 use crate::parsers::support::space_before_empty_line::space_before_empty_line;
 use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
 use nom::branch::alt;
+use nom::bytes::complete::tag;
 use nom::multi::many1;
 use nom::{IResult, Parser};
 
@@ -17,6 +18,7 @@ pub fn normal_text(mut input: Input) -> IResult<Input, Content> {
     single_newline_to_space,
     space_before_empty_line,
     all_single_shorthand_tokens,
+    tag("|"),
   )))
   .parse(input)?;
   let payload = snippets

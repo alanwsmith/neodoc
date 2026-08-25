@@ -10,7 +10,6 @@ pub fn url_text(
   state: &State,
   input: Value,
 ) -> Result<Value, Error> {
-  dbg!("HERERER", &input);
   if let Ok(data) = Content::deserialize(&input) {
     let text = match data.clone() {
       Content::Attr { payload, .. } => {

@@ -1,0 +1,29 @@
+{
+  description: "Single image shorthand with alt text: image",
+  parser: "shorthand",
+  given: "!!image_target|alfa bravo!!",
+  status: {
+    todo: {
+      attrs: [],
+      type: "shorthand",
+      container: "content",
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "image_target",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      flags: [],
+      subtype: "image",
+      template: "default"
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<img src=\"image_target\" class=\"neo-image\" alt=\"alfa bravo\" />"
+  }
+}
+

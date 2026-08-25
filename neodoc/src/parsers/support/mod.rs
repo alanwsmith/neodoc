@@ -1,6 +1,7 @@
 pub mod all_escaped_shorthand_tokens_as_content;
 pub mod all_single_shorthand_tokens;
 pub mod escaped_backslash;
+pub mod escaped_pipe;
 pub mod normal_text_characters;
 pub mod single_newline_to_space;
 pub mod single_newline_trim;
@@ -14,6 +15,7 @@ pub mod whitespace_without_newline_not_before_close_tag;
 pub use all_escaped_shorthand_tokens_as_content::*;
 pub use all_single_shorthand_tokens::*;
 pub use escaped_backslash::*;
+pub use escaped_pipe::*;
 pub use normal_text_characters::*;
 pub use single_newline_to_space::*;
 pub use single_newline_trim::*;

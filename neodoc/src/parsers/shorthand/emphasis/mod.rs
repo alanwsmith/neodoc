@@ -11,6 +11,10 @@ use nom::multi::many1;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
 
+// TODO: Test for escaped colon in text
+//
+// TODO: Test for escaped pipe in text
+
 pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand");
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
@@ -22,6 +26,7 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
     all_escaped_shorthand_tokens_as_content,
   )))
   .parse(input)?;
+  let (input, flags) = many0(emphasis_flag).parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   Ok((
     input,
@@ -30,11 +35,19 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
       r#type: "shorthand".to_string(),
       container: "content".to_string(),
       payload,
-      flags: vec![],
+      flags,
       subtype: "emphasis".to_string(),
       template: "default".to_string(),
     },
   ))
+}
+
+pub fn emphasis_flag(mut input: Input) -> IResult<Input, Content> {
+  input.extra.push("emphasis_flag");
+  let (input, _) = tag("|").parse(input)?;
+  let (input, payload) =
+    many1(emphasis_shorthand_text).parse(input)?;
+  Ok((input, Content::Flag { payload }))
 }
 
 pub fn emphasis_shorthand_text(
