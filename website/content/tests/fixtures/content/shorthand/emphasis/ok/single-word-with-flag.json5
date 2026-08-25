@@ -5,17 +5,7 @@
   status: {
     ok: {
       attrs: [],
-      type: "shorthand",
       container: "content",
-      payload: [
-        {
-          type: "text",
-          container: "content",
-          payload: "alfa",
-          subtype: "normal",
-          template: "default"
-        }
-      ],
       flags: [
         {
           payload: [
@@ -29,8 +19,18 @@
           ]
         }
       ],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
       subtype: "emphasis",
-      template: "default"
+      template: "default",
+      type: "shorthand",
     }
   },
   remainder: "",

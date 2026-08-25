@@ -26,8 +26,13 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
     all_escaped_shorthand_tokens_as_content,
   )))
   .parse(input)?;
-  let (input, flags) = many0(emphasis_flag).parse(input)?;
+  let (input, metadata) = emphasis_metadata.parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
+  let flags = metadata
+    .into_iter()
+    .filter(|md| matches!(md, Content::Flag { .. }))
+    .collect();
+
   Ok((
     input,
     Content::Span {
@@ -40,6 +45,14 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
       template: "default".to_string(),
     },
   ))
+}
+
+pub fn emphasis_metadata(
+  mut input: Input
+) -> IResult<Input, Vec<Content>> {
+  input.extra.push("emphasis_metadata");
+  let (input, metadata) = many0(emphasis_flag).parse(input)?;
+  Ok((input, metadata))
 }
 
 pub fn emphasis_flag(mut input: Input) -> IResult<Input, Content> {
