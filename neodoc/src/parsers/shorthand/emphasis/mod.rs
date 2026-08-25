@@ -13,9 +13,13 @@ use nom::multi::many1;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
 
-// TODO: Test for escaped colon in text
+// TESTS TODO
+// [] whitespace before metadata pipe
+// [] whitespace after metadata pipe
+// [] whitespace after attr key
 //
-// TODO: Test for escaped pipe in text
+// [] escaped colon in text
+// [] escaped pipe in text
 
 pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand");
