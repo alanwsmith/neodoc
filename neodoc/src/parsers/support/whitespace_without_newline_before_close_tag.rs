@@ -2,7 +2,7 @@ use crate::Input;
 use nom::{
   IResult, Parser,
   bytes::tag,
-  character::complete::{line_ending, space0, space1},
+  character::complete::{line_ending, space1},
   combinator::{not, peek},
   sequence::pair,
 };

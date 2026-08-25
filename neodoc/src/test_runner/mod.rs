@@ -62,13 +62,12 @@ mod tests {
       .filter_map(|e| e.ok())
       .filter(|e| e.path().is_file())
       .filter(|e| {
-        e.path().extension().unwrap_or(OsStr::new("")) == "json"
+        e.path().extension().unwrap_or(OsStr::new("")) == "json5"
       })
     {
       let test_file_contents =
         &fs::read_to_string(test_file_path.path()).unwrap();
-      match serde_json::from_str::<TestFixture>(&test_file_contents)
-      {
+      match json5::from_str::<TestFixture>(&test_file_contents) {
         Ok(test_json) => {
           // REMINDER: Use this to solo tests based on their
           // given values.

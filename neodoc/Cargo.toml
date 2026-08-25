@@ -13,6 +13,7 @@ walkdir = { workspace = true }
 [dependencies]
 anyhow = { workspace = true }
 include_dir = { workspace = true }
+json5 = { workspace = true }
 minijinja = { workspace = true }
 nom = { workspace = true }
 nom-language = { workspace = true }
