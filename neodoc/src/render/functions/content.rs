@@ -14,7 +14,13 @@ pub fn content(input: Value) -> Result<Value, Error> {
       .collect::<Vec<_>>()
       .join(""),
     Content::Text { payload, .. } => payload.to_string(),
-    Content::RenderArray(array) => "todo".to_string(),
+    Content::RenderArray(array) => array
+      .iter()
+      .map(|item| {
+        content(Value::from_serialize(item)).unwrap().to_string()
+      })
+      .collect::<Vec<_>>()
+      .join(""),
   };
   Ok(Value::from_safe_string(text))
 }

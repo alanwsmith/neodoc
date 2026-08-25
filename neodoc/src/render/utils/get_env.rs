@@ -43,6 +43,7 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
   }
   env.add_function("content", content);
   env.add_function("plain_text", plain_text);
+  env.add_function("url_text", plain_text);
   env.add_function("safe_text", safe_text);
   Ok(env)
 }
