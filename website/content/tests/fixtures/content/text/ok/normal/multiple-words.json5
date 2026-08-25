@@ -1,0 +1,16 @@
+{
+  "description": "Multiple words",
+  "given": "alfa bravo",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "payload": "alfa bravo",
+      "subtype": "normal",
+      "template": "default",
+      "type": "text",
+      "container": "content"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "alfa bravo" }
+}

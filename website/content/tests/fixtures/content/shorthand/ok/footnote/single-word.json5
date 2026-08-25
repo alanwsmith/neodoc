@@ -1,0 +1,28 @@
+{
+  "description": "Single word in shorthand: footnote",
+  "parser": "shorthand",
+  "given": "^^alfa^^",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "type": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "type": "text",
+          "container": "content",
+          "payload": "alfa",
+          "subtype": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subtype": "footnote",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": {
+    "ok": "<sup id=\"neo-footnote-alfa\" class=\"neo-footnote\"><a href=\"#neo-footnote-target-alfa\">alfa</a></sup>"
+  }
+}

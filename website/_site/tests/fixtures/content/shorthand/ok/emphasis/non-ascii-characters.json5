@@ -5,16 +5,20 @@
   "status": {
     "ok": {
       "attrs": [],
-      "type": "shorthand",
       "container": "content",
-      "payload": {
-        "payload": "テスト"
-      },
+      "flags": [],
+      "type": "shorthand",
+      "payload": [{
+        "container": "content",
+        "payload": "テスト",
+        "subtype": "normal",
+        "template": "default",
+        "type": "text"
+      }],
       "subtype": "emphasis",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "テスト" }
+  "html": { "ok": "<em>テスト</em>" }
 }
-

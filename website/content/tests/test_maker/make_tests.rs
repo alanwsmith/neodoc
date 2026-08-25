@@ -87,12 +87,12 @@ fn make_shorthand_files(
   env: &Environment,
 ) -> Result<(), Error> {
   for shorthand in config.shorthands.iter() {
-    for entry in glob("templates/shorthands/**/*.json")? {
+    for entry in glob("templates/shorthands/**/*.json5")? {
       let start_path = entry?;
       let template =
         env.get_template(&start_path.display().to_string())?;
       let path = PathBuf::from(format!(
-        "../fixtures/{}/{}{}.json",
+        "../fixtures/{}/{}{}.json5",
         start_path
           .strip_prefix("templates/shorthands/")
           .unwrap()

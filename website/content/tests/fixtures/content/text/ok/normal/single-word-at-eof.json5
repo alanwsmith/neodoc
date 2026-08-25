@@ -1,0 +1,16 @@
+{
+  "description": "Single word at eof",
+  "parser": "text",
+  "given": "alfa",
+  "status": {
+    "ok": {
+      "container": "content",
+      "type": "text",
+      "payload": "alfa",
+      "subtype": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "alfa" }
+}

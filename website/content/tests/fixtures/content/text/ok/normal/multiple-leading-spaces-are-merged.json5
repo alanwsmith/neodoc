@@ -1,0 +1,17 @@
+{
+  "description": "Multiple leading spaces are merged",
+  "given": "   alfa",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": " alfa",
+      "subtype": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": " alfa" }
+}
+

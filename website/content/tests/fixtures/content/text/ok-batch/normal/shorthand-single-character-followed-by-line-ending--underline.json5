@@ -1,0 +1,16 @@
+{
+  "description": "Shorthand single character followed by line_ending (\\n): underline",
+  "given": "_\n",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": "_ ",
+      "subtype": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "_ " }
+}

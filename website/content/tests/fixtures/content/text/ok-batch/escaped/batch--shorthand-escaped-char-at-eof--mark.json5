@@ -1,0 +1,16 @@
+{
+  "description": "Shorthand escaped character at eof: mark",
+  "given": "\\+",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": "+",
+      "subtype": "escaped",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "+" }
+}

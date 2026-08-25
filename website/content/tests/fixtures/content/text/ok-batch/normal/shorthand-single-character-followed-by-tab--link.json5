@@ -1,0 +1,16 @@
+{
+  "description": "Shorthand single character followed by tab: link",
+  "given": ">\t",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": "> ",
+      "subtype": "normal",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "> " }
+}
