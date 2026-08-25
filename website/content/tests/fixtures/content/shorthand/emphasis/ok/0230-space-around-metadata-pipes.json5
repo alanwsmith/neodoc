@@ -2,7 +2,7 @@
 {
   description: "Whitespace around metadata pipes in shorthand: emphasis",
   parser: "shorthand",
-  given: ";;alfa \n | \n bravo \n |charlie: delta|echo|foxtrot: golf;;",
+  given: ";;alfa \n | \n bravo \n | \n charlie: \n delta|echo|foxtrot: golf;;",
   status: {
     ok: {
       attrs: [

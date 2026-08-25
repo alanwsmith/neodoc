@@ -85,8 +85,9 @@ pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
   dbg!(&input);
   let (input, key) = is_not(" :|;\n\r\t\\").parse(input)?;
   let (input, _) = tag(":").parse(input)?;
-  // TODO: Set up this space so it can cross a single newline
-  let (input, _) = space1.parse(input)?;
+  let (input, _) =
+    { |src| whitespace_not_before_pipe_or_close_tag(src, ";") }
+      .parse(input)?;
   let (input, payload) =
     many1(emphasis_shorthand_text).parse(input)?;
   Ok((
