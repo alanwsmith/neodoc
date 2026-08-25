@@ -1,16 +1,16 @@
 {
-  "description": "Shorthand single character followed by non-ascii characters: astrisk",
-  "given": "*テスト",
+  "description": "Shorthand single character followed by non-ascii characters: emphasis",
+  "given": ";テスト",
   "parser": "text",
   "status": {
     "ok": {
       "type": "text",
       "container": "content",
-      "payload": "*テスト",
+      "payload": ";テスト",
       "subtype": "normal",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "*テスト" }
+  "html": { "ok": ";テスト" }
 }

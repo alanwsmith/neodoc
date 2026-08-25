@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by line_ending (\\n): astrisk",
+  "description": "Shorthand single character followed by line_ending (\\n): strong",
   "given": "*\n",
   "parser": "text",
   "status": {

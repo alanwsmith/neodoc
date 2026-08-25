@@ -1,16 +1,16 @@
 {
-  "description": "Shorthand single character followed by pipe: astrisk",
-  "given": "*|",
+  "description": "Shorthand single character followed by pipe: underline",
+  "given": "_|",
   "parser": "text",
   "status": {
     "ok": {
       "type": "text",
       "container": "content",
-      "payload": "*|",
+      "payload": "_|",
       "subtype": "normal",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "*|" }
+  "html": { "ok": "_|" }
 }

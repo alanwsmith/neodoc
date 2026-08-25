@@ -1,16 +1,16 @@
 {
-  "description": "Shorthand single character followed by section token: astrisk",
-  "given": "*-- ",
+  "description": "Shorthand single character followed by section token: emphasis",
+  "given": ";-- ",
   "parser": "text",
   "status": {
     "ok": {
       "type": "text",
       "container": "content",
-      "payload": "*-- ",
+      "payload": ";-- ",
       "subtype": "normal",
       "template": "default"
     }
   },
   "remainder": "",
-  "html": { "ok": "*-- " }
+  "html": { "ok": ";-- " }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by tab: astrisk",
+  "description": "Shorthand single character followed by tab: strong",
   "given": "*\t",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by non-ascii characters: astrisk",
+  "description": "Shorthand single character followed by non-ascii characters: strong",
   "given": "*テスト",
   "parser": "text",
   "status": {

@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by section token: astrisk",
+  "description": "Shorthand single character followed by section token: strong",
   "given": "*-- ",
   "parser": "text",
   "status": {

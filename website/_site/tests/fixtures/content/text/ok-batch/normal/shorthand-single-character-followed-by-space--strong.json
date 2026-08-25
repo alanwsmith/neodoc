@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by space: astrisk",
+  "description": "Shorthand single character followed by space: strong",
   "given": "* ",
   "parser": "text",
   "status": {

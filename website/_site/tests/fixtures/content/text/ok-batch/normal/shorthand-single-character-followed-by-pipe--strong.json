@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by pipe: astrisk",
+  "description": "Shorthand single character followed by pipe: strong",
   "given": "*|",
   "parser": "text",
   "status": {

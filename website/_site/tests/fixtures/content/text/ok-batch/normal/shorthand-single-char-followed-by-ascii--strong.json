@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by ascii characters: astrisk",
+  "description": "Shorthand single character followed by ascii characters: strong",
   "given": "*alfa",
   "parser": "text",
   "status": {
