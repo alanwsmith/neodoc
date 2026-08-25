@@ -5,10 +5,10 @@
   status: {
     ok: {
       "type": "text",
-      "container": "content",
-      "payload": "@|",
-      "subtype": "normal",
-      "template": "default"
+      container: "content",
+      payload: "@|",
+      subtype: "normal",
+      template: "default"
     }
   },
   "remainder": "",

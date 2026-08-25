@@ -6,19 +6,19 @@
     ok: {
       attrs: [],
       "type": "shorthand",
-      "container": "content",
-      "payload": [
+      container: "content",
+      payload: [
         {
           "type": "text",
-          "container": "content",
-          "payload": "alfa",
-          "subtype": "normal",
-          "template": "default"
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
         }
       ],
-      "flags": [],
-      "subtype": "code",
-      "template": "default"
+      flags: [],
+      subtype: "code",
+      template: "default"
     }
   },
   "remainder": "",

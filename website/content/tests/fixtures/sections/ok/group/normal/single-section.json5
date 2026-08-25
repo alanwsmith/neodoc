@@ -4,37 +4,37 @@
   parser: "sections",
   status: {
     ok: {
-      "container": "sections",
-      "payload": [
+      container: "sections",
+      payload: [
         {
           attrs: [],
           "bound": "full",
-          "container": "section",
-          "flags": [],
-          "payload": [
+          container: "section",
+          flags: [],
+          payload: [
             {
-              "container": "block",
-              "payload": [
+              container: "block",
+              payload: [
                 {
-                  "container": "content",
-                  "payload": "alfa bravo charlie",
-                  "subtype": "normal",
-                  "template": "default",
+                  container: "content",
+                  payload: "alfa bravo charlie",
+                  subtype: "normal",
+                  template: "default",
                   "type": "text"
                 }
               ],
-              "subtype": "normal",
-              "template": "default",
+              subtype: "normal",
+              template: "default",
               "type": "paragraph"
             }
           ],
-          "subtype": "normal",
-          "template": "default",
+          subtype: "normal",
+          template: "default",
           "type": "p"
         }
       ],
-      "subtype": "normal",
-      "template": "default",
+      subtype: "normal",
+      template: "default",
       "type": "group"
     }
   },

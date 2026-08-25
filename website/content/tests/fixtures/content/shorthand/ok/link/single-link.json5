@@ -6,29 +6,29 @@
     ok: {
       attrs: [],
       "type": "shorthand",
-      "container": "content",
-      "payload": [
+      container: "content",
+      payload: [
         {
           "type": "text",
-          "container": "content",
-          "payload": "alfa",
-          "subtype": "normal",
-          "template": "default"
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
         }
       ],
-      "flags": [
+      flags: [
         [
           {
-            "container": "content",
-            "payload": "bravo",
-            "subtype": "normal",
-            "template": "default",
+            container: "content",
+            payload: "bravo",
+            subtype: "normal",
+            template: "default",
             "type": "text"
           }
         ]
       ],
-      "subtype": "link",
-      "template": "default"
+      subtype: "link",
+      template: "default"
     }
   },
   "remainder": "",

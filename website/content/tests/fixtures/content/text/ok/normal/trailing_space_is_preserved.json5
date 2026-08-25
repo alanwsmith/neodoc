@@ -4,11 +4,11 @@
   parser: "text",
   status: {
     ok: {
-      "container": "content",
-      "payload": "alfa ",
-      "subtype": "normal",
+      container: "content",
+      payload: "alfa ",
+      subtype: "normal",
       "type": "text",
-      "template": "default"
+      template: "default"
     }
   },
   "remainder": "",

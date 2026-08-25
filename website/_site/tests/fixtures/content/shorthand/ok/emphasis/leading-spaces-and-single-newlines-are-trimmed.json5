@@ -5,19 +5,19 @@
   status: {
     ok: {
       attrs: [],
-      "container": "content",
-      "flags": [],
-      "payload": [
+      container: "content",
+      flags: [],
+      payload: [
         {
-          "container": "content",
-          "payload": "alfa",
-          "subtype": "normal",
-          "template": "default",
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default",
           "type": "text"
         }
       ],
-      "subtype": "emphasis",
-      "template": "default",
+      subtype: "emphasis",
+      template: "default",
       "type": "shorthand"
     }
   },

@@ -6,27 +6,27 @@
     ok: {
       attrs: [],
       "bound": "full",
-      "container": "section",
-      "flags": [],
-      "payload": [
+      container: "section",
+      flags: [],
+      payload: [
         {
-          "container": "block",
-          "payload": [
+          container: "block",
+          payload: [
             {
-              "payload": "alfa bravo charlie",
-              "subtype": "normal",
-              "template": "default",
+              payload: "alfa bravo charlie",
+              subtype: "normal",
+              template: "default",
               "type": "text",
-              "container": "content"
+              container: "content"
             }
           ],
-          "subtype": "normal",
-          "template": "default",
+          subtype: "normal",
+          template: "default",
           "type": "paragraph"
         }
       ],
-      "subtype": "normal",
-      "template": "default",
+      subtype: "normal",
+      template: "default",
       "type": "p"
     }
   },

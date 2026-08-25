@@ -4,11 +4,11 @@
   given: "alfa",
   status: {
     ok: {
-      "container": "content",
+      container: "content",
       "type": "text",
-      "payload": "alfa",
-      "subtype": "normal",
-      "template": "default"
+      payload: "alfa",
+      subtype: "normal",
+      template: "default"
     }
   },
   "remainder": "",

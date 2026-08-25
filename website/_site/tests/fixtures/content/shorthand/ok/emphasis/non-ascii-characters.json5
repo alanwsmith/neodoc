@@ -5,18 +5,18 @@
   status: {
     ok: {
       attrs: [],
-      "container": "content",
-      "flags": [],
+      container: "content",
+      flags: [],
       "type": "shorthand",
-      "payload": [{
-        "container": "content",
-        "payload": "テスト",
-        "subtype": "normal",
-        "template": "default",
+      payload: [{
+        container: "content",
+        payload: "テスト",
+        subtype: "normal",
+        template: "default",
         "type": "text"
       }],
-      "subtype": "emphasis",
-      "template": "default"
+      subtype: "emphasis",
+      template: "default"
     }
   },
   "remainder": "",
