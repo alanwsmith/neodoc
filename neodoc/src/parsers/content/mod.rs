@@ -20,5 +20,4 @@ pub enum Content {
     template: String,
     r#type: String,
   },
-  //  RenderArray(Vec<Content>),
 }
