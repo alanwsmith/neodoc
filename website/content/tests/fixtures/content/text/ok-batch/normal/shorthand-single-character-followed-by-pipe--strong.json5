@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by pipe: strong",
+  description: "Shorthand single character followed by pipe: strong",
   given: "*|",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "*|" }
+  remainder: "",
+  html: { ok: "*|" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Single newlines (\\n) convert to a space",
+  description: "Single newlines (\\n) convert to a space",
   given: "alfa\nbravo",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       container: "content"
     }
   },
-  "remainder": "",
-  "html": { ok: "alfa bravo" }
+  remainder: "",
+  html: { ok: "alfa bravo" }
 }

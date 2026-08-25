@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by empty line (\\r\\n): underline",
+  description: "Shorthand single character followed by empty line (\\r\\n): underline",
   given: "_\r\n\r\n",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "\r\n\r\n",
-  "html": { ok: "_" }
+  remainder: "\r\n\r\n",
+  html: { ok: "_" }
 }

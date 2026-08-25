@@ -1,5 +1,5 @@
 {
-  "description": "Single word in shorthand: link",
+  description: "Single word in shorthand: link",
   parser: "shorthand",
   given: ">>alfa|bravo>>",
   status: {
@@ -31,8 +31,8 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<a href=\"bravo\" class=\"neo-link\">alfa</a>"
   }
 }

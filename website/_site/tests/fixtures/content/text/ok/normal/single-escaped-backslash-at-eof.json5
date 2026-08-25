@@ -1,5 +1,5 @@
 {
-  "description": "Single escaped backslash at eof",
+  description: "Single escaped backslash at eof",
   given: "\\\\",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "\\" }
+  remainder: "",
+  html: { ok: "\\" }
 }

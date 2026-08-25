@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by tab: emphasis",
+  description: "Shorthand single character followed by tab: emphasis",
   given: ";\t",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "; " }
+  remainder: "",
+  html: { ok: "; " }
 }

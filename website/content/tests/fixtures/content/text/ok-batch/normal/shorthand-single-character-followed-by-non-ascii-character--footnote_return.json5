@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by non-ascii characters: footnote_return",
+  description: "Shorthand single character followed by non-ascii characters: footnote_return",
   given: "@テスト",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "@テスト" }
+  remainder: "",
+  html: { ok: "@テスト" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Single word in shorthand: strike",
+  description: "Single word in shorthand: strike",
   parser: "shorthand",
   given: "~~alfa~~",
   status: {
@@ -21,8 +21,8 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<strike>alfa</strike>"
   }
 }

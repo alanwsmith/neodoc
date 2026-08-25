@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by empty line (\\r\\n): [@ shorthand.name @]",
+  description: "Shorthand single character followed by empty line (\\r\\n): [@ shorthand.name @]",
   given: "[@ shorthand.token @]\r\n\r\n",
   parser: "text",
   status: {
@@ -11,7 +11,7 @@
       template: "default"
     }
   },
-  "remainder": "\r\n\r\n",
-  "html": { ok: "[@ shorthand.token @]" }
+  remainder: "\r\n\r\n",
+  html: { ok: "[@ shorthand.token @]" }
 }
 

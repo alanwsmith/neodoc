@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by ascii characters: underline",
+  description: "Shorthand single character followed by ascii characters: underline",
   given: "_alfa",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "_alfa" }
+  remainder: "",
+  html: { ok: "_alfa" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Leading spaces and single newlines (\\r\\n) are trimmed: emphasis",
+  description: "Leading spaces and single newlines (\\r\\n) are trimmed: emphasis",
   given: ";;  \r\n  alfa;;",
   parser: "shorthand",
   status: {
@@ -21,7 +21,7 @@
       type: "shorthand"
     }
   },
-  "remainder": "",
-  "html": { ok: "<em>alfa</em>" }
+  remainder: "",
+  html: { ok: "<em>alfa</em>" }
 }
 

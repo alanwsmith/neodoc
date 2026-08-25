@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by ascii characters: strike",
+  description: "Shorthand single character followed by ascii characters: strike",
   given: "~alfa",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "~alfa" }
+  remainder: "",
+  html: { ok: "~alfa" }
 }

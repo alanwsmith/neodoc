@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character at eof: footnote_link",
+  description: "Shorthand single character at eof: footnote_link",
   given: "^",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "^" }
+  remainder: "",
+  html: { ok: "^" }
 }

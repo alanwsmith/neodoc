@@ -1,5 +1,5 @@
 {
-  "description": "Single newlines (\\n) padded by spaces are merged to a single space",
+  description: "Single newlines (\\n) padded by spaces are merged to a single space",
   given: "alfa  \n  bravo",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       container: "content"
     }
   },
-  "remainder": "",
-  "html": { ok: "alfa bravo" }
+  remainder: "",
+  html: { ok: "alfa bravo" }
 }

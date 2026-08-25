@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand escaped character at eof: underline",
+  description: "Shorthand escaped character at eof: underline",
   given: "\\_",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "_" }
+  remainder: "",
+  html: { ok: "_" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Single Section",
+  description: "Single Section",
   given: "-- p\n\nalfa bravo charlie",
   parser: "sections",
   status: {
@@ -38,8 +38,8 @@
       type: "group"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<div class=\"neo-sections-container neo-group-type neo-normal-subtype neo-default-template\"><div class=\"neo-section-container neo-p-type neo-normal-subtype neo-default-template\"><p>alfa bravo charlie</p></div></div>"
   }
 }

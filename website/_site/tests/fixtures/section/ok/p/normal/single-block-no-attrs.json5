@@ -1,5 +1,5 @@
 {
-  "description": "Single block, no attrs, no flags",
+  description: "Single block, no attrs, no flags",
   given: "-- p\n\nalfa bravo charlie",
   parser: "section",
   status: {
@@ -30,8 +30,8 @@
       type: "p"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<div class=\"neo-section-container neo-p-type neo-normal-subtype neo-default-template\"><p>alfa bravo charlie</p></div>"
   }
 }

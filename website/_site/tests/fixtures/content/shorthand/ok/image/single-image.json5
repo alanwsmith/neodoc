@@ -1,5 +1,5 @@
 {
-  "description": "Single image shorthand: image",
+  description: "Single image shorthand: image",
   parser: "shorthand",
   given: "!!image_target!!",
   status: {
@@ -21,8 +21,8 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<img src=\"image_target\" class=\"neo-image\" />"
   }
 }

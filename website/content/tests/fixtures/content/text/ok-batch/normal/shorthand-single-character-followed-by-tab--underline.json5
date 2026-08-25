@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by tab: underline",
+  description: "Shorthand single character followed by tab: underline",
   given: "_\t",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "_ " }
+  remainder: "",
+  html: { ok: "_ " }
 }

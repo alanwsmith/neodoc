@@ -1,5 +1,5 @@
 {
-  "description": "Leading spaces and single newlines (\\r\\n) are merged",
+  description: "Leading spaces and single newlines (\\r\\n) are merged",
   given: "  \r\n  alfa",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: " alfa" }
+  remainder: "",
+  html: { ok: " alfa" }
 }

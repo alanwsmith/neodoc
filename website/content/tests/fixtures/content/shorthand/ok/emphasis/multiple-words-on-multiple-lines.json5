@@ -1,5 +1,5 @@
 {
-  "description": "Multiple words on multiple lines: emphasis",
+  description: "Multiple words on multiple lines: emphasis",
   parser: "shorthand",
   given: ";;alfa bravo\ncharlie;;",
   status: {
@@ -21,8 +21,8 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<em>alfa bravo charlie</em>"
   }
 }

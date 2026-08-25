@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by pipe: underline",
+  description: "Shorthand single character followed by pipe: underline",
   given: "_|",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "_|" }
+  remainder: "",
+  html: { ok: "_|" }
 }

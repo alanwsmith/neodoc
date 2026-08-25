@@ -1,5 +1,5 @@
 {
-  "description": "End at empty line (\\r\\n\\r\\n): emphasis",
+  description: "End at empty line (\\r\\n\\r\\n): emphasis",
   given: ";;alfa;;\r\n\r\n",
   parser: "shorthand",
   status: {
@@ -21,6 +21,6 @@
       type: "shorthand"
     }
   },
-  "remainder": "\r\n\r\n",
-  "html": { ok: "<em>alfa</em>" }
+  remainder: "\r\n\r\n",
+  html: { ok: "<em>alfa</em>" }
 }

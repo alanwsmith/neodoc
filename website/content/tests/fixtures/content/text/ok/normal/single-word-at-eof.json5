@@ -1,5 +1,5 @@
 {
-  "description": "Single word at eof",
+  description: "Single word at eof",
   parser: "text",
   given: "alfa",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "alfa" }
+  remainder: "",
+  html: { ok: "alfa" }
 }

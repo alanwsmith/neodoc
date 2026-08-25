@@ -1,5 +1,5 @@
 {
-  "description": "Multiple words",
+  description: "Multiple words",
   given: "alfa bravo",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       container: "content"
     }
   },
-  "remainder": "",
-  "html": { ok: "alfa bravo" }
+  remainder: "",
+  html: { ok: "alfa bravo" }
 }

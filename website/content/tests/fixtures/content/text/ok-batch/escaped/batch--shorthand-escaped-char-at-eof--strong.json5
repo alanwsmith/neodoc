@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand escaped character at eof: strong",
+  description: "Shorthand escaped character at eof: strong",
   given: "\\*",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "*" }
+  remainder: "",
+  html: { ok: "*" }
 }

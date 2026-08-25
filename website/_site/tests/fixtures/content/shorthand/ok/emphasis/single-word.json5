@@ -1,5 +1,5 @@
 {
-  "description": "Single word in shorthand: emphasis",
+  description: "Single word in shorthand: emphasis",
   parser: "shorthand",
   given: ";;alfa;;",
   status: {
@@ -21,8 +21,8 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<em>alfa</em>"
   }
 }

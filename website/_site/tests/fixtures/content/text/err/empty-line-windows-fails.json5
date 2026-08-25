@@ -1,5 +1,5 @@
 {
-  "description": "Empty line (\\r\\n) fails",
+  description: "Empty line (\\r\\n) fails",
   given: "\r\n\r\n",
   parser: "text",
   status: {

@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by empty line (\\n): emphasis",
+  description: "Shorthand single character followed by empty line (\\n): emphasis",
   given: ";\n\n",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "\n\n",
-  "html": { ok: ";" }
+  remainder: "\n\n",
+  html: { ok: ";" }
 }

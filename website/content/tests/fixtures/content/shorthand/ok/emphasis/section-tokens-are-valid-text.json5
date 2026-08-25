@@ -1,5 +1,5 @@
 {
-  "description": "Section/attribute tokens are valid: emphasis",
+  description: "Section/attribute tokens are valid: emphasis",
   given: ";;--;;",
   parser: "shorthand",
   status: {
@@ -21,6 +21,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "<em>--</em>" }
+  remainder: "",
+  html: { ok: "<em>--</em>" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Trailing space is preserved",
+  description: "Trailing space is preserved",
   given: "alfa ",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "alfa " }
+  remainder: "",
+  html: { ok: "alfa " }
 }

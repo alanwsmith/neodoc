@@ -1,5 +1,5 @@
 {
-  "description": "End of file (eof) fails",
+  description: "End of file (eof) fails",
   given: ";;alfa",
   parser: "shorthand",
   status: {

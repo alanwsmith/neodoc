@@ -1,5 +1,5 @@
 {
-  "description": "Single word in shorthand: underline",
+  description: "Single word in shorthand: underline",
   parser: "shorthand",
   given: "__alfa__",
   status: {
@@ -21,8 +21,8 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": {
+  remainder: "",
+  html: {
     ok: "<span style=\"text-decoration: underline\">alfa</span>"
   }
 }

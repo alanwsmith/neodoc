@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by tab: [@ shorthand.name @]",
+  description: "Shorthand single character followed by tab: [@ shorthand.name @]",
   given: "[@ shorthand.token @]\t",
   parser: "text",
   status: {
@@ -11,7 +11,7 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "[@ shorthand.token @] " }
+  remainder: "",
+  html: { ok: "[@ shorthand.token @] " }
 }
 

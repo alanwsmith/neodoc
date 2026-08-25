@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand single character followed by line_ending (\\n): footnote_link",
+  description: "Shorthand single character followed by line_ending (\\n): footnote_link",
   given: "^\n",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "^ " }
+  remainder: "",
+  html: { ok: "^ " }
 }

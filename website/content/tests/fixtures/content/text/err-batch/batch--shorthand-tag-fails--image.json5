@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tag fails: image",
+  description: "Shorthand tag fails: image",
   given: "!!",
   parser: "text",
   status: {

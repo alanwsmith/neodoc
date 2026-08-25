@@ -1,5 +1,5 @@
 {
-  "description": "Section/attribute tokens are valid text",
+  description: "Section/attribute tokens are valid text",
   given: "--",
   parser: "text",
   status: {
@@ -11,6 +11,6 @@
       container: "content"
     }
   },
-  "remainder": "",
-  "html": { ok: "--" }
+  remainder: "",
+  html: { ok: "--" }
 }

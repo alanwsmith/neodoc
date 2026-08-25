@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tag fails: strike",
+  description: "Shorthand tag fails: strike",
   given: "~~",
   parser: "text",
   status: {

@@ -1,5 +1,5 @@
 {
-  "description": "Trailing space is trimmed: emphasis",
+  description: "Trailing space is trimmed: emphasis",
   given: ";;alfa  ;;",
   parser: "shorthand",
   status: {
@@ -21,6 +21,6 @@
       type: "shorthand"
     }
   },
-  "remainder": "",
-  "html": { ok: "<em>alfa</em>" }
+  remainder: "",
+  html: { ok: "<em>alfa</em>" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Non-ASCII characters",
+  description: "Non-ASCII characters",
   given: ";;テスト;;",
   parser: "shorthand",
   status: {
@@ -19,6 +19,6 @@
       template: "default"
     }
   },
-  "remainder": "",
-  "html": { ok: "<em>テスト</em>" }
+  remainder: "",
+  html: { ok: "<em>テスト</em>" }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Shorthand tag fails: footnote_return",
+  description: "Shorthand tag fails: footnote_return",
   given: "@@",
   parser: "text",
   status: {
