@@ -70,122 +70,129 @@ mod tests {
       match serde_json::from_str::<TestFixture>(&test_file_contents)
       {
         Ok(test_json) => {
-          println!(
-            "{}: {} - {}",
-            test_count, &test_json.parser, &test_json.description
-          );
-          let test_input =
-            Input::new_extra(&test_json.given, vec![]);
-          match test_map.get(&test_json.parser) {
-            Some(parser) => {
-              let result = match parser {
-                Callable::Content(fx) => {
-                  Returnable::content(fx.clone().parse(test_input))
-                }
-                Callable::Container(fx) => Returnable::container(
-                  fx.clone().parse(test_input),
-                ),
-              };
-              match test_json.status {
-                TestFixtureStatus::Ok(left) => {
-                  if result.is_err() {
-                    result.error();
-                    panic!(
-                      "\n\n\x1b[31mERROR: Unexpected failure {}\x1b[0m\n{}",
+          // REMINDER: Use this to solo tests based on their
+          // given values.
+          if &test_json.given != "" {
+            println!(
+              "{}: {} - {}",
+              test_count, &test_json.parser, &test_json.description
+            );
+            let test_input =
+              Input::new_extra(&test_json.given, vec![]);
+            match test_map.get(&test_json.parser) {
+              Some(parser) => {
+                let result = match parser {
+                  Callable::Content(fx) => Returnable::content(
+                    fx.clone().parse(test_input),
+                  ),
+                  Callable::Container(fx) => Returnable::container(
+                    fx.clone().parse(test_input),
+                  ),
+                };
+                match test_json.status {
+                  TestFixtureStatus::Ok(left) => {
+                    if result.is_err() {
+                      result.error();
+                      panic!(
+                        "\n\n\x1b[31mERROR: Unexpected failure {}\x1b[0m\n{}",
+                        &test_json.description,
+                        test_file_path.path().display()
+                      );
+                    }
+                    let right = result.json().unwrap();
+                    assert_eq!(
+                      left,
+                      right.clone(),
+                      "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
                       &test_json.description,
                       test_file_path.path().display()
                     );
-                  }
-                  let right = result.json().unwrap();
-                  assert_eq!(
-                    left,
-                    right.clone(),
-                    "\n\n\x1b[31mERROR: {}\x1b[0m\n{}",
-                    &test_json.description,
-                    test_file_path.path().display()
-                  );
-                  assert_eq!(
-                    test_json.remainder.unwrap(),
-                    result.remainder().unwrap(),
-                    "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
-                    "Got wrong remainder",
-                    test_file_path.path().display()
-                  );
-                  let request = format!(
-                    r#"{{
+                    assert_eq!(
+                      test_json.remainder.unwrap(),
+                      result.remainder().unwrap(),
+                      "\n\n\x1b[31mERROR: {}\n{}\x1b[0m\n\n",
+                      "Got wrong remainder",
+                      test_file_path.path().display()
+                    );
+                    let request = format!(
+                      r#"{{
                   "payloads": [{{
                     "key": "",
                     "input": {}
                   }}]
                   }}"#,
-                    &right
-                  );
-                  // TODO: Handle missing stuff and errors here.
-                  let state = render(&request);
-                  match test_json.html.unwrap() {
-                    HTMLStatus::Ok(target_html) => {
-                      if state.payloads.len() > 0 {
-                        let target_frag =
-                          Html::parse_fragment(&target_html);
-                        let result_html = &state.payloads[0]
-                          .output
-                          .as_ref()
-                          .unwrap()
-                          .as_ref()
-                          .unwrap();
-                        let result_frag =
-                          Html::parse_fragment(&result_html);
-                        let result_vec: Vec<_> =
-                          result_frag.select(&selector).collect();
-                        for (indx, left) in
-                          target_frag.select(&selector).enumerate()
-                        {
-                          assert_eq!(
-                            left.inner_html(),
-                            result_vec[indx].inner_html()
+                      &right
+                    );
+                    // TODO: Handle missing stuff and errors here.
+                    let state = render(&request);
+                    match test_json.html.unwrap() {
+                      HTMLStatus::Ok(target_html) => {
+                        if state.payloads.len() > 0 {
+                          let target_frag =
+                            Html::parse_fragment(&target_html);
+                          let result_html = &state.payloads[0]
+                            .output
+                            .as_ref()
+                            .unwrap()
+                            .as_ref()
+                            .unwrap();
+                          let result_frag =
+                            Html::parse_fragment(&result_html);
+                          let result_vec: Vec<_> =
+                            result_frag.select(&selector).collect();
+                          for (indx, left) in target_frag
+                            .select(&selector)
+                            .enumerate()
+                          {
+                            assert_eq!(
+                              left.inner_html(),
+                              result_vec[indx].inner_html()
+                            );
+                          }
+                        } else {
+                          // TODO: Add tests here for malformed templates
+                          // causing errors loading the NeoJinja environment.
+                          panic!(
+                            "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nState did not load properly:\n{:?}\x1b[0m\n\n",
+                            &state
                           );
                         }
-                      } else {
-                        // TODO: Add tests here for malformed templates
-                        // causing errors loading the NeoJinja environment.
-                        panic!(
-                          "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nState did not load properly:\n{:?}\x1b[0m\n\n",
-                          &state
-                        );
+                      }
+                      HTMLStatus::Todo() => {
+                        panic!("TODO HTMLStatus")
+                      }
+                      HTMLStatus::Err(_e) => {
+                        panic!("HTMLStatus Error")
                       }
                     }
-                    HTMLStatus::Todo() => panic!("TODO HTMLStatus"),
-                    HTMLStatus::Err(_e) => {
-                      panic!("HTMLStatus Error")
-                    }
                   }
-                }
-                TestFixtureStatus::Err(_) => {
-                  assert!(
-                    result.is_err(),
-                    "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
-                    &test_json.description,
-                    test_file_path.path().display()
-                  );
-                  // TODO: Add check to make sure HTML
-                  // is also err here.
-                }
-                TestFixtureStatus::Todo(_) => {
-                  println!(
-                    "### TODO: {}",
-                    test_file_path.path().display()
-                  );
-                }
-              };
+                  TestFixtureStatus::Err(_) => {
+                    assert!(
+                      result.is_err(),
+                      "\n\n\x1b[31mERROR: Should have failed but didn't:\n{}\n{}\x1b[0m\n\n",
+                      &test_json.description,
+                      test_file_path.path().display()
+                    );
+                    // TODO: Add check to make sure HTML
+                    // is also err here.
+                  }
+                  TestFixtureStatus::Todo(_) => {
+                    println!(
+                      "### TODO: {}",
+                      test_file_path.path().display()
+                    );
+                  }
+                };
+              }
+              None => {
+                panic!(
+                  "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find test_map key:\n{}\x1b[0m\n\n",
+                  test_json.parser
+                );
+              }
             }
-            None => {
-              panic!(
-                "\n\n\x1b[31mERROR IN TEST FUNCTION RUNNER\nCount not find test_map key:\n{}\x1b[0m\n\n",
-                test_json.parser
-              );
-            }
+            test_count += 1;
           }
-          test_count += 1;
         }
         Err(e) => {
           panic!(
