@@ -12,19 +12,19 @@ pub fn footnote_shorthand(
   mut input: Input
 ) -> IResult<Input, Content> {
   input.extra.push("footnote_shorthand");
-  let (input, _) = pair(tag("*"), tag("*")).parse(input)?;
+  let (input, _) = pair(tag("^"), tag("^")).parse(input)?;
   let (input, payload) =
     many0(footnote_shorthand_text).parse(input)?;
-  let (input, _) = pair(tag("*"), tag("*")).parse(input)?;
+  let (input, _) = pair(tag("^"), tag("^")).parse(input)?;
   Ok((
     input,
-    Content::Shorthand {
+    Content::Span {
       attrs: vec![],
       r#type: "shorthand".to_string(),
       container: "content".to_string(),
       payload,
       flags: vec![],
-      subtype: "strong".to_string(),
+      subtype: "footnote".to_string(),
       template: "default".to_string(),
     },
   ))

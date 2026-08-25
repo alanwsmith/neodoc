@@ -18,7 +18,7 @@ pub fn named_span_shorthand(
   let (input, _) = pair(tag("`"), tag("`")).parse(input)?;
   Ok((
     input,
-    Content::Shorthand {
+    Content::Span {
       attrs: vec![],
       r#type: "named_span".to_string(),
       container: "content".to_string(),

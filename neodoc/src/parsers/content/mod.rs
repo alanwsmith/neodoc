@@ -17,16 +17,6 @@ pub enum Content {
     template: String,
   },
   #[allow(non_snake_case)]
-  Shorthand {
-    r#type: String,
-    container: String,
-    attrs: Vec<ContentMetadata>,
-    payload: Vec<Content>,
-    flags: Vec<ContentMetadata>,
-    subtype: String,
-    template: String,
-  },
-  #[allow(non_snake_case)]
   Text {
     container: String,
     payload: String,

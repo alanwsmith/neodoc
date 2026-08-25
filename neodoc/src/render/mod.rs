@@ -1,3 +1,5 @@
+pub mod filters;
+pub mod functions;
 pub mod utils;
 
 use crate::neo_error::NeoError;

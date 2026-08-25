@@ -1,0 +1,19 @@
+use minijinja::{Error, Value};
+use serde::Deserialize;
+
+use crate::parsers::content::Content;
+
+pub fn plain_text(input: Value) -> Result<Value, Error> {
+  let content = Content::deserialize(&input)?;
+  let text = match content {
+    Content::Span { payload, .. } => payload
+      .iter()
+      .map(|p| {
+        plain_text(Value::from_serialize(p)).unwrap().to_string()
+      })
+      .collect::<Vec<_>>()
+      .join(""),
+    Content::Text { payload, .. } => payload.to_string(),
+  };
+  Ok(Value::from_safe_string(text))
+}

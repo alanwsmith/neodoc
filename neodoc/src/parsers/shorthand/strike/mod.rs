@@ -18,7 +18,7 @@ pub fn strike_shorthand(
   let (input, _) = pair(tag("~"), tag("~")).parse(input)?;
   Ok((
     input,
-    Content::Shorthand {
+    Content::Span {
       attrs: vec![],
       r#type: "shorthand".to_string(),
       container: "content".to_string(),

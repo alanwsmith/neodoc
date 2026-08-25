@@ -10,8 +10,8 @@ pub fn footnote_shorthand_text(
   mut input: Input
 ) -> IResult<Input, Content> {
   input.extra.push("footnote_shorthand_text");
-  let (input, _) = not(pair(tag("*"), tag("*"))).parse(input)?;
-  let (input, payload) = is_not("*")
+  let (input, _) = not(pair(tag("^"), tag("^"))).parse(input)?;
+  let (input, payload) = is_not("^")
     .map(|x: Input| Content::Text {
       r#type: "text".to_string(),
       container: "content".to_string(),
