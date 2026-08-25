@@ -1,0 +1,16 @@
+{
+  "description": "Shorthand escaped character at eof: [@ shorthand.name @]",
+  "given": "\\[@ shorthand.token @]",
+  "parser": "text",
+  "status": {
+    "ok": {
+      "type": "text",
+      "container": "content",
+      "payload": "[@ shorthand.token @]",
+      "subtype": "escaped",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "[@ shorthand.token @]" }
+}
