@@ -20,18 +20,23 @@ use nom::{IResult, Parser};
 //
 // [] escaped colon in text
 // [] escaped pipe in text
+// [] nested shorthands
+// [] escaped characters in attr
+// [] escaped characters in flag
 
 pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand");
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   let (input, _) = space0.parse(input)?;
   let (input, _) = opt(single_newline_trim).parse(input)?;
+  dbg!(&input);
   let (input, payload) = many0(alt((
     emphasis_shorthand_text,
     escaped_backslash,
     all_escaped_shorthand_tokens_as_content,
   )))
   .parse(input)?;
+  dbg!(&input);
   let (input, metadata) = emphasis_metadata.parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   let flags = metadata
@@ -118,6 +123,9 @@ pub fn emphasis_shorthand_text(
     whitespace_without_newline_before_close_tag(src, ";")
   })
   .parse(input)?;
+  let (input, _) =
+    opt(|src| whitespace_with_newline_before_pipe(src))
+      .parse(input)?;
   let (input, _) =
     opt(|src| whitespace_with_newline_before_close_tag(src, ";"))
       .parse(input)?;

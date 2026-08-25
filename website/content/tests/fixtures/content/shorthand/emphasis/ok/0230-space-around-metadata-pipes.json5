@@ -1,0 +1,78 @@
+
+{
+  description: "Whitespace around metadata pipes in shorthand: emphasis",
+  parser: "shorthand",
+  given: ";;alfa \n |bravo|charlie: delta|echo|foxtrot: golf;;",
+  status: {
+    ok: {
+      attrs: [
+        {
+          key: "charlie",
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "delta",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        },
+        {
+          key: "foxtrot",
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "golf",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        }
+      ],
+      container: "content",
+      flags: [
+        {
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "bravo",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        },
+        {
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "echo",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        }
+      ],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>alfa</em>"
+  }
+}
+

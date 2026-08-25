@@ -8,6 +8,7 @@ use nom::{
   sequence::pair,
 };
 
+// Also not before metadata pipe
 pub fn whitespace_with_newline_not_before_close_tag<'a>(
   mut input: Input<'a>,
   target: &'a str,
@@ -22,6 +23,7 @@ pub fn whitespace_with_newline_not_before_close_tag<'a>(
   ))
   .parse(input)?;
   let (input, _) = not(line_ending).parse(input)?;
+  let (input, _) = not(tag("|")).parse(input)?;
   let (input, _) =
     not(pair(tag(target), tag(target))).parse(input)?;
   Ok((input, Input::new_extra(" ", vec![])))
