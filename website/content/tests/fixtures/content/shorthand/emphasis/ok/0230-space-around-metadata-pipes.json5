@@ -1,7 +1,7 @@
 {
   description: "Whitespace around metadata pipes in shorthand: emphasis",
   parser: "shorthand",
-  given: ";;alfa \n | \n bravo \n | \n charlie: \n delta \n | \n echo \n | \n foxtrot: \n golf \n ;;",
+  given: ";;alfa \n | \n bravo x \n | \n charlie: \n delta x \n | \n echo x \n | \n foxtrot: \n golf x \n ;;",
   status: {
     ok: {
       attrs: [
@@ -11,7 +11,7 @@
             {
               type: "text",
               container: "content",
-              payload: "delta",
+              payload: "delta x",
               subtype: "normal",
               template: "default"
             }
@@ -23,7 +23,7 @@
             {
               type: "text",
               container: "content",
-              payload: "golf",
+              payload: "golf x",
               subtype: "normal",
               template: "default"
             }
@@ -37,7 +37,7 @@
             {
               type: "text",
               container: "content",
-              payload: "bravo",
+              payload: "bravo x",
               subtype: "normal",
               template: "default"
             }
@@ -48,7 +48,7 @@
             {
               type: "text",
               container: "content",
-              payload: "echo",
+              payload: "echo x",
               subtype: "normal",
               template: "default"
             }
