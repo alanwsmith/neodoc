@@ -3,6 +3,7 @@ use minijinja::Environment;
 use minijinja::syntax::SyntaxConfig;
 
 use crate::neo_error::NeoError;
+use crate::render::functions::content::content;
 use crate::render::functions::plain_text::plain_text;
 
 static DEFAULT_TEMPLATES: Dir<'_> =
@@ -40,6 +41,7 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
       }
     }
   }
+  env.add_function("content", content);
   env.add_function("plain_text", plain_text);
   Ok(env)
 }

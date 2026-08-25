@@ -1,1 +1,1 @@
-<sup id="neo-footnote-[@ plain_text(current) @]" class="neo-footnote"><a href="#neo-footnote-key-[@ plain_text(current) @]">[@ plain_text(current) @]</a></sup>
+<sup id="neo-footnote-[@ plain_text(current) @]" class="neo-footnote"><a href="#neo-footnote-target-[@ plain_text(current) @]">[@ plain_text(current) @]</a></sup>
