@@ -3,24 +3,24 @@
   given: ";;\\\\;;",
   parser: "shorthand",
   status: {
-    "ok": {
-      "attrs": [],
-      "type": "shorthand",
-      "container": "content",
-      "payload": [
+    ok: {
+      attrs: [],
+      type: "shorthand",
+      container: "content",
+      payload: [
         {
-          "type": "text",
-          "container": "content",
-          "payload": "\\",
-          "subtype": "escaped",
-          "template": "default"
+          type: "text",
+          container: "content",
+          payload: "\\",
+          subtype: "escaped",
+          template: "default"
         }
       ],
-      "flags": [],
-      "subtype": "emphasis",
-      "template": "default"
+      flags: [],
+      subtype: "emphasis",
+      template: "default"
     }
   },
-  "remainder": "",
-  "html": { "ok": "<em>\\</em>" }
+  remainder: "",
+  html: { ok: "<em>\\</em>" }
 }
