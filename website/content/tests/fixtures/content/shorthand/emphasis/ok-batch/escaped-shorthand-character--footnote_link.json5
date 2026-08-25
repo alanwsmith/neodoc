@@ -23,6 +23,6 @@
   },
   remainder: "",
   html: {
-    ok: "<em>\\^</em>"
+    ok: "<em>^</em>"
   }
 }

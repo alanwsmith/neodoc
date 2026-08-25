@@ -23,6 +23,6 @@
   },
   remainder: "",
   html: {
-    ok: "<em>\\[@ shorthand.token_html @]</em>"
+    ok: "<em>[@ shorthand.token_html @]</em>"
   }
 }

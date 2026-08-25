@@ -23,6 +23,6 @@
   },
   remainder: "",
   html: {
-    ok: "<em>\\&gt;</em>"
+    ok: "<em>&gt;</em>"
   }
 }
