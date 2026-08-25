@@ -1,1 +1,1 @@
-link
+<a href="[@ safe_text(current.flags[0]) @]" class="neo-link">[@ content(current) @]</a>

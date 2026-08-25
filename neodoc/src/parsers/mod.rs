@@ -1,6 +1,7 @@
 pub mod block;
 pub mod container;
 pub mod content;
+pub mod metadata;
 pub mod named_span;
 pub mod section;
 pub mod sections;

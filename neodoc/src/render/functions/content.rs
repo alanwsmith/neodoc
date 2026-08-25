@@ -14,6 +14,7 @@ pub fn content(input: Value) -> Result<Value, Error> {
       .collect::<Vec<_>>()
       .join(""),
     Content::Text { payload, .. } => payload.to_string(),
+    Content::RenderArray(array) => "todo".to_string(),
   };
   Ok(Value::from_safe_string(text))
 }

@@ -1,10 +1,10 @@
-use include_dir::{Dir, include_dir};
-use minijinja::Environment;
-use minijinja::syntax::SyntaxConfig;
-
 use crate::neo_error::NeoError;
 use crate::render::functions::content::content;
 use crate::render::functions::plain_text::plain_text;
+use crate::render::functions::safe_text::safe_text;
+use include_dir::{Dir, include_dir};
+use minijinja::Environment;
+use minijinja::syntax::SyntaxConfig;
 
 static DEFAULT_TEMPLATES: Dir<'_> =
   include_dir!("$CARGO_MANIFEST_DIR/src/html_templates");
@@ -43,5 +43,6 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
   }
   env.add_function("content", content);
   env.add_function("plain_text", plain_text);
+  env.add_function("safe_text", safe_text);
   Ok(env)
 }

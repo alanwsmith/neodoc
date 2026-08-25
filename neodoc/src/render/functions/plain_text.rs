@@ -1,7 +1,6 @@
+use crate::parsers::content::Content;
 use minijinja::{Error, Value};
 use serde::Deserialize;
-
-use crate::parsers::content::Content;
 
 pub fn plain_text(input: Value) -> Result<Value, Error> {
   let content = Content::deserialize(&input)?;
@@ -14,6 +13,7 @@ pub fn plain_text(input: Value) -> Result<Value, Error> {
       .collect::<Vec<_>>()
       .join(""),
     Content::Text { payload, .. } => payload.to_string(),
+    Content::RenderArray(array) => "todo".to_string(),
   };
   Ok(Value::from_safe_string(text))
 }

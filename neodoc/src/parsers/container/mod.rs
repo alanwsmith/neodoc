@@ -1,7 +1,5 @@
-pub mod metadata;
-
-use crate::parsers::container::metadata::Metadata;
 use crate::parsers::content::Content;
+use crate::parsers::metadata::Metadata;
 use crate::parsers::section::bound::SectionBound;
 use serde::{Deserialize, Serialize};
 
