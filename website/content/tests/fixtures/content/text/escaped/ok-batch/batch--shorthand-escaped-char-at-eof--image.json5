@@ -7,7 +7,7 @@
       container: "content",
       payload: "!",
       subtype: "escaped",
-      template: "default"
+      template: "default",
       type: "text",
     }
   },

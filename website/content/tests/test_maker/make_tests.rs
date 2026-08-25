@@ -107,25 +107,26 @@ fn make_shorthand_chars_for_shorthands(
 
   let prefix = "templates/shorthand_chars_for_shorthands";
   for shorthand in config.shorthands.iter() {
-    //   for entry in glob(&format!("{}/**/*.json5", prefix))? {
-    //     let start_path = entry?;
-    //     let template =
-    //       env.get_template(&start_path.display().to_string())?;
-    //     let path = PathBuf::from(format!(
-    //       "../fixtures/{}/{}{}.json5",
-    //       start_path
-    //         .strip_prefix(prefix)
-    //         .unwrap()
-    //         .parent()
-    //         .unwrap()
-    //         .display()
-    //         .to_string(),
-    //       start_path.file_stem().unwrap().display().to_string(),
-    //       shorthand.name
-    //     ));
-    //     let content = template.render(context!(shorthand))?;
-    //     write_with_mkdir(&path, &content)?;
-    //   }
+    for entry in glob(&format!("{}/**/*.json5", prefix))? {
+      let start_path = entry?;
+      let template =
+        env.get_template(&start_path.display().to_string())?;
+      let path = PathBuf::from(format!(
+        "../fixtures/{}/{}{}.json5",
+        start_path
+          .strip_prefix(prefix)
+          .unwrap()
+          .parent()
+          .unwrap()
+          .display()
+          .to_string(),
+        start_path.file_stem().unwrap().display().to_string(),
+        shorthand.name
+      ));
+      let content = template.render(context!(shorthand))?;
+      dbg!(content);
+      //    write_with_mkdir(&path, &content)?;
+    }
   }
 
   //
