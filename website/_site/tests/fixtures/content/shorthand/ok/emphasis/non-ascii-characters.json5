@@ -1,0 +1,20 @@
+{
+  "description": "Non-ASCII characters",
+  "given": ";;テスト;;",
+  "parser": "shorthand",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "type": "shorthand",
+      "container": "content",
+      "payload": {
+        "payload": "テスト"
+      },
+      "subtype": "emphasis",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "テスト" }
+}
+
