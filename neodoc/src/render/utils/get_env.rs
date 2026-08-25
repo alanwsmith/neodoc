@@ -1,7 +1,7 @@
 use crate::neo_error::NeoError;
-use crate::render::functions::content::content;
 use crate::render::functions::plain_text::plain_text;
 use crate::render::functions::safe_text::safe_text;
+use crate::render::functions::text::text;
 use include_dir::{Dir, include_dir};
 use minijinja::Environment;
 use minijinja::syntax::SyntaxConfig;
@@ -41,9 +41,9 @@ pub fn get_env() -> Result<Environment<'static>, NeoError> {
       }
     }
   }
-  env.add_function("content", content);
   env.add_function("plain_text", plain_text);
-  env.add_function("url_text", plain_text);
   env.add_function("safe_text", safe_text);
+  env.add_function("text", text);
+  env.add_function("url_text", plain_text);
   Ok(env)
 }

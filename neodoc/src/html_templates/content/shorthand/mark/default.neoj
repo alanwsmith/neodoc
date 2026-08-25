@@ -1,1 +1,1 @@
-<mark>[@ content(current) @]</mark>
+<mark>[@ text(current) @]</mark>
