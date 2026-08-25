@@ -2,8 +2,10 @@ use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::support::*;
 use nom::branch::alt;
+use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
 use nom::character::complete::space0;
+use nom::character::complete::space1;
 use nom::combinator::not;
 use nom::combinator::opt;
 use nom::multi::many0;
@@ -29,20 +31,24 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   let (input, metadata) = emphasis_metadata.parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   let flags = metadata
+    .clone()
     .into_iter()
     .filter(|md| matches!(md, Content::Flag { .. }))
     .collect();
-
+  let attrs = metadata
+    .into_iter()
+    .filter(|md| matches!(md, Content::Attr { .. }))
+    .collect();
   Ok((
     input,
     Content::Span {
-      attrs: vec![],
-      r#type: "shorthand".to_string(),
+      attrs,
       container: "content".to_string(),
-      payload,
       flags,
+      payload,
       subtype: "emphasis".to_string(),
       template: "default".to_string(),
+      r#type: "shorthand".to_string(),
     },
   ))
 }
@@ -51,8 +57,29 @@ pub fn emphasis_metadata(
   mut input: Input
 ) -> IResult<Input, Vec<Content>> {
   input.extra.push("emphasis_metadata");
-  let (input, metadata) = many0(emphasis_flag).parse(input)?;
+  // REMINDER: The ordering of attr in front
+  // of flag is required for proper functioning
+  let (input, metadata) =
+    many0(alt((emphasis_attr, emphasis_flag))).parse(input)?;
   Ok((input, metadata))
+}
+
+pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
+  input.extra.push("emphasis_attr");
+  let (input, _) = tag("|").parse(input)?;
+  let (input, key) = is_not(" :|;\n\r\t\\").parse(input)?;
+  let (input, _) = tag(":").parse(input)?;
+  // TODO: Set up this space so it can cross a single newline
+  let (input, _) = space1.parse(input)?;
+  let (input, payload) =
+    many1(emphasis_shorthand_text).parse(input)?;
+  Ok((
+    input,
+    Content::Attr {
+      key: key.to_string(),
+      payload,
+    },
+  ))
 }
 
 pub fn emphasis_flag(mut input: Input) -> IResult<Input, Content> {
