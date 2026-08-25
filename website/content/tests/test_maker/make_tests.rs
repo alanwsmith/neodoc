@@ -1,6 +1,9 @@
 #!/usr/bin/env cargo -Zscript
 
 ---
+[package]
+edition = "2024"
+
 [dependencies]
 glob = "0.3.4"
 minijinja = { version= "2.24.0", features = ["custom_syntax", "debug", "loader"] }
@@ -211,8 +214,8 @@ pub fn write_with_mkdir(
   content: &str,
 ) -> Result<(), Error> {
   if let Some(parent_dir) = output_path.parent() {
-    std::fs::create_dir_all(parent_dir)?;
+    fs::create_dir_all(parent_dir)?;
   }
-  std::fs::write(output_path, content)?;
+  fs::write(output_path, content)?;
   Ok(())
 }
