@@ -11,8 +11,8 @@
         {
           "type": "text",
           "container": "content",
-          "payload": "--",
-          "subtype": "normal",
+          "payload": "\\",
+          "subtype": "escaped",
           "template": "default"
         }
       ],
@@ -22,5 +22,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "<em>--</em>" }
+  "html": { "ok": "<em>\\</em>" }
 }

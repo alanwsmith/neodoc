@@ -17,7 +17,8 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = space0.parse(input)?;
   let (input, _) = opt(single_newline_trim).parse(input)?;
   let (input, payload) =
-    many0(alt((emphasis_shorthand_text,))).parse(input)?;
+    many0(alt((emphasis_shorthand_text, escaped_backslash)))
+      .parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   Ok((
     input,

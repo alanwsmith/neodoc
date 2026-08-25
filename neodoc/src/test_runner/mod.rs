@@ -66,7 +66,7 @@ mod tests {
         Ok(test_json) => {
           // REMINDER: Use this to solo tests based on their
           // given values.
-          if &test_json.given == "\\\\" {
+          if &test_json.given != "" {
             println!(
               "{}: {} - {}",
               test_count, &test_json.parser, &test_json.description
