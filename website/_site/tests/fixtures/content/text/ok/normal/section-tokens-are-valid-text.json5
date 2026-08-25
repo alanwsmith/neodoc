@@ -3,7 +3,7 @@
   "given": "--",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "payload": "--",
       "subtype": "normal",
       "template": "default",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "--" }
+  "html": { ok: "--" }
 }

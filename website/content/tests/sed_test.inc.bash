@@ -5,8 +5,8 @@
 # -E in sed is for extended (modern regex)
 # -i in sed sets up to edit the files in place
 
-find "./templates" \
-  -type f \( -iname "*.rs" -o -iname "*.json" \) -print0 | xargs -0 sed -E -i "" \
-  's|section\.|shorthand.|g'
+find "." \
+  -type f \( -iname "*.rs" -o -iname "*.json5" \) -print0 | xargs -0 sed -E -i "" \
+  's|"ok"|ok|g'
 
 

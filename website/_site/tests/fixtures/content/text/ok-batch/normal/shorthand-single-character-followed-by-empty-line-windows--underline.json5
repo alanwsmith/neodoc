@@ -3,7 +3,7 @@
   "given": "_\r\n\r\n",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "type": "text",
       "container": "content",
       "payload": "_",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "\r\n\r\n",
-  "html": { "ok": "_" }
+  "html": { ok: "_" }
 }

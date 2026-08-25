@@ -3,7 +3,7 @@
   "given": "alfa  \r\n  bravo",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "type": "text",
       "container": "content",
       "payload": "alfa bravo",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "alfa bravo" }
+  "html": { ok: "alfa bravo" }
 }

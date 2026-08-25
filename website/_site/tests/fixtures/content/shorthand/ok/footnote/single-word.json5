@@ -3,7 +3,7 @@
   "parser": "shorthand",
   "given": "^^alfa^^",
   "status": {
-    "ok": {
+    ok: {
       "attrs": [],
       "type": "shorthand",
       "container": "content",
@@ -23,6 +23,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<sup id=\"neo-footnote-alfa\" class=\"neo-footnote\"><a href=\"#neo-footnote-target-alfa\">alfa</a></sup>"
+    ok: "<sup id=\"neo-footnote-alfa\" class=\"neo-footnote\"><a href=\"#neo-footnote-target-alfa\">alfa</a></sup>"
   }
 }

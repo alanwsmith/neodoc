@@ -3,7 +3,7 @@
   "given": "[@ shorthand.token @]テスト",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "type": "text",
       "container": "content",
       "payload": "[@ shorthand.token @]テスト",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "[@ shorthand.token @]テスト" }
+  "html": { ok: "[@ shorthand.token @]テスト" }
 }

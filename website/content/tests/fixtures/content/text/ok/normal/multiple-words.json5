@@ -3,7 +3,7 @@
   "given": "alfa bravo",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "payload": "alfa bravo",
       "subtype": "normal",
       "template": "default",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "alfa bravo" }
+  "html": { ok: "alfa bravo" }
 }

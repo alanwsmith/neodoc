@@ -3,7 +3,7 @@
   "given": ";;--;;",
   "parser": "shorthand",
   "status": {
-    "ok": {
+    ok: {
       "attrs": [],
       "type": "shorthand",
       "container": "content",
@@ -22,5 +22,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "<em>--</em>" }
+  "html": { ok: "<em>--</em>" }
 }

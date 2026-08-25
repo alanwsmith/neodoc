@@ -3,7 +3,7 @@
   "parser": "shorthand",
   "given": ";;alfa;;",
   "status": {
-    "ok": {
+    ok: {
       "attrs": [],
       "type": "shorthand",
       "container": "content",
@@ -23,6 +23,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<em>alfa</em>"
+    ok: "<em>alfa</em>"
   }
 }

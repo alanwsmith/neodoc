@@ -3,7 +3,7 @@
   "given": "テスト",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "type": "text",
       "container": "content",
       "payload": "テスト",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "テスト" }
+  "html": { ok: "テスト" }
 }

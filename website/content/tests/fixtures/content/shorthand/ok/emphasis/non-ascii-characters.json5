@@ -3,7 +3,7 @@
   "given": ";;テスト;;",
   "parser": "shorthand",
   "status": {
-    "ok": {
+    ok: {
       "attrs": [],
       "container": "content",
       "flags": [],
@@ -20,5 +20,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "<em>テスト</em>" }
+  "html": { ok: "<em>テスト</em>" }
 }

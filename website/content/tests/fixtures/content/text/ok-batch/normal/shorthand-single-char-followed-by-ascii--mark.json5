@@ -3,7 +3,7 @@
   "given": "+alfa",
   "parser": "text",
   "status": {
-    "ok": {
+    ok: {
       "type": "text",
       "container": "content",
       "payload": "+alfa",
@@ -12,5 +12,5 @@
     }
   },
   "remainder": "",
-  "html": { "ok": "+alfa" }
+  "html": { ok: "+alfa" }
 }
