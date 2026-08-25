@@ -1,5 +1,5 @@
 {
-  "description": "End at empty line (\\r\\n\\r\\n)",
+  "description": "End at empty line (\\r\\n\\r\\n): emphasis",
   "given": ";;alfa;;\r\n\r\n",
   "parser": "shorthand",
   "status": {

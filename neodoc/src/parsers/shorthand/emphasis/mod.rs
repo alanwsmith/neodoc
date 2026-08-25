@@ -1,6 +1,7 @@
 use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::support::normal_text_characters::normal_text_characters;
+use crate::parsers::support::single_newline_trim::single_newline_trim;
 use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
@@ -41,7 +42,7 @@ pub fn emphasis_shorthand_text(
   let (input, snippets) = many1(alt((
     space_not_before_empty_line,
     normal_text_characters,
-    // single_newline_to_space,
+    single_newline_trim,
     // space_before_empty_line,
     // all_single_shorthand_tokens,
   )))

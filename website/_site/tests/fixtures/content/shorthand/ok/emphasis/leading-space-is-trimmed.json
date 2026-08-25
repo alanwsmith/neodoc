@@ -1,5 +1,5 @@
 {
-  "description": "Leading space is preserved",
+  "description": "Leading space is trimmed: emphasis",
   "given": ";; alfa;;",
   "parser": "shorthand",
   "status": {
