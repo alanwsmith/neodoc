@@ -6,6 +6,7 @@ pub mod image;
 pub mod mark;
 pub mod strike;
 pub mod strong;
+pub mod underline;
 
 use emphasis::*;
 use footnote::*;
@@ -14,6 +15,7 @@ use image::*;
 use mark::*;
 use strike::*;
 use strong::*;
+use underline::*;
 
 use crate::Input;
 use crate::parsers::content::Content;
@@ -32,6 +34,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
     mark_shorthand,
     strike_shorthand,
     strong_shorthand,
+    underline_shorthand,
   ))
   .parse(input)?;
   Ok((input, payload))
