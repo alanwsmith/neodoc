@@ -17,7 +17,8 @@
         }
       ],
       flags: [
-        [
+        { 
+          payload: [
           {
             container: "content",
             payload: "bravo",
@@ -25,7 +26,7 @@
             template: "default",
             type: "text"
           }
-        ]
+        ]}
       ],
       subtype: "link",
       template: "default"

@@ -1,4 +1,4 @@
 <a 
-  href="[@ "bravo" @]" 
+  href="[@ url_text(current.flags[0]) @]" 
   class="neo-link"
   >[@ text(current) @]</a>

@@ -5,6 +5,8 @@ use serde::Deserialize;
 pub fn plain_text(input: Value) -> Result<Value, Error> {
   let content = Content::deserialize(&input)?;
   let text = match content {
+    Content::Attr { key, payload } => "TOOD: ATTR".to_string(),
+    Content::Flag { payload } => "TOOD: FLAG".to_string(),
     Content::Span { payload, .. } => payload
       .iter()
       .map(|p| {

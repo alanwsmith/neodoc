@@ -1,5 +1,4 @@
 use crate::parsers::content::Content;
-use crate::parsers::metadata::Metadata;
 use crate::parsers::section::bound::SectionBound;
 use serde::{Deserialize, Serialize};
 
@@ -16,9 +15,9 @@ pub enum Container {
   },
   Section {
     container: String,
-    attrs: Vec<Metadata>,
+    attrs: Vec<Content>,
     bound: SectionBound,
-    flags: Vec<Metadata>,
+    flags: Vec<Content>,
     payload: Vec<Container>,
     subtype: String,
     template: String,

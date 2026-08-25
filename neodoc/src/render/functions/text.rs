@@ -10,6 +10,30 @@ pub fn text(
 ) -> Result<Value, Error> {
   if let Ok(data) = Content::deserialize(&input) {
     let text = match data.clone() {
+      Content::Attr { payload, .. } => {
+        let out = payload
+          .iter()
+          .map(|item| {
+            text(state, Value::from_serialize(item))
+              .unwrap()
+              .to_string()
+          })
+          .collect::<Vec<_>>()
+          .join("");
+        out.to_string()
+      }
+      Content::Flag { payload } => {
+        let out = payload
+          .iter()
+          .map(|item| {
+            text(state, Value::from_serialize(item))
+              .unwrap()
+              .to_string()
+          })
+          .collect::<Vec<_>>()
+          .join("");
+        out.to_string()
+      }
       Content::Span { payload, .. } => {
         let out = payload
           .iter()

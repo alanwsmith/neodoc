@@ -5,5 +5,5 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum Metadata {
   Attr { key: String, payload: Vec<Content> },
-  Flag(Vec<Content>),
+  Flag { payload: Vec<Content> },
 }
