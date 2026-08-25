@@ -10,4 +10,3 @@ pub fn normal_text_characters(
     is_not("@`~!^*()_<>;+ \r\n\t\\").parse(input)?;
   Ok((input, snippet))
 }
-

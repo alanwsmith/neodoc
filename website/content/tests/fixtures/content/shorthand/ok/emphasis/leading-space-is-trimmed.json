@@ -1,6 +1,6 @@
 {
   "description": "Leading space is trimmed: emphasis",
-  "given": ";; alfa;;",
+  "given": ";;  alfa;;",
   "parser": "shorthand",
   "status": {
     "ok": {

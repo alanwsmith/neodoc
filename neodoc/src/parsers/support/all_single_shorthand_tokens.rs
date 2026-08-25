@@ -5,8 +5,9 @@ use nom::combinator::not;
 use nom::{IResult, Parser};
 
 pub fn all_single_shorthand_tokens(
-  input: Input
+  mut input: Input
 ) -> IResult<Input, Input> {
+  input.extra.push("all_sinle_shorthand_tokens");
   let (input, token) = alt((
     single_astrisk,
     single_at_symbol,

@@ -2,6 +2,7 @@ use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::support::normal_text_characters::normal_text_characters;
 use crate::parsers::support::single_newline_trim::single_newline_trim;
+use crate::parsers::support::space_before_closing_tag::space_before_closing_tag;
 use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
@@ -38,8 +39,8 @@ pub fn emphasis_shorthand_text(
 ) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand_text");
   let (input, _) = not(pair(tag(";"), tag(";"))).parse(input)?;
-
   let (input, snippets) = many1(alt((
+    |src| space_before_closing_tag(src, ";"),
     space_not_before_empty_line,
     normal_text_characters,
     single_newline_trim,
@@ -62,17 +63,4 @@ pub fn emphasis_shorthand_text(
       subtype: "normal".to_string(),
     },
   ))
-
-  // let (input, payload) = is_not(";")
-  //   .map(|x: Input| Content::Text {
-  //     r#type: "text".to_string(),
-  //     container: "content".to_string(),
-  //     payload: x.to_string(),
-  //     subtype: "normal".to_string(),
-  //     template: "default".to_string(),
-  //   })
-  //   .parse(input)?;
-  // Ok((input, payload))
-
-  //
 }

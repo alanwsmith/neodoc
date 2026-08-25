@@ -6,8 +6,9 @@ use nom::{
 };
 
 pub fn space_before_empty_line(
-  input: Input
+  mut input: Input
 ) -> IResult<Input, Input> {
+  input.extra.push("space_before_empty_line");
   let (input, _) = space1.parse(input)?;
   let (input, _) =
     peek((line_ending, space0, line_ending)).parse(input)?;

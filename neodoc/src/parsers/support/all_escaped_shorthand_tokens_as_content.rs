@@ -5,8 +5,9 @@ use nom::bytes::complete::tag;
 use nom::{IResult, Parser};
 
 pub fn all_escaped_shorthand_tokens_as_content(
-  input: Input
+  mut input: Input
 ) -> IResult<Input, Content> {
+  input.extra.push("all_escaped_shorthand_tokens_as_content");
   let (input, payload) = alt((
     escaped_astrisk,
     escaped_at_symbol,
