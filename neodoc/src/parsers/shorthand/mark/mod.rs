@@ -10,9 +10,9 @@ use text::*;
 
 pub fn mark_shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("mark_shorthand");
-  let (input, _) = pair(tag("!"), tag("!")).parse(input)?;
+  let (input, _) = pair(tag("+"), tag("+")).parse(input)?;
   let (input, payload) = many0(mark_shorthand_text).parse(input)?;
-  let (input, _) = pair(tag("!"), tag("!")).parse(input)?;
+  let (input, _) = pair(tag("+"), tag("+")).parse(input)?;
   Ok((
     input,
     Content::Span {

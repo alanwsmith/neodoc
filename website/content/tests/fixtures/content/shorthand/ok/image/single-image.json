@@ -1,0 +1,28 @@
+{
+  "description": "Single image shorthand: image",
+  "parser": "shorthand",
+  "given": "!!image_target!!",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "type": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "type": "text",
+          "container": "content",
+          "payload": "image_target",
+          "subtype": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subtype": "image",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": {
+    "ok": "<img src=\"image_target\" class=\"neo-image\" />"
+  }
+}

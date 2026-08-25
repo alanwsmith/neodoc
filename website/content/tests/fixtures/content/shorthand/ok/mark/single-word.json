@@ -1,7 +1,7 @@
 {
   "description": "Single word in shorthand: mark",
   "parser": "shorthand",
-  "given": "!!alfa!!",
+  "given": "++alfa++",
   "status": {
     "ok": {
       "attrs": [],

@@ -2,6 +2,7 @@ pub mod code;
 pub mod emphasis;
 pub mod footnote;
 pub mod footnote_target;
+pub mod image;
 pub mod mark;
 pub mod strike;
 pub mod strong;
@@ -9,6 +10,7 @@ pub mod strong;
 use emphasis::*;
 use footnote::*;
 use footnote_target::*;
+use image::*;
 use mark::*;
 use strike::*;
 use strong::*;
@@ -26,6 +28,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
     emphasis_shorthand,
     footnote_shorthand,
     footnote_target_shorthand,
+    image_shorthand,
     mark_shorthand,
     strike_shorthand,
     strong_shorthand,

@@ -1,1 +1,1 @@
-image
+<img src="[@ plain_text(current) @]" class="neo-image" />
