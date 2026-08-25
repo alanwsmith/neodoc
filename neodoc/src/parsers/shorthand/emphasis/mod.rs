@@ -5,7 +5,6 @@ use nom::branch::alt;
 use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
 use nom::character::complete::space0;
-use nom::character::complete::space1;
 use nom::combinator::not;
 use nom::combinator::opt;
 use nom::multi::many0;
