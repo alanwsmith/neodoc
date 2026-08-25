@@ -13,12 +13,12 @@
           payload: "alfa",
           subtype: "normal",
           template: "default",
-          "type": "text"
+          type: "text"
         }
       ],
       subtype: "emphasis",
       template: "default",
-      "type": "shorthand"
+      type: "shorthand"
     }
   },
   "remainder": "\r\n\r\n",

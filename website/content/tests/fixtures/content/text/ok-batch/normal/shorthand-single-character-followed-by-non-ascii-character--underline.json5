@@ -4,7 +4,7 @@
   parser: "text",
   status: {
     ok: {
-      "type": "text",
+      type: "text",
       container: "content",
       payload: "_テスト",
       subtype: "normal",

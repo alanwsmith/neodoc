@@ -7,7 +7,7 @@
       container: "content",
       payload: "alfa ",
       subtype: "normal",
-      "type": "text",
+      type: "text",
       template: "default"
     }
   },

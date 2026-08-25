@@ -20,22 +20,22 @@
                   payload: "alfa bravo charlie",
                   subtype: "normal",
                   template: "default",
-                  "type": "text"
+                  type: "text"
                 }
               ],
               subtype: "normal",
               template: "default",
-              "type": "paragraph"
+              type: "paragraph"
             }
           ],
           subtype: "normal",
           template: "default",
-          "type": "p"
+          type: "p"
         }
       ],
       subtype: "normal",
       template: "default",
-      "type": "group"
+      type: "group"
     }
   },
   "remainder": "",

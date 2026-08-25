@@ -7,13 +7,13 @@
       attrs: [],
       container: "content",
       flags: [],
-      "type": "shorthand",
+      type: "shorthand",
       payload: [{
         container: "content",
         payload: "テスト",
         subtype: "normal",
         template: "default",
-        "type": "text"
+        type: "text"
       }],
       subtype: "emphasis",
       template: "default"

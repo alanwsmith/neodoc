@@ -7,7 +7,7 @@
       payload: "alfa bravo",
       subtype: "normal",
       template: "default",
-      "type": "text",
+      type: "text",
       container: "content"
     }
   },

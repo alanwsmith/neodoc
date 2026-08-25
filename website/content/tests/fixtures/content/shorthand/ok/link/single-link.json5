@@ -5,11 +5,11 @@
   status: {
     ok: {
       attrs: [],
-      "type": "shorthand",
+      type: "shorthand",
       container: "content",
       payload: [
         {
-          "type": "text",
+          type: "text",
           container: "content",
           payload: "alfa",
           subtype: "normal",
@@ -23,7 +23,7 @@
             payload: "bravo",
             subtype: "normal",
             template: "default",
-            "type": "text"
+            type: "text"
           }
         ]
       ],

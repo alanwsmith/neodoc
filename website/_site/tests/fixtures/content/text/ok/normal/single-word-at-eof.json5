@@ -5,7 +5,7 @@
   status: {
     ok: {
       container: "content",
-      "type": "text",
+      type: "text",
       payload: "alfa",
       subtype: "normal",
       template: "default"

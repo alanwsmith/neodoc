@@ -5,11 +5,11 @@
   status: {
     ok: {
       attrs: [],
-      "type": "shorthand",
+      type: "shorthand",
       container: "content",
       payload: [
         {
-          "type": "text",
+          type: "text",
           container: "content",
           payload: "image_target",
           subtype: "normal",
