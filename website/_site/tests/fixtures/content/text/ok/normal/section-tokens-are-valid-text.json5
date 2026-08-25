@@ -1,8 +1,8 @@
 {
   "description": "Section/attribute tokens are valid text",
-  "given": "--",
-  "parser": "text",
-  "status": {
+  given: "--",
+  parser: "text",
+  status: {
     ok: {
       "payload": "--",
       "subtype": "normal",

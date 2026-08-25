@@ -1,13 +1,13 @@
 {
   "description": "Single Section",
-  "given": "-- p\n\nalfa bravo charlie",
-  "parser": "sections",
-  "status": {
+  given: "-- p\n\nalfa bravo charlie",
+  parser: "sections",
+  status: {
     ok: {
       "container": "sections",
       "payload": [
         {
-          "attrs": [],
+          attrs: [],
           "bound": "full",
           "container": "section",
           "flags": [],

@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by tab: [@ shorthand.name @]",
-  "given": "[@ shorthand.token @]\t",
-  "parser": "text",
-  "status": {
+  given: "[@ shorthand.token @]\t",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

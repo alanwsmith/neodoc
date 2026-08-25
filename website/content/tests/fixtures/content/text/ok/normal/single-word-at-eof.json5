@@ -1,8 +1,8 @@
 {
   "description": "Single word at eof",
-  "parser": "text",
-  "given": "alfa",
-  "status": {
+  parser: "text",
+  given: "alfa",
+  status: {
     ok: {
       "container": "content",
       "type": "text",

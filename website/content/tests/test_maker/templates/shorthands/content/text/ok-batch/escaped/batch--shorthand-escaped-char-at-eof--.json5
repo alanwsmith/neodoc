@@ -1,8 +1,8 @@
 {
   "description": "Shorthand escaped character at eof: [@ shorthand.name @]",
-  "given": "\\[@ shorthand.token @]",
-  "parser": "text",
-  "status": {
+  given: "\\[@ shorthand.token @]",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

@@ -1,8 +1,8 @@
 {
   "description": "Shorthand tag fails: strike",
-  "given": "~~",
-  "parser": "text",
-  "status": {
+  given: "~~",
+  parser: "text",
+  status: {
     "err": {}
   }
 }

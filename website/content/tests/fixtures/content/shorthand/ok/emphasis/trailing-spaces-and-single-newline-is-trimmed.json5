@@ -1,10 +1,10 @@
 {
   "description": "Trailing spaces and single newline is trimmed: emphasis",
-  "given": ";;alfa  \n  ;;",
-  "parser": "shorthand",
-  "status": {
+  given: ";;alfa  \n  ;;",
+  parser: "shorthand",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "container": "content",
       "flags": [],
       "payload": [

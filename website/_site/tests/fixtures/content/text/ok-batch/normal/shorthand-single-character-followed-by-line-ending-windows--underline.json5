@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by line_ending (\\r\\n): underline",
-  "given": "_\r\n",
-  "parser": "text",
-  "status": {
+  given: "_\r\n",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

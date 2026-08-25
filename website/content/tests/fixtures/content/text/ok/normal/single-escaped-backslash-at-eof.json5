@@ -1,8 +1,8 @@
 {
   "description": "Single escaped backslash at eof",
-  "given": "\\\\",
-  "parser": "text",
-  "status": {
+  given: "\\\\",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

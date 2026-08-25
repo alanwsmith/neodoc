@@ -1,8 +1,8 @@
 {
   "description": "Shorthand escaped character at eof: underline",
-  "given": "\\_",
-  "parser": "text",
-  "status": {
+  given: "\\_",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

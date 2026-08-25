@@ -1,10 +1,10 @@
 {
   "description": "End at empty line (\\r\\n\\r\\n): emphasis",
-  "given": ";;alfa;;\r\n\r\n",
-  "parser": "shorthand",
-  "status": {
+  given: ";;alfa;;\r\n\r\n",
+  parser: "shorthand",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "container": "content",
       "flags": [],
       "payload": [

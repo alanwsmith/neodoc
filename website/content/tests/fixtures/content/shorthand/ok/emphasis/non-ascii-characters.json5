@@ -1,10 +1,10 @@
 {
   "description": "Non-ASCII characters",
-  "given": ";;テスト;;",
-  "parser": "shorthand",
-  "status": {
+  given: ";;テスト;;",
+  parser: "shorthand",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "container": "content",
       "flags": [],
       "type": "shorthand",

@@ -1,8 +1,8 @@
 {
   "description": "Non-ASCII characters",
-  "given": "テスト",
-  "parser": "text",
-  "status": {
+  given: "テスト",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

@@ -7,6 +7,6 @@
 
 find "." \
   -type f \( -iname "*.rs" -o -iname "*.json5" \) -print0 | xargs -0 sed -E -i "" \
-  's|"ok"|ok|g'
+  's|"attrs"|attrs|g'
 
 

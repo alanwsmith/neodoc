@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by non-ascii characters: footnote_link",
-  "given": "^テスト",
-  "parser": "text",
-  "status": {
+  given: "^テスト",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

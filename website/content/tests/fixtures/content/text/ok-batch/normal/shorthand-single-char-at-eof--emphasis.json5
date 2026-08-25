@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character at eof: emphasis",
-  "given": ";",
-  "parser": "text",
-  "status": {
+  given: ";",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

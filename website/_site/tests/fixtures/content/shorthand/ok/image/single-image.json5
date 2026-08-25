@@ -1,10 +1,10 @@
 {
   "description": "Single image shorthand: image",
-  "parser": "shorthand",
-  "given": "!!image_target!!",
-  "status": {
+  parser: "shorthand",
+  given: "!!image_target!!",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "type": "shorthand",
       "container": "content",
       "payload": [

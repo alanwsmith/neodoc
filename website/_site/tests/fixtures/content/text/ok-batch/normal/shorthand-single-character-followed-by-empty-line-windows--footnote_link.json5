@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by empty line (\\r\\n): footnote_link",
-  "given": "^\r\n\r\n",
-  "parser": "text",
-  "status": {
+  given: "^\r\n\r\n",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

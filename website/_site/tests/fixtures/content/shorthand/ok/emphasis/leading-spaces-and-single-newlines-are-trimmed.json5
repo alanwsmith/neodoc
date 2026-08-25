@@ -1,10 +1,10 @@
 {
   "description": "Leading spaces and single newlines (\\n) are trimmed: emphasis",
-  "given": ";;  \n  alfa;;",
-  "parser": "shorthand",
-  "status": {
+  given: ";;  \n  alfa;;",
+  parser: "shorthand",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "container": "content",
       "flags": [],
       "payload": [

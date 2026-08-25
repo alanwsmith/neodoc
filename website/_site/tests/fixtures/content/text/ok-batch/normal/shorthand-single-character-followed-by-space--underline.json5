@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by space: underline",
-  "given": "_ ",
-  "parser": "text",
-  "status": {
+  given: "_ ",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

@@ -1,10 +1,10 @@
 {
   "description": "Single word in shorthand: code",
-  "parser": "shorthand",
-  "given": "``alfa``",
-  "status": {
+  parser: "shorthand",
+  given: "``alfa``",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "type": "shorthand",
       "container": "content",
       "payload": [

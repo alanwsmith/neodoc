@@ -1,10 +1,10 @@
 {
   "description": "Trailing space is trimmed: emphasis",
-  "given": ";;alfa  ;;",
-  "parser": "shorthand",
-  "status": {
+  given: ";;alfa  ;;",
+  parser: "shorthand",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "container": "content",
       "flags": [],
       "payload": [

@@ -1,10 +1,10 @@
 {
   "description": "Single block, no attrs, no flags",
-  "given": "-- p\n\nalfa bravo charlie",
-  "parser": "section",
-  "status": {
+  given: "-- p\n\nalfa bravo charlie",
+  parser: "section",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "bound": "full",
       "container": "section",
       "flags": [],

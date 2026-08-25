@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by line_ending (\\r\\n): [@ shorthand.name @]",
-  "given": "[@ shorthand.token @]\r\n",
-  "parser": "text",
-  "status": {
+  given: "[@ shorthand.token @]\r\n",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

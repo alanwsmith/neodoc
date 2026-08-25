@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by tab: link",
-  "given": ">\t",
-  "parser": "text",
-  "status": {
+  given: ">\t",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

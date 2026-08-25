@@ -1,10 +1,10 @@
 {
   "description": "Single word in shorthand: underline",
-  "parser": "shorthand",
-  "given": "__alfa__",
-  "status": {
+  parser: "shorthand",
+  given: "__alfa__",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "type": "shorthand",
       "container": "content",
       "payload": [

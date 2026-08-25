@@ -1,8 +1,8 @@
 {
   "description": "Leading spaces and single newlines (\\n) are merged",
-  "given": "  \n  alfa",
-  "parser": "text",
-  "status": {
+  given: "  \n  alfa",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",

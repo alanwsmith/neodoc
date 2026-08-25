@@ -1,10 +1,10 @@
 {
   "description": "Multiple words on single line: emphasis",
-  "parser": "shorthand",
-  "given": ";;alfa bravo charlie;;",
-  "status": {
+  parser: "shorthand",
+  given: ";;alfa bravo charlie;;",
+  status: {
     ok: {
-      "attrs": [],
+      attrs: [],
       "type": "shorthand",
       "container": "content",
       "payload": [

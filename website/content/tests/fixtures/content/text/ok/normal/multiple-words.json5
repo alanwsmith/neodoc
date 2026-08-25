@@ -1,8 +1,8 @@
 {
   "description": "Multiple words",
-  "given": "alfa bravo",
-  "parser": "text",
-  "status": {
+  given: "alfa bravo",
+  parser: "text",
+  status: {
     ok: {
       "payload": "alfa bravo",
       "subtype": "normal",

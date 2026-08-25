@@ -1,8 +1,8 @@
 {
   "description": "Shorthand single character followed by tab: underline",
-  "given": "_\t",
-  "parser": "text",
-  "status": {
+  given: "_\t",
+  parser: "text",
+  status: {
     ok: {
       "type": "text",
       "container": "content",
