@@ -62,18 +62,19 @@ impl From<GlobError> for Error {
 fn main() -> Result<(), Error> {
   let config = Config::new()?;
   let env = get_env()?;
-  make_shorthand_characters_for_text(&config, &env)?;
+  make_shorthand_chars_for_text(&config, &env)?;
+  make_shorthand_chars_for_shorthands(&config, &env)?;
   println!("Porcess complete");
   Ok(())
 
   //
 }
 
-fn make_shorthand_characters_for_text(
+fn make_shorthand_chars_for_text(
   config: &Config,
   env: &Environment,
 ) -> Result<(), Error> {
-  let prefix = "templates/shorthand_characters_for_text";
+  let prefix = "templates/shorthand_chars_for_text";
   for shorthand in config.shorthands.iter() {
     for entry in glob(&format!("{}/**/*.json5", prefix))? {
       let start_path = entry?;
@@ -95,6 +96,39 @@ fn make_shorthand_characters_for_text(
       write_with_mkdir(&path, &content)?;
     }
   }
+  Ok(())
+}
+
+fn make_shorthand_chars_for_shorthands(
+  config: &Config,
+  env: &Environment,
+) -> Result<(), Error> {
+  //
+
+  let prefix = "templates/shorthand_chars_for_shorthands";
+  for shorthand in config.shorthands.iter() {
+    //   for entry in glob(&format!("{}/**/*.json5", prefix))? {
+    //     let start_path = entry?;
+    //     let template =
+    //       env.get_template(&start_path.display().to_string())?;
+    //     let path = PathBuf::from(format!(
+    //       "../fixtures/{}/{}{}.json5",
+    //       start_path
+    //         .strip_prefix(prefix)
+    //         .unwrap()
+    //         .parent()
+    //         .unwrap()
+    //         .display()
+    //         .to_string(),
+    //       start_path.file_stem().unwrap().display().to_string(),
+    //       shorthand.name
+    //     ));
+    //     let content = template.render(context!(shorthand))?;
+    //     write_with_mkdir(&path, &content)?;
+    //   }
+  }
+
+  //
   Ok(())
 }
 
@@ -122,6 +156,7 @@ struct Shorthand {
   name: String,
   token: String,
   token_name: String,
+  token_html: String,
 }
 
 impl Shorthand {
@@ -129,11 +164,13 @@ impl Shorthand {
     name: &str,
     token: &str,
     token_name: &str,
+    token_html: &str,
   ) -> Shorthand {
     Shorthand {
       name: name.to_string(),
       token: token.to_string(),
       token_name: token_name.to_string(),
+      token_html: token_html.to_string(),
     }
   }
 }
@@ -142,16 +179,16 @@ impl Config {
   fn new() -> Result<Config, Error> {
     Ok(Config {
       shorthands: vec![
-        Shorthand::new("code", "`", "backtick"),
-        Shorthand::new("emphasis", ";", "semicolon"),
-        Shorthand::new("footnote_link", "^", "caret"),
-        Shorthand::new("footnote_return", "@", "at_symbol"),
-        Shorthand::new("image", "!", "exclamation_point"),
-        Shorthand::new("link", ">", "greater_than"),
-        Shorthand::new("mark", "+", "plus_sign"),
-        Shorthand::new("strong", "*", "astrisk"),
-        Shorthand::new("strike", "~", "tilde"),
-        Shorthand::new("underline", "_", "underscore"),
+        Shorthand::new("code", "`", "backtick", "`"),
+        Shorthand::new("emphasis", ";", "semicolon", ";"),
+        Shorthand::new("footnote_link", "^", "caret", "^"),
+        Shorthand::new("footnote_return", "@", "at_symbol", "@"),
+        Shorthand::new("image", "!", "exclamation_point", "!"),
+        Shorthand::new("link", ">", "greater_than", "&gt;"),
+        Shorthand::new("mark", "+", "plus_sign", "+"),
+        Shorthand::new("strong", "*", "astrisk", "*"),
+        Shorthand::new("strike", "~", "tilde", "~"),
+        Shorthand::new("underline", "_", "underscore", "_"),
       ],
     })
   }

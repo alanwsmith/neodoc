@@ -4,11 +4,11 @@
   parser: "text",
   status: {
     ok: {
-      type: "text",
       container: "content",
       payload: "_",
       subtype: "escaped",
       template: "default"
+      type: "text",
     }
   },
   remainder: "",
