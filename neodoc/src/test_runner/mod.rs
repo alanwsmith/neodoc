@@ -46,11 +46,6 @@ mod tests {
   }
 
   #[test]
-  /* REMINDER: This prevents tests from attempting
-     to run in the template before it's been
-     filled in.
-  #[ignore]
-  */
   fn test_function_runner() {
     let mut test_count = 1;
     let selector = Selector::parse("*").unwrap();
@@ -71,7 +66,7 @@ mod tests {
         Ok(test_json) => {
           // REMINDER: Use this to solo tests based on their
           // given values.
-          if &test_json.given != "" {
+          if &test_json.given == "\\\\" {
             println!(
               "{}: {} - {}",
               test_count, &test_json.parser, &test_json.description

@@ -1,0 +1,26 @@
+{
+  "description": "Section/attribute tokens are valid: emphasis",
+  "given": ";;--;;",
+  "parser": "shorthand",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "type": "shorthand",
+      "container": "content",
+      "payload": [
+        {
+          "type": "text",
+          "container": "content",
+          "payload": "--",
+          "subtype": "normal",
+          "template": "default"
+        }
+      ],
+      "flags": [],
+      "subtype": "emphasis",
+      "template": "default"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "<em>--</em>" }
+}
