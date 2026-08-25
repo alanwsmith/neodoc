@@ -1,0 +1,26 @@
+{
+  "description": "Leading space is preserved",
+  "given": ";; alfa;;",
+  "parser": "shorthand",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "container": "content",
+      "flags": [],
+      "payload": [
+        {
+          "container": "content",
+          "payload": "alfa",
+          "subtype": "normal",
+          "template": "default",
+          "type": "text"
+        }
+      ],
+      "subtype": "emphasis",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "html": { "ok": "<em>alfa</em>" }
+}

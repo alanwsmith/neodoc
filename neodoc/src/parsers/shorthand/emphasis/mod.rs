@@ -4,6 +4,7 @@ use crate::parsers::support::normal_text_characters::normal_text_characters;
 use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
+use nom::character::complete::space0;
 use nom::combinator::not;
 use nom::multi::many0;
 use nom::multi::many1;
@@ -13,6 +14,7 @@ use nom::{IResult, Parser};
 pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand");
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
+  let (input, _) = space0.parse(input)?;
   let (input, payload) =
     many0(emphasis_shorthand_text).parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
