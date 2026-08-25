@@ -30,7 +30,7 @@ pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
   let (input, payload) = alt((
     code_shorthand,
     link_shorthand,
-    emphasis_shorthand,
+    emphasis,
     footnote_shorthand,
     footnote_target_shorthand,
     image_shorthand,

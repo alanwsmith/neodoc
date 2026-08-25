@@ -1,0 +1,8 @@
+{
+  "description": "Empty line (\\n) fails",
+  "given": ";;alfa\n\n;;",
+  "parser": "shorthand",
+  "status": {
+    "err": {}
+  }
+}

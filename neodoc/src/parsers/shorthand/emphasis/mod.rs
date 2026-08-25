@@ -1,16 +1,16 @@
-pub mod text;
-
 use crate::Input;
 use crate::parsers::content::Content;
+use crate::parsers::support::normal_text_characters::normal_text_characters;
+use crate::parsers::support::space_not_before_empty_line::space_not_before_empty_line;
+use nom::branch::alt;
 use nom::bytes::complete::tag;
+use nom::combinator::not;
 use nom::multi::many0;
+use nom::multi::many1;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
-use text::*;
 
-pub fn emphasis_shorthand(
-  mut input: Input
-) -> IResult<Input, Content> {
+pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand");
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   let (input, payload) =
@@ -28,4 +28,48 @@ pub fn emphasis_shorthand(
       template: "default".to_string(),
     },
   ))
+}
+
+pub fn emphasis_shorthand_text(
+  mut input: Input
+) -> IResult<Input, Content> {
+  input.extra.push("emphasis_shorthand_text");
+  let (input, _) = not(pair(tag(";"), tag(";"))).parse(input)?;
+
+  let (input, snippets) = many1(alt((
+    space_not_before_empty_line,
+    normal_text_characters,
+    // single_newline_to_space,
+    // space_before_empty_line,
+    // all_single_shorthand_tokens,
+  )))
+  .parse(input)?;
+  let payload = snippets
+    .iter()
+    .map(|x| *x.fragment())
+    .collect::<Vec<_>>()
+    .join("");
+  Ok((
+    input,
+    Content::Text {
+      r#type: "text".to_string(),
+      container: "content".to_string(),
+      payload,
+      template: "default".to_string(),
+      subtype: "normal".to_string(),
+    },
+  ))
+
+  // let (input, payload) = is_not(";")
+  //   .map(|x: Input| Content::Text {
+  //     r#type: "text".to_string(),
+  //     container: "content".to_string(),
+  //     payload: x.to_string(),
+  //     subtype: "normal".to_string(),
+  //     template: "default".to_string(),
+  //   })
+  //   .parse(input)?;
+  // Ok((input, payload))
+
+  //
 }
