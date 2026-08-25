@@ -2,8 +2,8 @@ use crate::Input;
 use nom::{
   IResult, Parser,
   bytes::complete::tag,
-  character::complete::{line_ending, space1},
-  combinator::{not, peek},
+  character::complete::space1,
+  combinator::peek,
   sequence::{pair, preceded},
 };
 
