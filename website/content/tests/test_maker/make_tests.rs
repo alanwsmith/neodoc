@@ -62,42 +62,27 @@ impl From<GlobError> for Error {
 fn main() -> Result<(), Error> {
   let config = Config::new()?;
   let env = get_env()?;
-  make_shorthand_files(&config, &env)?;
-
-  // let shorthands = vec![
-  //   (
-  //     "content/text/err/batch--shorthand-tag-fails--XXX.json",
-  //     "../fixtures/content/text/err/batch--shorthand-tag-fails",
-  //   ),
-  //   (
-  //     "content/text/err/batch--shorthand-tag-fails--XXX.json",
-  //     "../fixtures/content/text/err/batch--shorthand-tag-fails",
-  //   ),
-  // ];
-  // for sh in shorthands.iter() {
-  //   println!("{}", &sh.1);
-  //   make_shorthand_file(&config, &env, sh.0, sh.1)?;
-  // }
-
+  make_shorthand_characters_for_text(&config, &env)?;
   println!("Porcess complete");
   Ok(())
 
   //
 }
 
-fn make_shorthand_files(
+fn make_shorthand_characters_for_text(
   config: &Config,
   env: &Environment,
 ) -> Result<(), Error> {
+  let prefix = "templates/shorthand_characters_for_text";
   for shorthand in config.shorthands.iter() {
-    for entry in glob("templates/shorthands/**/*.json5")? {
+    for entry in glob(&format!("{}/**/*.json5", prefix))? {
       let start_path = entry?;
       let template =
         env.get_template(&start_path.display().to_string())?;
       let path = PathBuf::from(format!(
         "../fixtures/{}/{}{}.json5",
         start_path
-          .strip_prefix("templates/shorthands/")
+          .strip_prefix(prefix)
           .unwrap()
           .parent()
           .unwrap()
@@ -107,9 +92,8 @@ fn make_shorthand_files(
         shorthand.name
       ));
       let content = template.render(context!(shorthand))?;
-      write_with_mkdir(&path, &content)?;
-      // dbg!(&start_path);
-      // dbg!(&path);
+      dbg!(&path);
+      // write_with_mkdir(&path, &content)?;
     }
   }
   Ok(())
