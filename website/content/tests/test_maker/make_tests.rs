@@ -98,41 +98,6 @@ fn make_shorthand_characters_for_text(
   Ok(())
 }
 
-// fn make_shorthand_file(
-//   config: &Config,
-//   env: &Environment,
-//   template_key: &str,
-//   path_format: &str,
-// ) -> Result<(), Error> {
-//   for shorthand in config.shorthands.iter() {
-//     let template = env.get_template(template_key)?;
-//     let path = PathBuf::from(format!(
-//       "{}--{}.json",
-//       path_format, shorthand.name
-//     ));
-//     let content = template.render(context!(shorthand))?;
-//     fs::write(path, &content)?;
-//   }
-//   Ok(())
-// }
-
-// fn make_shorthand_escaped_char_at_eof(
-//   config: &Config,
-//   env: &Environment,
-// ) -> Result<(), Error> {
-//   for shorthand in config.shorthands.iter() {
-//     let key =
-//     let path = PathBuf::from(
-//     format!("../fixtures/content/text/err/batch--shorthand-escaped-char-at-eof--{}.json", shorthand.name));
-//     let template = env.get_template(
-//       "content/text/ok/escaped/batch--shorthand--fails--XXX.json",
-//     )?;
-//     let content = template.render(context!(shorthand))?;
-//     fs::write(path, &content)?;
-//   }
-//   Ok(())
-// }
-
 fn get_env() -> Result<Environment<'static>, Error> {
   let mut env = Environment::new();
   env.set_loader(path_loader("./"));
