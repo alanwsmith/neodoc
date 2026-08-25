@@ -29,7 +29,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https:&#x2f;&#x2f;neodoc.style&#x2f;docs/
 " />
-<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260824191028" />
+<meta property="og:image" content="https:&#x2f;&#x2f;neodoc.style/og-image.jpg?20260824202147" />
 
 
 
@@ -840,23 +840,19 @@ natively in the parser. Each one
 includes a reference template for
 HTML output.</p>
 <pre>
-``code snippet``
-
-&lt;&lt;custom|make your own thing here&gt;&gt;
+``code``
 
 ;;emphasis aka italics;;
 
-^^footnote^^
+^^footnote link^^
 
 @@footnote return link@@
 
-!!mark aka highlight!!
-
-((raw html goes here))
-
-++image_path++
+!!image!!
 
 &gt;&gt;link text|url&gt;&gt;
+
+++mark aka highlight++
 
 **strong aka bold**
 
@@ -864,6 +860,10 @@ HTML output.</p>
 
 __underline__
 </pre>
+<h2>Custom Spans</h2>
+<p>&lt;&lt;custom|make your own thing here&gt;&gt;</p>
+<h2>Inline HTML</h2>
+<p>((raw html goes here))</p>
 <h2>Template Structure</h2>
 <p>The default templates are organized in
 a top down structure with the order:</p>

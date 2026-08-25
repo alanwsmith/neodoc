@@ -1,0 +1,8 @@
+{
+  "description": "Shorthand tag fails: [@ name @]",
+  "given": "[@ char1 @][@ char2 @]",
+  "parser": "text",
+  "status": {
+    "err": {}
+  }
+}
