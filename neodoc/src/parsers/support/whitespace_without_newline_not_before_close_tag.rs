@@ -1,9 +1,8 @@
 use crate::Input;
 use nom::{
   IResult, Parser,
-  branch::alt,
   bytes::tag,
-  character::complete::{line_ending, space0, space1},
+  character::complete::{line_ending, space1},
   combinator::not,
   sequence::pair,
 };
@@ -15,12 +14,7 @@ pub fn whitespace_without_newline_not_before_close_tag<'a>(
   input
     .extra
     .push("whitespace_without_newline_not_before_close_tag");
-  let (input, _) = alt((
-    (space1, line_ending, space0),
-    (space0, line_ending, space1),
-    (space0, line_ending, space0),
-  ))
-  .parse(input)?;
+  let (input, _) = space1.parse(input)?;
   let (input, _) = not(line_ending).parse(input)?;
   let (input, _) =
     not(pair(tag(target), tag(target))).parse(input)?;

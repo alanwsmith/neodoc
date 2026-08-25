@@ -38,11 +38,12 @@ pub fn emphasis_shorthand_text(
 ) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand_text");
   let (input, _) = not(pair(tag(";"), tag(";"))).parse(input)?;
-  let (input, snippets) =
-    many1(alt((normal_text_characters, |src| {
-      whitespace_with_newline_not_before_close_tag(src, ";")
-    })))
-    .parse(input)?;
+  let (input, snippets) = many1(alt((
+    normal_text_characters,
+    |src| whitespace_with_newline_not_before_close_tag(src, ";"),
+    |src| whitespace_without_newline_not_before_close_tag(src, ";"),
+  )))
+  .parse(input)?;
   let (input, _) = opt(|src| {
     whitespace_without_newline_before_close_tag(src, ";")
   })
