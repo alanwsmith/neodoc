@@ -1,0 +1,52 @@
+{
+  description: "Multiple flags in shorthand: emphasis",
+  parser: "shorthand",
+  given: ";;alfa|bravo|charlie;;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [
+        {
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "bravo",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        },
+        {
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "charlie",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        }
+      ],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>alfa</em>"
+  }
+}
+
