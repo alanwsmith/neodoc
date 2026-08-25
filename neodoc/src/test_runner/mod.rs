@@ -64,8 +64,8 @@ mod tests {
         &fs::read_to_string(test_file_path.path()).unwrap();
       match json5::from_str::<TestFixture>(&test_file_contents) {
         Ok(test_json) => {
-          // REMINDER: Use this to solo tests based on their
-          // given values.
+          // REMINDER: Use this to solo tests based
+          // on their given values.
           if &test_json.given != "" {
             println!(
               "{}: {} - {}",

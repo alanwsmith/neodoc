@@ -1,0 +1,28 @@
+{
+  description: "Escaped inline shorthand character: emphasis - [@ shorthand.token @]",
+  parser: "shorthand",
+  given: ";;\\[@ shorthand.token @];;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [],
+      payload: [
+        {
+          container: "content",
+          payload: "[@ shorthand.token @]",
+          subtype: "escaped",
+          template: "default",
+          type: "text",
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>\\[@ shorthand.token_html @]</em>"
+  }
+}

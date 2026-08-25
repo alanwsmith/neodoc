@@ -62,19 +62,19 @@ impl From<GlobError> for Error {
 fn main() -> Result<(), Error> {
   let config = Config::new()?;
   let env = get_env()?;
-  make_shorthand_chars_for_text(&config, &env)?;
-  make_shorthand_chars_for_shorthands(&config, &env)?;
+  make_all_shorthand_tokens(&config, &env)?;
+  make_limited_shorthand_tokens(&config, &env)?;
   println!("Porcess complete");
   Ok(())
 
   //
 }
 
-fn make_shorthand_chars_for_text(
+fn make_all_shorthand_tokens(
   config: &Config,
   env: &Environment,
 ) -> Result<(), Error> {
-  let prefix = "templates/shorthand_chars_for_text";
+  let prefix = "templates/all_shorthand_tokens";
   for shorthand in config.shorthands.iter() {
     for entry in glob(&format!("{}/**/*.json5", prefix))? {
       let start_path = entry?;
@@ -99,13 +99,13 @@ fn make_shorthand_chars_for_text(
   Ok(())
 }
 
-fn make_shorthand_chars_for_shorthands(
+fn make_limited_shorthand_tokens(
   config: &Config,
   env: &Environment,
 ) -> Result<(), Error> {
   //
 
-  let prefix = "templates/shorthand_chars_for_shorthands";
+  let prefix = "templates/limited_shorthand_tokens";
   for shorthand in config.shorthands.iter() {
     for entry in glob(&format!("{}/**/*.json5", prefix))? {
       let start_path = entry?;

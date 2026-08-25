@@ -1,0 +1,28 @@
+{
+  description: "Escaped inline shorthand character: emphasis - _",
+  parser: "shorthand",
+  given: ";;\\_;;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [],
+      payload: [
+        {
+          container: "content",
+          payload: "_",
+          subtype: "escaped",
+          template: "default",
+          type: "text",
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>\\_</em>"
+  }
+}
