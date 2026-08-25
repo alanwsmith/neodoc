@@ -1,10 +1,12 @@
 pub mod code;
 pub mod emphasis;
+pub mod footnote;
 pub mod mark;
 pub mod strike;
 pub mod strong;
 
 use emphasis::*;
+use footnote::*;
 use mark::*;
 use strike::*;
 use strong::*;
@@ -18,11 +20,12 @@ use nom::{IResult, Parser};
 pub fn shorthand(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("shorthand");
   let (input, payload) = alt((
-    emphasis_shorthand,
-    mark_shorthand,
-    strong_shorthand,
-    strike_shorthand,
     code_shorthand,
+    emphasis_shorthand,
+    footnote_shorthand,
+    mark_shorthand,
+    strike_shorthand,
+    strong_shorthand,
   ))
   .parse(input)?;
   Ok((input, payload))

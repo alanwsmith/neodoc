@@ -1,17 +1,15 @@
 use crate::Input;
 use crate::parsers::content::Content;
-use nom::branch::alt;
 use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
 use nom::combinator::not;
-use nom::multi::many0;
-use nom::multi::many1;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
 
-pub fn emphasis_shorthand_text(
+pub fn code_shorthand_text(
   mut input: Input
 ) -> IResult<Input, Content> {
+  input.extra.push("code_shorthand_text");
   let (input, _) = not(pair(tag("`"), tag("`"))).parse(input)?;
   let (input, payload) = is_not("`")
     .map(|x: Input| Content::Text {
