@@ -1,0 +1,26 @@
+{
+  description: "Single newline (\\n) converts to a space: emphasis",
+  given: ";;alfa\nbravo;;",
+  parser: "shorthand",
+  status: {
+    ok: {
+      attrs: [],
+      type: "shorthand",
+      container: "content",
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "alfa bravo",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      flags: [],
+      subtype: "emphasis",
+      template: "default"
+    }
+  },
+  remainder: "",
+  html: { ok: "<em>alfa bravo</em>" }
+}
