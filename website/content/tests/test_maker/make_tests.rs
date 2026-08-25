@@ -92,8 +92,7 @@ fn make_shorthand_characters_for_text(
         shorthand.name
       ));
       let content = template.render(context!(shorthand))?;
-      dbg!(&path);
-      // write_with_mkdir(&path, &content)?;
+      write_with_mkdir(&path, &content)?;
     }
   }
   Ok(())
