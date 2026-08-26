@@ -1,1 +1,1 @@
-<em>[@ text(current) @]</em>
+<em>[@ text(current.payload) @]</em>
