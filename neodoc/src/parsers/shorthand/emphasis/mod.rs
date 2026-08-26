@@ -101,18 +101,12 @@ pub fn emphasis_flag(mut input: Input) -> IResult<Input, Content> {
     |src| whitespace_not_before_pipe_or_close_tag(src, ";")
   })
   .parse(input)?;
-  dbg!(&input);
-  let (input, first_word) =
+  let (input, mut payload) =
     emphasis_flag_first_word.parse(input)?;
-  dbg!(&input);
-  let (input, other_words) =
+  let (input, mut other_words) =
     many0(emphasis_shorthand_text).parse(input)?;
-  Ok((
-    input,
-    Content::Flag {
-      payload: first_word,
-    },
-  ))
+  payload.append(&mut other_words);
+  Ok((input, Content::Flag { payload }))
 }
 
 pub fn emphasis_flag_first_word(
