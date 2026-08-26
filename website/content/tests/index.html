@@ -35,6 +35,25 @@ for the result from a given test.
 (The "-batch" versions come from
 supplemental test generators.)
 
+Each tests displays a given input
+string, the expected AST output.
+
+NeoDoc provides default HTML
+outputs. The expected output
+for each given input is
+displayed as well.
+
+The full json fixture
+for each tests is also available
+below the HTML.
+
+### Emphasis
+
+Currently, the content/shorthand/emphasis/ok
+portion of the tree has the most
+tests. It'll give you an idea
+of where things are headed.
+
 
 ## The Tests
 == endfilter
@@ -58,11 +77,11 @@ supplemental test generators.)
       <details>
 
         <summary>[@ d[test].description @]</summary>
-        <div class="h4">given</div>
+        <div class="h4">given input</div>
           == filter highlight("neo")
 [@- d[test].given|safe -@]
           == endfilter
-        <div class="h4">expect</div>
+        <div class="h4">expected ast</div>
           == if d[test].status.ok
             == filter highlight("json")
               == if d[test].status.ok 
@@ -86,7 +105,7 @@ supplemental test generators.)
                 [@- d[test].html.ok|safe -@]
               == endif
             == endfilter
-        <details><summary>full json</summary>
+        <details><summary>full json fixture</summary>
           == filter highlight("json")
 [@- rawFile(test) -@]
           == endfilter
