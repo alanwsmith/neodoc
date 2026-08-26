@@ -9,7 +9,6 @@ pub fn text(
   state: &State,
   input: Value,
 ) -> Result<Value, Error> {
-  dbg!(&input);
   if let Ok(values) = input.try_iter() {
     return Ok(Value::from_safe_string(
       values
@@ -76,6 +75,8 @@ pub fn text(
         .join(""),
     ));
   };
+
+  Ok(Value::from_safe_string("ERROR_PROCESSING_TEXT".to_string()))
 
   //if let Ok(data) = Content::deserialize(&input) {
   //  let text = match data.clone() {
@@ -223,6 +224,4 @@ pub fn text(
   //  };
   //  return Ok(Value::from_safe_string(text));
   //}
-
-  Ok(Value::from_safe_string("ERROR_PROCESSING_TEXT".to_string()))
 }
