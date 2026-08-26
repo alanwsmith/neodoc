@@ -1,5 +1,6 @@
 use crate::Input;
 use crate::parsers::content::Content;
+use crate::parsers::support::content::colon_not_followed_by_space;
 use crate::parsers::support::*;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
@@ -14,8 +15,8 @@ use nom::{IResult, Parser};
 
 // TESTS TODO
 // [x] whitespace before metadata pipe
-// [] whitespace after metadata pipe
-// [] whitespace after attr key
+// [x] whitespace after metadata pipe
+// [x] whitespace after attr key
 //
 // [] escaped colon in text
 // [] escaped pipe in text
@@ -28,14 +29,12 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   let (input, _) = space0.parse(input)?;
   let (input, _) = opt(single_newline_trim).parse(input)?;
-  dbg!(&input);
   let (input, payload) = many0(alt((
     emphasis_shorthand_text,
     escaped_backslash,
     all_escaped_shorthand_tokens_as_content,
   )))
   .parse(input)?;
-  dbg!(&input);
   let (input, metadata) = emphasis_metadata.parse(input)?;
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
   let flags = metadata
@@ -74,14 +73,11 @@ pub fn emphasis_metadata(
 
 pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_attr");
-  dbg!(&input);
   let (input, _) = tag("|").parse(input)?;
-  dbg!(&input);
   let (input, _) = opt({
     |src| whitespace_not_before_pipe_or_close_tag(src, ";")
   })
   .parse(input)?;
-  dbg!(&input);
   let (input, key) = is_not(" :|;\n\r\t\\").parse(input)?;
   let (input, _) = tag(":").parse(input)?;
   let (input, _) =
@@ -100,17 +96,35 @@ pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
 
 pub fn emphasis_flag(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_flag");
-  dbg!(&input);
   let (input, _) = tag("|").parse(input)?;
-  dbg!(&input);
   let (input, _) = opt({
     |src| whitespace_not_before_pipe_or_close_tag(src, ";")
   })
   .parse(input)?;
   dbg!(&input);
-  let (input, payload) =
-    many1(emphasis_shorthand_text).parse(input)?;
-  Ok((input, Content::Flag { payload }))
+  let (input, first_word) =
+    emphasis_flag_first_word.parse(input)?;
+  dbg!(&input);
+  let (input, other_words) =
+    many0(emphasis_shorthand_text).parse(input)?;
+  Ok((
+    input,
+    Content::Flag {
+      payload: first_word,
+    },
+  ))
+}
+
+pub fn emphasis_flag_first_word(
+  mut input: Input
+) -> IResult<Input, Vec<Content>> {
+  input.extra.push("emphasis_flag_first_word");
+  let (input, payload) = many1(alt((
+    emphasis_shorthand_text,
+    colon_not_followed_by_space,
+  )))
+  .parse(input)?;
+  Ok((input, payload))
 }
 
 pub fn emphasis_shorthand_text(

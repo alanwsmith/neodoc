@@ -1,0 +1,55 @@
+{
+  description: "URL flag in shorthand: emphasis",
+  parser: "shorthand",
+  given: ";;alfa|https://www.example.com/;;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [
+        {
+          payload: [
+            {
+              type: "text",
+              container: "content",
+              payload: "https",
+              subtype: "normal",
+              template: "default"
+            },
+            {
+              type: "text",
+              container: "content",
+              payload: ":",
+              subtype: "normal",
+              template: "default"
+            },
+            {
+              type: "text",
+              container: "content",
+              payload: "//www.example.com/",
+              subtype: "normal",
+              template: "default"
+            }
+          ]
+        }
+      ],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>alfa</em>"
+  }
+}
+
