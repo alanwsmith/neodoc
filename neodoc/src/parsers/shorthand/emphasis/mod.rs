@@ -119,6 +119,7 @@ pub fn emphasis_flag_first_word(
     emphasis_shorthand_text,
     colon_not_followed_by_space,
     escaped_colon,
+    all_escaped_shorthand_tokens_as_content,
   )))
   .parse(input)?;
   Ok((input, payload))
