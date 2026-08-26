@@ -1,0 +1,45 @@
+{
+  description: "Escaped colon in shorthand text: emphasis",
+  parser: "shorthand",
+  given: ";;alfa\\|bravo;;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "alfa",
+          subtype: "normal",
+          template: "default"
+        },
+        {
+          type: "text",
+          container: "content",
+          payload: "|",
+          subtype: "escaped",
+          template: "default"
+        },
+        {
+          type: "text",
+          container: "content",
+          payload: "bravo",
+          subtype: "normal",
+          template: "default"
+        },
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>alfa|bravo</em>"
+  }
+}
+
+
+

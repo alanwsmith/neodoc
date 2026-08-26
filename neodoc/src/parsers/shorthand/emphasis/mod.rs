@@ -33,6 +33,7 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   let (input, payload) = many0(alt((
     emphasis_shorthand_text,
     escaped_backslash,
+    escaped_pipe,
     all_escaped_shorthand_tokens_as_content,
   )))
   .parse(input)?;
