@@ -85,8 +85,11 @@ pub fn emphasis_attr(mut input: Input) -> IResult<Input, Content> {
   let (input, _) =
     { |src| whitespace_not_before_pipe_or_close_tag(src, ";") }
       .parse(input)?;
-  let (input, payload) =
-    many1(emphasis_shorthand_text).parse(input)?;
+  let (input, payload) = many1(alt((
+    emphasis_shorthand_text,
+    all_escaped_shorthand_tokens_as_content,
+  )))
+  .parse(input)?;
   Ok((
     input,
     Content::Attr {

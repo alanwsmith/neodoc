@@ -6,8 +6,7 @@
     "ok": {
       "attrs": [],
       "container": "content",
-      "flags": [
-        {
+      "flags": [{
           payload: [
         {
           "type": "text",
