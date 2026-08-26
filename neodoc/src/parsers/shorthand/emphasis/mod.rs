@@ -1,6 +1,7 @@
 use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::support::content::colon_not_followed_by_space;
+use crate::parsers::support::content::escaped_colon;
 use crate::parsers::support::*;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
@@ -116,6 +117,7 @@ pub fn emphasis_flag_first_word(
   let (input, payload) = many1(alt((
     emphasis_shorthand_text,
     colon_not_followed_by_space,
+    escaped_colon,
   )))
   .parse(input)?;
   Ok((input, payload))
