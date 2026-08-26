@@ -7,6 +7,7 @@
   --default-accent-color: darkgreen;
   --default-accent-border: 1px solid var(--default-accent-color);
   --faded-warning-color: rgb(149 25 25 / 0.4);
+  --faded-info-color: rgb(25 25 150 / 0.4);
   --faded-reverse-color: rgb(255 255 255 /0.4);
   --faded-reverse-border: 1px solid var(--faded-reverse-color);
   --default-flow: 1em;
@@ -79,6 +80,90 @@ details > :where(:not(summary)) {
   > :where(:not(:first-child)) {
     margin-top: var(--flow-space, var(--default-flow));
   }
+}
+
+.display-block {
+  background-color: var(--faded-info-color);
+  border: var(--default-accent-border);
+  border-radius: var(--default-border-radius);
+  font-size: 0.93rem;
+  margin: var(--default-margin);
+  padding: var(--default-padding);
+  & .title {
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+
+  > :where(:not(:first-child)) {
+    margin-top: var(--flow-space, var(--default-flow));
+  }
+}
+
+
+
+footer.default {
+  max-width: min(38rem, calc(100vw - 3rem));
+  margin: auto;
+  color: var(--faded-reverse-color);
+  text-align: center;
+  font-size: 0.9rem;
+  padding-block: 2rem;
+  a {
+    text-decoration: none;
+  }
+}
+
+
+h1 {
+  font-size: 3.4rem;
+}
+
+h2 {
+  border-bottom: var(--default-base-border);
+}
+
+h3 {
+  border-bottom: var(--default-base-border);
+}
+
+header.default {
+  max-width: min(38rem, calc(100vw - 3rem));
+  margin: auto;
+  margin-top: 1rem;
+  a {
+    text-decoration: none;
+  }
+}
+
+.inline-footnote {
+  border-top: var(--faint-reverse-border);
+  padding-inline: 4rem;
+  padding-block: 1.4rem;
+}
+
+
+.left-right {
+  display: flex;
+  justify-content: space-between;
+}
+
+li > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, var(--default-flow));
+}
+
+main.default {
+  max-width: min(38rem, calc(100vw - 3rem));
+  margin-inline: auto;
+  margin-top: 4rem;
+}
+
+.no-underline {
+  text-decoration: none;
+}
+
+
+ul > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, var(--default-flow));
 }
 
 

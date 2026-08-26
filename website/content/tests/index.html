@@ -21,33 +21,26 @@ added as the work to extract the
 parser from the static site
 builder its embedded in continues. 
 
-The test layout looks like this:
+When NeoDoc parses content it returns
+an AST. Each portion consistes of
+a "container", a "type", a "subtype",
+and a "template".
 
-- Tests are divided into seven
-categories. Each category corresponds
-to one of the seven parsers 
-responsible for a different level/type
-of content. 
+The tests are strcutred using the
+container, type, and subtype for
+the trees. The template level is
+taken up with "err", "err-batch",
+"ok", and "ok-batch" details that
+for the result from a given test.
 
-- There are two subcategories  
-under each parser: 
-_ok_, _err_. 
+The "-batch" versions come from
+supplemental test generators.
 
-  ok: test where the content
-  passed to the parser is able 
-  to be parsed.
 
-  err: tests where the content 
-  passed to the parser can not
-  be parsed. 
-
-- 
-
-## Tests 
-
+## The Tests
 == endfilter
 
-== set rootDir = dir("/fixtures") 
+[! set rootDir = dir("/fixtures") !]
 
 == for container_dir in foldersInFolder(rootDir, full=true) 
 <details>
@@ -116,10 +109,8 @@ _ok_, _err_.
 <h3>Text</h3>
 
 == set rootDir = dir("/fixtures_auto/text") 
-
-== for status_dir in foldersInFolder(rootDir, full=true) 
+== for status_dir in foldersInFolder(rootDir, full=true)
     <details><summary>[@ stem(status_dir) @]</summary>
-
       == for test in filesInFolder(status_dir, full=true)
       <details><summary>[@ d[test].description @]</summary>
         <div class="h4">given</div>

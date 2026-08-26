@@ -1,5 +1,5 @@
 == filter md
-portable plain text for the web 
+portable, plain text content for the web
 == endfilter
 
 
@@ -28,7 +28,7 @@ Which turns into:
 
 == endfilter
 
-<div class="example-block">
+<div class="display-block">
 <div class="title">Review: The Matrix</div>
 <p>It's 27 years old now. Seems 
 like a good time to finally write
@@ -38,13 +38,12 @@ like a good time to finally write
 
 == filter md
 
-### Sections
+## Sections
 
 NeoDoc content is comprised of sections. Each one
-starts with two dashes and a name (e.g. `-- title` 
-from above). Several pre-defined
-sections come built-in. <em>spoiler</em> is one
-of them.
+starts with two dashes and a name. Several pre-defined
+sections come built-in. <em>title</em> is one. <em>spoiler</em> is
+another.
 
 
 == filter highlight("neo", class="code-block")
@@ -61,13 +60,12 @@ The "she got out" line makes way more
 sense on a re-watch.
 == endfilter
 
-It appears like this:
-
+Those sections output this:
 
 == endfilter
 
 
-<div class="example-block">
+<div class="display-block">
 <div class="title">Review: The Matrix</div>
   <p>
     It's 27 years old now. Seems like a good 
@@ -84,11 +82,11 @@ It appears like this:
 
 == filter md
 
-### Attributes
+## Attributes
 
 Sections can have attributes. They're defined
 by adding more lines that start with two 
-dashes to the section. For example, this
+dashes. For example, this
 <em>spoiler</em> section has a 
 <em>label</em> attribute. 
 
@@ -111,7 +109,7 @@ It changes the text to open the spoiler
 like this:
 == endfilter
 
-<div class="example-block">
+<div class="display-block">
 <div class="title">Review: The Matrix</div>
   <p>
     It's 27 years old now. Seems like a good 
@@ -128,9 +126,9 @@ like this:
 
 == filter md
 
-### Custom Sections 
+## Custom Sections and Templates
 
-NeoDocs aren't limited to the pre-defined
+NeoDoc isn't limited to the pre-defined
 sections and attributes. You can 
 make new ones with whatever names 
 you like:
@@ -139,7 +137,7 @@ you like:
 == filter highlight("neo", class="code-block")
 -- film-review
 -- released: 1999
--- directedBy: The Wachowskis
+-- director: The Wachowskis
 -- image: matrix-poster.jpg
 
 Review: The Matrix
@@ -148,8 +146,6 @@ It's 27 years old now. Seems like a good
 time to finally write a review. 
 == endfilter
 
-
-### Templates 
 
 Apps use templates to format the content.
 They provide a complete separation of
@@ -169,7 +165,7 @@ from this:
   gap: 1rem;
 }
 </style>
-<div class="example-block example-1">
+<div class="display-block example-1">
   <div class="default-flow">
     <div>
       <div class="title">Review: The Matrix</div>
@@ -225,7 +221,7 @@ To this:
 }
 
 </style>
-<div class="example-block example-2">
+<div class="display-block example-2">
   <div class="image-div">
     <div class="directed-by">The Wachowskis</div>
     <img  src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
@@ -244,9 +240,9 @@ To this:
 
 == filter md
 
-without having to touch the content. 
+All without having to touch the content.
 
-### The Ad Hoc Database
+## The Ad Hoc Database
 
 Apps can use the section names and attributes
 for more than just display. They
@@ -263,6 +259,12 @@ creating a page for each director
 with a listing of all their
 films.
 
+The search can extend further.
+File reviews from all over the
+AT Proto Atmosphere could be collected,
+filtered and displayed in any
+number of ways.
 
- 
+
+
 == endfilter

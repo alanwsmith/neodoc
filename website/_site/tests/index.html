@@ -87,29 +87,20 @@ parser. New tests are still being
 added as the work to extract the
 parser from the static site
 builder its embedded in continues.</p>
-<p>The test layout looks like this:</p>
-<ul>
-<li>
-<p>Tests are divided into seven
-categories. Each category corresponds
-to one of the seven parsers
-responsible for a different level/type
-of content.</p>
-</li>
-<li>
-<p>There are two subcategories<br />
-under each parser:
-<em>ok</em>, <em>err</em>.</p>
-<p>ok: test where the content
-passed to the parser is able
-to be parsed.</p>
-<p>err: tests where the content
-passed to the parser can not
-be parsed.</p>
-</li>
-<li></li>
-</ul>
-<h2>Tests</h2>
+<p>When NeoDoc parses content it returns
+an AST. Each portion consistes of
+a &quot;container&quot;, a &quot;type&quot;, a &quot;subtype&quot;,
+and a &quot;template&quot;.</p>
+<p>The tests are strcutred using the
+container, type, and subtype for
+the trees. The template level is
+taken up with &quot;err&quot;, &quot;err-batch&quot;,
+&quot;ok&quot;, and &quot;ok-batch&quot; details that
+for the result from a given test.</p>
+<p>The &quot;-batch&quot; versions come from
+supplemental test generators.</p>
+<h2>The Tests</h2>
+
 
 
 <details>

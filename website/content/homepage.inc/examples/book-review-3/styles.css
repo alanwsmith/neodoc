@@ -1,5 +1,5 @@
 .book-review-3-wrapper {
-  background-color: var(--faded-warning-color);
+  background-color: var(--faded-info-color);
   padding: var(--default-padding);
   border-radius: var(--default-border-radius);
   border: var(--faded-reverse-border);

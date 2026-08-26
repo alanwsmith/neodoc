@@ -79,7 +79,7 @@
     <h1>NeoDoc</h1>
   </hgroup>
 
-<p>portable plain text for the web</p>
+<p>portable, plain text content for the web</p>
 
 
 <h2>Overview</h2>
@@ -98,7 +98,7 @@ will get to that in a minute.)</p>
 <span class="line-marker" data-line="6"></span>time to finally write a review.</span></pre></div></div>
 Which turns into:
 
-<div class="example-block">
+<div class="display-block">
 <div class="title">Review: The Matrix</div>
 <p>It's 27 years old now. Seems 
 like a good time to finally write
@@ -106,12 +106,11 @@ like a good time to finally write
 </div>
 
 
-<h3>Sections</h3>
+<h2>Sections</h2>
 <p>NeoDoc content is comprised of sections. Each one
-starts with two dashes and a name (e.g. <code>-- title</code>
-from above). Several pre-defined
-sections come built-in. <em>spoiler</em> is one
-of them.</p>
+starts with two dashes and a name. Several pre-defined
+sections come built-in. <em>title</em> is one. <em>spoiler</em> is
+another.</p>
 <div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
 <span class="line-marker" data-line="2"></span>
 <span class="line-marker" data-line="3"></span>Review: The Matrix
@@ -123,10 +122,10 @@ of them.</p>
 <span class="line-marker" data-line="9"></span>
 <span class="line-marker" data-line="10"></span>The &quot;she got out&quot; line makes way more
 <span class="line-marker" data-line="11"></span>sense on a re-watch.</span></pre></div></div>
-It appears like this:
+Those sections output this:
 
 
-<div class="example-block">
+<div class="display-block">
 <div class="title">Review: The Matrix</div>
   <p>
     It's 27 years old now. Seems like a good 
@@ -141,10 +140,10 @@ It appears like this:
 </div>
 
 
-<h3>Attributes</h3>
+<h2>Attributes</h2>
 <p>Sections can have attributes. They're defined
 by adding more lines that start with two
-dashes to the section. For example, this
+dashes. For example, this
 <em>spoiler</em> section has a
 <em>label</em> attribute.</p>
 <div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
@@ -162,7 +161,7 @@ dashes to the section. For example, this
 It changes the text to open the spoiler
 like this:
 
-<div class="example-block">
+<div class="display-block">
 <div class="title">Review: The Matrix</div>
   <p>
     It's 27 years old now. Seems like a good 
@@ -177,21 +176,20 @@ like this:
 </div>
 
 
-<h3>Custom Sections</h3>
-<p>NeoDocs aren't limited to the pre-defined
+<h2>Custom Sections and Templates</h2>
+<p>NeoDoc isn't limited to the pre-defined
 sections and attributes. You can
 make new ones with whatever names
 you like:</p>
 <div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- film-review
 <span class="line-marker" data-line="2"></span>-- released: 1999
-<span class="line-marker" data-line="3"></span>-- directedBy: The Wachowskis
+<span class="line-marker" data-line="3"></span>-- director: The Wachowskis
 <span class="line-marker" data-line="4"></span>-- image: matrix-poster.jpg
 <span class="line-marker" data-line="5"></span>
 <span class="line-marker" data-line="6"></span>Review: The Matrix
 <span class="line-marker" data-line="7"></span>
 <span class="line-marker" data-line="8"></span>It&#39;s 27 years old now. Seems like a good 
 <span class="line-marker" data-line="9"></span>time to finally write a review.</span></pre></div></div>
-<h3>Templates</h3>
 <p>Apps use templates to format the content.
 They provide a complete separation of
 concerns between the content and the
@@ -208,7 +206,7 @@ from this:</p>
   gap: 1rem;
 }
 </style>
-<div class="example-block example-1">
+<div class="display-block example-1">
   <div class="default-flow">
     <div>
       <div class="title">Review: The Matrix</div>
@@ -260,7 +258,7 @@ from this:</p>
 }
 
 </style>
-<div class="example-block example-2">
+<div class="display-block example-2">
   <div class="image-div">
     <div class="directed-by">The Wachowskis</div>
     <img  src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
@@ -277,8 +275,8 @@ from this:</p>
   </div>
 </div>
 
-<p>without having to touch the content.</p>
-<h3>The Ad Hoc Database</h3>
+<p>All without having to touch the content.</p>
+<h2>The Ad Hoc Database</h2>
 <p>Apps can use the section names and attributes
 for more than just display. They
 can be used as the keys to access content
@@ -292,331 +290,17 @@ files by their directors. Or,
 creating a page for each director
 with a listing of all their
 films.</p>
-<h2>How It Works</h2>
-<h3>Content and Templates</h3>
-<p>For a quick example, here's a NeoDoc for
-a monthly book review post:</p>
-<div class="highlight-wrapper"><div class="code-block"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
-<span class="line-marker" data-line="2"></span>
-<span class="line-marker" data-line="3"></span>Books From July
-<span class="line-marker" data-line="4"></span>
-<span class="line-marker" data-line="5"></span>Family reunion time. Always a good opportunity 
-<span class="line-marker" data-line="6"></span>to get some reading done down by the water. 
-<span class="line-marker" data-line="7"></span>Here&#39;s what I got up to:
-<span class="line-marker" data-line="8"></span>
-<span class="line-marker" data-line="9"></span>-- book-review
-<span class="line-marker" data-line="10"></span>-- author: Matt Dinniman
-<span class="line-marker" data-line="11"></span>-- cover: dungeon-crawler-carl-cover.jpg
-<span class="line-marker" data-line="12"></span>
-<span class="line-marker" data-line="13"></span>Dungeon Crawler Carl
-<span class="line-marker" data-line="14"></span>
-<span class="line-marker" data-line="15"></span>First off, I did the audio book instead of the 
-<span class="line-marker" data-line="16"></span>paper copy. I don&#39;t know how much I would have 
-<span class="line-marker" data-line="17"></span>liked the physical version but the narrator for 
-<span class="line-marker" data-line="18"></span>the audio book is absolute gold. etc.
-<span class="line-marker" data-line="19"></span>
-<span class="line-marker" data-line="20"></span>-- book-review
-<span class="line-marker" data-line="21"></span>-- author: William Gibson 
-<span class="line-marker" data-line="22"></span>-- cover: neuromancer-cover.jpg
-<span class="line-marker" data-line="23"></span>
-<span class="line-marker" data-line="24"></span>Neuromancer
-<span class="line-marker" data-line="25"></span>
-<span class="line-marker" data-line="26"></span>The Matrix, you say? Have I got a story for you. 
-<span class="line-marker" data-line="27"></span>etc.</span></pre></div></div>
-It turns into this:
-
-
-<style>
-.book-review {
-  display: grid;
-  grid-template-columns: 1fr 5fr;
-  gap: 1rem;
-}
-
-.book-review .title {
-  font-weight: 900;
-}
-
-.book-review p {
-  margin-top: var(--default-margin);
-}
-
-.book-review img { 
-  max-width: 8rem;
-}
-
-.book-review .by {
-  color: var(--accent-color);
-}
-
-
-.book-reviews-wrapper {
-  background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
-  border-radius: var(--default-border-radius);
-  border: var(--faded-reverse-border);
-  margin: var(--default-margin);
-}</style>
-<div class="book-reviews-wrapper default-flow">
-  <h2>Books From July</h2>
-  <p>
-    Family reunion time. Always a good
-    opportunity to get some reading done
-    down by the water. Here's what I
-    got up to:
-  </p>
-
-  <div class="book-review">
-    <div>
-      <img 
-        src="/images/homepage/dungeon-crawler-carl-cover.jpg"
-        alt="The book cover for Dungeon Crawler Carl"
-      />
-    </div>
-    <div>
-      <div class="title">Dungeon Crawler Carl</div>
-      <div class="by">by Matt Dinniman</div>
-      <p>
-        First off, I did the audio book instead
-        of the paper copy. I don't know how much
-        I would have liked the physical version
-        but the narrator for the audio book
-        is absolute gold. etc.
-      </p>
-    </div>
-  </div>
-
-
-  <div class="book-review">
-    <div>
-      <img 
-        src="/images/homepage/neuromancer-cover.jpg"
-        alt="The book cover for William Gibsons book Neuromancer"
-      />
-    </div>
-    <div>
-      <div class="title">Neuromancer</div>
-      <div class="by">by William Gibson</div>
-      <p>
-        The Matrix, you say? Have I got a 
-        story for you. etc.
-      </p>
-    </div>
-  </div>
-</div>
-
-<p>The formatting comes from HTML templates
-applied by the app that's rendering the content.
-Since each app can have its own templates,
-another one could pick up the same content
-and render it like this:</p>
-
-<style>
-.book-review-2 {
-  display: grid;
-  grid-template-columns: 5fr 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.book-review-2-wrapper .title {
-  font-weight: 900;
-  border-bottom: var(--faded-reverse-border);
-}
-
-.book-review-2 p {
-  margin-top: 0;
-}
-
-.book-review-2 img { 
-  max-width: 7rem;
-  padding-top: 0.6rem;
-}
-
-.book-review-2-wrapper .by {
-  color: var(--faded-reverse-color);
-  padding-bottom: 0.8rem;
-}
-
-
-.book-review-2-wrapper {
-  background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
-  border-radius: var(--default-border-radius);
-  border: var(--faded-reverse-border);
-  margin: var(--default-margin);
-  display: flex;
-  align-items: stretch;
-}
-
-.book-review-2-wrapper .heading {
-  display: flex;
-  justify-content: end;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  padding-left: 1rem;
-  margin-right: 1.8rem;
-  border-left: var(--faded-reverse-border);
-  font-weight: 900;
-  font-size: 1.9rem;
-}
-
-
-.book-review-2-wrapper .content {
-  flex: 1
-}
-</style>
-<div class="book-review-2-wrapper">
-  <div class="heading">Books From July</div>
-  <div class="default-flow">
-    <p>
-      Family reunion time. Always a good
-      opportunity to get some reading done
-      down by the water. Here's what I
-      got up to:
-    </p>
-
-    <div>
-      <div class="title">Dungeon Crawler Carl</div>
-      <div class="by">[Matt Dinniman]</div>
-      <div class="book-review-2">
-        <div>
-          <p>
-            First off, I did the audio book instead
-            of the paper copy. I don't know how much
-            I would have liked the physical version
-            but the narrator for the audio book
-            is absolute gold. etc.
-          </p>
-        </div>
-        <div>
-          <img 
-            src="/images/homepage/dungeon-crawler-carl-cover.jpg"
-            alt="The book cover for Dungeon Crawler Carl"
-          />
-        </div>
-      </div>
-
-      <div class="title">Neuromancer</div>
-      <div class="by">[William Gibson]</div>
-      <div class="book-review-2">
-        <div>
-          <p>
-            The Matrix, you say? Have I got a 
-            story for you. etc.
-          </p>
-        </div>
-        <div>
-          <img 
-            src="/images/homepage/neuromancer-cover.jpg"
-            alt="The book cover for William Gibsons book Neuromancer"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<h3>Graceful Defaults</h3>
-<p>NeoDocs are collections of content broken up
-into sections. Each one starts with
-two dashes and a name. For example, there's a single
-&quot;<strong>-- title</strong>&quot; and two &quot;<strong>-- book-review</strong>&quot;
-sections in the example above. (The
-book-review sections also have a couple lines of
-attributes after the header. We'll get to those
-momentarily.)</p>
-<p>NeoDoc generates HTML by matching section
-names to templates. That's how each of
-the hypothetical apps above created their
-view of the content. However, there's no
-guarantee that any given app will have a
-template for a specific section type. NeoDoc
-handles those cases by falling back to
-rendering sections without templates as paragraphs.</p>
-<p>So, an app without <strong>-- title</strong> or
-<strong>-- book-review</strong> templates would
-render the monthly review post like this:</p>
-
-<style>
-.book-review-3-wrapper {
-  background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
-  border-radius: var(--default-border-radius);
-  border: var(--faded-reverse-border);
-  margin: var(--default-margin);
-}
-</style>
-
-<div class="book-review-3-wrapper default-flow">
-<p>Books From July</p>
-<p>
-  Family reunion time. Always a good
-  opportunity to get some reading done
-  down by the water. Here's what I
-  got up to:
-</p>
-
-<p>Dungeon Crawler Carl</p>
-<p>
-  First off, I did the audio book instead
-  of the paper copy. I don't know how much
-  I would have liked the physical version
-  but the narrator for the audio book
-  is absolute gold. etc.
-</p>
-
-<p>Neuromancer</p>
-<p>
-  The Matrix, you say? Have I got a 
-  story for you. etc.
-</p>
-</div>
-<h3>The Attributes</h3>
-<p>Each of the <strong>-- book-review</strong> sections in the
-example has additions lines starting with
-two dashes. Specifically, the <strong>-- author</strong>
-and <strong>-- cover</strong> lines. These are
-<em>section attributes</em>. Each one consists
-of a key/value pair.</p>
-<p>Attribute content doesn't appear by default
-That's why the authors and cover images don't
-show up in the fallback, paragraph view of
-the content. It's up to individual apps to
-include the content or not as they see fit.</p>
-<p>But, attributes offer more than just
-the ability to appear in the output.
-They provide data that can be queried.</p>
-<h2>The NeoDoc Database</h2>
-<p>NeoDoc's sections and attributes create
-the foundation of queryable, ad hoc database.
-For example, say you have a piece of
-content with a hundred <strong>-- book-review</strong>
-sections in it. Each one with an
-<strong>-- author</strong> attribute. You could
-write an app that lets you search
-for and display all the apps from
-a given author.</p>
-<p>There's no reason the query has to
-be limited to a single file. The
-app could be set up to query
-against all your posts looking
-for any <strong>-- book-review</strong> with
-an <strong>-- author</strong> of the given name.</p>
-<p>Going the next step up, there's
-no reason the app has to be limited
-to just <em>your</em> content. With the
-public, open nature of the Atmosphere,
-you can query everything that's
-in any NeoDoc out there.</p>
+<p>The search can extend further.
+File reviews from all over the
+AT Proto Atmosphere could be collected,
+filtered and displayed in any
+number of ways.</p>
 
 
 <h2>Current Status</h2>
-<p>The NeoDoc format has been around for three
+<p>NeoDoc has been around for three
 years. You've probably never heard of it,
-though. That's because it's embedded in my
+though. That's because it's been embedded in my
 personal static site generator. I'm in
 the process of extracting the parser
 into a library and creating a
@@ -624,10 +308,12 @@ reference implementation. I don't have an ETA,
 but it won't be too long.</p>
 <p>You can follow <a href="https://bsky.app/profile/al9000.com">me</a>
 or the <a href="https://bsky.app/profile/neodoc.style">neodoc.style</a>
-accounts for updates.</p>
-<p>In the mean time, I'll see
-you in the Atmosphere.</p>
-<p>-a</p>
+accounts for updates. The <a href="/blog">blog</a> is also
+available, but doesn't have an RSS feed yet.</p>
+<p>-<a href="https://bsky.app/profile/al9000.com">alan</a></p>
+<p>P.S. The <a href="/docs">docs</a>, <a href="/tests">tests</a>, and <a href="/todo">todo</a>
+pages are very much works-in-progress. They'll
+be udpated as progress continues.</p>
 </main>
 
 

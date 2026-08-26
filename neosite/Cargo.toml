@@ -1,0 +1,7 @@
+[package]
+name = "neosite"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+neodoc = { path = "../neodoc"}
