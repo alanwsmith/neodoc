@@ -49,21 +49,23 @@ _ok_, _err_.
 
 == set rootDir = dir("/fixtures") 
 
-== for status_dir in foldersInFolder(rootDir, full=true) 
-<details><summary>[@ stem(status_dir) @]</summary>
-== for container_dir in foldersInFolder(status_dir, full=true) 
-<details><summary>[@ stem(container_dir) @]</summary>
-== for type_dir in foldersInFolder(container_dir, full=true) 
-<details><summary>[@ stem(type_dir) @]</summary>
-  == for subtype_dir in foldersInFolder(type_dir, full=true) 
-  <details><summary>[@ stem(status_dir) @]</summary>
-      == for test in filesInFolder(subtype_dir, full=true)
+== for container_dir in foldersInFolder(rootDir, full=true) 
+<details>
+  <summary>[@ stem(container_dir) @]</summary>
+  == for type_dir in foldersInFolder(container_dir, full=true) 
+  <details>
+    <summary>[@ stem(type_dir) @]</summary>
+    == for subtype_dir in foldersInFolder(type_dir, full=true) 
+    <details>
+      <summary>[@ stem(subtype_dir) @]</summary>
+      == for status_dir in foldersInFolder(subtype_dir, full=true) 
       <details>
-        <summary>[@ d[test].description @]
-        == if d[test].parser != stem(container_dir)
-        <span style="color: red;">filed under wrong parser</span>
-        == endif
-        </summary>
+        <summary>[@ stem(status_dir) @]</summary>
+      == for test in filesInFolder(status_dir, full=true)
+
+      <details>
+
+        <summary>[@ d[test].description @]</summary>
         <div class="h4">given</div>
           == filter highlight("neo")
 [@- d[test].given|safe -@]
@@ -86,15 +88,12 @@ _ok_, _err_.
 [@ d[test].remainder|safe @]
             == endfilter
           == endif
-
         <div class="h4">default html</div>
-
             == filter highlight("html")
               == if d[test].html and d[test].html.ok
                 [@- d[test].html.ok|safe -@]
               == endif
             == endfilter
-
         <details><summary>full json</summary>
           == filter highlight("json")
 [@- rawFile(test) -@]
@@ -102,7 +101,6 @@ _ok_, _err_.
         </details>
       </details>
       == endfor
-
   </details>
   == endfor
   </details>
@@ -111,6 +109,7 @@ _ok_, _err_.
   == endfor
 </details>
 == endfor
+
 
 [#
 

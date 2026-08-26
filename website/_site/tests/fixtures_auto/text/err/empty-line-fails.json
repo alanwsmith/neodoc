@@ -1,8 +1,0 @@
-{
-  "description": "Empty line (\\n) fails",
-  "given": "\n\n",
-  "parser": "text",
-  "status": {
-    "err": {}
-  }
-}

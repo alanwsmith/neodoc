@@ -1,0 +1,42 @@
+{
+  "description": "Nest another shorthand: emphasis",
+  "parser": "shorthand",
+  "given": ";;**alfa**;;",
+  "status": {
+    "ok": {
+      "attrs": [],
+      "container": "content",
+      "flags": [],
+      "payload": [
+        {
+          "attrs": [],
+          "container": "content",
+          "flags": [],
+          "payload": [
+            {
+              "container": "content",
+              "payload": "alfa",
+              "subtype": "normal",
+              "template": "default",
+              "type": "text",
+            }
+          ] ,
+          "subtype": "strong",
+          "template": "default",
+          "type": "shorthand",
+        },
+
+      ],
+      "subtype": "emphasis",
+      "template": "default",
+      "type": "shorthand"
+    }
+  },
+  "remainder": "",
+  "html": {
+    "ok": "<em><strong>alfa</strong></em>"
+  }
+}
+
+
+

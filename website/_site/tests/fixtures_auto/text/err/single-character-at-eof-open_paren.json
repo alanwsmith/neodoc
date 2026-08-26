@@ -1,9 +1,0 @@
-{
-  "description": "Shorthand tags fail: open_paren",
-  "given": "((",
-  "parser": "text",
-  "status": {
-    "err": {}
-  },
-  "remainder": "(("
-}

@@ -1,6 +1,6 @@
 {
   description: "Shorthand tag fails: mark",
-  given: "++",
+  given: "!!",
   parser: "text",
   status: {
     "err": {}

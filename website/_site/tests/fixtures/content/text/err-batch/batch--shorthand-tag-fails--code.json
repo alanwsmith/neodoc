@@ -1,9 +1,0 @@
-{
-  "description": "Shorthand tag fails: code",
-  "given": "``",
-  "parser": "text",
-  "status": {
-    "err": {}
-  }
-}
-

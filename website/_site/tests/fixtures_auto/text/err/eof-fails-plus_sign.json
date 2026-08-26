@@ -1,8 +1,0 @@
-{
-  "description": "End of file (eof) fails",
-  "given": "",
-  "parser": "text",
-  "status": {
-    "err": {}
-  }
-}

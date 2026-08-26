@@ -1,5 +1,1 @@
-<code>
-[!- for text in current.payload -!]
-[@ text.payload @]
-[!- endfor -!]
-</code>
+<code>[@ text(current.payload) @]</code>

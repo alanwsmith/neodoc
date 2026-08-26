@@ -1,8 +1,0 @@
-{
-  "description": "Shorthand tag fails: close_square_bracked",
-  "given": "]]",
-  "parser": "text",
-  "status": {
-    "err": {}
-  }
-}

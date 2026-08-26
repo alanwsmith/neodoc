@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by empty line (\\r\\n): image",
-  given: "!\r\n\r\n",
+  given: "%\r\n\r\n",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "!",
+      payload: "%",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "\r\n\r\n",
-  html: { ok: "!" }
+  html: { ok: "%" }
 }

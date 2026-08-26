@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by tab: mark",
-  given: "+\t",
+  given: "!\t",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "+ ",
+      payload: "! ",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "+ " }
+  html: { ok: "! " }
 }

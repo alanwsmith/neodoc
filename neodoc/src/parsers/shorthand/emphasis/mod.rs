@@ -15,17 +15,6 @@ use nom::multi::many1;
 use nom::sequence::pair;
 use nom::{IResult, Parser};
 
-// TESTS TODO
-// [x] whitespace before metadata pipe
-// [x] whitespace after metadata pipe
-// [x] whitespace after attr key
-//
-// [] escaped colon in text
-// [] escaped pipe in text
-// [] nested shorthands
-// [] escaped characters in attr
-// [] escaped characters in flag
-
 pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
   input.extra.push("emphasis_shorthand");
   let (input, _) = pair(tag(";"), tag(";")).parse(input)?;
@@ -142,6 +131,7 @@ pub fn emphasis_shorthand_text(
     single_caret,
     single_exclamation_point,
     single_greater_than,
+    single_percent_sign,
     single_plus_sign,
     single_tilde,
     single_underscore,

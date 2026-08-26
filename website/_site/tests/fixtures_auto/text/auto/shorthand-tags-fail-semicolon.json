@@ -1,8 +1,0 @@
-{
-  "description": "Shorthand tags fail: semicolon",
-  "given": ";;",
-  "parser": "text",
-  "status": {
-    "err": {}
-  }
-}

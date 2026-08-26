@@ -15,6 +15,7 @@ pub fn all_single_shorthand_tokens(
     single_caret,
     single_exclamation_point,
     single_greater_than,
+    single_percent_sign,
     single_plus_sign,
     single_semicolon,
     single_tilde,
@@ -59,6 +60,12 @@ pub fn single_semicolon(input: Input) -> IResult<Input, Input> {
 pub fn single_plus_sign(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag("+").parse(input)?;
   let (input, _) = not(tag("+")).parse(input)?;
+  Ok((input, token))
+}
+
+pub fn single_percent_sign(input: Input) -> IResult<Input, Input> {
+  let (input, token) = tag("%").parse(input)?;
+  let (input, _) = not(tag("%")).parse(input)?;
   Ok((input, token))
 }
 

@@ -1,8 +1,0 @@
-{
-  "description": "Shorthand tag fails: greater_than",
-  "given": ">>",
-  "parser": "text",
-  "status": {
-    "err": {}
-  }
-}
