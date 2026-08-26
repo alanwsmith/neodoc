@@ -1,5 +1,6 @@
 use crate::Input;
 use crate::parsers::content::Content;
+use crate::parsers::shorthand::strong::strong_shorthand;
 use crate::parsers::support::content::colon_not_followed_by_space;
 use crate::parsers::support::content::escaped_colon;
 use crate::parsers::support::*;
@@ -35,6 +36,7 @@ pub fn emphasis(mut input: Input) -> IResult<Input, Content> {
     escaped_backslash,
     escaped_pipe,
     all_escaped_shorthand_tokens_as_content,
+    strong_shorthand,
   )))
   .parse(input)?;
   let (input, metadata) = emphasis_metadata.parse(input)?;
