@@ -77,6 +77,7 @@ fn main() -> Result<(), Error> {
 fn empty_dirs(config: &Config) -> Result<(), Error> {
   let base_dir = PathBuf::from("../fixtures");
   let content_dir = base_dir.join("content");
+  //
   let shorthand_base_dir = content_dir.join("shorthand");
   for shorthand in config.shorthands.iter() {
     let shorthand_ok_batch_dir =
@@ -86,6 +87,14 @@ fn empty_dirs(config: &Config) -> Result<(), Error> {
       shorthand_base_dir.join(&shorthand.name).join("err-batch");
     empty_dir(&shorthand_err_batch_dir)?;
   }
+
+  let text_base_dir = content_dir.join("text");
+  for text_item in ["normal", "escaped"].iter() {
+    let text_ok_batch_dir =
+      text_base_dir.join(&text_item).join("ok-batch");
+    empty_dir(&text_ok_batch_dir);
+  }
+
   Ok(())
 }
 
