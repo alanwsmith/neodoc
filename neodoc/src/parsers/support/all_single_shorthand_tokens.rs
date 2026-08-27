@@ -19,12 +19,26 @@ pub fn all_single_shorthand_tokens(
     single_percent_sign,
     single_open_curly_bracket,
     single_close_curly_bracket,
+    single_open_paren,
+    single_close_paren,
     // single_plus_sign, // NOT Currently used
     single_semicolon,
     single_tilde,
     single_underscore,
   ))
   .parse(input)?;
+  Ok((input, token))
+}
+
+pub fn single_close_paren(input: Input) -> IResult<Input, Input> {
+  let (input, token) = tag(")").parse(input)?;
+  let (input, _) = not(tag(")")).parse(input)?;
+  Ok((input, token))
+}
+
+pub fn single_open_paren(input: Input) -> IResult<Input, Input> {
+  let (input, token) = tag("(").parse(input)?;
+  let (input, _) = not(tag("(")).parse(input)?;
   Ok((input, token))
 }
 
