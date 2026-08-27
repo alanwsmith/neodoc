@@ -1,8 +1,0 @@
-{
-  description: "Shorthand tag fails: kbd",
-  given: "{{",
-  parser: "text",
-  status: {
-    "err": {}
-  }
-}

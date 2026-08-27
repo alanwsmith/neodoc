@@ -93,8 +93,10 @@ fn empty_dirs(config: &Config) -> Result<(), Error> {
     let text_ok_batch_dir =
       text_base_dir.join(&text_item).join("ok-batch");
     empty_dir(&text_ok_batch_dir);
+    let text_err_batch_dir =
+      text_base_dir.join(&text_item).join("err-batch");
+    empty_dir(&text_err_batch_dir);
   }
-
   Ok(())
 }
 
