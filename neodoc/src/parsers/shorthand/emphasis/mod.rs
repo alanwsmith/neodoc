@@ -132,6 +132,8 @@ pub fn emphasis_shorthand_text(
     single_exclamation_point,
     single_greater_than,
     single_percent_sign,
+    single_open_curly_bracket,
+    single_close_curly_bracket,
     //single_plus_sign,
     single_tilde,
     single_underscore,
