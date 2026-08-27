@@ -5,3 +5,4 @@ edition.workspace = true
 
 [dependencies]
 neodoc = { path = "../neodoc"}
+thiserror.workspace = true

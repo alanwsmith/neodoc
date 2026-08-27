@@ -165,9 +165,12 @@ struct Config {
 #[derive(Debug, Deserialize, Serialize)]
 struct Shorthand {
   name: String,
-  token: String,
-  token_name: String,
-  token_html: String,
+  open_token: String,
+  open_token_name: String,
+  open_token_html: String,
+  close_token: String,
+  close_token_name: String,
+  close_token_html: String,
 }
 
 impl Shorthand {

@@ -488,6 +488,7 @@ name = "neosite"
 version = "0.1.0"
 dependencies = [
  "neodoc",
+ "thiserror",
 ]
 
 [[package]]

@@ -1,6 +1,6 @@
-use crate::Input;
 use crate::parsers::container::Container;
 use crate::parsers::section::section;
+use crate::Input;
 use nom::multi::many1;
 use nom::{IResult, Parser};
 

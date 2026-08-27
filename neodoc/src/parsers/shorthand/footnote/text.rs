@@ -1,5 +1,5 @@
-use crate::Input;
 use crate::parsers::content::Content;
+use crate::Input;
 use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
 use nom::combinator::not;

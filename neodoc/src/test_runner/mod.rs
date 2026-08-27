@@ -4,11 +4,11 @@ pub mod test_map;
 mod tests {
 
   #![allow(warnings)]
-  use crate::Input;
   use crate::render::render;
   use crate::test_runner::test_map::{
-    Callable, Returnable, test_map,
+    test_map, Callable, Returnable,
   };
+  use crate::Input;
   use nom::{IResult, Parser};
   use pretty_assertions::assert_eq;
   use scraper::{Html, Selector};

@@ -4,12 +4,12 @@
 
 use crate::Input;
 use nom::{
-  IResult, Parser,
   branch::alt,
   bytes::complete::tag,
   character::complete::{line_ending, space0, space1},
   combinator::peek,
   sequence::pair,
+  IResult, Parser,
 };
 
 pub fn whitespace_with_newline_before_close_tag<'a>(

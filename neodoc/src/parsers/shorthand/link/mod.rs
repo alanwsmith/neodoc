@@ -1,8 +1,8 @@
 pub mod flag;
 pub mod text;
 
-use crate::Input;
 use crate::parsers::content::Content;
+use crate::Input;
 use flag::link_flag;
 use nom::bytes::complete::tag;
 use nom::multi::many0;

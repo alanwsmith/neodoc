@@ -1,8 +1,8 @@
 use crate::Input;
 use nom::{
-  IResult, Parser,
   character::complete::{line_ending, space0, space1},
   combinator::not,
+  IResult, Parser,
 };
 
 pub fn space_not_before_empty_line(

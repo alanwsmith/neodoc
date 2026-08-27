@@ -24,7 +24,7 @@ following features:
 
     -- list/
 
-    - basic 
+    - basic      
 
     - checklist
 

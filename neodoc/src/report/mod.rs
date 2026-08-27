@@ -1,5 +1,5 @@
-use nom::Err;
 use nom::error::Error;
+use nom::Err;
 use nom_locate::LocatedSpan;
 
 pub fn report<'a>(
