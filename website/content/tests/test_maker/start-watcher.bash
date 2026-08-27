@@ -1,3 +1,3 @@
 #!/bin/bash
 
-watchexec -r -c -e rs ./make_tests.rs
+watchexec -r -c -e rs,json5 ./make_tests.rs

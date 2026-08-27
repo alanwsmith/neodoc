@@ -5,6 +5,7 @@
 edition = "2024"
 
 [dependencies]
+chrono = "0.4.38"
 glob = "0.3.4"
 minijinja = { version= "2.24.0", features = ["custom_syntax", "debug", "loader"] }
 serde = { version = "1.0.229", features = ["derive"] }
@@ -64,6 +65,11 @@ fn main() -> Result<(), Error> {
   let env = get_env()?;
   make_all_shorthand_tokens(&config, &env)?;
   make_limited_shorthand_tokens(&config, &env)?;
+  let timestamp = chrono::prelude::Local::now();
+  println!(
+    "{}",
+    timestamp.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+  );
   println!("Porcess complete");
   Ok(())
 
