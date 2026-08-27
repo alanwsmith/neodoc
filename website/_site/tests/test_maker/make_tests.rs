@@ -64,8 +64,8 @@ fn main() -> Result<(), Error> {
   let config = Config::new()?;
   let env = get_env()?;
   empty_dirs(&config)?;
-  // make_all_shorthand_tokens(&config, &env)?;
-  // make_limited_shorthand_tokens(&config, &env)?;
+  make_all_shorthand_tokens(&config, &env)?;
+  make_limited_shorthand_tokens(&config, &env)?;
   let timestamp = chrono::prelude::Local::now();
   println!(
     "Porcess complete: {}",

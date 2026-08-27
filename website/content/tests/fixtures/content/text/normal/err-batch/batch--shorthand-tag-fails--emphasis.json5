@@ -1,0 +1,8 @@
+{
+  description: "Shorthand tag fails: emphasis",
+  given: ";;",
+  parser: "text",
+  status: {
+    "err": {}
+  }
+}

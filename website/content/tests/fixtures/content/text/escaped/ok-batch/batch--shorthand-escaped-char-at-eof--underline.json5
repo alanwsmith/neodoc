@@ -1,0 +1,16 @@
+{
+  description: "Shorthand escaped character at eof: underline",
+  given: "\\_",
+  parser: "text",
+  status: {
+    ok: {
+      container: "content",
+      payload: "_",
+      subtype: "escaped",
+      template: "default",
+      type: "text",
+    }
+  },
+  remainder: "",
+  html: { ok: "_" }
+}

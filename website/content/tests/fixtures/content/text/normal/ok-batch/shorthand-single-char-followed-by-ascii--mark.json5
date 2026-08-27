@@ -1,0 +1,16 @@
+{
+  description: "Shorthand single character followed by ascii characters: mark",
+  given: "!alfa",
+  parser: "text",
+  status: {
+    ok: {
+      type: "text",
+      container: "content",
+      payload: "!alfa",
+      subtype: "normal",
+      template: "default"
+    }
+  },
+  remainder: "",
+  html: { ok: "!alfa" }
+}

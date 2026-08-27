@@ -1,0 +1,16 @@
+{
+  description: "Shorthand single character followed by empty line (\\r\\n): strong",
+  given: "*\r\n\r\n",
+  parser: "text",
+  status: {
+    ok: {
+      type: "text",
+      container: "content",
+      payload: "*",
+      subtype: "normal",
+      template: "default"
+    }
+  },
+  remainder: "\r\n\r\n",
+  html: { ok: "*" }
+}

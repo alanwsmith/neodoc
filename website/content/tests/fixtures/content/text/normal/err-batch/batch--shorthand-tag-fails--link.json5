@@ -1,0 +1,8 @@
+{
+  description: "Shorthand tag fails: link",
+  given: ">>",
+  parser: "text",
+  status: {
+    "err": {}
+  }
+}

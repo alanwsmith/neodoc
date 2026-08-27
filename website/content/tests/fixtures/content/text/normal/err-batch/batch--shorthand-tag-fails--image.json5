@@ -1,0 +1,8 @@
+{
+  description: "Shorthand tag fails: image",
+  given: "%%",
+  parser: "text",
+  status: {
+    "err": {}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  description: "Shorthand single character followed by ascii characters: underline",
+  given: "_alfa",
+  parser: "text",
+  status: {
+    ok: {
+      type: "text",
+      container: "content",
+      payload: "_alfa",
+      subtype: "normal",
+      template: "default"
+    }
+  },
+  remainder: "",
+  html: { ok: "_alfa" }
+}
