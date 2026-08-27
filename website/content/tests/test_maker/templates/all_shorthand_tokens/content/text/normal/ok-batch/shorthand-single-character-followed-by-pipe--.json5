@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by pipe: [@ shorthand.name @]",
-  given: "[@ shorthand.token @]|",
+  given: "[@ shorthand.open_token @]|",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "[@ shorthand.token @]|",
+      payload: "[@ shorthand.open_token @]|",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "[@ shorthand.token @]|" }
+  html: { ok: "[@ shorthand.open_token @]|" }
 }

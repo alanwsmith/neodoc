@@ -1,6 +1,6 @@
 {
   description: "Shorthand tag fails: [@ shorthand.name @]",
-  given: "[@ shorthand.token @][@ shorthand.token @]",
+  given: "[@ shorthand.open_token @][@ shorthand.open_token @]",
   parser: "text",
   status: {
     "err": {}

@@ -141,7 +141,9 @@ mod tests {
                           {
                             assert_eq!(
                               left.inner_html(),
-                              result_vec[indx].inner_html()
+                              result_vec[indx].inner_html(),
+                              "\n\n\x1b[31mERROR: {}\x1b[0m",
+                              &test_file_path.path().display()
                             );
                           }
                         } else {

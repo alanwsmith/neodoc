@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by non-ascii characters: [@ shorthand.name @]",
-  given: "[@ shorthand.token @]テスト",
+  given: "[@ shorthand.open_token @]テスト",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "[@ shorthand.token @]テスト",
+      payload: "[@ shorthand.open_token @]テスト",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "[@ shorthand.token @]テスト" }
+  html: { ok: "[@ shorthand.open_token @]テスト" }
 }

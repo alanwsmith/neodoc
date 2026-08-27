@@ -176,15 +176,21 @@ struct Shorthand {
 impl Shorthand {
   fn new(
     name: &str,
-    token: &str,
-    token_name: &str,
-    token_html: &str,
+    open_token: &str,
+    open_token_name: &str,
+    open_token_html: &str,
+    close_token: &str,
+    close_token_name: &str,
+    close_token_html: &str,
   ) -> Shorthand {
     Shorthand {
       name: name.to_string(),
-      token: token.to_string(),
-      token_name: token_name.to_string(),
-      token_html: token_html.to_string(),
+      open_token: open_token.to_string(),
+      open_token_name: open_token_name.to_string(),
+      open_token_html: open_token_html.to_string(),
+      close_token: close_token.to_string(),
+      close_token_name: close_token_name.to_string(),
+      close_token_html: close_token_html.to_string(),
     }
   }
 }
@@ -193,17 +199,87 @@ impl Config {
   fn new() -> Result<Config, Error> {
     Ok(Config {
       shorthands: vec![
-        Shorthand::new("code", "`", "backtick", "`"),
-        Shorthand::new("emphasis", ";", "semicolon", ";"),
-        Shorthand::new("footnote_link", "^", "caret", "^"),
-        Shorthand::new("footnote_return", "@", "at_symbol", "@"),
-        Shorthand::new("image", "%", "percent_sign", "%"),
-        Shorthand::new("kbd", "+", "plus_sign", "+"),
-        Shorthand::new("link", ">", "greater_than", "&gt;"),
-        Shorthand::new("mark", "!", "exclamation_point", "!"),
-        Shorthand::new("strong", "*", "astrisk", "*"),
-        Shorthand::new("strike", "~", "tilde", "~"),
-        Shorthand::new("underline", "_", "underscore", "_"),
+        Shorthand::new(
+          "code", "`", "backtick", "`", "`", "backtick", "`",
+        ),
+        Shorthand::new(
+          "emphasis",
+          ";",
+          "semicolon",
+          ";",
+          ";",
+          "semicolon",
+          ";",
+        ),
+        Shorthand::new(
+          "footnote_link",
+          "^",
+          "caret",
+          "^",
+          "^",
+          "caret",
+          "^",
+        ),
+        Shorthand::new(
+          "footnote_return",
+          "@",
+          "at_symbol",
+          "@",
+          "@",
+          "at_symbol",
+          "@",
+        ),
+        Shorthand::new(
+          "image",
+          "%",
+          "percent_sign",
+          "%",
+          "%",
+          "percent_sign",
+          "%",
+        ),
+        Shorthand::new(
+          "kbd",
+          "{",
+          "open_curly_bracket",
+          "{",
+          "}",
+          "close_curly_bracket",
+          "}",
+        ),
+        Shorthand::new(
+          "link",
+          ">",
+          "greater_than",
+          "&gt;",
+          ">",
+          "greater_than",
+          "&gt;",
+        ),
+        Shorthand::new(
+          "mark",
+          "!",
+          "exclamation_point",
+          "!",
+          "!",
+          "exclamation_point",
+          "!",
+        ),
+        Shorthand::new(
+          "strong", "*", "astrisk", "*", "*", "astrisk", "*",
+        ),
+        Shorthand::new(
+          "strike", "~", "tilde", "~", "~", "tilde", "~",
+        ),
+        Shorthand::new(
+          "underline",
+          "_",
+          "underscore",
+          "_",
+          "_",
+          "underscore",
+          "_",
+        ),
       ],
     })
   }

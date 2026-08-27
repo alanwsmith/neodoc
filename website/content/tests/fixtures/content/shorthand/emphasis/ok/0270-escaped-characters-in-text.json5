@@ -1,7 +1,7 @@
 {
   "description": "Escaped characters in shorthand text: emphasis",
   "parser": "shorthand",
-  "given": ";;alfa\\*\\@\\^\\!\\>\\`\\~\\+\\_bravo;;",
+  "given": ";;alfa\\*\\@\\^\\!\\>\\`\\~\\{\\}\\_bravo;;",
   "status": {
     "ok": {
       "attrs": [],
@@ -67,7 +67,14 @@
         {
           "type": "text",
           "container": "content",
-          "payload": "+",
+          "payload": "{",
+          "subtype": "escaped",
+          "template": "default"
+        },
+        {
+          "type": "text",
+          "container": "content",
+          "payload": "}",
           "subtype": "escaped",
           "template": "default"
         },
@@ -93,6 +100,6 @@
   },
   "remainder": "",
   "html": {
-    "ok": "<em>alfa*@^!&gt;`~+_bravo</em>"
+    "ok": "<em>alfa*@^!&gt;`~{}_bravo</em>"
   }
 }

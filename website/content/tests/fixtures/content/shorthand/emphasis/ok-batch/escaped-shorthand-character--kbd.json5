@@ -1,7 +1,7 @@
 {
-  description: "Escaped inline shorthand character: emphasis - +",
+  description: "Escaped inline shorthand character: emphasis - {",
   parser: "shorthand",
-  given: ";;\\+;;",
+  given: ";;\\{;;",
   status: {
     ok: {
       attrs: [],
@@ -10,7 +10,7 @@
       payload: [
         {
           container: "content",
-          payload: "+",
+          payload: "{",
           subtype: "escaped",
           template: "default",
           type: "text",
@@ -23,6 +23,6 @@
   },
   remainder: "",
   html: {
-    ok: "<em>+</em>"
+    ok: "<em>{</em>"
   }
 }
