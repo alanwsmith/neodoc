@@ -1,0 +1,8 @@
+{
+  description: "Shorthand tag fails: html",
+  given: "((",
+  parser: "text",
+  status: {
+    "err": {}
+  }
+}

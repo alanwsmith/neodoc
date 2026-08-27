@@ -1,7 +1,10 @@
 {
-  description: "Single inline shorthand character: emphasis",
+  notes: [
+    "most of the close tokens are duplicates of the open tokens. that's fine. it's easier to double up their tests than try to limit the close tokesn to just the ones that are differe"
+],
+  description: "Single inline shorthand character: emphasis - open - `",
   parser: "shorthand",
-  given: ";;[@ shorthand.open_token @];;",
+  given: ";;`;;",
   status: {
     ok: {
       attrs: [],
@@ -11,7 +14,7 @@
         {
           type: "text",
           container: "content",
-          payload: "[@ shorthand.open_token @]",
+          payload: "`",
           subtype: "normal",
           template: "default"
         }
@@ -23,6 +26,6 @@
   },
   remainder: "",
   html: {
-    ok: "<em>[@ shorthand.open_token_html @]</em>"
+    ok: "<em>`</em>"
   }
 }

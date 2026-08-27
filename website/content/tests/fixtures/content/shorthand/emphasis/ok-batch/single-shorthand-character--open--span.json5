@@ -1,0 +1,28 @@
+{
+  description: "Single inline shorthand character: emphasis - open - <",
+  parser: "shorthand",
+  given: ";;<;;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "<",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>&lt;</em>"
+  }
+}

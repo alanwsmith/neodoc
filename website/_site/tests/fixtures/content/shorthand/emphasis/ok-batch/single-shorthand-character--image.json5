@@ -1,5 +1,5 @@
 {
-  description: "Single inline shorthand character: emphasis",
+  description: "Single inline shorthand character: emphasis - open - %",
   parser: "shorthand",
   given: ";;%;;",
   status: {

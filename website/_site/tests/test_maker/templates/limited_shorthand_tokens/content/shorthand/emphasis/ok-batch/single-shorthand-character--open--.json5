@@ -1,0 +1,28 @@
+{
+  description: "Single inline shorthand character: emphasis - open - [@ shorthand.open_token @]",
+  parser: "shorthand",
+  given: ";;[@ shorthand.open_token @];;",
+  status: {
+    ok: {
+      attrs: [],
+      container: "content",
+      flags: [],
+      payload: [
+        {
+          type: "text",
+          container: "content",
+          payload: "[@ shorthand.open_token @]",
+          subtype: "normal",
+          template: "default"
+        }
+      ],
+      subtype: "emphasis",
+      template: "default",
+      type: "shorthand",
+    }
+  },
+  remainder: "",
+  html: {
+    ok: "<em>[@ shorthand.open_token_html @]</em>"
+  }
+}

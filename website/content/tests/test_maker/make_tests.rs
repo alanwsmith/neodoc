@@ -63,17 +63,27 @@ impl From<GlobError> for Error {
 fn main() -> Result<(), Error> {
   let config = Config::new()?;
   let env = get_env()?;
-  make_all_shorthand_tokens(&config, &env)?;
-  make_limited_shorthand_tokens(&config, &env)?;
+  empty_dirs(&config)?;
+  // make_all_shorthand_tokens(&config, &env)?;
+  // make_limited_shorthand_tokens(&config, &env)?;
   let timestamp = chrono::prelude::Local::now();
   println!(
-    "{}",
+    "Porcess complete: {}",
     timestamp.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
   );
-  println!("Porcess complete");
   Ok(())
+}
 
-  //
+fn empty_dirs(config: &Config) -> Result<(), Error> {
+  let base_dir = PathBuf::from("../fixtures");
+  let content_dir = base_dir.join("content");
+  let shorthand_base_dir = content_dir.join("shorthand");
+  for shorthand in config.shorthands.iter() {
+    let shorthand_ok_batch_dir =
+      shorthand_base_dir.join(&shorthand.name).join("ok-bach");
+    dbg!(shorthand_ok_batch_dir);
+  }
+  Ok(())
 }
 
 fn make_all_shorthand_tokens(
@@ -236,6 +246,15 @@ impl Config {
           "@",
         ),
         Shorthand::new(
+          "html",
+          "(",
+          "open_paren",
+          "(",
+          ")",
+          "close_paren",
+          ")",
+        ),
+        Shorthand::new(
           "image",
           "%",
           "percent_sign",
@@ -272,6 +291,15 @@ impl Config {
           "!",
         ),
         Shorthand::new(
+          "span",
+          "<",
+          "open_paren",
+          "&lt;",
+          ">",
+          "close_paren",
+          "&gt;",
+        ),
+        Shorthand::new(
           "strong", "*", "astrisk", "*", "*", "astrisk", "*",
         ),
         Shorthand::new(
@@ -299,5 +327,22 @@ pub fn write_with_mkdir(
     fs::create_dir_all(parent_dir)?;
   }
   fs::write(output_path, content)?;
+  Ok(())
+}
+
+pub fn empty_dir(dir: &PathBuf) -> Result<(), Error> {
+  if let Ok(exists) = dir.try_exists() {
+    if exists {
+      for entry in dir.read_dir()? {
+        let entry = entry?;
+        let path = entry.path();
+        if path.is_dir() {
+          fs::remove_dir_all(path)?;
+        } else {
+          fs::remove_file(path)?;
+        }
+      }
+    }
+  }
   Ok(())
 }

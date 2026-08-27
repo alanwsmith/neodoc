@@ -15,6 +15,7 @@ pub fn all_single_shorthand_tokens(
     single_caret,
     single_exclamation_point,
     single_greater_than,
+    single_less_than,
     single_percent_sign,
     single_open_curly_bracket,
     single_close_curly_bracket,
@@ -90,6 +91,12 @@ pub fn single_percent_sign(input: Input) -> IResult<Input, Input> {
 pub fn single_greater_than(input: Input) -> IResult<Input, Input> {
   let (input, token) = tag(">").parse(input)?;
   let (input, _) = not(tag(">")).parse(input)?;
+  Ok((input, token))
+}
+
+pub fn single_less_than(input: Input) -> IResult<Input, Input> {
+  let (input, token) = tag("<").parse(input)?;
+  let (input, _) = not(tag("<")).parse(input)?;
   Ok((input, token))
 }
 

@@ -1,5 +1,5 @@
 {
-  description: "Single inline shorthand character: emphasis",
+  description: "Single inline shorthand character: emphasis - open - [@ shorthand.open_token @]",
   parser: "shorthand",
   given: ";;[@ shorthand.open_token @];;",
   status: {
