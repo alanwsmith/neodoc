@@ -4,6 +4,14 @@ use thiserror::Error;
 pub enum Error {
   #[error("neojinja error")]
   IOError(String),
+  #[error("neojinja error")]
+  JSONError(String),
+}
+
+impl From<serde_json::Error> for Error {
+  fn from(e: serde_json::Error) -> Self {
+    Error::JSONError(e.to_string())
+  }
 }
 
 impl From<std::io::Error> for Error {
