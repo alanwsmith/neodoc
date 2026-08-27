@@ -20,7 +20,7 @@ pub struct ConfigPorts {
 
 impl Config {
   pub fn new() -> Result<Config, Error> {
-    let content = fs::read_to_string("ssg9000.json")?;
+    let content = fs::read_to_string("neosite.json")?;
     let config: Config = serde_json::from_str(&content)?;
     Ok(config)
   }
@@ -51,7 +51,7 @@ impl Config {
   //   PathBuf::from(crate::constants::OUTPUT_DIR)
   // }
 
-  pub fn reports_dir(&self) -> PathBuf {
-    PathBuf::from("_reports")
-  }
+  // pub fn reports_dir(&self) -> PathBuf {
+  //   PathBuf::from("_reports")
+  // }
 }

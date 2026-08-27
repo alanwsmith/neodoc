@@ -52,7 +52,7 @@ pub async fn build_site(
   // TODO: Generate Error Report
 
   // info!("Build complete. Reloading browser.");
-  // reloader.reload();
+  reloader.reload();
 
   Ok(())
 }

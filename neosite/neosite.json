@@ -1,0 +1,7 @@
+{
+  "ports": {
+    "site": 5757,
+    "admin": 5758
+  },
+  "contentFileExtensions": ["html", "js", "txt", "xml", "css"]
+}

@@ -6,7 +6,11 @@ edition.workspace = true
 [dependencies]
 axum = "0.8.9"
 chrono = "0.4.45"
+futures = "0.3.34"
+itertools = "0.15.0"
 neodoc = { path = "../neodoc"}
+notify = "8.2.0"
+notify-debouncer-full = "0.7.0"
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 thiserror.workspace = true

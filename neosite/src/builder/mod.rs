@@ -1,10 +1,7 @@
-#![allow(warnings)]
 use crate::config::Config;
-use crate::utils::*;
-//use anyhow::Result;
 use crate::error::Error;
+use crate::utils::*;
 use chrono::{DateTime, Local};
-use thiserror::Error;
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
 use tower_livereload::Reloader;
@@ -28,9 +25,6 @@ impl Builder {
       rx,
     })
   }
-
-  // let input = std::fs::read_to_string("content/index.neo")?;
-  // let result = parse(&input);
 
   pub async fn init(&mut self) -> Result<(), Error> {
     info!("Initializing Builder");
