@@ -8,6 +8,7 @@ axum = "0.8.9"
 chrono = "0.4.45"
 futures = "0.3.34"
 itertools = "0.15.0"
+minijinja = { workspace = true, features = ["custom_syntax", "debug", "json"] }
 neodoc = { path = "../neodoc"}
 notify = "8.2.0"
 notify-debouncer-full = "0.7.0"

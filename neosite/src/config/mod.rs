@@ -37,21 +37,17 @@ impl Config {
     self._ports.admin
   }
 
-  // TODO: Move everything to using the config
-  // instead of the const
   // TODO: Verify trailing slashes are removed
   // if one is defined.
-  // pub fn content_dir(&self) -> PathBuf {
-  //   PathBuf::from(crate::constants::CONTENT_DIR)
-  // }
+  pub fn content_dir(&self) -> PathBuf {
+    PathBuf::from("content")
+  }
 
-  // TODO: Move everything to using the config
-  // instead of the const
-  // pub fn output_dir(&self) -> PathBuf {
-  //   PathBuf::from(crate::constants::OUTPUT_DIR)
-  // }
+  pub fn output_dir(&self) -> PathBuf {
+    PathBuf::from("_site")
+  }
 
-  // pub fn reports_dir(&self) -> PathBuf {
-  //   PathBuf::from("_reports")
-  // }
+  pub fn reports_dir(&self) -> PathBuf {
+    PathBuf::from("_reports")
+  }
 }

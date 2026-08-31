@@ -1,7 +1,6 @@
-#![allow(warnings)]
 use crate::config::Config;
-//use crate::report::*;
 use crate::error::Error;
+use crate::report::Report;
 use crate::utils::*;
 use tower_livereload::Reloader;
 use tracing::info;
@@ -12,13 +11,14 @@ pub async fn build_site(
 ) -> Result<(), Error> {
   info!("Building Site");
 
-  // let mut report = Report::new();
-  // match transform_files(&config, &mut report).await {
-  //   Ok(_) => (),
-  //   Err(e) => {
-  //     dbg!(e);
-  //   }
-  // }
+  let mut report = Report::new();
+  match transform_files(&config, &mut report).await {
+    Ok(_) => (),
+    Err(e) => {
+      dbg!(e);
+    }
+  }
+
   // match copy_raw_files(&config).await {
   //   Ok(_) => (),
   //   Err(e) => {

@@ -2,6 +2,7 @@ pub mod builder;
 pub mod config;
 pub mod error;
 pub mod logger;
+pub mod report;
 pub mod server;
 pub mod utils;
 pub mod watcher;
@@ -18,6 +19,7 @@ use tower_livereload::LiveReloadLayer;
 use tracing::info;
 use tracing::metadata::LevelFilter;
 
+
 #[tokio::main]
 async fn main() -> Result<(), Error> {
   let _log_guards =
@@ -29,6 +31,7 @@ async fn main() -> Result<(), Error> {
   let live_reload = LiveReloadLayer::new();
   let reloader = live_reload.reloader();
   let watcher = Watcher::new(tx.clone());
+
 
   let mut builder =
     Builder::new(config.clone(), rx, reloader.clone())?;

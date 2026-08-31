@@ -1,0 +1,1 @@
+fn({type error}) -> {type error} {parsers::shorthand::emphasis::emphasis_flag_first_word::<'_>}
