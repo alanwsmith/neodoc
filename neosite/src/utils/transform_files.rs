@@ -27,7 +27,7 @@ pub async fn transform_files(
       let s = State {
         ok: None,
         err: None,
-        payloads: vec![result],
+        payloads: vec![],
       };
       // dbg!(s);
 
