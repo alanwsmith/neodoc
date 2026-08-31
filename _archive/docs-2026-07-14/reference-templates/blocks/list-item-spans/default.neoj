@@ -1,3 +1,0 @@
-[!- for span in block.spans -!]
-[!- include "spans/" ~ span.category ~ "/default.neoj" -!]
-[!- endfor -!]

@@ -1,9 +1,0 @@
-{
-  "key": "p",
-  "test": "Error on too many dashes.",
-  "given": "--- p",
-  "status": {
-    "error": {}
-  },
-  "remainder": ""
-}

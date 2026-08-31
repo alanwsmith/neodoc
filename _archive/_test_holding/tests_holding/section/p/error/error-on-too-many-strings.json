@@ -1,9 +1,0 @@
-{
-  "key": "p",
-  "test": "Error on too many string.",
-  "given": "-- alfa p x",
-  "status": {
-    "error": {}
-  },
-  "remainder": ""
-}
