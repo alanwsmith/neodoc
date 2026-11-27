@@ -7,6 +7,21 @@ neodoc
 A parser for the neodoc format. 
 
 
+-- list
+-- h2: Website Notes
+
+- Initial site is built with ssg9000 under the
+``website`` folder.
+
+- Site will eventually be migrated to
+``neosite`` which has it's own static
+site generator so other folks
+can work on it without having to install
+ssg9000.
+
+
+
+
 
 -- h2
 
