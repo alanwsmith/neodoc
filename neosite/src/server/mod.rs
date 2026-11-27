@@ -24,7 +24,7 @@ impl Server {
 
   pub async fn init(self) -> Result<(), Error> {
     info!(
-      "Initializing Site Server at: 127.0.0.1:{}",
+        "Initializing server on port: {}",
       self.config.site_port()
     );
     let service = ServeDir::new(PathBuf::from("_site"))
