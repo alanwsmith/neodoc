@@ -207,6 +207,17 @@ a:hover, a:active {
   margin-top: var(--flow-space, 0.7em);
 }
 
+.default-sections {
+  border: var(--default-border);
+  padding: 1.2rem;
+  border-radius: 0.7rem;
+  font-size: var(--small-font-size); 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+
 .example-block {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
@@ -852,7 +863,7 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0140-templates">next</a>
+            <a href="/talks/ny-2026/content/0140-custom-app-templates">next</a>
           
           
             
@@ -992,8 +1003,7 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc JSON AST</h1>
-
+      <h1>Neodoc: AST Output</h1>
 <div class="center">
   <pre class="small-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
 <span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>container<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>block<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>

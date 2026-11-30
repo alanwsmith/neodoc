@@ -207,6 +207,17 @@ a:hover, a:active {
   margin-top: var(--flow-space, 0.7em);
 }
 
+.default-sections {
+  border: var(--default-border);
+  padding: 1.2rem;
+  border-radius: 0.7rem;
+  font-size: var(--small-font-size); 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+
 .example-block {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
@@ -992,7 +1003,7 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc Sections</h1>
+      <h1>Neodoc: Sections</h1>
 <div class="center">
   <pre class="small-neo-block"><strong>-- title</strong>
 

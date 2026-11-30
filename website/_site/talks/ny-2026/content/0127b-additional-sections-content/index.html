@@ -207,6 +207,17 @@ a:hover, a:active {
   margin-top: var(--flow-space, 0.7em);
 }
 
+.default-sections {
+  border: var(--default-border);
+  padding: 1.2rem;
+  border-radius: 0.7rem;
+  font-size: var(--small-font-size); 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+
 .example-block {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
@@ -992,25 +1003,13 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc Sections</h1>
-
+      <h1>Neodoc: Sections</h1>
 <style>
-.default-sections {
-  border: var(--default-border);
-  padding: 1.2rem;
-  border-radius: 0.7rem;
-  font-size: var(--small-font-size); 
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem;
-}
-
 .content {
     font-weight: 900;
     color: goldenrod;
 }
 </style>
-
 <p class="small-font-size">HTML Block Elements</p>
 <div class="default-sections">
 <span>article</span>
@@ -1046,6 +1045,7 @@ overscroll-behavior-x: auto;
 <span>picture</span>
 <span>pre</span>
 <span>section</span>
+<span>template</span>
 <span>svg</span>
 <span>table</span>
 <span>video</span>
@@ -1064,6 +1064,7 @@ overscroll-behavior-x: auto;
 <span class="data">json</span>
 <span class="content">loop</span>
 <span class="filter">markdown</span>
+<span class="data">neodoc-template</span>
 <span class="content">notes</span>
 <span class="content">output</span>
 <span class="content">preface</span>
