@@ -8,10 +8,11 @@
 # Currently using the `/` at the end of the find
 # path. TBD if that's necessary.
 
-find "./content/" \
+find "./_includes.inc/" \
      -type f \( \
      -iname "*.html" \
-     -o -iname "*.new" \
+     -o -iname "*.neo" \
+     -o -iname "*.txt" \
      \) -print0 | xargs -0 sed -E -i "" \
   's|Review: The Matrix|The Matrix|g'
 
