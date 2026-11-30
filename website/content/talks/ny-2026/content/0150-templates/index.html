@@ -1,20 +1,21 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-<h1>Built-In Template Engine</h1>
+<h1>Neodoc: Built-In Template Engine</h1>
 
 <div class="center">
   <div class="default-flow">
+    <div class="default-font-size pad-top">
+    Jinja but with square brackets and<br /> additional
+    support functions
+    </div>
     <div class="pad-top">
+      <p class="small-font-size">Template</p>
         <pre class="small-neo-block">
           [!- filter highlight("txt") -!]
           [@- rawFile(includes_dir + "/templates-1.txt") -@]
           [!- endfilter -!]
         </pre>
-    </div>
-    <div class="default-font-size">
-    Jinja but with square brackets and<br /> additional
-    support functions
     </div>
   </div>
 </div>
