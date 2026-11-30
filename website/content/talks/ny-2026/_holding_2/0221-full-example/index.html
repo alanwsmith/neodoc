@@ -3,11 +3,18 @@
 == block main
 <h1>Neodoc: Section Attributes</h1>
 <div class="center">
+  <div class="two-columns">
     <div>
       <pre class="small-neo-block">
-[@ rawFile(includes_dir + "/full-example-2.neo") -@]
+[@ rawFile(includes_dir + "/custom-section-3.neo") -@]
       </pre>
     </div>
+    <div>
+      <pre class="small-neo-block">
+    [!- include includes_dir + "/neo-end.neo" -!]
+      </pre>
+    </div>
+  </div>
 </div>
 == endblock
 

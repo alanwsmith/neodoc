@@ -1,12 +1,21 @@
-<strong>-- movie-review
+<strong>-- movie-review/
 -- released: 1999
--- directedBy: The Wachowskis
+-- director: The Wachowskis
 -- image: matrix-poster.jpg</strong>
 
-The Matrix
+  The Matrix 
 
-It's 27 years old now. Seems like a good 
-time to finally write a review.
+  It's 27 years old now. Seems like a
+  good time for a review.
 
+  <strong>-- blockquote</strong>
 
+  The Matrix is a system, Neo. 
+  That system is our enemy.
 
+  <strong>-- spoiler</strong>
+
+  The "she got out" line is one reason
+  for a re-watch.
+
+<strong>-- /movie-review</strong>

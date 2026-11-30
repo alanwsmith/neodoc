@@ -639,12 +639,24 @@ overscroll-behavior-x: auto;
           
         
           
-            
-              <a href="/talks/ny-2026/content/0220-full-example">previous</a>
-            
+          
+        
           
           
         
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+            
+              <a href="/talks/ny-2026/content/0220e-full-example">previous</a>
+            
           
           
         
@@ -992,12 +1004,32 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0222-full-example-2">next</a>
+          
+            
+          
+        
           
           
             
           
         
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+            <a href="/talks/ny-2026/content/0223-full-example">next</a>
           
           
             
@@ -1067,20 +1099,51 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc: Section Attributes</h1>
+      <h1>Neodoc: Full Example</h1>
 <div class="center">
+  <div class="two-columns">
     <div>
       <pre class="small-neo-block">
-<strong>-- movie-review
--- released: 1999</strong>
+<strong>-- movie-review/
+-- released: 1999
+-- director: The Wachowskis
+-- image: matrix-poster.jpg</strong>
 
-The Matrix
+  The Matrix 
 
-It's 27 years old now. Seems like a good 
-time to finally write a review.
+  It's 27 years old now. Seems like a
+  good time for a review.
 
-</pre>
+  <strong>-- blockquote</strong>
+
+  The Matrix is a system, Neo. 
+  That system is our enemy.
+
+  <strong>-- spoiler
+  -- label: Open after the phone booth</strong>
+
+  The "she got out" line is one reason
+  for a re-watch.
+
+<strong>-- /movie-review</strong></pre>
     </div>
+    <div><div class="example-block">
+  <div class="default-flow">
+    <div>
+      <div class="title">The Matrix (1999)</div>
+      <div>The Wachowskis</div>
+    </div>
+  <div style="--default-flow: 0">
+    <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+  </div>
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
+  </div>
+</div>
+</div>
+  </div>
 </div>
 
     </main>
