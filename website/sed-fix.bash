@@ -13,6 +13,6 @@ find "./content/" \
      -iname "*.html" \
      -o -iname "*.new" \
      \) -print0 | xargs -0 sed -E -i "" \
-  's|/slides|/talks|g'
+  's|NeoDoc|Neodoc|g'
 
 
