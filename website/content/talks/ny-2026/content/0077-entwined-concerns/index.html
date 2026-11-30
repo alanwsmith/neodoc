@@ -3,18 +3,17 @@
 == block main
 <h1>Intertwined Concerns</h1>
 <div class="center">
-  <div>
-  <div>
-    Content embedded in layout
-    structure
-  </div>
-  <pre class="default-neo-block">
+  <div class="pad-top">
+  <pre class="small-neo-block">
   [!- filter highlight("html") -!]
 [!- filter md !]
 [!- include includes_dir + "/markdown-spoiler-1.txt" -!]
 [!- endfilter -!]
     [!- endfilter -!]
   </pre>
+  <p>
+    content embedded in layout
+  </p>
   </div>
 </div>
 == endblock

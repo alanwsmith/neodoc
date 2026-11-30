@@ -127,7 +127,7 @@
   --xxsmall-font-size: 0.9rem;
   --xsmall-font-size: 1.1rem;
   --small-font-size: 1.5rem;
-  --default-font-size: 1.7rem;
+  --default-font-size: 2.7rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --default-image-border-color: #aaa;
@@ -157,10 +157,17 @@ body {
 
 a, .default-link-color {
   text-decoration: none;
+  color: #ccc;
 }
 
 a:hover, a:active {
   color: #ccc;
+}
+
+.body-text {
+    font-size: var(--large-font-size);
+    font-weight: 600;
+    padding-top: 11rem;
 }
 
 .body-wrapper {
@@ -275,6 +282,8 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
+  color: #777;
+  margin-bottom: 4rem;
 }
 
 h2 {
@@ -348,11 +357,13 @@ pre {
 }
 
 table.default {
-  border-spacing: 4rem 1rem;
+  border-spacing: 3rem 1rem;
+  min-width: 96vw;
   th {
     margin: 3.5rem;
     padding: 0.8rem;
     border-bottom: var(--default-border);
+    width: 25%;
   }
 
 }
@@ -426,18 +437,6 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
         
           
           
@@ -865,26 +864,6 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
             <a href="/talks/ny-2026/content/0170-features">next</a>
           
           
@@ -1042,7 +1021,7 @@ overscroll-behavior-x: auto;
   <td>markdown</td>
   <td>minimal</td>
   <td>low</td>
-  <td>easy</>
+  <td><strong>easy</strong></td>
 </tr>
 
 
@@ -1050,14 +1029,14 @@ overscroll-behavior-x: auto;
   <td>markdown + html</td>
   <td>full</td>
   <td>low</td>
-  <td>easy</td>
+  <td><strong>easy</strong></td>
 </tr>
 
 <tr>
   <td>json</td>
   <td>full</td>
   <td>high</td>
-  <td>complex</td>
+  <td><strong>complex</strong></td>
 </tr>
 <tr>
   <td>neodoc</td>
@@ -1067,12 +1046,7 @@ overscroll-behavior-x: auto;
 </tr>    </tbody>
   </table>
     <div class="pad-top">
-<ul class="default-flow">
-  <li>Format: How the content is stored</li>
-  <li>Features: How much can it do compared to HTML</li>
-  <li>Flexibility: Level of control over the output</li>
-  <li>Effort: Level of effort to render a view</li>
-</ul>    </div>
+    </div>
     </div>
 </div>
 
@@ -1081,7 +1055,7 @@ overscroll-behavior-x: auto;
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0166-neodoc-table-2
-        <a href="/talks/ny-2026/">home</a>
+        <a href="/talks/ny-2026/content/0010-title/">home</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>

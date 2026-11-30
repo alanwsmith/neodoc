@@ -1,4 +1,4 @@
-<details class="spoiler">
+<details>
   <summary>
     Spoiler
   </summary>

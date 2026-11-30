@@ -127,7 +127,7 @@
   --xxsmall-font-size: 0.9rem;
   --xsmall-font-size: 1.1rem;
   --small-font-size: 1.5rem;
-  --default-font-size: 1.7rem;
+  --default-font-size: 2.7rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --default-image-border-color: #aaa;
@@ -157,10 +157,17 @@ body {
 
 a, .default-link-color {
   text-decoration: none;
+  color: #ccc;
 }
 
 a:hover, a:active {
   color: #ccc;
+}
+
+.body-text {
+    font-size: var(--large-font-size);
+    font-weight: 600;
+    padding-top: 11rem;
 }
 
 .body-wrapper {
@@ -275,6 +282,8 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
+  color: #777;
+  margin-bottom: 4rem;
 }
 
 h2 {
@@ -348,11 +357,13 @@ pre {
 }
 
 table.default {
-  border-spacing: 4rem 1rem;
+  border-spacing: 3rem 1rem;
+  min-width: 96vw;
   th {
     margin: 3.5rem;
     padding: 0.8rem;
     border-bottom: var(--default-border);
+    width: 25%;
   }
 
 }
@@ -426,18 +437,6 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
         
           
           
@@ -925,26 +924,6 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
             <a href="/talks/ny-2026/content/0210-section-attributes">next</a>
           
           
@@ -1086,7 +1065,7 @@ overscroll-behavior-x: auto;
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0200-default-fallback
-        <a href="/talks/ny-2026/">home</a>
+        <a href="/talks/ny-2026/content/0010-title/">home</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>

@@ -58,6 +58,33 @@ organization. I'm simply throwing
 stuff at the top of the list as they 
 come do mind.
 
+[] Add default handling for ``-- extends: PATH``
+in the ``-- metadata`` section that
+adds an ``== extends "PATH"`` to the top 
+of the file before processing with 
+neojinja. 
+
+[] Add default handling for a ``-- block: NAME``
+attribute in the ``-- metadata`` section
+that's used to wrap the content of the
+page in ``== block NAME`` - ``== endblock``
+tags to support the ``== extends PATH`` 
+appraoch. 
+
+[] Add a default ``-- block`` section with
+a ``-- name: NAME`` attribute that allows
+for putting differnet blocks in a page. 
+The idea being to either use the ``-- block: NAME``
+in the ``-- metadata`` for a global 
+wrapper on the page or to elide that
+and use individuall ``-- block`` sections
+in the content itself to define the
+blocks for the output. 
+
+[] TODO: Move all functions to 
+snake case. 
+
+
 [] Add `highlight()` filter that
 includes `wrapper=false` if you
 don't want the `pre` tag wrapper. 

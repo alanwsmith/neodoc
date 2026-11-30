@@ -127,7 +127,7 @@
   --xxsmall-font-size: 0.9rem;
   --xsmall-font-size: 1.1rem;
   --small-font-size: 1.5rem;
-  --default-font-size: 1.7rem;
+  --default-font-size: 2.7rem;
   --large-font-size: 3.4rem;
   --xlarge-font-size: 4.5rem;
   --default-image-border-color: #aaa;
@@ -157,10 +157,17 @@ body {
 
 a, .default-link-color {
   text-decoration: none;
+  color: #ccc;
 }
 
 a:hover, a:active {
   color: #ccc;
+}
+
+.body-text {
+    font-size: var(--large-font-size);
+    font-weight: 600;
+    padding-top: 11rem;
 }
 
 .body-wrapper {
@@ -275,6 +282,8 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
+  color: #777;
+  margin-bottom: 4rem;
 }
 
 h2 {
@@ -348,11 +357,13 @@ pre {
 }
 
 table.default {
-  border-spacing: 4rem 1rem;
+  border-spacing: 3rem 1rem;
+  min-width: 96vw;
   th {
     margin: 3.5rem;
     padding: 0.8rem;
     border-bottom: var(--default-border);
+    width: 25%;
   }
 
 }
@@ -485,21 +496,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0075-md-html-middle">previous</a>
             
-          
-          
-        
-          
-          
-        
           
           
         
@@ -755,27 +754,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0078a-mdhmtl-2">next</a>
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0078b-mdhtml-2">next</a>
           
           
             
@@ -1027,12 +1006,8 @@ overscroll-behavior-x: auto;
     <main class="default-flow">
       <h1>Intertwined Concerns</h1>
 <div class="center">
-  <div>
-  <div>
-    Content embedded in layout
-    structure
-  </div>
-  <pre class="default-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">spoiler</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+  <div class="pad-top">
+  <pre class="small-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span>    Spoiler
 <span class="line-marker" data-line="4"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
@@ -1041,6 +1016,9 @@ overscroll-behavior-x: auto;
 <span class="line-marker" data-line="7"></span>    for a re-watch. 
 <span class="line-marker" data-line="8"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="9"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
+  <p>
+    content embedded in layout
+  </p>
   </div>
 </div>
 
@@ -1049,7 +1027,7 @@ overscroll-behavior-x: auto;
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0077-entwined-concerns
-        <a href="/talks/ny-2026/">home</a>
+        <a href="/talks/ny-2026/content/0010-title/">home</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>
