@@ -1,0 +1,26 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc Sections</h1>
+
+<style>
+.default-sections {
+  border: var(--default-border);
+  padding: 1.2rem;
+  border-radius: 0.7rem;
+  font-size: var(--small-font-size); 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.content {
+    font-weight: 900;
+    color: goldenrod;
+}
+</style>
+
+== include includes_dir + "/section-default-elements.html"
+== include includes_dir + "/section-additions.html"
+== endblock
+
