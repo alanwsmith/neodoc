@@ -137,6 +137,15 @@
   --default-border-radius: 0.6rem;
   --default-padding: 1.2rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
+  --default-background-color: white;
+  --default-color: black;
+}
+
+/* manual dark mode
+ */
+:root {
+  --default-background-color: black;
+  --default-color: white;
 }
 
 *, 
@@ -152,6 +161,8 @@
 body {
   font-family: system-ui, sans-serif;
   font-size: var(--default-font-size);
+  background-color: var(--default-background-color);
+  color: var(--default-color);
 }
 
 
@@ -269,6 +280,7 @@ footer {
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
 }
+
 
 header {
   width: calc(100vw - 10rem);
@@ -559,9 +571,6 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0166-neodoc-table-2">previous</a>
             
@@ -634,26 +643,9 @@ overscroll-behavior-x: auto;
           
           
         
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
       </span>
       <span>
         
-        
-          
-          
-            
-          
         
           
           
@@ -972,26 +964,6 @@ overscroll-behavior-x: auto;
             
           
         
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
       </span>
     </header>
 
@@ -999,9 +971,11 @@ overscroll-behavior-x: auto;
       <h1>Neodoc Features</h1>
 <div class="center">
   <ul class="default-flow pad-top">
+    <li>Sections</li>
     <li>Section Wrappers</li>
     <li>Custom Sections</li>
     <li>Section Attributes</li>
+    <li>Inline Spans</li>
   </ul>
 </div>
 

@@ -1,29 +1,22 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-<h1>Template Usage</h1>
+<h1>Neodoc: Processing Options</h1>
 
 <div class="center pad-top">
   <div class="default-flow">
-  <p>Apps can use<p>
   <ul class="default-flow">
     <li>
-        Built-in NeoDoc templates
+        Built-in Neodoc templates
       </li>
       <li>
-        Their own NeoJinja templates processed
-        by NeoDoc
+	App supplied templates
       </li>
       <li>
-        Templates supplied inside the content
-        itself in a section:
-          <div>
-          <code>-- neo-template</code> 
-          </div>
+	Content embedded templates 
       </li>
       <li>
-        Something other than the NeoDoc engine
-        by utilizing the AST directly.
+	Use the AST directly
       </li>
   </ul>
   </div>

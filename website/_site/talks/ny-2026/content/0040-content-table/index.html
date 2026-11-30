@@ -137,6 +137,15 @@
   --default-border-radius: 0.6rem;
   --default-padding: 1.2rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
+  --default-background-color: white;
+  --default-color: black;
+}
+
+/* manual dark mode
+ */
+:root {
+  --default-background-color: black;
+  --default-color: white;
 }
 
 *, 
@@ -152,6 +161,8 @@
 body {
   font-family: system-ui, sans-serif;
   font-size: var(--default-font-size);
+  background-color: var(--default-background-color);
+  color: var(--default-color);
 }
 
 
@@ -269,6 +280,7 @@ footer {
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
 }
+
 
 header {
   width: calc(100vw - 10rem);
@@ -457,24 +469,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
-              <a href="/talks/ny-2026/content/0030-content-table">previous</a>
+              <a href="/talks/ny-2026/content/0028-content-header">previous</a>
             
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
           
           
         
@@ -686,32 +683,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0050-plain-markdown">next</a>
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0041-content-table">next</a>
           
           
             
@@ -1010,11 +982,29 @@ overscroll-behavior-x: auto;
       </tr>    </thead>
     <tbody>
 <tr>
-  <td>What it looks like</td>
-  <td>What it can do</td>
-  <td>Control over output</td>
-  <td>Effort to output</td>
-</tr>    </tbody>
+  <td><strong>markdown</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><strong>markdown + html</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr><tr>
+  <td><strong>json</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><strong>neodoc</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+    </tbody>
   </table>
   
   </div>

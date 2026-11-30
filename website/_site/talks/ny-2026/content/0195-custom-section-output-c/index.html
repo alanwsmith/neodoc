@@ -137,6 +137,15 @@
   --default-border-radius: 0.6rem;
   --default-padding: 1.2rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
+  --default-background-color: white;
+  --default-color: black;
+}
+
+/* manual dark mode
+ */
+:root {
+  --default-background-color: black;
+  --default-color: white;
 }
 
 *, 
@@ -152,6 +161,8 @@
 body {
   font-family: system-ui, sans-serif;
   font-size: var(--default-font-size);
+  background-color: var(--default-background-color);
+  color: var(--default-color);
 }
 
 
@@ -269,6 +280,7 @@ footer {
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
 }
+
 
 header {
   width: calc(100vw - 10rem);
@@ -589,24 +601,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0194-custom-section-output-b">previous</a>
             
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
           
           
         
@@ -906,32 +903,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0200-default-fallback">next</a>
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0210-section-attributes">next</a>
           
           
             
@@ -1001,7 +973,7 @@ overscroll-behavior-x: auto;
 <div class="center">
   <div class="two-columns">
     <div>
-      <div class="small-font-size">NeoDoc</div>
+      <div class="small-font-size">Neodoc</div>
       <pre class="small-neo-block">
 <strong>-- movie-review/</strong>
 
@@ -1025,7 +997,7 @@ overscroll-behavior-x: auto;
 </pre>
     </div>
     <div>
-      <div class="small-font-size">Alternate Output</div>
+      <div class="small-font-size">Custom Template Output</div>
       <pre class="small-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Review: The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">review-content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>

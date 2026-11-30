@@ -137,6 +137,15 @@
   --default-border-radius: 0.6rem;
   --default-padding: 1.2rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
+  --default-background-color: white;
+  --default-color: black;
+}
+
+/* manual dark mode
+ */
+:root {
+  --default-background-color: black;
+  --default-color: white;
 }
 
 *, 
@@ -152,6 +161,8 @@
 body {
   font-family: system-ui, sans-serif;
   font-size: var(--default-font-size);
+  background-color: var(--default-background-color);
+  color: var(--default-color);
 }
 
 
@@ -269,6 +280,7 @@ footer {
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
 }
+
 
 header {
   width: calc(100vw - 10rem);
@@ -529,24 +541,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0110-neodoc-table-1">previous</a>
             
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
           
           
         
@@ -806,32 +803,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
             <a href="/talks/ny-2026/content/0122-sections-2">next</a>
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
           
           
             

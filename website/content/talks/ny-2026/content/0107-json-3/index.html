@@ -1,18 +1,17 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-
 <h1>Content Portability: JSON</h1>
 <div class="center">
   <div class="two-columns">
     <div>
       <div class="small-font-size">JSON Data</div>
       [!- filter highlight("json", class = "xsmall-neo-block wrap") -!]
-[! include includes_dir + "/json-1.json" -!]
-        [!- endfilter -!]
+[! include includes_dir + "/json-1.json" !]
+        [! endfilter -!]
     </div>
     <div>
-      <div class="small-font-size">More Different Output</div>
+      <div class="small-font-size">Output 2</div>
       <pre class="xsmall-neo-block">
       [!- filter highlight("html") -!]
 [@ rawFile(includes_dir + "/json-html-3.html") -@]
