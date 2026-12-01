@@ -134,8 +134,9 @@
   --default-image-border-radius: 0.6rem;
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
-  --default-border-radius: 0.6rem;
+  --default-border-radius: 0.7rem;
   --default-padding: 1.2rem;
+  --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
@@ -146,6 +147,7 @@
 :root {
   --default-background-color: black;
   --default-color: white;
+  --faded-base-color: #777;
 }
 
 *, 
@@ -204,7 +206,7 @@ a:hover, a:active {
 }
 
 .default-flow > :where(:not(:first-child)) {
-  margin-top: var(--flow-space, 0.7em);
+  margin-top: var(--flow-space, 0.6em);
 }
 
 .default-sections {
@@ -219,56 +221,69 @@ a:hover, a:active {
 
 
 .example-block {
+    font-size: var(--small-font-size);
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  max-width: 30rem;
   gap: 1rem;
   .title {
     font-weight: 900;
   }
   img {
-    max-width: 14rem;
+    max-width: 7rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      color: var(--faded-base-color);
   }
 }
 
 .example-block-2 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+
+  blockquote {
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
 .example-block-3 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 16rem 1fr;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
   }
   .image-div {
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.2rem 1fr;
+  }
+  img {
+      border-radius: 0.5rem;
   }
   .directed-by {
     display: flex;
@@ -276,13 +291,33 @@ a:hover, a:active {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
+    /*
     border-left: var(--default-border);
+    */
     font-weight: 700;
   }
+  blockquote {
+      border-block: 1px solid var(--default-color);
+      border-left: 9px solid var(--default-color);
+      padding-block: 0.3rem;
+      padding-left: 1rem;
+  }
+}
+
+.example-block-4 {
+  border: var(--default-border);
+  background-color: var(--faded-warning-color);
+  padding: var(--small-padding);
+  border-radius: var(--default-border-radius);
+  max-width: 30rem;
 }
 
 .faded-base-color {
   color: var(--faded-base-color);
+}
+
+.focus {
+    color: goldenrod;
 }
 
 footer {
@@ -405,6 +440,12 @@ table.default {
 .two-columns-left {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
+  gap: 2.6rem;
+}
+
+.two-columns-right {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
   gap: 2.6rem;
 }
 
@@ -672,6 +713,51 @@ overscroll-behavior-x: auto;
           
           
         
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
       </span>
       <span>
         
@@ -822,7 +908,82 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0111-features">next</a>
+            <a href="/talks/ny-2026/content/0115-features">next</a>
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
           
           
             
@@ -1029,16 +1190,19 @@ overscroll-behavior-x: auto;
     <main class="default-flow">
       <h1>Content Portability</h1>
 <div class="center">
+  <div>
   <p class="body-text">
-    Introductin Neodoc
+    Introducing Neodoc
   </p>
+    <p class="small-font-size">separation of concerns included</p>
+  </div>
 </div>
 
     </main>
 
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
-        0110-introducing-neodoc copy - 
+        0110-introducing-neodoc copy<br />
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
         <a href="/talks/ny-2026/todo/">todo</a>
