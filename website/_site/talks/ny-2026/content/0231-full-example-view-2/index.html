@@ -134,7 +134,7 @@
   --default-image-border-radius: 0.6rem;
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
-  --default-border-radius: 0.6rem;
+  --default-border-radius: 0.7rem;
   --default-padding: 1.2rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
@@ -146,6 +146,7 @@
 :root {
   --default-background-color: black;
   --default-color: white;
+  --faded-base-color: #777;
 }
 
 *, 
@@ -224,7 +225,6 @@ a:hover, a:active {
   background-color: var(--faded-warning-color);
   padding: var(--default-padding);
   border-radius: var(--default-border-radius);
-  display: grid;
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -232,6 +232,18 @@ a:hover, a:active {
   }
   img {
     max-width: 10rem;
+    border-radius: 0.5rem;
+  }
+  .top-line {
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--default-color);
+  }
+  blockquote {
+      color: var(--faded-base-color);
+  }
+  .spoilers {
+      padding-top: 1.2rem;
   }
 }
 
@@ -240,14 +252,26 @@ a:hover, a:active {
   background-color: var(--faded-warning-color);
   padding: var(--default-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 10rem;
+    border-radius: 0.5rem;
+  }
+
+  blockquote {
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
@@ -286,7 +310,6 @@ a:hover, a:active {
 
 .focus {
     color: goldenrod;
-    font-weight: 600;
 }
 
 footer {
@@ -409,6 +432,12 @@ table.default {
 .two-columns-left {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
+  gap: 2.6rem;
+}
+
+.two-columns-right {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
   gap: 2.6rem;
 }
 
@@ -688,6 +717,15 @@ overscroll-behavior-x: auto;
           
         
           
+          
+        
+          
+          
+        
+          
+          
+        
+          
             
               <a href="/talks/ny-2026/content/0221b-output-example">previous</a>
             
@@ -721,12 +759,24 @@ overscroll-behavior-x: auto;
           
           
         
-          
-          
-        
       </span>
       <span>
         
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
         
           
           
@@ -1150,11 +1200,6 @@ overscroll-behavior-x: auto;
             
           
         
-          
-          
-            
-          
-        
       </span>
     </header>
 
@@ -1162,19 +1207,32 @@ overscroll-behavior-x: auto;
       <h1>Neodoc: Section Attributes</h1>
 <div class="center">
     <div>
-<div class="example-block-2">
-  <div class="default-flow">
-    <div>
-      <div class="title">The Matrix</div>
-      <div>The Wachowskis (1999)</div>
-    </div>
+<div class="example-block-2 small-font-size">
+  <div class="title">The Matrix</div>
+  <div class="subtitle">
+    The Wachowskis -  5 stars
+  </div>
+
+  <div class="two-columns-right">
+  <div class="default-flow xsmall-font-size">
     <p>
       It's 27 years old now. Seems like a good 
       time to finally write a review.
     </p>
+    <blockquote>
+      The Matrix is a system, Neo. <br />
+      That system is our enemy.
+    </blockquote>
+      <details>
+        <summary>Open after the phone booth</summary>
+	<p>
+	    I didn't catch the "she got out" line until the second viewing.
+	</p>
+      </details>
   </div>
   <div style="--default-flow: 0">
     <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+  </div>
   </div>
 </div>
 </div>

@@ -1,7 +1,7 @@
 <strong>-- movie-review/
--- released: 1999
--- from: The Wachowskis
--- image: matrix-poster.jpg</strong>
+-- directed-by: The Wachowskis
+-- image: matrix-poster.jpg
+-- stars: 5</strong>
 
   The Matrix 
 
