@@ -1,15 +1,42 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-<h1>Neodoc: Fundamentals</h1>
+<h1>Neodoc: Technical Overview</h1>
 <div class="center">
   <div class="default-flow">
-  <p class="pad-top strong">The Three Components</p>
-  <ul class="default-flow">
-    <li class="transparent">File Format - The Source</li>
-    <li class="transparent">Parser - Generates ASTs</li>
-    <li class="transparent">Rendering Engines - Output from Templates</li>
-  </ul>
+    <p class="strong">The Three Components</p>
+    <div class="three-columns small-font-size">
+
+      <div class="default-flow invisible">
+        <p>File Format</p>
+        <pre class="xsmall-neo-block">
+        [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
+        </pre>
+      </div>
+
+      <div class="default-flow invisible">
+        <p>Parser</p>
+        <pre class="xsmall-neo-block">
+	  [!- filter highlight("json") -!]
+          [!- include includes_dir + "/three-things/ast.json" -!]
+	  [!- endfilter !]
+        </pre>
+      </div>
+      
+      <div class="default-flow invisible">
+        <p>Rendered</p>
+        <pre class="xsmall-neo-block">
+	  [!- filter highlight("html") -!]
+          [!- include includes_dir + "/three-things/template.html" -!]
+	  [!- endfilter !]
+        </pre>
+        <pre class="xsmall-neo-block">
+	  [!- filter highlight("html") -!]
+          [!- include includes_dir + "/three-things/output.html" -!]
+	  [!- endfilter !]
+        </pre>
+      </div>
+    </div>
   </div>
 </div>
 == endblock

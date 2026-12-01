@@ -363,6 +363,10 @@ img.default {
   display: block;
 }
 
+.invisible {
+    opacity: 0;
+}
+
 main {
   width: calc(100vw - 10rem);
   margin-inline: auto;
@@ -434,11 +438,16 @@ table.default {
   text-align: center;
 }
 
+
+.three-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
 .transparent {
     color: color-mix(in srgb, currentColor 0%, transparent);
 }
-
-
 
 .two-columns {
   display: grid;
@@ -596,6 +605,9 @@ overscroll-behavior-x: auto;
             
               <a href="/talks/ny-2026/content/0109d-json-review">previous</a>
             
+          
+          
+        
           
           
         
@@ -1225,11 +1237,16 @@ overscroll-behavior-x: auto;
             
           
         
+          
+          
+            
+          
+        
       </span>
     </header>
 
     <main class="default-flow">
-      <h1>Content Portability</h1>
+      <h1>Neodoc</h1>
 <div class="center">
   <div>
   <p class="body-text">

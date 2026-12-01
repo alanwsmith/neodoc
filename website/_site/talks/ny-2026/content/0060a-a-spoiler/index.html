@@ -363,6 +363,10 @@ img.default {
   display: block;
 }
 
+.invisible {
+    opacity: 0;
+}
+
 main {
   width: calc(100vw - 10rem);
   margin-inline: auto;
@@ -434,11 +438,16 @@ table.default {
   text-align: center;
 }
 
+
+.three-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
 .transparent {
     color: color-mix(in srgb, currentColor 0%, transparent);
 }
-
-
 
 .two-columns {
   display: grid;
@@ -779,6 +788,9 @@ overscroll-behavior-x: auto;
           
           
         
+          
+          
+        
       </span>
       <span>
         
@@ -860,6 +872,11 @@ overscroll-behavior-x: auto;
         
           
             <a href="/talks/ny-2026/content/0073-content-mdhtml">next</a>
+          
+          
+            
+          
+        
           
           
             
