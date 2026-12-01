@@ -136,6 +136,7 @@
   --default-border: 1px solid #555;
   --default-border-radius: 0.7rem;
   --default-padding: 1.2rem;
+  --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
@@ -205,7 +206,7 @@ a:hover, a:active {
 }
 
 .default-flow > :where(:not(:first-child)) {
-  margin-top: var(--flow-space, 0.7em);
+  margin-top: var(--flow-space, 0.6em);
 }
 
 .default-sections {
@@ -223,7 +224,7 @@ a:hover, a:active {
     font-size: var(--small-font-size);
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
   max-width: 30rem;
   gap: 1rem;
@@ -231,26 +232,18 @@ a:hover, a:active {
     font-weight: 900;
   }
   img {
-    max-width: 10rem;
+    max-width: 7rem;
     border-radius: 0.5rem;
-  }
-  .top-line {
-      margin-bottom: 1.4rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--default-color);
   }
   blockquote {
       color: var(--faded-base-color);
-  }
-  .spoilers {
-      padding-top: 1.2rem;
   }
 }
 
 .example-block-2 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
   max-width: 30rem;
   gap: 1rem;
@@ -264,7 +257,7 @@ a:hover, a:active {
     margin-bottom: 1rem;
   }
   img {
-    max-width: 10rem;
+    max-width: 6rem;
     border-radius: 0.5rem;
   }
 
@@ -278,20 +271,19 @@ a:hover, a:active {
 .example-block-3 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 16rem 1fr;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
   }
   .image-div {
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.2rem 1fr;
+  }
+  img {
+      border-radius: 0.5rem;
   }
   .directed-by {
     display: flex;
@@ -299,8 +291,16 @@ a:hover, a:active {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
+    /*
     border-left: var(--default-border);
+    */
     font-weight: 700;
+  }
+  blockquote {
+      border-block: 1px solid var(--default-color);
+      border-left: 9px solid var(--default-color);
+      padding-block: 0.3rem;
+      padding-left: 1rem;
   }
 }
 
@@ -603,6 +603,21 @@ overscroll-behavior-x: auto;
           
         
           
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
             
               <a href="/talks/ny-2026/_holding_2/1022-blog-change">previous</a>
             
@@ -642,6 +657,31 @@ overscroll-behavior-x: auto;
       </span>
       <span>
         
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
         
           
           

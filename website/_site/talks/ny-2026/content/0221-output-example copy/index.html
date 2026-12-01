@@ -134,8 +134,9 @@
   --default-image-border-radius: 0.6rem;
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
-  --default-border-radius: 0.6rem;
+  --default-border-radius: 0.7rem;
   --default-padding: 1.2rem;
+  --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
@@ -146,6 +147,7 @@
 :root {
   --default-background-color: black;
   --default-color: white;
+  --faded-base-color: #777;
 }
 
 *, 
@@ -204,7 +206,7 @@ a:hover, a:active {
 }
 
 .default-flow > :where(:not(:first-child)) {
-  margin-top: var(--flow-space, 0.7em);
+  margin-top: var(--flow-space, 0.6em);
 }
 
 .default-sections {
@@ -222,52 +224,66 @@ a:hover, a:active {
     font-size: var(--small-font-size);
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  display: grid;
   max-width: 30rem;
   gap: 1rem;
   .title {
     font-weight: 900;
   }
   img {
-    max-width: 10rem;
+    max-width: 7rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      color: var(--faded-base-color);
   }
 }
 
 .example-block-2 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+
+  blockquote {
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
 .example-block-3 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 16rem 1fr;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
   }
   .image-div {
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.2rem 1fr;
+  }
+  img {
+      border-radius: 0.5rem;
   }
   .directed-by {
     display: flex;
@@ -275,13 +291,25 @@ a:hover, a:active {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
+    /*
     border-left: var(--default-border);
+    */
     font-weight: 700;
+  }
+  blockquote {
+      border-block: 1px solid var(--default-color);
+      border-left: 9px solid var(--default-color);
+      padding-block: 0.3rem;
+      padding-left: 1rem;
   }
 }
 
 .faded-base-color {
   color: var(--faded-base-color);
+}
+
+.focus {
+    color: goldenrod;
 }
 
 footer {
@@ -407,6 +435,12 @@ table.default {
   gap: 2.6rem;
 }
 
+.two-columns-right {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 2.6rem;
+}
+
 .wrap pre {
 white-space: pre-wrap; 
 overflow-wrap: break-word;
@@ -459,12 +493,6 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
-        
-          
-          
-        
-          
-          
         
           
           
@@ -1084,17 +1112,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0231-full-example-view-2">next</a>
+            <a href="/talks/ny-2026/content/0221b-output-example">next</a>
           
           
             
@@ -1160,9 +1178,9 @@ overscroll-behavior-x: auto;
     <div>
       <pre class="small-neo-block">
 <strong>-- movie-review/
--- released: 1999
--- from: The Wachowskis
--- image: matrix-poster.jpg</strong>
+-- directed-by: The Wachowskis
+-- image: matrix-poster.jpg
+-- stars: 5</strong>
 
   The Matrix 
 
@@ -1182,34 +1200,99 @@ overscroll-behavior-x: auto;
 
 <strong>-- /movie-review</strong></pre>
     </div>
-    <div><div class="example-block">
+    <div class="default-flow"><div class="example-block-2 xsmall-font-size">
+  <div class="title">The Matrix</div>
+  <div class="subtitle">
+    The Wachowskis -  5 stars
+  </div>
+
+  <div class="two-columns-right">
   <div class="default-flow">
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
+    <blockquote>
+      The Matrix is a system, Neo. <br />
+      That system is our enemy.
+    </blockquote>
+      <details>
+        <summary>Open after the phone booth</summary>
+	<p>
+	    I didn't catch the "she got out" line until the second viewing.
+	</p>
+      </details>
+  </div>
+  <div style="--default-flow: 0">
+    <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+  </div>
+  </div>
+</div>
+<div class="example-block-3 xsmall-font-size">
+  <div class="two-columns-left">
+  <div class="image-div">
+    <div class="directed-by">The Wachowskis</div>
+    <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+  </div>
+  <div class="default-flow" style="--default-flow: 0">
     <div>
-      <div class="title">The Matrix</div>
-      <div class="xsmall-font-size">from: The Wachowskis</div>
+      <div class="title">The Matrix
+      <span class="xxsmall-font-size">★★★★★</span>
+      </div>
     </div>
     <p>
       It's 27 years old now. Seems like a good 
       time to finally write a review.
     </p>
-    <div class="two-columns-left">
-      <div style="--default-flow: 0">
-        <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
-      </div>
-      <div class="xsmall-font-size">
+
+    <blockquote>
         The Matrix is a system, Neo. <br />
         That system is our enemy.
-      </div>
-    </div>
+    </blockquote>
       <details>
-        <summary>Spoiler: Open after the phone booth</summary>
+        <summary>Open after the phone booth</summary>
 	<p>
-	    I didn't catch the "she got out"
-  line until the second viewing.
+	    I didn't catch the "she got out" line until the second viewing.
 	</p>
       </details>
   </div>
+  </div>
 </div>
+<div class="example-block xsmall-font-size">
+  <div class="two-columns-left">
+
+    <div>
+    <div>
+      <div class="title">The Matrix<br />The Wachowskis</div>
+    </div>
+      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+    </div>
+
+    <div class="default-flow">
+      <div>★★★★★</div>
+	<p>
+	It's 27 years old now. Seems like a good 
+	time to finally write a review.
+	</p>
+	
+    <blockquote>
+        The Matrix is a system, Neo. <br />
+        That system is our enemy.
+    </blockquote>
+    
+	<div class="spoilers">
+	  <div>SPOILERS!</div>
+      <details>
+        <summary>Open after the phone booth</summary>
+	<p>
+	    I didn't catch the "she got out" line until the second viewing.
+	</p>
+      </details>
+        </div>
+    </div>
+  </div>
+</div>
+
 </div>
   </div>
 </div>
