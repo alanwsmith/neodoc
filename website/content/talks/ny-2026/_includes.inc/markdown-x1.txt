@@ -8,7 +8,7 @@
 <span class="not-markdown">Not Markdown</span>:      Open after the phone booth
 <span class="not-markdown">Not Markdown</span>:    &lt;/summary&gt;
 <span class="not-markdown">Not Markdown</span>:    &lt;p&gt;
-<span class="not-markdown">Not Markdown</span>:      The "she got out" line is one reason
-<span class="not-markdown">Not Markdown</span>:      for a re-watch. 
+<span class="not-markdown">Not Markdown</span>:      I did not catch the "she got out"
+<span class="not-markdown">Not Markdown</span>:      line until the second viewing. 
 <span class="not-markdown">Not Markdown</span>:    &lt;/p&gt;
 <span class="not-markdown">Not Markdown</span>:  &lt;/details&gt;
