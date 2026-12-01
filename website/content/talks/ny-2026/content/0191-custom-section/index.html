@@ -3,25 +3,30 @@
 == block main
 <h1>Neodoc: Custom Sections</h1>
 <div class="center">
-  <div class="two-columns">
-    <div>
-      <div class="small-font-size">Built-in Section Type</div>
-      <pre class="small-neo-block">
-    [!- include includes_dir + "/custom-section-00.neo" -!]
-      </pre>
+  <div>
+    
+    <div class="two-columns">
+      <div>
+	<div class="small-font-size">Built-in</div>
+        <pre class="small-neo-block">
+          [!- include includes_dir + "/custom-section-00.neo" -!]
+        </pre>
+      </div>
+      <div></div>
     </div>
-    <div>
+
+    <div class="pad-top wrapper">
+      <p class="small-font-size">Built-in Templates</p>
+        == include includes_dir + "/section-additions.html"
     </div>
   </div>
 </div>
+
+<style>
+  .wrapper * span:nth-of-type(20) {
+      font-weight: 900;
+      color: goldenrod;
+  }
+</style>
 == endblock
-
-
-
-
-
-
-
-
-
 

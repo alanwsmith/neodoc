@@ -15,6 +15,7 @@
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
+  --faded-color: #777;
 }
 
 /* manual dark mode
@@ -193,6 +194,18 @@ a:hover, a:active {
 .faded-base-color {
   color: var(--faded-base-color);
 }
+
+.faded-color {
+  color: var(--faded-color);
+}
+
+
+.five-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
 
 .focus {
     color: goldenrod;
