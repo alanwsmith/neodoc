@@ -14,5 +14,5 @@ find "./_includes.inc/" \
      -o -iname "*.neo" \
      -o -iname "*.txt" \
      \) -print0 | xargs -0 sed -E -i "" \
-  's|for a re-watch.|line until the second viewing.|g'
+  "s|I did not|I didn't|g"
 

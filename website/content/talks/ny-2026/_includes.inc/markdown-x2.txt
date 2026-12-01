@@ -8,7 +8,7 @@ good time for a review.
     Open after the phone booth
   <span class="dark-gray">&lt;/summary&gt;
   &lt;p&gt;</span>
-    I did not catch the "she got out"
+    I didn't catch the "she got out"
     line until the second viewing. 
   <span class="dark-gray">&lt;/p&gt;
 &lt;/details&gt;</span>
