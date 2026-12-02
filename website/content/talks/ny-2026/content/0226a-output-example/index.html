@@ -3,14 +3,19 @@
 == block main
 <h1>Neodoc: Full Example</h1>
 <div class="center">
-  <div class="two-columns">
+  <div class="two-columns-left">
     <div>
       <pre class="small-neo-block">
-[@ rawFile(includes_dir + "/full-example-5.neo") -@]
+        [@- rawFile(includes_dir + "/full-example-5.neo") -@]
       </pre>
     </div>
-    <div class="default-flow">
-      [@- rawFile(includes_dir + "/full-example-4b.html") -@]
+    <div>
+      <div class="two-columns">
+        [@- rawFile(includes_dir + "/full-example/0010.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0020.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0030.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0040.html") -@]
+      </div>
     </div>
   </div>
 </div>

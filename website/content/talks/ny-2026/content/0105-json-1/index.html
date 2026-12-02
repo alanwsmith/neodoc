@@ -4,15 +4,16 @@
 
 <h1>JSON</h1>
 <div class="center">
-  <div class="two-columns">
+  <div class="three-columns wrapper">
     <div>
       <div class="small-font-size">Source</div>
       [!- filter highlight("json", class = "xsmall-neo-block wrap") -!]
-[! include includes_dir + "/json-1.json" -!]
-        [!- endfilter -!]
+      [! include includes_dir + "/json-1.json" -!]
+      [!- endfilter -!]
     </div>
+
     <div>
-      <div class="small-font-size">Output</div>
+      <p class="small-font-size">Output</p>
       <pre class="xsmall-neo-block">
 [!- filter highlight("html") -!]
 [!- filter md !]
@@ -25,7 +26,25 @@
 [!- endfilter -!]
       </pre>
     </div>
+    <div>
+      <div class="small-font-size">Alternate Output</div>
+      <pre class="xsmall-neo-block">
+      [!- filter highlight("html") -!]
+[@ rawFile(includes_dir + "/json-html-3.html") -@]
+        [!- endfilter -!]
+      </pre>
+    </div>
 </div>
+  
+<style>
+  .wrapper > div:nth-of-type(2) {
+      opacity: 0;
+  }
+
+  .wrapper > div:nth-of-type(3) {
+      opacity: 0;
+  }
+</style>
 == endblock
 
 

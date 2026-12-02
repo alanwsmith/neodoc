@@ -135,6 +135,7 @@
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
   --default-border-radius: 0.7rem;
+  --small-border-radius: 0.5rem;
   --default-padding: 1.2rem;
   --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
@@ -142,6 +143,8 @@
   --default-color: black;
   --faded-color: #777;
   --reverse-border: 1px solid #999;
+
+  --example-font-size: 1.3rem;
 }
 
 /* manual dark mode
@@ -220,6 +223,49 @@ a:hover, a:active {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 1rem;
+}
+
+.full-example-0010 {
+  background-color: #221133;
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--small-padding);
+  .title {
+    font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      font-style: italic;
+  }
+}
+
+.full-example-0020 {
+  background-color: #244133;
+}
+
+.full-example-0030 {
+  background-color: #221443;
+}
+
+.full-example-0040 {
+    background-color: #112700;
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--small-padding);
+  > :where(:not(:first-child)) {
+      margin-top: var(--flow-space, 0.6em);
+  }
 }
 
 
@@ -437,14 +483,6 @@ pre {
     opacity: 0;
 }
 
-.xsmall-neo-block {
-  border: var(--default-border);
-  font-size: var(--xsmall-font-size);
-  padding-inline: 1.0rem;
-  padding-block: 2.0rem;
-  border-radius: 0.7rem;
-}
-
 .small-font-size {
   font-size: var(--small-font-size);
 }
@@ -483,19 +521,19 @@ table.default {
 .two-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .two-columns-left {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .two-columns-right {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .wrap pre {
@@ -505,8 +543,17 @@ overflow-x: visible;
 overscroll-behavior-x: auto;
 }
 
+
 .xsmall-font-size {
   font-size: var(--xsmall-font-size);
+}
+
+.xsmall-neo-block {
+  border: var(--default-border);
+  font-size: var(--xsmall-font-size);
+  padding-inline: 1.0rem;
+  padding-block: 2.0rem;
+  border-radius: 0.7rem;
 }
 
 .xxsmall-font-size {
@@ -550,9 +597,6 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
-        
-          
-          
         
           
           
@@ -846,17 +890,9 @@ overscroll-behavior-x: auto;
           
           
         
-          
-          
-        
       </span>
       <span>
         
-        
-          
-          
-            
-          
         
           
           
@@ -1340,11 +1376,6 @@ overscroll-behavior-x: auto;
             
           
         
-          
-          
-            
-          
-        
       </span>
     </header>
 
@@ -1624,15 +1655,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0194d-custom-section-output">previous</a>
             
-          
-          
-        
           
           
         
@@ -2076,17 +2101,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
             <a href="/talks/ny-2026/content/0200-section-attrs">next</a>
-          
-          
-            
-          
-        
           
           
             

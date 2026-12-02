@@ -1,0 +1,42 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+
+<h1>JSON</h1>
+<div class="center">
+  <div class="three-columns">
+    <div>
+      <div class="small-font-size">Source</div>
+      [!- filter highlight("json", class = "xsmall-neo-block wrap") -!]
+[! include includes_dir + "/json-1.json" -!]
+        [!- endfilter -!]
+    </div>
+
+    <div>
+      <p class="small-font-size">Output</p>
+      <pre class="xsmall-neo-block">
+[!- filter highlight("html") -!]
+[!- filter md !]
+[!- include includes_dir + "/markdown-1.txt" !]
+[!- endfilter !]
+
+[! filter md !]
+[! include includes_dir + "/markdown-spoiler-1.txt" -!]
+[!- endfilter -!]
+[!- endfilter -!]
+      </pre>
+    </div>
+    <div>
+      <div class="small-font-size">Alternate Output</div>
+      <pre class="xsmall-neo-block">
+      [!- filter highlight("html") -!]
+[@ rawFile(includes_dir + "/json-html-3.html") -@]
+        [!- endfilter -!]
+      </pre>
+    </div>
+
+</div>
+== endblock
+
+
+

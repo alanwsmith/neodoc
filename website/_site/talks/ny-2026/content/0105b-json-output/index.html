@@ -135,6 +135,7 @@
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
   --default-border-radius: 0.7rem;
+  --small-border-radius: 0.5rem;
   --default-padding: 1.2rem;
   --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
@@ -142,6 +143,8 @@
   --default-color: black;
   --faded-color: #777;
   --reverse-border: 1px solid #999;
+
+  --example-font-size: 1.3rem;
 }
 
 /* manual dark mode
@@ -220,6 +223,49 @@ a:hover, a:active {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 1rem;
+}
+
+.full-example-0010 {
+  background-color: #221133;
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--small-padding);
+  .title {
+    font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      font-style: italic;
+  }
+}
+
+.full-example-0020 {
+  background-color: #244133;
+}
+
+.full-example-0030 {
+  background-color: #221443;
+}
+
+.full-example-0040 {
+    background-color: #112700;
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--small-padding);
+  > :where(:not(:first-child)) {
+      margin-top: var(--flow-space, 0.6em);
+  }
 }
 
 
@@ -437,14 +483,6 @@ pre {
     opacity: 0;
 }
 
-.xsmall-neo-block {
-  border: var(--default-border);
-  font-size: var(--xsmall-font-size);
-  padding-inline: 1.0rem;
-  padding-block: 2.0rem;
-  border-radius: 0.7rem;
-}
-
 .small-font-size {
   font-size: var(--small-font-size);
 }
@@ -483,19 +521,19 @@ table.default {
 .two-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .two-columns-left {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .two-columns-right {
   display: grid;
   grid-template-columns: 1.7fr 1fr;
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .wrap pre {
@@ -505,8 +543,17 @@ overflow-x: visible;
 overscroll-behavior-x: auto;
 }
 
+
 .xsmall-font-size {
   font-size: var(--xsmall-font-size);
+}
+
+.xsmall-neo-block {
+  border: var(--default-border);
+  font-size: var(--xsmall-font-size);
+  padding-inline: 1.0rem;
+  padding-block: 2.0rem;
+  border-radius: 0.7rem;
 }
 
 .xxsmall-font-size {
@@ -618,15 +665,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0105-json-1">previous</a>
             
-          
-          
-        
           
           
         
@@ -969,17 +1010,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0106-json-review">next</a>
-          
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0105c-json-content">next</a>
           
           
             
@@ -1349,11 +1380,31 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>JSON</h1>
+      
+<h1>JSON</h1>
 <div class="center">
-  <div class="two-columns">
+  <div class="three-columns wrapper">
     <div>
-      <div class="small-font-size">App 1</div>
+      <div class="small-font-size">Source</div><div class="highlight-wrapper"><div class="xsmall-neo-block wrap"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Review: The Matrix<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="4"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="5"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>p<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="6"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>It&#39;s 27 years old now. Seems like a good time for a review.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="7"></span>    </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="8"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="9"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>blockquote<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="10"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Matrix is a system, Neo.<span class="constant character escape json">\n</span>That system is our enemy.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="11"></span>    </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="12"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="13"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>spoiler<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="14"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The <span class="constant character escape json">\&quot;</span>she got out<span class="constant character escape json">\&quot;</span> line is one reason for a re-watch.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="15"></span>    </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="16"></span>  <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="17"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div></div>
+
+    <div>
+      <p class="small-font-size">Output</p>
       <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>It&#39;s 27 years old now. Seems like a
 <span class="line-marker" data-line="3"></span>good time for a review.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
@@ -1373,7 +1424,7 @@ overscroll-behavior-x: auto;
 <span class="line-marker" data-line="17"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
     </div>
     <div>
-      <div class="small-font-size">App 2</div>
+      <div class="small-font-size">Alternate Output</div>
       <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">section</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
@@ -1394,8 +1445,13 @@ overscroll-behavior-x: auto;
 <span class="line-marker" data-line="18"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="19"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">section</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
     </div>
-  </div>
 </div>
+
+<style>
+  .wrapper > div:nth-of-type(3) {
+      opacity: 0;
+  }
+</style>
 
     </main>
 
@@ -1473,15 +1529,9 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0105-json-1">previous</a>
             
-          
-          
-        
           
           
         
@@ -1831,17 +1881,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0106-json-review">next</a>
-          
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0105c-json-content">next</a>
           
           
             
