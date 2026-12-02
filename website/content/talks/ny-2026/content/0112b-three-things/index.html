@@ -3,9 +3,8 @@
 == block main
 <h1>Neodoc</h1>
 <div class="center">
-  <div class="default-flow">
-    <p class="strong">The Trio</p>
-    <div class="three-columns small-font-size">
+  <div class="default-flow pad-top">
+    <div class="three-columns small-font-size wrapper">
 
       <div class="default-flow">
         <p>File Format</p>
@@ -23,12 +22,13 @@
         </pre>
       </div>
       
-      <div class="default-flow invisible">
+      <div class="default-flow">
         <p>Renderer</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/template.html" -!]
 	  [!- endfilter !]
+
         </pre>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
@@ -39,5 +39,26 @@
     </div>
   </div>
 </div>
+
+<style>
+  
+  .wrapper > div:nth-of-type(2) > p {
+      opacity: 0;
+  }
+
+  .wrapper > div:nth-of-type(3) > p {
+      opacity: 0;
+  }
+
+  .wrapper > div > pre * {
+      opacity: 0;
+  }
+  
+  .wrapper > div > pre:nth-of-type(2) {
+    opacity: 0;
+  }
+  
+
+</style>
 == endblock
 

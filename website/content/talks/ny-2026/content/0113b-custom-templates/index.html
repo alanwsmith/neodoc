@@ -5,12 +5,14 @@
 <div class="center">
   <div class="default-flow">
     <p class="strong">Templates <span class="faded-color">[Jinja Style]</span></p>
-    <div class="five-columns small-font-size">
+    <div class="three-columns small-font-size wrapper">
 
       <div class="default-flow">
         <p>Source</p>
         <pre class="xsmall-neo-block">
+	  [!- filter highlight("txt") -!]
         [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
+	  [!- endfilter -!]
         </pre>
       </div>
 
@@ -33,7 +35,15 @@
         </pre>
       </div>
 
-      <div class="default-flow invisible">
+
+      <div class="default-flow">
+        <p>Source</p>
+        <pre class="xsmall-neo-block">
+        [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
+        </pre>
+      </div>
+
+      <div class="default-flow">
         <p>Custom Template</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
@@ -42,7 +52,7 @@
         </pre>
       </div>
 
-      <div class="default-flow invisible">
+      <div class="default-flow">
         <p>Custom Output</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
@@ -51,9 +61,22 @@
         </pre>
       </div>
 
-
     </div>
   </div>
 </div>
+
+<style>
+  .wrapper > div  {
+      opacity: 0;
+  }
+  
+  .wrapper > div:nth-of-type(2) {
+      opacity: 1;
+  }
+
+  .wrapper > div:nth-of-type(1) {
+      opacity: 1;
+  }
+</style>
 == endblock
 
