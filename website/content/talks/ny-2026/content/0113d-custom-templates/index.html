@@ -5,7 +5,7 @@
 <div class="center">
   <div class="default-flow">
     <p class="strong">Templates <span class="faded-color">[Jinja Style]</span></p>
-    <div class="five-columns small-font-size">
+    <div class="three-columns small-font-size">
 
       <div class="default-flow">
         <p>Source</p>
@@ -30,6 +30,14 @@
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/output.html" -!]
 	  [!- endfilter !]
+        </pre>
+      </div>
+
+
+      <div class="default-flow">
+        <p>Source</p>
+        <pre class="xsmall-neo-block">
+        [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
         </pre>
       </div>
 
