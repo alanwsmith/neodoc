@@ -7,9 +7,12 @@
   <div class="three-columns">
     <div>
       <div class="small-font-size">Source</div>
-      [!- filter highlight("json", class = "xsmall-neo-block wrap") -!]
+      <pre class="xsmall-neo-block">
+      [!- filter highlight("json", class = "wrap") -!]
 [! include includes_dir + "/json-1.json" -!]
         [!- endfilter -!]
+[@- "\n" -@]
+</pre>
     </div>
 
     <div>
@@ -24,6 +27,7 @@
 [! include includes_dir + "/markdown-spoiler-1.txt" -!]
 [!- endfilter -!]
 [!- endfilter -!]
+[@- "\n\n\n\n" -@]
       </pre>
     </div>
     <div>
