@@ -140,6 +140,8 @@
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
+  --faded-color: #777;
+  --reverse-border: 1px solid #999;
 }
 
 /* manual dark mode
@@ -148,6 +150,7 @@
   --default-background-color: black;
   --default-color: white;
   --faded-base-color: #777;
+  --reverse-border: 1px solid #555;
 }
 
 *, 
@@ -209,7 +212,7 @@ a:hover, a:active {
   margin-top: var(--flow-space, 0.6em);
 }
 
-.default-sections {
+.sections {
   border: var(--default-border);
   padding: 1.2rem;
   border-radius: 0.7rem;
@@ -236,7 +239,9 @@ a:hover, a:active {
     border-radius: 0.5rem;
   }
   blockquote {
-      color: var(--faded-base-color);
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
@@ -262,9 +267,7 @@ a:hover, a:active {
   }
 
   blockquote {
-      border-top: 1px solid var(--default-color);
-      border-bottom: 1px solid var(--default-color);
-      padding: 0.2rem;
+      font-style: italic;
   }
 }
 
@@ -277,6 +280,9 @@ a:hover, a:active {
   gap: 1rem;
   .title {
     font-weight: 900;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid white;
   }
   .image-div {
     display: grid;
@@ -297,16 +303,36 @@ a:hover, a:active {
     font-weight: 700;
   }
   blockquote {
-      border-block: 1px solid var(--default-color);
-      border-left: 9px solid var(--default-color);
+      border-block: 1px solid white;
+      border-right: 9px solid white;
       padding-block: 0.3rem;
-      padding-left: 1rem;
+      padding-right: 1rem;
   }
+}
+
+.example-block-4 {
+  border: var(--default-border);
+  background-color: var(--faded-warning-color);
+  padding: var(--small-padding);
+  border-radius: var(--default-border-radius);
+  max-width: 30rem;
 }
 
 .faded-base-color {
   color: var(--faded-base-color);
 }
+
+.faded-color {
+  color: var(--faded-color);
+}
+
+
+.five-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
 
 .focus {
     color: goldenrod;
@@ -317,6 +343,13 @@ footer {
   margin-inline: auto;
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
+}
+
+
+.four-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
 }
 
 
@@ -332,8 +365,9 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
-  color: #777;
+  color: var(--default-color);
   margin-bottom: 4rem;
+  border-bottom: var(--reverse-border);
 }
 
 h2 {
@@ -353,6 +387,10 @@ img.default {
   max-width: 100%;
   max-height: 60vh;
   display: block;
+}
+
+.invisible {
+    opacity: 0;
 }
 
 main {
@@ -406,6 +444,10 @@ pre {
   font-size: var(--small-font-size);
 }
 
+.strong {
+    font-weight: 900;
+}
+
 table.default {
   border-spacing: 3rem 1rem;
   min-width: 96vw;
@@ -422,6 +464,16 @@ table.default {
   text-align: center;
 }
 
+
+.three-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.transparent {
+    color: color-mix(in srgb, currentColor 0%, transparent);
+}
 
 .two-columns {
   display: grid;
@@ -711,9 +763,51 @@ overscroll-behavior-x: auto;
           
         
           
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
             
               <a href="/talks/ny-2026/content/0221a-output-example">previous</a>
             
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
           
           
         
@@ -1117,7 +1211,77 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0221b-output-example">next</a>
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+            <a href="/talks/ny-2026/content/0221a-output-example copy 3">next</a>
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
           
           
             
@@ -1176,125 +1340,29 @@ overscroll-behavior-x: auto;
 <div class="center">
   <div class="two-columns">
     <div>
-      <pre class="small-neo-block">
-<strong>-- movie-review/
--- directed-by: The Wachowskis
--- image: matrix-poster.jpg
--- stars: 5</strong>
+      <pre class="small-neo-block"><strong>-- movie-review/</strong>
 
-  The Matrix 
 
-  It's 27 years old now. Seems like a
-  good time for a review.
 
-  <strong>-- blockquote</strong>
 
-  The Matrix is a system, Neo. 
-  That system is our enemy.
 
-  <strong>-- spoiler
-  -- label: Open after the phone booth</strong>
 
-  I didn't catch the "she got out"
-  line until the second viewing.
+
+
+
+
+
+
+
+
+
+
+
 
 <strong>-- /movie-review</strong></pre>
     </div>
-    <div class="default-flow"><div class="example-block-2 xsmall-font-size">
-  <div class="title">The Matrix</div>
-  <div class="subtitle">
-    The Wachowskis -  5 stars
-  </div>
-
-  <div class="two-columns-right">
-  <div class="default-flow">
-    <p>
-      It's 27 years old now. Seems like a good 
-      time to finally write a review.
-    </p>
-    <blockquote>
-      The Matrix is a system, Neo. <br />
-      That system is our enemy.
-    </blockquote>
-      <details>
-        <summary>Open after the phone booth</summary>
-	<p>
-	    I didn't catch the "she got out" line until the second viewing.
-	</p>
-      </details>
-  </div>
-  <div style="--default-flow: 0">
-    <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
-  </div>
-  </div>
-</div>
-<div class="example-block-3 xsmall-font-size">
-  <div class="two-columns-left">
-  <div class="image-div">
-    <div class="directed-by">The Wachowskis</div>
-    <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
-  </div>
-  <div class="default-flow" style="--default-flow: 0">
-    <div>
-      <div class="title">The Matrix
-      <span class="xxsmall-font-size">★★★★★</span>
-      </div>
-    </div>
-    <p>
-      It's 27 years old now. Seems like a good 
-      time to finally write a review.
-    </p>
-
-    <blockquote>
-        The Matrix is a system, Neo. <br />
-        That system is our enemy.
-    </blockquote>
-      <details>
-        <summary>Open after the phone booth</summary>
-	<p>
-	    I didn't catch the "she got out" line until the second viewing.
-	</p>
-      </details>
-  </div>
-  </div>
-</div>
-<div class="example-block xsmall-font-size">
-  <div class="two-columns-left">
-
-    <div>
-    <div>
-      <div class="title">The Matrix<br />The Wachowskis</div>
-    </div>
-      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
-    </div>
-
-    <div class="default-flow">
-      <div>★★★★★</div>
-	<p>
-	It's 27 years old now. Seems like a good 
-	time to finally write a review.
-	</p>
-	
-    <blockquote>
-        The Matrix is a system, Neo. <br />
-        That system is our enemy.
-    </blockquote>
-    
-	<div class="spoilers">
-	  <div>SPOILERS!</div>
-      <details>
-        <summary>Open after the phone booth</summary>
-	<p>
-	    I didn't catch the "she got out" line until the second viewing.
-	</p>
-      </details>
-        </div>
-    </div>
-  </div>
-</div>
-
-</div>
-  </div>
+    <div class="default-flow"></div>
+<div class="invisible"><pre>-----------------------------------</pre></div><div></div>  </div>
 </div>
 
     </main>
@@ -1302,9 +1370,804 @@ overscroll-behavior-x: auto;
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0221a-output-example copy 2<br />
+
+      <span>
+        
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+            
+              <a href="/talks/ny-2026/content/0221a-output-example">previous</a>
+            
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+      </span>
+
+      -
+
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
-        <a href="/talks/ny-2026/todo/">todo</a>
+        <a href="/talks/ny-2026/todo/">todo</a> - 
+
+      <span>
+        
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+            <a href="/talks/ny-2026/content/0221a-output-example copy 3">next</a>
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+      </span>
       </div>
       <div class="page-templates" hidden></div>
     </footer>

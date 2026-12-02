@@ -6,12 +6,13 @@
   <div class="two-columns">
     <div>
       <pre class="small-neo-block">
-[@ rawFile(includes_dir + "/full-example-5.neo") -@]
+[@- rawFile(includes_dir + "/full-example/0070.neo") -@]
       </pre>
     </div>
-    <div class="default-flow">
-      [@- rawFile(includes_dir + "/full-example-4b.html") -@]
+    <div class="example-block-4 default-flow small-font-size">
+      [@- rawFile(includes_dir + "/full-example/0010.html") -@]
     </div>
+    == include includes_dir + "/full-example/spacer.html"
   </div>
 </div>
 == endblock
