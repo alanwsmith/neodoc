@@ -15,7 +15,7 @@
       </div>
 
       <div class="default-flow">
-        <p>Parser</p>
+        <p>Parser -&gt; AST</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("json") -!]
           [!- include includes_dir + "/three-things/ast.json" -!]
@@ -24,7 +24,7 @@
       </div>
       
       <div class="default-flow">
-        <p>Renderer</p>
+        <p>Renderer -&gt; Output</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/template.html" -!]
@@ -41,11 +41,6 @@
 </div>
 
 <style>
-  
-  
-  .wrapper > div > pre:nth-of-type(2) {
-    opacity: 0;
-  }
   
 
 </style>
