@@ -536,6 +536,10 @@ table.default {
   gap: 1.8rem;
 }
 
+.underline {
+    border-bottom: var(--default-border);
+}
+
 .wrap pre {
 white-space: pre-wrap; 
 overflow-wrap: break-word;
@@ -810,32 +814,8 @@ overscroll-behavior-x: auto;
         
           
             
-              <a href="/talks/ny-2026/content/0191e-custom-section">previous</a>
+              <a href="/talks/ny-2026/content/0192-default-output">previous</a>
             
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
           
           
         
@@ -1266,46 +1246,6 @@ overscroll-behavior-x: auto;
         
           
             <a href="/talks/ny-2026/content/0193b-custom-unknown">next</a>
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
           
           
             
@@ -1420,37 +1360,56 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      
-<h1>Neodoc: Section Output</h1>
+      <h1>Neodoc</h1>
 <div class="center">
-  <div class="two-columns">
-    <div class="default-flow">
-      <div class="small-font-size">Source</div>
-      <pre class="small-neo-block">
-<strong>-- movie-review/                         </strong>
+  <div>
+    <div class="two-columns">
+      <div>
+        <pre class="small-neo-block"><strong>-- movie-review/</strong>
 
   The Matrix 
 
-  It's 27 years old now. Seems like a
+  It's 27 years old now. Seems like a   
   good time for a review.
 
-<strong>-- /movie-review</strong>
 
 
-</pre>
-    </div>
-    <div class="default-flow invisible">
-      <div class="small-font-size">Default Output</div>
-      <pre class="small-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+  <strong>-- blockquote</strong>
+
+  The Matrix is a system, Neo. 
+  That system is our enemy.
+
+  <strong>-- spoiler</strong>
+
+  The "she got out" line is one
+  reason line until the second viewing.
+  
+
+<strong>-- /movie-review</strong></pre>
+      </div>
+      <div>
+<div class="highlight-wrapper"><div class="small-neo-block"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>  The Matrix
 <span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="4"></span>
 <span class="line-marker" data-line="5"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="6"></span>  It&#39;s 27 years old now. Seems like a
+<span class="line-marker" data-line="6"></span>  It&#39;s 27 years old now. Seems like a   
 <span class="line-marker" data-line="7"></span>  good time for a review.
-<span class="line-marker" data-line="8"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
-    </div>
-  </div>
+<span class="line-marker" data-line="8"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="9"></span>
+<span class="line-marker" data-line="10"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="11"></span>  The Matrix is a system, Neo. 
+<span class="line-marker" data-line="12"></span>  That system is our enemy.
+<span class="line-marker" data-line="13"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="14"></span>
+<span class="line-marker" data-line="15"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="16"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>Spoiler<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="17"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="18"></span>    The &quot;she got out&quot; line is one
+<span class="line-marker" data-line="19"></span>    reason line until the second viewing.
+<span class="line-marker" data-line="20"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="21"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div>      </div>
+    </div><div class="invisible"><pre>--------------------------------------------------</pre></div><div></div></div>
 </div>
 
     </main>
@@ -1459,7 +1418,6 @@ overscroll-behavior-x: auto;
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0193a-custom-unknown<br />
 
-      <span>
         
         
           
@@ -1674,8 +1632,8 @@ overscroll-behavior-x: auto;
         
           
             
-              <a href="/talks/ny-2026/content/0191e-custom-section">previous</a>
-            
+              <a href="/talks/ny-2026/content/0192-default-output">previous</a>
+	    
           
           
         
@@ -1745,31 +1703,6 @@ overscroll-behavior-x: auto;
           
           
         
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-      </span>
 
       -
 
@@ -1777,517 +1710,7 @@ overscroll-behavior-x: auto;
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
         <a href="/talks/ny-2026/todo/">todo</a> - 
 
-      <span>
-        
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0193b-custom-unknown">next</a>
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-      </span>
+	    <a href="/talks/ny-2026/content/0193b-custom-unknown">next</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>
