@@ -8,11 +8,11 @@
 # Currently using the `/` at the end of the find
 # path. TBD if that's necessary.
 
-find "./content/" \
+find "./content/talks/ny-2026/content/" \
      -type f \( \
      -iname "*.html" \
-     -o -iname "*.new" \
+     -o -iname "*.neo" \
      \) -print0 | xargs -0 sed -E -i "" \
-  's|NeoDoc|Neodoc|g'
+  's|Content Portability: ||g'
 
 
