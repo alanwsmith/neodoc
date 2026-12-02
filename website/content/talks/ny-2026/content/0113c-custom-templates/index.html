@@ -1,28 +1,26 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-<h1>Neodoc</h1>
+<h1>Neodoc: Templates</h1>
 <div class="center">
   <div class="default-flow">
-    <p class="strong">Templates <span class="faded-color">[Jinja Style]</span></p>
-    <div class="three-columns small-font-size wrapper">
+    <div class="three-columns small-font-size wrapper pad-top">
 
       <div class="default-flow">
         <p>Source</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("txt") -!]
         [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
-	  [!- endfilter -!]
+	  [!- endfilter -!][@- "\n" -@]
         </pre>
       </div>
-
 
       <div class="default-flow">
         <p>Built-in Template</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/template.html" -!]
-	  [!- endfilter !]
+	  [!- endfilter -!]
         </pre>
       </div>
       
@@ -31,7 +29,7 @@
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/output.html" -!]
-	  [!- endfilter !]
+	  [!- endfilter -!][@- "\n" -@]
         </pre>
       </div>
 

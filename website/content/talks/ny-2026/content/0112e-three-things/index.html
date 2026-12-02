@@ -1,7 +1,7 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-<h1>Neodoc</h1>
+<h1>Neodoc: Components</h1>
 <div class="center">
   <div class="default-flow pad-top">
     <div class="three-columns small-font-size wrapper">
@@ -10,6 +10,7 @@
         <p>File Format</p>
         <pre class="xsmall-neo-block">
         [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
+        [@- "\n\n" -@]
         </pre>
       </div>
 
@@ -18,7 +19,7 @@
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("json") -!]
           [!- include includes_dir + "/three-things/ast.json" -!]
-	  [!- endfilter !]
+	  [!- endfilter !][@- "\n\n\n" -@]
         </pre>
       </div>
       
@@ -27,8 +28,7 @@
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/template.html" -!]
-	  [!- endfilter !]
-
+	  [!- endfilter -!]
         </pre>
 	
         <pre class="xsmall-neo-block">

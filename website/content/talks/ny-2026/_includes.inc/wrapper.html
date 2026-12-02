@@ -52,17 +52,17 @@
       <div class="xxsmall-font-size faded-base-color text-align-center">
         [@ stem(p.dir) @]<br />
 
-      <span>
         [! set previous = none !]
         [! for link in foldersInFolder(parent(p.dir), full=true) !]
           [! if link == p.dir !]
             [! if previous != none !]
               <a href="[@ previous @]">previous</a>
+	    [! else !]
+              previous
             [! endif !]
           [! endif !]
           [! set previous = link !]
         [! endfor !]
-      </span>
 
       -
 
@@ -70,19 +70,21 @@
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
         <a href="/talks/ny-2026/todo/">todo</a> - 
 
-      <span>
-        [! set next = false !]
-        [! for link in foldersInFolder(parent(p.dir), full=true) !]
-          [! if next == true !]
-            <a href="[@ link @]">next</a>
-          [! endif !]
-          [! if link == p.dir !]
-            [! set next = true !]
-          [! else !]
-            [! set next = false !]
-          [! endif !]
-        [! endfor !]
-      </span>
+	== set checker = namespace(output=false, last=true)
+        == for link in foldersInFolder(parent(p.dir), full=true)
+	  == if checker.output == true
+	    == set checker.last = false
+	    <a href="[@ link @]">next</a>
+          == endif
+	  == if p.dir == link
+	    == set checker.output = true
+	  == else
+	    == set checker.output = false
+          == endif 
+        == endfor
+	== if checker.last == true
+	    next
+        == endif
       </div>
       <div class="page-templates" hidden></div>
     </footer>
