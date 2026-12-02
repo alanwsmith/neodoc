@@ -140,6 +140,8 @@
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
+  --faded-color: #777;
+  --reverse-border: 1px solid #999;
 }
 
 /* manual dark mode
@@ -148,6 +150,7 @@
   --default-background-color: black;
   --default-color: white;
   --faded-base-color: #777;
+  --reverse-border: 1px solid #555;
 }
 
 *, 
@@ -236,7 +239,9 @@ a:hover, a:active {
     border-radius: 0.5rem;
   }
   blockquote {
-      color: var(--faded-base-color);
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
@@ -262,9 +267,7 @@ a:hover, a:active {
   }
 
   blockquote {
-      border-top: 1px solid var(--default-color);
-      border-bottom: 1px solid var(--default-color);
-      padding: 0.2rem;
+      font-style: italic;
   }
 }
 
@@ -277,6 +280,9 @@ a:hover, a:active {
   gap: 1rem;
   .title {
     font-weight: 900;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid white;
   }
   .image-div {
     display: grid;
@@ -297,10 +303,10 @@ a:hover, a:active {
     font-weight: 700;
   }
   blockquote {
-      border-block: 1px solid var(--default-color);
-      border-left: 9px solid var(--default-color);
+      border-block: 1px solid white;
+      border-right: 9px solid white;
       padding-block: 0.3rem;
-      padding-left: 1rem;
+      padding-right: 1rem;
   }
 }
 
@@ -316,6 +322,18 @@ a:hover, a:active {
   color: var(--faded-base-color);
 }
 
+.faded-color {
+  color: var(--faded-color);
+}
+
+
+.five-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+
 .focus {
     color: goldenrod;
 }
@@ -325,6 +343,13 @@ footer {
   margin-inline: auto;
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
+}
+
+
+.four-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
 }
 
 
@@ -340,8 +365,9 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
-  color: #777;
+  color: var(--default-color);
   margin-bottom: 4rem;
+  border-bottom: var(--reverse-border);
 }
 
 h2 {
@@ -614,15 +640,27 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0112c-three-things">previous</a>
             
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
           
           
         
@@ -956,6 +994,13 @@ overscroll-behavior-x: auto;
           
         
           
+            <a href="/talks/ny-2026/content/0113b-custom-templates">next</a>
+          
+          
+            
+          
+        
+          
           
             
           
@@ -966,7 +1011,20 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0118-features">next</a>
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
           
           
             
@@ -1246,10 +1304,10 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc: Technical Overview</h1>
+      <h1>Neodoc</h1>
 <div class="center">
   <div class="default-flow">
-    <p class="strong">The Three Components</p>
+    <p class="strong">The Trio</p>
     <div class="three-columns small-font-size">
 
       <div class="default-flow">
@@ -1264,21 +1322,23 @@ format with metadata.</pre>
 
       <div class="default-flow">
         <p>Parser</p>
-        <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>
+        <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="2"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>status<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>ok<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span> 
+<span class="line-marker" data-line="3"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>result<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>...<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="4"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>
         </pre>
       </div>
       
       <div class="default-flow">
-        <p>Rendered</p>
-        <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>TITLE<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="2"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div>
+        <p>Renderer</p>
+        <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>[@ page.title @]<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span><span class="comment block html"><span class="punctuation definition comment begin html">&lt;!--</span> etc <span class="punctuation definition comment end html">--&gt;</span></span></span></pre></div></div>
+
         </pre>
         <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Neodoc<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>
-<span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="4"></span>  A portable, plain text
-<span class="line-marker" data-line="5"></span>  format with metadata
-<span class="line-marker" data-line="6"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div>
+<span class="line-marker" data-line="3"></span><span class="comment block html"><span class="punctuation definition comment begin html">&lt;!--</span> etc <span class="punctuation definition comment end html">--&gt;</span></span></span></pre></div></div>
         </pre>
       </div>
     </div>
@@ -1290,9 +1350,772 @@ format with metadata.</pre>
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0112c-three-things copy<br />
+
+      <span>
+        
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+            
+              <a href="/talks/ny-2026/content/0112c-three-things">previous</a>
+            
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+      </span>
+
+      -
+
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
-        <a href="/talks/ny-2026/todo/">todo</a>
+        <a href="/talks/ny-2026/todo/">todo</a> - 
+
+      <span>
+        
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+            <a href="/talks/ny-2026/content/0113b-custom-templates">next</a>
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+      </span>
       </div>
       <div class="page-templates" hidden></div>
     </footer>

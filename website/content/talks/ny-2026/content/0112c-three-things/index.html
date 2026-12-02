@@ -4,7 +4,7 @@
 <h1>Neodoc</h1>
 <div class="center">
   <div class="default-flow">
-    <p class="strong">The Neodoc Trio</p>
+    <p class="strong faded-bottom-border">The Trio</p>
     <div class="three-columns small-font-size">
 
       <div class="default-flow">
@@ -23,12 +23,12 @@
         </pre>
       </div>
       
-      <div class="default-flow">
+      <div class="default-flow renderer">
         <p>Renderer</p>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
-          [!- include includes_dir + "/three-things/template.html" -!]
-	  [!- endfilter !]
+          [!- include includes_dir + "/three-things/template.html" !][! endfilter !]
+
         </pre>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]
@@ -39,5 +39,13 @@
     </div>
   </div>
 </div>
+
+<style>
+
+  .renderer > pre:nth-of-type(2) {
+    opacity: 0;
+  }
+
+</style>
 == endblock
 
