@@ -1,29 +1,21 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
-
 == block main
-<h1>Neodoc: Custom Sections</h1>
+<h1>Neodoc</h1>
 <div class="center">
-  <div class="two-columns pad-top">
-    <div>
-      <pre class="small-neo-block">
-    [!- include includes_dir + "/custom-section-1b.neo" -!]
-      </pre>
+  <div>
+    <div class="two-columns">
+      <div>
+        <pre class="small-neo-block">
+          [!- include includes_dir + "/custom-section/0020.neo" -!]
+        </pre>
+      </div>
+      <div>
+        <pre class="small-neo-block">
+          [!- include includes_dir + "/custom-section/0025.neo" -!]
+        </pre>
+      </div>
     </div>
-    <div>
-      <pre class="small-neo-block">
-    [!- include includes_dir + "/custom-section-0.neo" -!]
-      </pre>
-    </div>
+    [!- include includes_dir + "/custom-section/spacer.html" -!]
   </div>
 </div>
 == endblock
-
-
-
-
-
-
-
-
-
-

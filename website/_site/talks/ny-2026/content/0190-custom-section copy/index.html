@@ -134,11 +134,17 @@
   --default-image-border-radius: 0.6rem;
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
-  --default-border-radius: 0.6rem;
+  --default-border-radius: 0.7rem;
+  --small-border-radius: 0.5rem;
   --default-padding: 1.2rem;
+  --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
+  --faded-color: #777;
+  --reverse-border: 1px solid #999;
+
+  --example-font-size: 1.3rem;
 }
 
 /* manual dark mode
@@ -146,6 +152,8 @@
 :root {
   --default-background-color: black;
   --default-color: white;
+  --faded-base-color: #777;
+  --reverse-border: 1px solid #555;
 }
 
 *, 
@@ -204,10 +212,10 @@ a:hover, a:active {
 }
 
 .default-flow > :where(:not(:first-child)) {
-  margin-top: var(--flow-space, 0.7em);
+  margin-top: var(--flow-space, 0.6em);
 }
 
-.default-sections {
+.sections {
   border: var(--default-border);
   padding: 1.2rem;
   border-radius: 0.7rem;
@@ -217,58 +225,117 @@ a:hover, a:active {
   gap: 1rem;
 }
 
+.full-example-0010 {
+  background-color: #221133;
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--small-padding);
+  .title {
+    font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      font-style: italic;
+  }
+}
+
+.full-example-0020 {
+  background-color: #244133;
+}
+
+.full-example-0030 {
+  background-color: #221443;
+}
+
+.full-example-0040 {
+    background-color: #112700;
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--small-padding);
+  > :where(:not(:first-child)) {
+      margin-top: var(--flow-space, 0.6em);
+  }
+}
+
 
 .example-block {
+    font-size: var(--small-font-size);
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  max-width: 30rem;
   gap: 1rem;
   .title {
     font-weight: 900;
   }
   img {
-    max-width: 14rem;
+    max-width: 7rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
 .example-block-2 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+
+  blockquote {
+      font-style: italic;
   }
 }
 
 .example-block-3 {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
-  padding: var(--default-padding);
+  padding: var(--small-padding);
   border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 16rem 1fr;
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid white;
   }
   .image-div {
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.2rem 1fr;
+  }
+  img {
+      border-radius: 0.5rem;
   }
   .directed-by {
     display: flex;
@@ -276,13 +343,45 @@ a:hover, a:active {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
+    /*
     border-left: var(--default-border);
+    */
     font-weight: 700;
   }
+  blockquote {
+      border-block: 1px solid white;
+      border-right: 9px solid white;
+      padding-block: 0.3rem;
+      padding-right: 1rem;
+  }
+}
+
+.example-block-4 {
+  border: var(--default-border);
+  background-color: var(--faded-warning-color);
+  padding: var(--small-padding);
+  border-radius: var(--default-border-radius);
+  max-width: 30rem;
 }
 
 .faded-base-color {
   color: var(--faded-base-color);
+}
+
+.faded-color {
+  color: var(--faded-color);
+}
+
+
+.five-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+
+.focus {
+    color: goldenrod;
 }
 
 footer {
@@ -290,6 +389,13 @@ footer {
   margin-inline: auto;
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
+}
+
+
+.four-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
 }
 
 
@@ -305,8 +411,9 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
-  color: #777;
+  color: var(--default-color);
   margin-bottom: 4rem;
+  border-bottom: var(--reverse-border);
 }
 
 h2 {
@@ -326,6 +433,10 @@ img.default {
   max-width: 100%;
   max-height: 60vh;
   display: block;
+}
+
+.invisible {
+    opacity: 0;
 }
 
 main {
@@ -367,16 +478,17 @@ pre {
   border-radius: 0.7rem;
 }
 
-.xsmall-neo-block {
-  border: var(--default-border);
-  font-size: var(--xsmall-font-size);
-  padding-inline: 1.0rem;
-  padding-block: 2.0rem;
-  border-radius: 0.7rem;
+.spacer, spacer * {
+    max-height: 1px;
+    opacity: 0;
 }
 
 .small-font-size {
   font-size: var(--small-font-size);
+}
+
+.strong {
+    font-weight: 900;
 }
 
 table.default {
@@ -396,16 +508,36 @@ table.default {
 }
 
 
+.three-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.transparent {
+    color: color-mix(in srgb, currentColor 0%, transparent);
+}
+
 .two-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .two-columns-left {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
-  gap: 2.6rem;
+  gap: 1.8rem;
+}
+
+.two-columns-right {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.8rem;
+}
+
+.underline {
+    border-bottom: var(--default-border);
 }
 
 .wrap pre {
@@ -415,8 +547,17 @@ overflow-x: visible;
 overscroll-behavior-x: auto;
 }
 
+
 .xsmall-font-size {
   font-size: var(--xsmall-font-size);
+}
+
+.xsmall-neo-block {
+  border: var(--default-border);
+  font-size: var(--xsmall-font-size);
+  padding-inline: 1.0rem;
+  padding-block: 2.0rem;
+  border-radius: 0.7rem;
 }
 
 .xxsmall-font-size {
@@ -460,6 +601,51 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
         
           
           
@@ -687,6 +873,15 @@ overscroll-behavior-x: auto;
           
           
         
+          
+          
+        
+          
+          
+        
+          
+          
+        
       </span>
       <span>
         
@@ -937,7 +1132,97 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0191-custom-section">next</a>
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+            <a href="/talks/ny-2026/content/0191a-custom-section">next</a>
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
           
           
             
@@ -1067,11 +1352,14 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc: Features</h1>
+      <h1>Neodoc</h1>
 <div class="center">
+  <div>
   <p class="body-text">
     Custom Sections
   </p>
+  <p class="small-font-size">setting up semantics</p>
+  </div>
 </div>
 
     </main>
@@ -1079,9 +1367,297 @@ overscroll-behavior-x: auto;
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0190-custom-section copy<br />
+
+        
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+            
+              <a href="/talks/ny-2026/content/0190-custom-section">previous</a>
+	    
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+
+      -
+
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
-        <a href="/talks/ny-2026/todo/">todo</a>
+        <a href="/talks/ny-2026/todo/">todo</a> - 
+
+	    <a href="/talks/ny-2026/content/0191a-custom-section">next</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>
