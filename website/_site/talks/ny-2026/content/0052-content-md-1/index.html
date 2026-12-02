@@ -141,15 +141,17 @@
   --default-background-color: white;
   --default-color: black;
   --faded-color: #777;
+  --reverse-border: 1px solid #999;
 }
 
 /* manual dark mode
- */
 :root {
   --default-background-color: black;
   --default-color: white;
   --faded-base-color: #777;
+  --reverse-border: 1px solid #555;
 }
+ */
 
 *, 
 *::before, 
@@ -363,8 +365,9 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
-  color: #777;
+  color: var(--default-color);
   margin-bottom: 4rem;
+  border-bottom: var(--reverse-border);
 }
 
 h2 {
@@ -1293,7 +1296,7 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Content Portability: Markdown</h1>
+      <h1>Markdown</h1>
 <div class="two-columns">
   <div>
     <span class="small-font-size">Source</span>
