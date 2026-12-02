@@ -13,6 +13,6 @@ find "./content/talks/ny-2026/content/" \
      -iname "*.html" \
      -o -iname "*.neo" \
      \) -print0 | xargs -0 sed -E -i "" \
-  's|Content Portability: ||g'
+  's|: Technical Overview||g'
 
 
