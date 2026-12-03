@@ -148,13 +148,13 @@
 }
 
 /* manual dark mode
- */
 :root {
   --default-background-color: black;
   --default-color: white;
   --faded-base-color: #777;
   --reverse-border: 1px solid #555;
 }
+ */
 
 *, 
 *::before, 
@@ -226,11 +226,11 @@ a:hover, a:active {
 }
 
 .full-example-0010 {
-  background-color: #221133;
+  background-color: #bce2c4;
   border: var(--default-border);
   border-radius: var(--small-border-radius);
   font-size: var(--example-font-size);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   .title {
     font-weight: 900;
     border-bottom: var(--default-border);
@@ -250,7 +250,7 @@ a:hover, a:active {
 }
 
 .full-example-0020 {
-  background-color: #244133;
+  background-color: #dfe2bc;
 }
 
 .full-example-0030 {
@@ -258,11 +258,10 @@ a:hover, a:active {
 }
 
 .full-example-0040 {
-    background-color: #112700;
   border: var(--default-border);
   border-radius: var(--small-border-radius);
   font-size: var(--example-font-size);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   > :where(:not(:first-child)) {
       margin-top: var(--flow-space, 0.6em);
   }
@@ -272,8 +271,7 @@ a:hover, a:active {
 .example-block {
     font-size: var(--small-font-size);
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
@@ -293,8 +291,7 @@ a:hover, a:active {
 
 .example-block-2 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
@@ -319,8 +316,7 @@ a:hover, a:active {
 
 .example-block-3 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
@@ -328,7 +324,7 @@ a:hover, a:active {
     font-weight: 900;
     margin-bottom: 0.5rem;
     padding-bottom: 0.2rem;
-    border-bottom: 1px solid white;
+    border-bottom: 1px solid black;
   }
   .image-div {
     display: grid;
@@ -349,8 +345,8 @@ a:hover, a:active {
     font-weight: 700;
   }
   blockquote {
-      border-block: 1px solid white;
-      border-left: 9px solid white;
+      border-block: 1px solid black;
+      border-left: 9px solid black;
       padding-block: 0.3rem;
       padding-left: 1rem;
   }
@@ -358,8 +354,7 @@ a:hover, a:active {
 
 .example-block-4 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   border-radius: var(--small-border-radius);
   max-width: 30rem;
 }
@@ -1396,7 +1391,7 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc: Full Example</h1>
+      <h1>Neodoc: Example</h1>
 <div class="center">
   <div class="two-columns-left">
     <div>
@@ -1453,12 +1448,12 @@ overscroll-behavior-x: auto;
   </div>
 
   <div class="two-columns-right">
-  <div class="default-flow">
+  <div class="default-flow xsmall-font-size">
     <p>
       It's 27 years old now. Seems like a good 
       time to finally write a review.
     </p>
-    <blockquote>
+    <blockquote class="xsmall-font-size">
       The Matrix is a system, Neo. <br />
       That system is our enemy.
     </blockquote>
@@ -1469,12 +1464,21 @@ overscroll-behavior-x: auto;
 	</p>
       </details>
   </div>
-  <div style="--default-flow: 0">
+  <div style="--default-flow: 0" class="image-wrapper-10">
     <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
   </div>
   </div>
 </div>
-<div class="example-block-3 xsmall-font-size">
+
+
+<style>
+  .image-wrapper-10 {
+      display: grid;
+      justify-content: center;
+}
+
+</style>
+<div class="example-block-3 xsmall-font-size full-example-30">
   <div class="two-columns title">
     <div>The Matrix</div>
     <div class="xxsmall-font-size right">★★★★★</div>
@@ -1506,7 +1510,15 @@ overscroll-behavior-x: auto;
     </div>
   </div>
 </div>
-<div class="example-block xsmall-font-size example-20">
+
+
+<style>
+  .full-example-30 {
+      background-color: #ccddea;
+}
+
+  </style>
+<div class="example-block xsmall-font-size full-example-20">
       <blockquote>
         The Matrix is a system, Neo. <br />
         That system is our enemy.
@@ -1515,7 +1527,7 @@ overscroll-behavior-x: auto;
   <div class="two-columns-right space-20">
 
     <div class="default-flow">
-      <div class="title">The Matrix - The Wachowskis</div>
+      <div class="title">The Matrix<br />The Wachowskis</div>
       <p>
 	It's 27 years old now. Seems like a good 
 	time to finally write a review.
@@ -1541,7 +1553,7 @@ overscroll-behavior-x: auto;
 
 
 <style>
-  .example-20 blockquote {
+  .full-example-20 blockquote {
       text-align: center;
   }
   .space-20 {
@@ -1551,6 +1563,10 @@ overscroll-behavior-x: auto;
       display: grid;
       justify-items: center;
   }
+  
+  .full-example-20 {
+      background-color: #dfe2bc;
+}
   
 </style>
 </div>
