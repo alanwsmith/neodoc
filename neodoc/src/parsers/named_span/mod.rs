@@ -1,8 +1,8 @@
 #![allow(warnings)]
 pub mod text;
 
-use crate::Input;
 use crate::parsers::content::Content;
+use crate::Input;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::multi::many0;

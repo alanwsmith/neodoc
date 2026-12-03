@@ -3,9 +3,9 @@ use crate::render::functions::plain_text::plain_text;
 use crate::render::functions::safe_text::safe_text;
 use crate::render::functions::text::text;
 use crate::render::functions::url_text::url_text;
-use include_dir::{Dir, include_dir};
-use minijinja::Environment;
+use include_dir::{include_dir, Dir};
 use minijinja::syntax::SyntaxConfig;
+use minijinja::Environment;
 
 static DEFAULT_TEMPLATES: Dir<'_> =
   include_dir!("$CARGO_MANIFEST_DIR/src/html_templates");

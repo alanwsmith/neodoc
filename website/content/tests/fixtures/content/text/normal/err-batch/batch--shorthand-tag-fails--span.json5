@@ -1,0 +1,8 @@
+{
+  description: "Shorthand tag fails: span",
+  given: "<<",
+  parser: "text",
+  status: {
+    "err": {}
+  }
+}

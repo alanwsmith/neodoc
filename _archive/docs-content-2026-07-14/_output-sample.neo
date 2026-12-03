@@ -1,8 +1,0 @@
--- div
--- example-attr: alfa  bravo
-
-``alfa|example-attr: alfa\`bravo``
-
--- html
-
-<div style="color: var(--color-secondary-70);">Secondary</div>

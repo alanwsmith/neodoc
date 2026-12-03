@@ -1,8 +1,0 @@
-{
-  "test": "Do not captue flag that ends with colon which should be an attr",
-  "given": "alfa: ",
-  "status": {
-    "error": {}
-  },
-  "remainder": ""
-}

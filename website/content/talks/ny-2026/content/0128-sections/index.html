@@ -1,0 +1,25 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Sections</h1>
+<div class="center">
+  <div class="two-columns">
+    <div>
+      <pre class="small-neo-block">
+        [!- include includes_dir + "/neo-4.neo" -!]
+      </pre>
+    </div>
+    <div>
+        <pre class="small-neo-block">
+    [!- filter highlight("html", class = "wrap") -!]
+    [@- rawFile( includes_dir + "/neo-4.html") -@]
+    [!- endfilter -!]
+[@- "\n" -@]
+        </pre>
+    </div>
+  </div>
+</div>
+== endblock
+
+
+

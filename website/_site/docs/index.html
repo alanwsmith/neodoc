@@ -49,7 +49,7 @@
 <header class="default">
   <div class="left-right">
     <div>
-  <a href="/">NeoDoc</a>
+  <a href="/">Neodoc</a>
 
   -
 
@@ -82,7 +82,7 @@
 
 <h2>Work-In-Progress</h2>
 <p>This is the start of the initial draft
-of NeoDoc's documentation. It's based
+of Neodoc's documentation. It's based
 off the existing parser and generally
 stable. While it's mostly stubs for
 additional documentation be be added
@@ -90,7 +90,7 @@ later, it represents the full
 feature set and reference templates
 that come built into the library.</p>
 <h2>Section Types</h2>
-<p>NeoDocs are a collection of sections. Each section
+<p>Neodocs are a collection of sections. Each section
 has a &quot;type&quot; that defines how it is
 parsed. These are those types:</p>
 <ul>
@@ -138,7 +138,7 @@ into a data object.</p>
 </li>
 </ul>
 <h2>Pre-Defined Sections</h2>
-<p>NeoDoc ships with a set of references
+<p>Neodoc ships with a set of references
 templates to render HTML. They are
 used as fallbacks if an app doesn't
 provide a template for the given
@@ -615,7 +615,7 @@ they may change over time.</p>
 <h3>Excluded Tags</h3>
 <p>The following are HTML tags that
 represent sections that don't have
-default NeoDoc sections that
+default Neodoc sections that
 correspond to them:</p>
 <ul>
 <li>
@@ -673,7 +673,7 @@ a file path</p>
 </li>
 </ul>
 <h2>Default Spans</h2>
-<p>As with the sections, NeoDoc ships with
+<p>As with the sections, Neodoc ships with
 a reference set of templates for rendering
 spans of text. (i.e. those defined
 like <code>&lt;&lt;strong|some text&gt;&gt;</code>). They
@@ -834,7 +834,7 @@ HTML element counterparts.</p>
 </li>
 </ul>
 <h2>Shorthands</h2>
-<p>NeoDoc provides this set of shorthands
+<p>Neodoc provides this set of shorthands
 for text content that are processed
 natively in the parser. Each one
 includes a reference template for
@@ -850,7 +850,7 @@ HTML output.</p>
 
 %%image%%
 
-++keyboard++
+{{keyboard}}
 
 &gt;&gt;link text|url&gt;&gt;
 
@@ -893,6 +893,17 @@ to use for rendering.</p>
 <p>Each has specific categories and
 corresponding sub categories.</p>
 <p>Details: TKTKTK</p>
+<h2>Render Structure</h2>
+<h3>Input</h3>
+<pre><code>{
+&quot;payloads&quot;: [
+&quot;key&quot;: &quot;some_key&quot;,
+    &quot;input&quot;: &quot;neo content&quot;
+    ]
+
+    
+}
+</code></pre>
 
 
 
@@ -903,7 +914,7 @@ corresponding sub categories.</p>
 
 
 <footer class="default">
-  &copy; 2026 <a href="https://bsky.app/profile/neodoc.style">NeoDoc.Style</a>
+  &copy; 2026 <a href="https://bsky.app/profile/neodoc.style">Neodoc.Style</a>
 </footer>
     <div>
     </div>

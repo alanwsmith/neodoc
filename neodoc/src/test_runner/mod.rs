@@ -4,11 +4,11 @@ pub mod test_map;
 mod tests {
 
   #![allow(warnings)]
-  use crate::Input;
   use crate::render::render;
   use crate::test_runner::test_map::{
-    Callable, Returnable, test_map,
+    test_map, Callable, Returnable,
   };
+  use crate::Input;
   use nom::{IResult, Parser};
   use pretty_assertions::assert_eq;
   use scraper::{Html, Selector};
@@ -141,7 +141,9 @@ mod tests {
                           {
                             assert_eq!(
                               left.inner_html(),
-                              result_vec[indx].inner_html()
+                              result_vec[indx].inner_html(),
+                              "\n\n\x1b[31mERROR: {}\x1b[0m",
+                              &test_file_path.path().display()
                             );
                           }
                         } else {

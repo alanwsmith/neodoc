@@ -1,0 +1,35 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Output</h1>
+<div class="center">
+  <div>
+    <div class="two-columns wrapper">
+      <div>
+	<div class="small-font-size">Default</div>
+	<pre class="small-neo-block">
+        [!- filter highlight("html") -!]
+          [!- include includes_dir + "/default-output/0030.html" -!]
+	[!- endfilter -!]
+        [@- "\n" -@]
+        </pre>
+      </div>
+      <div>
+	<div class="small-font-size">Custom</div>
+        == filter highlight("html", class="small-neo-block")
+          [!- include includes_dir + "/default-output/0030-custom.html" -!]
+	== endfilter
+      </div>
+    </div>
+    [!- include includes_dir + "/custom-section/spacer.html" -!]
+  </div>
+</div>
+
+<style>
+  /*
+  .wrapper > div:nth-of-type(2) pre * {
+      opacity: 0;
+  }
+*/
+</style>
+== endblock

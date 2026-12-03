@@ -1,11 +1,11 @@
 use crate::Input;
 use nom::{
-  IResult, Parser,
   branch::alt,
   bytes::tag,
   character::complete::{line_ending, space0, space1},
   combinator::not,
   sequence::pair,
+  IResult, Parser,
 };
 
 // Also not before metadata pipe

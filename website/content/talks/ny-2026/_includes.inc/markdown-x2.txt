@@ -1,0 +1,14 @@
+<strong># The Matrix</strong>
+
+It's 27 years old now. Seems like a
+good time for a review.
+
+<span class="dark-gray">&lt;details class=&quot;spoiler&quot;&gt;
+  &lt;summary&gt;</span>
+    Open after the phone booth
+  <span class="dark-gray">&lt;/summary&gt;
+  &lt;p&gt;</span>
+    I didn't catch the "she got out"
+    line until the second viewing. 
+  <span class="dark-gray">&lt;/p&gt;
+&lt;/details&gt;</span>

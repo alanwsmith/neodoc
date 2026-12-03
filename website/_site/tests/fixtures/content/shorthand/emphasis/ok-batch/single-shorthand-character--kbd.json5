@@ -1,7 +1,7 @@
 {
-  description: "Single inline shorthand character: emphasis",
+  description: "Single inline shorthand character: emphasis - open - {",
   parser: "shorthand",
-  given: ";;+;;",
+  given: ";;{;;",
   status: {
     ok: {
       attrs: [],
@@ -11,7 +11,7 @@
         {
           type: "text",
           container: "content",
-          payload: "+",
+          payload: "{",
           subtype: "normal",
           template: "default"
         }
@@ -23,6 +23,6 @@
   },
   remainder: "",
   html: {
-    ok: "<em>+</em>"
+    ok: "<em>{</em>"
   }
 }

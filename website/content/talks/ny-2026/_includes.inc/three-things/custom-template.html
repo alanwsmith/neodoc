@@ -1,0 +1,10 @@
+<section class="title">
+  <h1>[! raw !][@ section.first @][! endraw !]</h1>
+  <div class="content">
+    [! raw !]== for p in section.payload
+      <p>
+        [@ p @]
+      </p>
+    == endfor[! endraw !]
+  </div>
+</section>

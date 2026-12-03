@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by line_ending (\\r\\n): [@ shorthand.name @]",
-  given: "[@ shorthand.token @]\r\n",
+  given: "[@ shorthand.open_token @]\r\n",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "[@ shorthand.token @] ",
+      payload: "[@ shorthand.open_token @] ",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "[@ shorthand.token @] " }
+  html: { ok: "[@ shorthand.open_token @] " }
 }

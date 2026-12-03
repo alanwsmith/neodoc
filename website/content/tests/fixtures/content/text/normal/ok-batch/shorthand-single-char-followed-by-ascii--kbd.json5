@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by ascii characters: kbd",
-  given: "+alfa",
+  given: "{alfa",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "+alfa",
+      payload: "{alfa",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "+alfa" }
+  html: { ok: "{alfa" }
 }

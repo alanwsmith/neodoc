@@ -1,0 +1,20 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Entangled Concerns</h1>
+<div class="center">
+  <div class="pad-top">
+  <p>
+    Content embedded inside the layout
+  </p>
+  <pre class="small-neo-block">
+  [!- filter highlight("html") -!]
+[!- filter md !]
+[!- include includes_dir + "/markdown-spoiler-1.txt" -!]
+[!- endfilter -!]
+    [!- endfilter -!]
+  </pre>
+  </div>
+</div>
+== endblock
+

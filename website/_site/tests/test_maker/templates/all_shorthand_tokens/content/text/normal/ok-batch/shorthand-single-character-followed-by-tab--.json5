@@ -1,17 +1,17 @@
 {
   description: "Shorthand single character followed by tab: [@ shorthand.name @]",
-  given: "[@ shorthand.token @]\t",
+  given: "[@ shorthand.open_token @]\t",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "[@ shorthand.token @] ",
+      payload: "[@ shorthand.open_token @] ",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "[@ shorthand.token @] " }
+  html: { ok: "[@ shorthand.open_token @] " }
 }
 

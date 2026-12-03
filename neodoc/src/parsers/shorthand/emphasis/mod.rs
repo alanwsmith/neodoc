@@ -1,9 +1,9 @@
-use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::shorthand::strong::strong_shorthand;
 use crate::parsers::support::content::colon_not_followed_by_space;
 use crate::parsers::support::content::escaped_colon;
 use crate::parsers::support::*;
+use crate::Input;
 use nom::branch::alt;
 use nom::bytes::complete::is_not;
 use nom::bytes::complete::tag;
@@ -131,8 +131,13 @@ pub fn emphasis_shorthand_text(
     single_caret,
     single_exclamation_point,
     single_greater_than,
+    single_less_than,
     single_percent_sign,
-    single_plus_sign,
+    single_open_curly_bracket,
+    single_close_curly_bracket,
+    single_open_paren,
+    single_close_paren,
+    //single_plus_sign,
     single_tilde,
     single_underscore,
     normal_text_characters,

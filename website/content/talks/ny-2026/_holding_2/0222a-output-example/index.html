@@ -1,0 +1,18 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Example</h1>
+<div class="center">
+  <div class="two-columns">
+    <div>
+      <pre class="small-neo-block">
+[@- rawFile(includes_dir + "/full-example/0070.neo") -@]
+      </pre>
+    </div>
+    <div class="example-block-4 default-flow small-font-size">
+      [@- rawFile(includes_dir + "/full-example/0010.html") -@]
+    </div>
+    == include includes_dir + "/full-example/spacer.html"
+  </div>
+</div>
+== endblock

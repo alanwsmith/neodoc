@@ -1,7 +1,7 @@
 #![allow(warnings)]
 use crate::parsers::content::Content;
-use minijinja::State;
 use minijinja::context;
+use minijinja::State;
 use minijinja::{Error, Value};
 use serde::Deserialize;
 

@@ -1,0 +1,28 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Attributes</h1>
+<div class="center">
+  <div class="two-columns wrapper">
+    <div>
+      <pre class="small-neo-block">
+[@ rawFile(includes_dir + "/section-attrs/0060.neo") -@]
+      </pre>
+    </div>
+    <div>
+    [! filter highlight("html", class = "small-neo-block") !]
+[@ rawFile(includes_dir + "/section-attrs/0060.html") -@]
+    [! endfilter !]
+    </div>
+    == include includes_dir + "/spacers/section-attrs.html"
+  </div>
+</div>
+
+<style>
+  /*
+  .wrapper > div:nth-child(2) {
+      opacity: 0;
+  }
+*/
+</style>
+== endblock

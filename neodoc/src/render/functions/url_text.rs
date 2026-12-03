@@ -1,3 +1,4 @@
+#![allow(warnings)]
 use crate::parsers::content::Content;
 use minijinja::State;
 use minijinja::context;

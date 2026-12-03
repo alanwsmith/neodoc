@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    == include "/talks/ny-2026/_includes.inc/style-colors.css"
+    == include "/talks/ny-2026/_includes.inc/styles.css"
+    </style>
+
+    <script type="module" src="[@ d["/site.json"].bittyURL @]"></script>
+    == include "/templates.inc/metadata/default.html"
+
+  </head>
+  <body class="body-wrapper">
+
+    [! set image_dir = "/talks/ny-2026/images" !]
+    [! set includes_dir = "/talks/ny-2026/_includes.inc" !]
+
+    == if home_page != true
+    <header class="nav">
+      <span>
+        [! set previous = none !]
+        [! for link in foldersInFolder(parent(p.dir), full=true) !]
+          [! if link == p.dir !]
+            [! if previous != none !]
+              <a href="[@ previous @]">previous</a>
+            [! endif !]
+          [! endif !]
+          [! set previous = link !]
+        [! endfor !]
+      </span>
+      <span>
+        [! set next = false !]
+        [! for link in foldersInFolder(parent(p.dir), full=true) !]
+          [! if next == true !]
+            <a href="[@ link @]">next</a>
+          [! endif !]
+          [! if link == p.dir !]
+            [! set next = true !]
+          [! else !]
+            [! set next = false !]
+          [! endif !]
+        [! endfor !]
+      </span>
+    </header>
+    == endif
+
+    <main class="default-flow">
+      [! block main !][! endblock !]
+    </main>
+
+    <footer>
+      <div class="xxsmall-font-size faded-base-color text-align-center">
+        [@ stem(p.dir) @]<br />
+
+        [! set previous = none !]
+        [! for link in foldersInFolder(parent(p.dir), full=true) !]
+          [! if link == p.dir !]
+            [! if previous != none !]
+              <a href="[@ previous @]">previous</a>
+	    [! else !]
+              previous
+            [! endif !]
+          [! endif !]
+          [! set previous = link !]
+        [! endfor !]
+      -
+        <a href="/talks/ny-2026/content/0010-title/">start</a> - 
+        <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
+        <a href="/talks/ny-2026/todo/">todo</a> - 
+
+	== set checker = namespace(output=false, last=true)
+        == for link in foldersInFolder(parent(p.dir), full=true)
+	  == if checker.output == true
+	    == set checker.last = false
+	    <a href="[@ link @]">next</a>
+          == endif
+	  == if p.dir == link
+	    == set checker.output = true
+	  == else
+	    == set checker.output = false
+          == endif 
+        == endfor
+	== if checker.last == true
+	    next
+        == endif
+      </div>
+      <div class="page-templates" hidden></div>
+    </footer>
+    
+<style>
+  footer {
+      opacity: 0;
+}
+</style>
+    
+
+  </body>
+</html>

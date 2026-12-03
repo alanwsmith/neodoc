@@ -1,0 +1,38 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Example</h1>
+<div class="center">
+  <div class="two-columns-left">
+    <div>
+      <pre class="small-neo-block">
+        [@- rawFile(includes_dir + "/full-example/0150.neo") -@]
+      </pre>
+    </div>
+    <div>
+      <div class="two-columns views">
+        [@- rawFile(includes_dir + "/full-example/0040.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0010.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0030.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0020.html") -@]
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .views > div:nth-of-type(1) {
+      opacity: 0;
+  }
+  .views > div:nth-of-type(2) {
+      opacity: 0;
+  }
+  .views > div:nth-of-type(3) {
+      opacity: 0;
+  }
+  .views > div:nth-of-type(4) {
+      opacity: 0;
+  }
+</style>
+
+== endblock

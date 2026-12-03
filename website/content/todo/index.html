@@ -12,15 +12,15 @@ tags  =[]
 == filter neo
 -- title
 
-NeoDoc.Style TODO List
+Neodoc.Style TODO List
 
 
 -- comment
 
 Head's Up:
 
-This post is written in NeoDoc. 
-At press time, the NeoDoc parser
+This post is written in Neodoc. 
+At press time, the Neodoc parser
 hasn't been wired into this site yet.
 So, you're seeing it without its HTML
 web site formatting. That's okay, though. 
@@ -57,6 +57,56 @@ involve any type of grouping or
 organization. I'm simply throwing 
 stuff at the top of the list as they 
 come do mind.
+
+[] Add quote to the built in section type. 
+
+The first block is the author. The rest of
+the section is for the quote. 
+
+
+[] Set up a highlight function that only returns
+the internal part of the code that you can 
+put into a ``pre`` tag manually in addition to 
+the existing function that outputs a complete
+element including the ``pre`` tag and
+a wrapper around it.
+
+
+[] Add anchor links for in page naviation 
+to h# tags automatically. 
+
+[] Provide a default ``-- anchor:`` attribute for
+``-- title`` and ``-- h#`` sections that
+allows overriding the default anchor tag
+for in page navigation. 
+
+
+[] Add default handling for ``-- extends: PATH``
+in the ``-- metadata`` section that
+adds an ``== extends "PATH"`` to the top 
+of the file before processing with 
+neojinja. 
+
+[] Add default handling for a ``-- block: NAME``
+attribute in the ``-- metadata`` section
+that's used to wrap the content of the
+page in ``== block NAME`` - ``== endblock``
+tags to support the ``== extends PATH`` 
+appraoch. 
+
+[] Add a default ``-- block`` section with
+a ``-- name: NAME`` attribute that allows
+for putting differnet blocks in a page. 
+The idea being to either use the ``-- block: NAME``
+in the ``-- metadata`` for a global 
+wrapper on the page or to elide that
+and use individuall ``-- block`` sections
+in the content itself to define the
+blocks for the output. 
+
+[] TODO: Move all functions to 
+snake case. 
+
 
 [] Add `highlight()` filter that
 includes `wrapper=false` if you
@@ -220,7 +270,7 @@ is rendered from it can be used
 to generate arbitrary meta tags
 in the head of the document. 
 
-[] The default output from NeoDoc is
+[] The default output from Neodoc is
 a full HTML page. Show how to override
 that with a template so the content
 can be used as just a section and
@@ -323,7 +373,7 @@ text file itself. And, dealing
 with external calls is the 
 responsibility of the App. 
 
-[] The generator feature of NeoDoc
+[] The generator feature of Neodoc
 needs to include a file object
 and a site object for things the
 individual output needs to reference
@@ -343,7 +393,7 @@ of input, but always providing
 the same output, but that output
 is at the site level. If an
 stand-alone, individual piece 
-of NeoDoc content get transformed
+of Neodoc content get transformed
 it'll just come back as the
 first item in the output slot.
 
@@ -375,7 +425,7 @@ independent classes on them).
 plugins. Possibly: https://fair.pm/
 Though, I'm not sure plugins
 should be in scope. If the only use
-case for NeoDoc was feeds, it
+case for Neodoc was feeds, it
 feels less likely, but since the
 goal is generally to have websites
 built off it too, it lends to
@@ -386,8 +436,8 @@ be included.
 case. I do want to make sure
 that full websites can be
 built from a collection of
-NeoDoc files. You shouldn't
-have to keep somethings in NeoDoc
+Neodoc files. You shouldn't
+have to keep somethings in Neodoc
 and something in another location,
 or format, or whatever to 
 build a site off it. 
@@ -410,7 +460,7 @@ Or, you could do it as an array?
 feels weird. Also, it's less explicit
 so don't do that. 
 
-[] Make a Markdown to NeoDoc 
+[] Make a Markdown to Neodoc 
 conversion tool.
 
 [] Figure out how to do something

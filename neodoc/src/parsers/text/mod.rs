@@ -1,10 +1,10 @@
 pub mod escaped;
 pub mod normal;
 
-use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::text::escaped::escaped_text;
 use crate::parsers::text::normal::normal_text;
+use crate::Input;
 use nom::branch::alt;
 use nom::{IResult, Parser};
 

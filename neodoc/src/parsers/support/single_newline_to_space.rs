@@ -1,9 +1,9 @@
 use crate::Input;
 use nom::{
-  IResult, Parser,
   character::complete::{line_ending, space0},
   combinator::not,
   sequence::preceded,
+  IResult, Parser,
 };
 
 pub fn single_newline_to_space(

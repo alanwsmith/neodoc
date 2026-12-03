@@ -84,12 +84,12 @@ Given the creativity of the Atmosphere, that'll happen a lot.
 
 I believe instead of expanding the number of content formats (i.e. each app being responsible for defining their own format/content-type), we should focus down to standardize on a smaller number of formats that are better at what they do. Markdown will certainly play a role. And, it's fine, as long as all you want to do is basic paragraph content. But, having to truncate all the content we want to be portable down to Markdown's limited feature set would be a huge miss. 
 
-That leads us to NeoDoc. 
+That leads us to Neodoc. 
 
 
-### NeoDoc
+### Neodoc
 
-NeoDoc is a content format born out of frustrations with Markdown's limitations. (And, full disclosure, it was me. I was the one who got so frustrated with Markdown's limitations that I designed the format to use [on my various sites](https://links.alanwsmith.com/).) 
+Neodoc is a content format born out of frustrations with Markdown's limitations. (And, full disclosure, it was me. I was the one who got so frustrated with Markdown's limitations that I designed the format to use [on my various sites](https://links.alanwsmith.com/).) 
 
 Here's a quick example of how to use it to make spoiler content for a book review: 
 
@@ -117,9 +117,9 @@ under the spoiler.
 
 ```
 
-NeoDoc produces a standardized AST designed for use in a templating system (which is also standardized). NeoDoc provides a default set of templates with the expectation that apps will customize them to their liking. App Alfa (where the content originated) would have `title` and `spoiler` templates responsible for rendering the `-- title` and `-- spoiler` sections of the content. The spoiler being set up to cover the text with an opaque box and the label. 
+Neodoc produces a standardized AST designed for use in a templating system (which is also standardized). Neodoc provides a default set of templates with the expectation that apps will customize them to their liking. App Alfa (where the content originated) would have `title` and `spoiler` templates responsible for rendering the `-- title` and `-- spoiler` sections of the content. The spoiler being set up to cover the text with an opaque box and the label. 
 
-App Bravo can make it's own versions of those templates. Or, it can use the original ones from App Alfa. (The idea being that App Alfa stores its templates in a lexicon that App Bravo has access to. More details on that to come in future discussions.) Or, it can fall all the way back to the defaults built into NeoDoc.
+App Bravo can make it's own versions of those templates. Or, it can use the original ones from App Alfa. (The idea being that App Alfa stores its templates in a lexicon that App Bravo has access to. More details on that to come in future discussions.) Or, it can fall all the way back to the defaults built into Neodoc.
 
 This gives each app complete control over how it display content without having to interact with each other through custom formats. Other apps can use the content just as easily and just as independently. All without limiting features beyond basic paragraphs. 
 
@@ -127,16 +127,16 @@ The net result is a portable content format that doesn't sacrifice creativity to
 
 ### Outro
 
-There's a little more to NeoDoc than you see here, but not much. It's designed to keep the mental model small so you can focus on making content. You can check out the [NeoDoc site](https://neodoc.style) for more info. Or, [ping me](https://bsky.app/profile/al9000.com) or the [neodoc](https://bsky.app/profile/neodoc.style) accounts on bluesky if you've got question or feedback beyond the scope of this thread. 
+There's a little more to Neodoc than you see here, but not much. It's designed to keep the mental model small so you can focus on making content. You can check out the [Neodoc site](https://neodoc.style) for more info. Or, [ping me](https://bsky.app/profile/al9000.com) or the [neodoc](https://bsky.app/profile/neodoc.style) accounts on bluesky if you've got question or feedback beyond the scope of this thread. 
 
 -a
 
 
 ### Postscript
 
-- NeoDoc has been around for three years. But, you've probably never heard of it given that it's embedded in my personal static site generator. It puts in a lot of work there powering [roughly three thousand pages of content](https://www.alanwsmith.com/neo-files/report), but hasn't seen wider distribution yet. I'm extracting it to a library and independent app that can be used in the Atmosphere as we speak.  
+- Neodoc has been around for three years. But, you've probably never heard of it given that it's embedded in my personal static site generator. It puts in a lot of work there powering [roughly three thousand pages of content](https://www.alanwsmith.com/neo-files/report), but hasn't seen wider distribution yet. I'm extracting it to a library and independent app that can be used in the Atmosphere as we speak.  
 
-- I'd probably stick an WYSIWYG editor in front of NeoDoc most of the time, but it's entirely human readable/writable plain text without one. It'll be even more so as syntax highlighters for the format come online. 
+- I'd probably stick an WYSIWYG editor in front of Neodoc most of the time, but it's entirely human readable/writable plain text without one. It'll be even more so as syntax highlighters for the format come online. 
 
 - I hadn't thought about spoiler tags or content warnings until this thread. They're perfect examples of the types of content I believe we should be working to ensure are portable. My general point being that if content isn't fully portable, you're effectively locked in to an app even if you can change the PDS that's storing the data. For example, if I wrote a bunch of posts with spoilers in them any app that doesn't support them will appear broken. I wouldn't move to them. 
 
@@ -148,13 +148,13 @@ There's a little more to NeoDoc than you see here, but not much. It's designed t
 
   I don't think we should use the limitations of our output environments to determine the the fidelity of the content distribution. We should make the raw content is rich as possible. That way, apps that are rending for specific applications (like the CLI) can have as many options as possible to come up with a solution for their environments. 
 
-  (Thinking about the CLI specifically. One option would be to transform the characters of spoiler content to █ blocks, then provide a hot key to toggle the actual content on and off. Of course, for this to happen, the app generating the CLI content would need something like NeoDocs formatting to know what to hide and what to show.)
+  (Thinking about the CLI specifically. One option would be to transform the characters of spoiler content to █ blocks, then provide a hot key to toggle the actual content on and off. Of course, for this to happen, the app generating the CLI content would need something like Neodocs formatting to know what to hide and what to show.)
 
-- I'm exited NeoDoc handles spoilers out of the box. Of course, it's not the only solution. While I'd love to see NeoDoc become a part of the Atmosphere, I won't be too disappointed if it doesn't, so long as we put other solutions for fully portable content in place. 
+- I'm exited Neodoc handles spoilers out of the box. Of course, it's not the only solution. While I'd love to see Neodoc become a part of the Atmosphere, I won't be too disappointed if it doesn't, so long as we put other solutions for fully portable content in place. 
 
-- Oh, yeah, there's an entire bit about how the named NeoDoc sections and their associated attributes act as ad hoc keys for database style querying. This post is already super long and I don't have the spoons to get into that right now. There's a overview [on the NeoDoc site](https://neodoc.style) if you want to learn more. 
+- Oh, yeah, there's an entire bit about how the named Neodoc sections and their associated attributes act as ad hoc keys for database style querying. This post is already super long and I don't have the spoons to get into that right now. There's a overview [on the Neodoc site](https://neodoc.style) if you want to learn more. 
 
-- I also started [another thread](https://discourse.atmosphere.community/t/neodoc-a-content-format-and-the-atmosphere/1050) talking about NeoDoc specifically if you're interested in that.
+- I also started [another thread](https://discourse.atmosphere.community/t/neodoc-a-content-format-and-the-atmosphere/1050) talking about Neodoc specifically if you're interested in that.
 
 
 

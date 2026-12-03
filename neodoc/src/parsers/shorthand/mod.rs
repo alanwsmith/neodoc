@@ -19,9 +19,9 @@ use strike::*;
 use strong::*;
 use underline::*;
 
-use crate::Input;
 use crate::parsers::content::Content;
 use crate::parsers::shorthand::code::code_shorthand;
+use crate::Input;
 use nom::branch::alt;
 use nom::{IResult, Parser};
 

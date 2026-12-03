@@ -1,0 +1,25 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Content Portability: Markdown + HTML</h1>
+<div class="two-columns">
+  <div>
+    <span class="small-font-size">Source</span>
+    <pre class="small-neo-block">
+[!- filter highlight("txt") -!]
+[!- include includes_dir + "/markdown-1.txt" !]
+[!- endfilter -!]
+    </pre>
+  </div>
+  <div>
+    <span class="small-font-size">Output</span>
+  <pre class="small-neo-block">
+  [!- filter highlight("html") !]
+    [!- filter md -!]
+    [!- include includes_dir + "/markdown-1.txt" -!]
+    [!- endfilter -!]
+    [!- endfilter -!]
+  </pre>
+  </div>
+  </div>
+== endblock

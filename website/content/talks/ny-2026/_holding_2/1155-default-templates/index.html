@@ -1,0 +1,17 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Default Template Specs</h1>
+
+<div class="center">
+  <pre class="small-neo-block">
+    [!- filter highlight("json") -!]
+    [@- rawFile(includes_dir + "/template-tests-1.json") -@]
+    [!- endfilter -!]
+  </pre>
+
+</div>
+== endblock
+
+
+

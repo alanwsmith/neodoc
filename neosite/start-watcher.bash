@@ -12,4 +12,6 @@
 # cargo watch -q -c -x 'test solo -- --nocapture --quiet && cargo test -- --nocapture --quiet && cargo clippy --quiet && cargo run --quiet'
 
 
-cargo watch -c -x 'test --color=always -- --color=always --nocapture'
+# cargo watch -c -x 'test --color=always -- --color=always --nocapture'
+
+cargo watch -c -x run

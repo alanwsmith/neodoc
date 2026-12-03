@@ -13,13 +13,17 @@ pub fn render(input: &str) -> State {
   match get_env() {
     Ok(env) => {
       for payload in state.payloads.iter_mut() {
-        let template_key = format!(
-          "{}/{}/{}/{}",
-          payload.input.get("container").unwrap().as_str().unwrap(),
-          payload.input.get("type").unwrap().as_str().unwrap(),
-          payload.input.get("subtype").unwrap().as_str().unwrap(),
-          payload.input.get("template").unwrap().as_str().unwrap(),
-        );
+        // let template_key = format!(
+        //   "{}/{}/{}/{}",
+        //   payload.input.get("container").unwrap().as_str().unwrap(),
+        //   payload.input.get("type").unwrap().as_str().unwrap(),
+        //   payload.input.get("subtype").unwrap().as_str().unwrap(),
+        //   payload.input.get("template").unwrap().as_str().unwrap(),
+        // );
+
+          let template_key = "tmp_key".to_string();
+
+          
         match env.get_template(&template_key) {
           Ok(template) => {
             match template

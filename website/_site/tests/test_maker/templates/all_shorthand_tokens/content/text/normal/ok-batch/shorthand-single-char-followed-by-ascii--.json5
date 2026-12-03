@@ -1,16 +1,16 @@
 {
   description: "Shorthand single character followed by ascii characters: [@ shorthand.name @]",
-  given: "[@ shorthand.token @]alfa",
+  given: "[@ shorthand.open_token @]alfa",
   parser: "text",
   status: {
     ok: {
       type: "text",
       container: "content",
-      payload: "[@ shorthand.token @]alfa",
+      payload: "[@ shorthand.open_token @]alfa",
       subtype: "normal",
       template: "default"
     }
   },
   remainder: "",
-  html: { ok: "[@ shorthand.token @]alfa" }
+  html: { ok: "[@ shorthand.open_token @]alfa" }
 }
