@@ -7,12 +7,16 @@
     <div>
       <pre class="small-neo-block">
 [@ rawFile(includes_dir + "/section-attrs/0050.neo") -@]
+[@- "\n\n" -@]
       </pre>
     </div>
     <div>
-    [! filter highlight("html", class = "small-neo-block") !]
-[@ rawFile(includes_dir + "/section-attrs/0050.html") -@]
-    [! endfilter !]
+      <pre class="small-neo-block">
+    [!- filter highlight("html") -!]
+[@- rawFile(includes_dir + "/section-attrs/0050.html") -@]
+    [!- endfilter -!]
+[@- "\n\n\n\n" -@]
+      </pre>
     </div>
     == include includes_dir + "/spacers/section-attrs.html"
   </div>
