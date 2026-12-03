@@ -148,13 +148,13 @@
 }
 
 /* manual dark mode
- */
 :root {
   --default-background-color: black;
   --default-color: white;
   --faded-base-color: #777;
   --reverse-border: 1px solid #555;
 }
+ */
 
 *, 
 *::before, 
@@ -226,11 +226,11 @@ a:hover, a:active {
 }
 
 .full-example-0010 {
-  background-color: #221133;
+  background-color: #bce2c4;
   border: var(--default-border);
   border-radius: var(--small-border-radius);
   font-size: var(--example-font-size);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   .title {
     font-weight: 900;
     border-bottom: var(--default-border);
@@ -250,7 +250,7 @@ a:hover, a:active {
 }
 
 .full-example-0020 {
-  background-color: #244133;
+  background-color: #dfe2bc;
 }
 
 .full-example-0030 {
@@ -258,11 +258,10 @@ a:hover, a:active {
 }
 
 .full-example-0040 {
-    background-color: #112700;
   border: var(--default-border);
   border-radius: var(--small-border-radius);
   font-size: var(--example-font-size);
-  padding: var(--small-padding);
+  padding: var(--default-padding);
   > :where(:not(:first-child)) {
       margin-top: var(--flow-space, 0.6em);
   }
@@ -272,9 +271,8 @@ a:hover, a:active {
 .example-block {
     font-size: var(--small-font-size);
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  padding: var(--default-padding);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -293,9 +291,8 @@ a:hover, a:active {
 
 .example-block-2 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  padding: var(--default-padding);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -319,16 +316,15 @@ a:hover, a:active {
 
 .example-block-3 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  padding: var(--default-padding);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
     font-weight: 900;
     margin-bottom: 0.5rem;
     padding-bottom: 0.2rem;
-    border-bottom: 1px solid white;
+    border-bottom: 1px solid black;
   }
   .image-div {
     display: grid;
@@ -349,18 +345,17 @@ a:hover, a:active {
     font-weight: 700;
   }
   blockquote {
-      border-block: 1px solid white;
-      border-right: 9px solid white;
+      border-block: 1px solid black;
+      border-left: 9px solid black;
       padding-block: 0.3rem;
-      padding-right: 1rem;
+      padding-left: 1rem;
   }
 }
 
 .example-block-4 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
-  padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  padding: var(--default-padding);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
 }
 
@@ -468,6 +463,10 @@ pre {
   overflow-wrap: anywhere;
   overflow-x: auto;
   overscroll-behavior-x: auto;
+}
+
+.right {
+    text-align: right;
 }
 
 .small-neo-block {
@@ -708,6 +707,30 @@ overscroll-behavior-x: auto;
             
               <a href="/talks/ny-2026/content/0113b-custom-templates">previous</a>
             
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
           
           
         
@@ -1340,6 +1363,46 @@ overscroll-behavior-x: auto;
             
           
         
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
       </span>
     </header>
 
@@ -1348,7 +1411,7 @@ overscroll-behavior-x: auto;
 <div class="center">
   <div class="default-flow">
     <div class="three-columns small-font-size wrapper pad-top">
-
+      
       <div class="default-flow">
         <p>Content</p>
         <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text plain">-- title
@@ -1381,7 +1444,6 @@ overscroll-behavior-x: auto;
 <span class="line-marker" data-line="6"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div>
 </pre>
       </div>
-
 
       <div class="default-flow">
         <p>Content</p>
@@ -1433,7 +1495,7 @@ format with metadata.</pre>
   
   .wrapper > div:nth-of-type(2) {
       opacity: 1;
-}
+  }
 
   .wrapper > div:nth-of-type(1) {
       opacity: 1;
@@ -1558,6 +1620,30 @@ format with metadata.</pre>
             
               <a href="/talks/ny-2026/content/0113b-custom-templates">previous</a>
 	    
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
           
           
         
