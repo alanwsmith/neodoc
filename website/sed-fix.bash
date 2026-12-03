@@ -13,6 +13,6 @@ find "./content/talks/ny-2026/" \
      -iname "*.html" \
      -o -iname "*.neo" \
      \) -print0 | xargs -0 sed -E -i "" \
-  "s|Wrapper Sections|Sections|g"
+  "s|Section Attributes|Attributes|g"
 
 
