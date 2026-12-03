@@ -5,19 +5,22 @@
 <div class="center">
   <div class="two-columns">
     <div>
-	<pre class="small-neo-block">
-	    [!- include includes_dir + "/neo-2.neo" -!]
-	</pre>
+      <pre class="small-neo-block">
+        [!- include includes_dir + "/neo-4.neo" -!]
+[@- "\n\n\n\n\n\n\n\n" -@]
+      </pre>
     </div>
     <div>
         <pre class="small-neo-block">
-    [!- filter highlight("html", class = "warp") -!]
-    [@ rawFile( includes_dir + "/neo-2.html") @]
+    [!- filter highlight("html", class = "wrap") -!]
+    [@- rawFile( includes_dir + "/neo-4.html") -@]
     [!- endfilter -!]
-[@- "\n" -@]
+[@- "\n\n\n\n\n\n\n\n\n" -@]
         </pre>
     </div>
   </div>
 </div>
 == endblock
+
+
 
