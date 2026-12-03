@@ -1,0 +1,22 @@
+<strong>-- movie-review/</strong>
+<strong>-- directed-by: The Wachowskis</strong>
+<strong>-- image: matrix-poster.jpg</strong>
+<strong>-- stars: 5</strong>
+
+  The Matrix 
+
+  It's 27 years old now. Seems like a
+  good time for a review.
+
+  <strong>-- blockquote</strong>
+
+  The Matrix is a system, Neo. 
+  That system is our enemy.
+
+  <strong>-- spoiler
+  -- label: Open after the phone booth</strong>
+
+  I didn't catch the "she got out"
+  line until the second viewing.
+
+<strong>-- /movie-review</strong>

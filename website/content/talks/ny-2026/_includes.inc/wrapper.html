@@ -17,6 +17,7 @@
     [! set image_dir = "/talks/ny-2026/images" !]
     [! set includes_dir = "/talks/ny-2026/_includes.inc" !]
 
+    == if home_page != true
     <header class="nav">
       <span>
         [! set previous = none !]
@@ -43,6 +44,7 @@
         [! endfor !]
       </span>
     </header>
+    == endif
 
     <main class="default-flow">
       [! block main !][! endblock !]
@@ -63,9 +65,7 @@
           [! endif !]
           [! set previous = link !]
         [! endfor !]
-
       -
-
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
         <a href="/talks/ny-2026/todo/">todo</a> - 
@@ -88,5 +88,13 @@
       </div>
       <div class="page-templates" hidden></div>
     </footer>
+    
+<style>
+  footer {
+      opacity: 0;
+}
+</style>
+    
+
   </body>
 </html>

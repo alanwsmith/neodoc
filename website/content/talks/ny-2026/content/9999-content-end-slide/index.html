@@ -1,30 +1,45 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 
 == block main
-<h1>Neodoc</h1>
-<div class="two-columns-left">
-  <div>
-    <p>
-      plain text<br />
-      with metadata
-    </p>
-
-  <p class="pad-top small-font-size">
-    Slides:<br />
-    http://neodoc.style/talks/ny-2026/
-  </p>
-
-  <p class="pad-top small-font-size">
-    Follow:<br />
-    @al9000.com<br />
-    @neodoc.style
-  </p>
-  
-
+<h1>Neodoc: Thanks For Watching</h1>
+<div class="center">
+  <div class="two-columns-left">
+    <div>
+      <pre class="small-neo-block">
+        [@- rawFile(includes_dir + "/full-example/0170.neo") -@]
+      </pre>
+    </div>
+    <div>
+      <div class="two-columns views">
+        [@- rawFile(includes_dir + "/full-example/0040.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0010.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0030.html") -@]
+        [@- rawFile(includes_dir + "/full-example/0020.html") -@]
+	<div class="small-font-size quick-grid">
+	  <div>bluesky:</div>
+          <div>
+            @al9000.com<br />
+            @neodoc.style
+          </div> 
+        </div>
+	<div class="small-font-size quick-grid">
+	  <div>website:</div>
+          <div>
+            neodoc.style<br />
+            neodoc.style/talks/ny-2026<br />
+	  </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <pre class="small-neo-block">
-    [!- include includes_dir + "/neo-end.neo" -!]
-  </pre>
 </div>
-</div>
+
+<style>
+  .quick-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+  }
+</style>
+
 == endblock

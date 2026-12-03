@@ -226,7 +226,6 @@ a:hover, a:active {
 }
 
 .full-example-0010 {
-  background-color: #bce2c4;
   border: var(--default-border);
   border-radius: var(--small-border-radius);
   font-size: var(--example-font-size);
@@ -247,14 +246,6 @@ a:hover, a:active {
   blockquote {
       font-style: italic;
   }
-}
-
-.full-example-0020 {
-  background-color: #dfe2bc;
-}
-
-.full-example-0030 {
-  background-color: #221443;
 }
 
 .full-example-0040 {
@@ -896,8 +887,17 @@ overscroll-behavior-x: auto;
           
         
           
+          
+        
+          
+          
+        
+          
+          
+        
+          
             
-              <a href="/talks/ny-2026/content/0226a-output-example">previous</a>
+              <a href="/talks/ny-2026/content/0227d-outputs">previous</a>
             
           
           
@@ -1401,36 +1401,33 @@ overscroll-behavior-x: auto;
             
           
         
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
+          
+          
+            
+          
+        
       </span>
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc</h1>
-<div class="two-columns-left">
-  <div>
-    <p>
-      plain text<br />
-      with metadata
-    </p>
-
-  <p class="pad-top small-font-size">
-    Slides:<br />
-    http://neodoc.style/talks/ny-2026/
-  </p>
-
-  <p class="pad-top small-font-size">
-    Follow:<br />
-    @al9000.com<br />
-    @neodoc.style
-  </p>
-  
-
-  </div>
-  <pre class="small-neo-block">
-<strong>-- movie-review/
--- directed-by: The Wachowskis
--- image: matrix-poster.jpg
--- stars: 5</strong>
+      <h1>Neodoc: Thanks For Watching</h1>
+<div class="center">
+  <div class="two-columns-left">
+    <div>
+      <pre class="small-neo-block"><strong>-- movie-review/</strong>
+<strong>-- directed-by: The Wachowskis</strong>
+<strong>-- image: matrix-poster.jpg</strong>
+<strong>-- stars: 5</strong>
 
   The Matrix 
 
@@ -1448,9 +1445,194 @@ overscroll-behavior-x: auto;
   I didn't catch the "she got out"
   line until the second viewing.
 
-<strong>-- /movie-review</strong></pre>
+<strong>-- /movie-review</strong>
+</pre>
+    </div>
+    <div>
+      <div class="two-columns views"><div class="full-example-0040">
+    <p>
+    The Matrix
+    </p>
+    <p>
+    It's 27 years old now. Seems like a good 
+    time to finally write a review.
+    </p>
+    <blockquote>
+    The Matrix is a system, Neo. 
+    That system is our enemy.
+    </blockquote>
+    <details>
+    <summary>
+	Open after the phone booth
+    </summary>
+    <p>
+	I didn't catch the "she got out" 
+	line until the second viewing.
+    </p>
+    </details>
 </div>
+<div class="full-example-0010">
+  <div class="title">The Matrix</div>
+  <div class="subtitle">
+    The Wachowskis -  5 stars
+  </div>
+
+  <div class="two-columns-right">
+  <div class="default-flow xsmall-font-size">
+    <p>
+      It's 27 years old now. Seems like a good 
+      time to finally write a review.
+    </p>
+    <blockquote class="xsmall-font-size">
+      The Matrix is a system, Neo. <br />
+      That system is our enemy.
+    </blockquote>
+      <details>
+        <summary>Open after the phone booth</summary>
+	<p>
+	    I didn't catch the "she got out" line until the second viewing.
+	</p>
+      </details>
+  </div>
+  <div style="--default-flow: 0" class="image-wrapper-10">
+    <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+  </div>
+  </div>
+
+
+<style>
+  .image-wrapper-10 {
+      display: grid;
+      justify-content: center;
+}
+
+  .full-example-0010 {
+      background-color: #dfe2bc;
+}
+
+</style>
+
 </div>
+
+<div class="example-block-3 xsmall-font-size full-example-30">
+  <div class="two-columns title">
+    <div>The Matrix</div>
+    <div class="xxsmall-font-size right">★★★★★</div>
+  </div>
+
+  <div class="two-columns-left">
+
+    <div class="image-div">
+      <div class="directed-by">The Wachowskis</div>
+      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
+    </div>
+
+    <div class="default-flow" style="--default-flow: 0">
+      <p>
+	It's 27 years old now. Seems like a good 
+	time to finally write a review.
+      </p>
+      <blockquote>
+        The Matrix is a system, Neo. <br />
+	That system is our enemy.
+      </blockquote>
+      <div>SPOILERS!</div>
+      <details>
+	<summary>Open after the phone booth</summary>
+	<p>
+	  I didn't catch the "she got out" line until the second viewing.
+	</p>
+      </details>
+    </div>
+  </div>
+
+
+<style>
+  .full-example-30 {
+      background-color: #ccddea;
+}
+
+  </style>
+
+</div>
+<div class="example-block xsmall-font-size full-example-20">
+      <blockquote>
+        The Matrix is a system, Neo. <br />
+        That system is our enemy.
+      <div class="xxsmall-font-size">★★★★★</div>
+      </blockquote>
+  <div class="two-columns-right space-20">
+
+    <div class="default-flow">
+      <div class="title">The Matrix<br />The Wachowskis</div>
+      <p>
+	It's 27 years old now. Seems like a good 
+	time to finally write a review.
+      </p>
+      <div class="spoilers">
+        <details>
+          <summary>Open after the phone booth</summary>
+	  <p>
+	    I didn't catch the "she got out" line until the second viewing.
+	  </p>
+        </details>
+       </div>
+    </div>
+
+    
+    <div class="image-fader">
+      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+    </div>
+
+    
+  </div>
+
+
+<style>
+  .full-example-20 blockquote {
+      text-align: center;
+  }
+  .space-20 {
+    margin-top: 0.7rem;
+  }
+  .space-20 .image-fader {
+      display: grid;
+      justify-items: center;
+  }
+  .full-example-20 {
+      background-color: #bce2c4;
+  }
+  
+</style>
+
+</div>
+<div class="small-font-size quick-grid">
+	  <div>bluesky:</div>
+          <div>
+            @al9000.com<br />
+            @neodoc.style
+          </div> 
+        </div>
+	<div class="small-font-size quick-grid">
+	  <div>website:</div>
+          <div>
+            neodoc.style<br />
+            neodoc.style/talks/ny-2026<br />
+	  </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .quick-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+  }
+</style>
+
 
     </main>
 
@@ -1755,15 +1937,22 @@ overscroll-behavior-x: auto;
           
         
           
+          
+        
+          
+          
+        
+          
+          
+        
+          
             
-              <a href="/talks/ny-2026/content/0226a-output-example">previous</a>
+              <a href="/talks/ny-2026/content/0227d-outputs">previous</a>
 	    
           
           
         
-
       -
-
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
         <a href="/talks/ny-2026/todo/">todo</a> - 
@@ -1772,5 +1961,13 @@ overscroll-behavior-x: auto;
       </div>
       <div class="page-templates" hidden></div>
     </footer>
+    
+<style>
+  footer {
+      opacity: 0;
+}
+</style>
+    
+
   </body>
 </html>
