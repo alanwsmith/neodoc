@@ -274,7 +274,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -295,7 +295,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -321,7 +321,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -350,9 +350,9 @@ a:hover, a:active {
   }
   blockquote {
       border-block: 1px solid white;
-      border-right: 9px solid white;
+      border-left: 9px solid white;
       padding-block: 0.3rem;
-      padding-right: 1rem;
+      padding-left: 1rem;
   }
 }
 
@@ -360,7 +360,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
 }
 
@@ -468,6 +468,10 @@ pre {
   overflow-wrap: anywhere;
   overflow-x: auto;
   overscroll-behavior-x: auto;
+}
+
+.right {
+    text-align: right;
 }
 
 .small-neo-block {
@@ -604,6 +608,9 @@ overscroll-behavior-x: auto;
         
           
             
+          
+          
+        
           
           
         
@@ -1378,6 +1385,11 @@ overscroll-behavior-x: auto;
             
           
         
+          
+          
+            
+          
+        
       </span>
     </header>
 
@@ -1386,23 +1398,16 @@ overscroll-behavior-x: auto;
 <div class="two-columns-left">
   <div>
     <p>
-      plain text<br />
+      plain text
       with metadata
     </p>
-
-  <p class="pad-top small-font-size">
-    Slides:<br />
-    http://neodoc.style/talks/ny-2026/
-  </p>
-
-  <p class="pad-top small-font-size">
-    Follow:<br />
-    @al9000.com<br />
-    @neodoc.style
-  </p>
-  
-
+    <div class="small-font-size pad-top">
+      <div>http://neodoc.style/talks/ny-2026/</div>
+      <div><br />@al9000.com</div>
+      <div>@neodoc.style</div>
+    </div>
   </div>
+
   <pre class="small-neo-block">
 <strong>-- movie-review/
 -- directed-by: The Wachowskis
@@ -1441,6 +1446,9 @@ overscroll-behavior-x: auto;
             
               previous
             
+          
+          
+        
           
           
         

@@ -274,7 +274,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -295,7 +295,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -321,7 +321,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
   gap: 1rem;
   .title {
@@ -350,9 +350,9 @@ a:hover, a:active {
   }
   blockquote {
       border-block: 1px solid white;
-      border-right: 9px solid white;
+      border-left: 9px solid white;
       padding-block: 0.3rem;
-      padding-right: 1rem;
+      padding-left: 1rem;
   }
 }
 
@@ -360,7 +360,7 @@ a:hover, a:active {
   border: var(--default-border);
   background-color: var(--faded-warning-color);
   padding: var(--small-padding);
-  border-radius: var(--default-border-radius);
+  border-radius: var(--small-border-radius);
   max-width: 30rem;
 }
 
@@ -468,6 +468,10 @@ pre {
   overflow-wrap: anywhere;
   overflow-x: auto;
   overscroll-behavior-x: auto;
+}
+
+.right {
+    text-align: right;
 }
 
 .small-neo-block {
@@ -601,6 +605,9 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
+        
+          
+          
         
           
           
@@ -1374,6 +1381,11 @@ overscroll-behavior-x: auto;
           
         
           
+          
+            
+          
+        
+          
             <a href="/talks/ny-2026/content/9999-content-end-slide">next</a>
           
           
@@ -1412,7 +1424,29 @@ overscroll-behavior-x: auto;
 <strong>-- /movie-review</strong></pre>
     </div>
     <div>
-      <div class="two-columns"><div class="full-example-0010">
+      <div class="two-columns"><div class="full-example-0040">
+    <p>
+    The Matrix
+    </p>
+    <p>
+    It's 27 years old now. Seems like a good 
+    time to finally write a review.
+    </p>
+    <blockquote>
+    The Matrix is a system, Neo. 
+    That system is our enemy.
+    </blockquote>
+    <details>
+    <summary>
+	Open after the phone booth
+    </summary>
+    <p>
+	I didn't catch the "she got out" 
+	line until the second viewing.
+    </p>
+    </details>
+</div>
+<div class="full-example-0010">
   <div class="title">The Matrix</div>
   <div class="subtitle">
     The Wachowskis -  5 stars
@@ -1440,44 +1474,19 @@ overscroll-behavior-x: auto;
   </div>
   </div>
 </div>
-<div class="example-block xsmall-font-size">
-  <div class="two-columns-left">
-    
-    <div class="image-fader">
-      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
-      <div>★★★★★</div>
-    </div>
-
-
-    <div class="default-flow">
-      <div class="title">The Matrix - The Wachowskis</div>
-      <p>
-	It's 27 years old now. Seems like a good 
-	time to finally write a review.
-      </p>
-      <blockquote>
-        The Matrix is a system, Neo. <br />
-        That system is our enemy.
-      </blockquote>
-      <div class="spoilers">
-        <details>
-          <summary>Open after the phone booth</summary>
-	  <p>
-	    I didn't catch the "she got out" line until the second viewing.
-	  </p>
-        </details>
-       </div>
-    </div>
-    
-  </div>
-</div>
-
 <div class="example-block-3 xsmall-font-size">
-  <div class="title">The Matrix
-    <span class="xxsmall-font-size">★★★★★</span>
+  <div class="two-columns title">
+    <div>The Matrix</div>
+    <div class="xxsmall-font-size right">★★★★★</div>
   </div>
 
-  <div class="two-columns-right">
+  <div class="two-columns-left">
+
+    <div class="image-div">
+      <div class="directed-by">The Wachowskis</div>
+      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
+    </div>
+
     <div class="default-flow" style="--default-flow: 0">
       <p>
 	It's 27 years old now. Seems like a good 
@@ -1495,36 +1504,55 @@ overscroll-behavior-x: auto;
 	</p>
       </details>
     </div>
-
-    <div class="image-div">
-      <div class="directed-by">The Wachowskis</div>
-      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix" />
-    </div>
-
   </div>
 </div>
-<div class="full-example-0040">
-    <p>
-    The Matrix
-    </p>
-    <p>
-    It's 27 years old now. Seems like a good 
-    time to finally write a review.
-    </p>
-    <blockquote>
-    The Matrix is a system, Neo. 
-    That system is our enemy.
-    </blockquote>
-    <details>
-    <summary>
-	Open after the phone booth
-    </summary>
-    <p>
-	I didn't catch the "she got out" 
-	line until the second viewing.
-    </p>
-    </details>
+<div class="example-block xsmall-font-size example-20">
+      <blockquote>
+        The Matrix is a system, Neo. <br />
+        That system is our enemy.
+      <div class="xxsmall-font-size">★★★★★</div>
+      </blockquote>
+  <div class="two-columns-right space-20">
+
+    <div class="default-flow">
+      <div class="title">The Matrix - The Wachowskis</div>
+      <p>
+	It's 27 years old now. Seems like a good 
+	time to finally write a review.
+      </p>
+      <div class="spoilers">
+        <details>
+          <summary>Open after the phone booth</summary>
+	  <p>
+	    I didn't catch the "she got out" line until the second viewing.
+	  </p>
+        </details>
+       </div>
+    </div>
+
+    
+    <div class="image-fader">
+      <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
+    </div>
+
+    
+  </div>
 </div>
+
+
+<style>
+  .example-20 blockquote {
+      text-align: center;
+  }
+  .space-20 {
+    margin-top: 0.7rem;
+  }
+  .space-20 .image-fader {
+      display: grid;
+      justify-items: center;
+  }
+  
+</style>
 </div>
     </div>
   </div>
@@ -1537,6 +1565,9 @@ overscroll-behavior-x: auto;
         0226a-output-example<br />
 
         
+        
+          
+          
         
           
           
