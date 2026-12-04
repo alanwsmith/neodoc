@@ -134,19 +134,27 @@
   --default-image-border-radius: 0.6rem;
   --faded-base-color: #ccc;
   --default-border: 1px solid #555;
-  --default-border-radius: 0.6rem;
+  --default-border-radius: 0.7rem;
+  --small-border-radius: 0.5rem;
   --default-padding: 1.2rem;
+  --small-padding: 0.4rem;
   --faded-warning-color: rgb(25 90 25 / 0.4);
   --default-background-color: white;
   --default-color: black;
+  --faded-color: #777;
+  --reverse-border: 1px solid #999;
+
+  --example-font-size: 1.3rem;
 }
 
 /* manual dark mode
- */
 :root {
   --default-background-color: black;
   --default-color: white;
+  --faded-base-color: #777;
+  --reverse-border: 1px solid #555;
 }
+ */
 
 *, 
 *::before, 
@@ -173,6 +181,11 @@ a, .default-link-color {
 
 a:hover, a:active {
   color: #ccc;
+}
+
+.body-block {
+    min-height: 44rem;
+    min-width: 46rem;
 }
 
 .body-text {
@@ -204,10 +217,10 @@ a:hover, a:active {
 }
 
 .default-flow > :where(:not(:first-child)) {
-  margin-top: var(--flow-space, 0.7em);
+  margin-top: var(--flow-space, 0.6em);
 }
 
-.default-sections {
+.sections {
   border: var(--default-border);
   padding: 1.2rem;
   border-radius: 0.7rem;
@@ -217,58 +230,110 @@ a:hover, a:active {
   gap: 1rem;
 }
 
+.full-example-0010 {
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--default-padding);
+  .title {
+    font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      font-style: italic;
+  }
+}
+
+.full-example-0040 {
+  border: var(--default-border);
+  border-radius: var(--small-border-radius);
+  font-size: var(--example-font-size);
+  padding: var(--default-padding);
+  > :where(:not(:first-child)) {
+      margin-top: var(--flow-space, 0.6em);
+  }
+
+  blockquote {
+      padding-left: 0.8rem;
+      border-left: 4px solid var(--default-color);
+  }
+
+}
+
 
 .example-block {
+    font-size: var(--small-font-size);
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
   padding: var(--default-padding);
-  border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  border-radius: var(--small-border-radius);
+  max-width: 30rem;
   gap: 1rem;
   .title {
     font-weight: 900;
   }
   img {
-    max-width: 14rem;
+    max-width: 7rem;
+    border-radius: 0.5rem;
+  }
+  blockquote {
+      border-top: 1px solid var(--default-color);
+      border-bottom: 1px solid var(--default-color);
+      padding: 0.2rem;
   }
 }
 
 .example-block-2 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
   padding: var(--default-padding);
-  border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 1fr 12rem;
+  border-radius: var(--small-border-radius);
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    border-bottom: var(--default-border);
+  }
+  .subtitle {
+      font-size: var(--xxsmall-font-size);
+    border-bottom: var(--default-border);
+    margin-bottom: 1rem;
+  }
+  img {
+    max-width: 6rem;
+    border-radius: 0.5rem;
+  }
+
+  blockquote {
+      font-style: italic;
   }
 }
 
 .example-block-3 {
   border: var(--default-border);
-  background-color: var(--faded-warning-color);
   padding: var(--default-padding);
-  border-radius: var(--default-border-radius);
-  margin: var(--default-padding);
-  display: grid;
-  max-width: 56rem;
-  grid-template-columns: 16rem 1fr;
+  border-radius: var(--small-border-radius);
+  max-width: 30rem;
   gap: 1rem;
   .title {
-    text-decoration: underline;
     font-weight: 900;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid black;
   }
   .image-div {
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 2.2rem 1fr;
+  }
+  img {
+      border-radius: 0.5rem;
   }
   .directed-by {
     display: flex;
@@ -276,13 +341,44 @@ a:hover, a:active {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     white-space: nowrap;
+    /*
     border-left: var(--default-border);
+    */
     font-weight: 700;
   }
+  blockquote {
+      border-block: 1px solid black;
+      border-left: 9px solid black;
+      padding-block: 0.3rem;
+      padding-left: 1rem;
+  }
+}
+
+.example-block-4 {
+  border: var(--default-border);
+  padding: var(--default-padding);
+  border-radius: var(--small-border-radius);
+  max-width: 30rem;
 }
 
 .faded-base-color {
   color: var(--faded-base-color);
+}
+
+.faded-color {
+  color: var(--faded-color);
+}
+
+
+.five-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+
+.focus {
+    color: goldenrod;
 }
 
 footer {
@@ -290,6 +386,13 @@ footer {
   margin-inline: auto;
   margin-bottom: 0.5rem;
   margin-top: 0.9rem;
+}
+
+
+.four-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
 }
 
 
@@ -305,8 +408,9 @@ header {
 h1 {
   font-size: var(--xlarge-font-size);
   font-weight: 900;
-  color: #777;
+  color: var(--default-color);
   margin-bottom: 4rem;
+  border-bottom: var(--reverse-border);
 }
 
 h2 {
@@ -326,6 +430,10 @@ img.default {
   max-width: 100%;
   max-height: 60vh;
   display: block;
+}
+
+.invisible {
+    opacity: 0;
 }
 
 main {
@@ -359,6 +467,10 @@ pre {
   overscroll-behavior-x: auto;
 }
 
+.right {
+    text-align: right;
+}
+
 .small-neo-block {
   border: var(--default-border);
   font-size: var(--small-font-size);
@@ -367,16 +479,17 @@ pre {
   border-radius: 0.7rem;
 }
 
-.xsmall-neo-block {
-  border: var(--default-border);
-  font-size: var(--xsmall-font-size);
-  padding-inline: 1.0rem;
-  padding-block: 2.0rem;
-  border-radius: 0.7rem;
+.spacer, spacer * {
+    max-height: 1px;
+    opacity: 0;
 }
 
 .small-font-size {
   font-size: var(--small-font-size);
+}
+
+.strong {
+    font-weight: 900;
 }
 
 table.default {
@@ -396,16 +509,36 @@ table.default {
 }
 
 
+.three-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.transparent {
+    color: color-mix(in srgb, currentColor 0%, transparent);
+}
+
 .two-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.6rem;
+  gap: 1.8rem;
 }
 
 .two-columns-left {
   display: grid;
   grid-template-columns: 1fr 1.7fr;
-  gap: 2.6rem;
+  gap: 1.8rem;
+}
+
+.two-columns-right {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.8rem;
+}
+
+.underline {
+    border-bottom: var(--default-border);
 }
 
 .wrap pre {
@@ -415,8 +548,17 @@ overflow-x: visible;
 overscroll-behavior-x: auto;
 }
 
+
 .xsmall-font-size {
   font-size: var(--xsmall-font-size);
+}
+
+.xsmall-neo-block {
+  border: var(--default-border);
+  font-size: var(--xsmall-font-size);
+  padding-inline: 1.0rem;
+  padding-block: 2.0rem;
+  border-radius: 0.7rem;
 }
 
 .xxsmall-font-size {
@@ -576,27 +718,15 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
-          
-        
-          
             
-              <a href="/talks/ny-2026/content/0132-nesting-sections">previous</a>
+              <a href="/talks/ny-2026/content/0131g-section-wrappers">previous</a>
             
+          
+          
+        
+          
+          
+        
           
           
         
@@ -905,10 +1035,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0132d-section-wrappers">next</a>
           
           
             
@@ -919,23 +1046,6 @@ overscroll-behavior-x: auto;
             
           
         
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-          
-            
-          
-        
-          
-            <a href="/talks/ny-2026/content/0132b-section-wrappers">next</a>
           
           
             
@@ -1115,48 +1225,311 @@ overscroll-behavior-x: auto;
     </header>
 
     <main class="default-flow">
-      <h1>Neodoc: Wrapper Sections</h1>
+      <h1>Neodoc: Sections</h1>
 <div class="center">
-  <div class="two-columns">
+  <div class="two-columns wrapper">
     <div>
-      <div class="small-font-size">Wrapper Section</div>
-      <pre class="small-neo-block"><strong>-- title/</strong>
+      <pre class="small-neo-block body-block"><strong>-- title/</strong>
 
 The Matrix 
 
 It's 27 years old now. Seems like a   
 good time for a review.
 
-<strong>-- /title</strong>
-
-
-<strong>-- blockquote</strong>
-
-The Matrix is a system, Neo. 
-That system is our enemy.
-
-
-<strong>-- spoiler</strong>
-
-The "she got out" line is one
-reason for a re-watch. 
-</pre>
+<strong>-- /title</strong></pre>
     </div>
     <div>
+      <pre class="small-neo-block body-block">
+
+
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>It&#39;s 27 years old now. Seems like
+<span class="line-marker" data-line="4"></span>a good time for a review.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span>
+<span class="line-marker" data-line="6"></span>
+<span class="line-marker" data-line="7"></span>
+<span class="line-marker" data-line="8"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="9"></span>  The Matrix is a system, Neo. 
+<span class="line-marker" data-line="10"></span>  That system is our enemy.
+<span class="line-marker" data-line="11"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="12"></span>
+<span class="line-marker" data-line="13"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="14"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>Spoiler<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="15"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>The <span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span>she got out<span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span> line is one
+<span class="line-marker" data-line="16"></span>reason line until the second viewing.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="17"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
     </div>
   </div>
 </div>
+<style>
+  .wrapper > div:nth-of-type(2) > pre {
+      color: transparent;
+      * {
+	  opacity: 0;
+      }
+  }
+</style>
 
     </main>
 
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
         0132a-section-wrappers<br />
+
+        
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+            
+              <a href="/talks/ny-2026/content/0131g-section-wrappers">previous</a>
+	    
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
+      -
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
-        <a href="/talks/ny-2026/todo/">todo</a>
+        <a href="/talks/ny-2026/todo/">todo</a> - 
+
+	    <a href="/talks/ny-2026/content/0132d-section-wrappers">next</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>
+    
+<style>
+  /*
+  footer {
+      opacity: 0;
+}
+*/
+
+</style>
+    
+
   </body>
 </html>
