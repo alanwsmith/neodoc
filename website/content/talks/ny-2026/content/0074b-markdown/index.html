@@ -2,9 +2,8 @@
 
 == block main
 <h1>Markdown</h1>
-<div class="two-columns">
+<div class="two-columns pad-top">
   <div>
-    <span class="small-font-size">Source</span>
     <pre class="small-neo-block">
 [!- filter highlight("txt") -!]
 [!- include includes_dir + "/markdown-1.txt" !]
@@ -14,7 +13,6 @@
     </pre>
   </div>
   <div>
-    <span class="small-font-size">Output</span>
     <pre class="small-neo-block">
 [!- filter highlight("html") -!]
 [!- filter md !]

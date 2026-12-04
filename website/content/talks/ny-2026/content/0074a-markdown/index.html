@@ -1,0 +1,35 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Markdown</h1>
+<div class="two-columns pad-top">
+  <div>
+    <pre class="small-neo-block">
+[!- filter highlight("txt") -!]
+[!- include includes_dir + "/markdown-1.txt" !]
+
+[! include includes_dir + "/markdown-spoiler-1.txt" -!]
+[!- endfilter -!]
+    </pre>
+  </div>
+  <div>
+    <pre class="small-neo-block">
+[!- filter highlight("html") -!]
+[!- filter md !]
+[!- include includes_dir + "/markdown-1.txt" !]
+[!- endfilter !]
+
+[! filter md !]
+[! include includes_dir + "/markdown-spoiler-1.txt" -!]
+[!- endfilter -!]
+[!- endfilter -!]
+    </pre>
+  </div>
+</div>
+<style>
+
+  .two-columns > div:nth-of-type(2) > * {
+  opacity: 0;
+}
+</style>
+== endblock
