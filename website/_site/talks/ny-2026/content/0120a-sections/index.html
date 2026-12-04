@@ -183,6 +183,11 @@ a:hover, a:active {
   color: #ccc;
 }
 
+.body-block {
+    min-height: 44rem;
+    min-width: 46rem;
+}
+
 .body-text {
     font-size: var(--large-font-size);
     font-weight: 600;
@@ -1206,26 +1211,26 @@ overscroll-behavior-x: auto;
     <main class="default-flow">
       <h1>Neodoc: Sections</h1>
 <div class="center">
-  <div class="two-columns">
+  <div class="two-columns wrapper">
     <div>
-      <pre class="small-neo-block"><strong>-- title</strong>
-
-
-
-
-
-
-
-
-
-
-
-
-
-</pre>
+      <pre class="small-neo-block body-block"><strong>-- title</strong></pre>
     </div>
-    <div></div><div class="invisible"><pre>-----------------------------------------</pre></div><div></div></div>
+    <div>
+      <pre class="small-neo-block body-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>It&#39;s 27 years old now. Seems like
+<span class="line-marker" data-line="4"></span>a good time for a review.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
+    </div>
+  </div>
 </div>
+<style>
+  .wrapper > div:nth-of-type(2) > pre {
+      color: transparent;
+      * {
+	  opacity: 0;
+      }
+  }
+</style>
 
     </main>
 

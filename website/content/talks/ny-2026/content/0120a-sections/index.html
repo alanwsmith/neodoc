@@ -3,16 +3,28 @@
 == block main
 <h1>Neodoc: Sections</h1>
 <div class="center">
-  <div class="two-columns">
+  <div class="two-columns wrapper">
     <div>
-      <pre class="small-neo-block">
+      <pre class="small-neo-block body-block">
         [!- include includes_dir + "/sections/0010.neo" -!]
-[@- "\n\n\n\n\n\n\n\n\n\n\n\n\n\n" -@]
       </pre>
     </div>
-    <div></div>
-    [!- include includes_dir + "/sections/spacer.html" -!]
+    <div>
+      <pre class="small-neo-block body-block">
+        [!- filter highlight("html") -!]
+        [!- include includes_dir + "/sections/0020.html" -!]
+        [!- endfilter -!]
+      </pre>
+    </div>
   </div>
 </div>
+<style>
+  .wrapper > div:nth-of-type(2) > pre {
+      color: transparent;
+      * {
+	  opacity: 0;
+      }
+  }
+</style>
 == endblock
 
