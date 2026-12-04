@@ -4,7 +4,11 @@
 <h1>Neodoc: Sections</h1>
 <div class="center">
   <div class="two-columns">
-    <div></div>
+    <div>
+      <pre class="small-neo-block">
+        [!- include includes_dir + "/wrapper-sections/0010.neo" -!]
+[@- "\n\n\n\n\n\n\n\n\n\n\n\n\n" -@]
+</div>
     <div>
       <pre class="small-neo-block">
         [!- include includes_dir + "/wrapper-sections/0010.neo" -!]
@@ -13,5 +17,10 @@
     </div>
   </div>
 </div>
+<style>
+  .two-columns > div:nth-of-type(2) > pre * {
+      opacity: 0;
+}
+</style>
 == endblock
 
