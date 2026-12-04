@@ -2,15 +2,12 @@
 
 == block main
 <h1>Markdown</h1>
-<div class="two-columns pad-top">
-  <div>
+<div class="two-columns">
+  <div class="default-flow">
+    <p class="xsmall-font-size">Source</p>
     <pre class="small-neo-block">
 [!- filter highlight("txt") -!]
-[!- include includes_dir + "/markdown-1.txt" !]
-
-[# 
-[! include includes_dir + "/markdown-spoiler-1.txt" -!]
-#]
+[!- include includes_dir + "/markdown/0010.neo" -!]
 [!- endfilter -!]
 [@- "\n\n\n\n\n\n\n\n\n\n" -@]
     </pre>

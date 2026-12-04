@@ -1,0 +1,30 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Markdown</h1>
+<div class="two-columns">
+  <div class="default-flow">
+    <p class="xsmall-font-size">Source</p>
+    <pre class="small-neo-block">
+[!- filter highlight("txt") -!]
+[! include includes_dir + "/markdown/0020.neo" -!]
+[!- endfilter -!]
+    </pre>
+  </div>
+  <div class="default-flow">
+    <p class="xsmall-font-size">Main App</p>
+    <pre class="small-neo-block">
+[@- "\n\n\n\n\n\n" -@]
+[!- filter highlight("html") -!]
+[!- include includes_dir + "/markdown/0025.html" !]
+[!- endfilter -!]
+    </pre>
+    <p class="xsmall-font-size">App 2</p>
+    <pre class="small-neo-block"><strike>
+[!- filter highlight("html") -!]
+[!- include includes_dir + "/markdown/0026.html" !]
+[!- endfilter -!]
+</strike></pre>
+  </div>
+</div>
+== endblock
