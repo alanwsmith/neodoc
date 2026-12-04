@@ -5,26 +5,28 @@
 <div class="center">
   <div class="two-columns wrapper">
     <div>
-      <pre class="small-neo-block">
-        [!- include includes_dir + "/nesting-sections/0050.neo" -!]
-        [@- "\n" -@]
+      <pre class="small-neo-block body-block">
+        [!- include includes_dir + "/sections/0090.neo" -!]
       </pre>
     </div>
     <div>
-    [!- filter highlight("html", class = "small-neo-block") -!]
-    [@ rawFile( includes_dir + "/nesting-sections/0050.html") @]
-    [!- endfilter -!]
+      <pre class="small-neo-block body-block">
+        [@- "" -@]
+        [!- filter highlight("html") -!]
+        [!- include includes_dir + "/sections/0090.html" -!]
+        [!- endfilter -!]
+      </pre>
     </div>
-    [!- include includes_dir + "/nesting-sections/spacer.html" -!]
   </div>
 </div>
-
 <style>
   /*
   .wrapper > div:nth-of-type(2) > pre {
       color: transparent;
+      * {
+	  opacity: 0;
+      }
   }
 */
 </style>
-
 == endblock

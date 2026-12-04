@@ -183,6 +183,11 @@ a:hover, a:active {
   color: #ccc;
 }
 
+.body-block {
+    min-height: 44rem;
+    min-width: 46rem;
+}
+
 .body-text {
     font-size: var(--large-font-size);
     font-weight: 600;
@@ -737,18 +742,21 @@ overscroll-behavior-x: auto;
           
         
           
-          
-        
-          
-          
-        
-          
-          
-        
-          
             
               <a href="/talks/ny-2026/content/0160d-custom-section">previous</a>
             
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
           
           
         
@@ -1055,10 +1063,7 @@ overscroll-behavior-x: auto;
           
         
           
-          
-            
-          
-        
+            <a href="/talks/ny-2026/content/0170a-default-output">next</a>
           
           
             
@@ -1070,7 +1075,15 @@ overscroll-behavior-x: auto;
           
         
           
-            <a href="/talks/ny-2026/content/0200-section-attrs">next</a>
+          
+            
+          
+        
+          
+          
+            
+          
+        
           
           
             
@@ -1184,7 +1197,7 @@ overscroll-behavior-x: auto;
 <div class="center">
   <div class="two-columns wrapper">
     <div>
-      <pre class="small-neo-block"><strong>-- movie-review/</strong>
+      <pre class="small-neo-block body-block"><strong>-- movie-review/</strong>
 
   The Matrix 
 
@@ -1201,60 +1214,49 @@ overscroll-behavior-x: auto;
   The "she got out" line is one
   reason line until the second viewing.
 
-<strong>-- /movie-review</strong>
 
-
-</pre>
+<strong>-- /movie-review</strong></pre>
     </div>
     <div>
-      <pre class="small-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">section</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="2"></span>
-<span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="4"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="5"></span>    It&#39;s 27 years old now. Seems like a
-<span class="line-marker" data-line="6"></span>    good time for a review.
-<span class="line-marker" data-line="7"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="8"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="9"></span>    The Matrix is a system, Neo. 
-<span class="line-marker" data-line="10"></span>    That system is our enemy.
-<span class="line-marker" data-line="11"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="12"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="13"></span>    <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>Spoiler<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="14"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="15"></span>      I didn&#39;t catch the &quot;she got out&quot;
-<span class="line-marker" data-line="16"></span>      line until the second viewing.
-<span class="line-marker" data-line="17"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="18"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="19"></span>  
-<span class="line-marker" data-line="20"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">section</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
-    </div><div class="invisible"><pre>-------------------------</pre></div><div></div></div>
-</div>
+      <pre class="small-neo-block body-block">
 
+
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic">  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>It&#39;s 27 years old now. Seems like
+<span class="line-marker" data-line="4"></span>  a good time for a review.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span>
+<span class="line-marker" data-line="6"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="7"></span>    The Matrix is a system, Neo. 
+<span class="line-marker" data-line="8"></span>    That system is our enemy.
+<span class="line-marker" data-line="9"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="10"></span>
+<span class="line-marker" data-line="11"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="12"></span>    <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>Spoiler<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="13"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>The &quot;she got out&quot; line is one
+<span class="line-marker" data-line="14"></span>  reason line until the second viewing.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="15"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></pre>
+    </div>
+  </div>
+</div>
 <style>
   /*
-  .wrapper > div:nth-of-type(2) > pre * {
-      opacity: 0;
+  .wrapper > div:nth-of-type(2) > pre {
+      color: transparent;
+      * {
+	  opacity: 0;
+      }
   }
 */
 </style>
-
 
     </main>
 
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
-        0160d-custom-section copy<br />
+	<pre>0160d-custom-section copy</pre>
 
         
-        
-          
-          
-        
-          
-          
-        
-          
-          
         
           
           
@@ -1464,12 +1466,24 @@ overscroll-behavior-x: auto;
           
           
         
+          
+          
+        
+          
+          
+        
+          
+          
+        
+          
+          
+        
       -
         <a href="/talks/ny-2026/content/0010-title/">start</a> - 
         <a href="/talks/ny-2026/content/9999-content-end-slide/">end</a> - 
         <a href="/talks/ny-2026/todo/">todo</a> - 
 
-	    <a href="/talks/ny-2026/content/0200-section-attrs">next</a>
+	    <a href="/talks/ny-2026/content/0170a-default-output">next</a>
       </div>
       <div class="page-templates" hidden></div>
     </footer>
