@@ -10,7 +10,7 @@
         <p>File Format</p>
         <pre class="xsmall-neo-block">
         [@- rawFile(includes_dir + "/three-things/file-format.neo") -@]
-        [@- "\n\n" -@]
+        [@- "" -@]
         </pre>
       </div>
 
@@ -19,7 +19,7 @@
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("json") -!]
           [!- include includes_dir + "/three-things/ast.json" -!]
-	  [!- endfilter !][@- "\n\n\n" -@]
+	  [!- endfilter !][@- "\n\n" -@]
         </pre>
       </div>
       
@@ -29,6 +29,7 @@
 	  [!- filter highlight("html") -!]
           [!- include includes_dir + "/three-things/template.html" -!]
 	  [!- endfilter -!]
+          [@- "\n" -@]
         </pre>
         <pre class="xsmall-neo-block">
 	  [!- filter highlight("html") -!]

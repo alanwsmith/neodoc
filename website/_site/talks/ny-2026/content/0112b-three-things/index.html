@@ -835,6 +835,9 @@ overscroll-behavior-x: auto;
           
           
         
+          
+          
+        
       </span>
       <span>
         
@@ -1221,6 +1224,11 @@ overscroll-behavior-x: auto;
             
           
         
+          
+          
+            
+          
+        
       </span>
     </header>
 
@@ -1238,7 +1246,6 @@ Neodoc
 
 A portable, plain text
 format with metadata.
-
 </pre>
       </div>
 
@@ -1249,7 +1256,6 @@ format with metadata.
 <span class="line-marker" data-line="3"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>result<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>...<span class="punctuation definition string end json">&quot;</span></span>
 <span class="line-marker" data-line="4"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>
 
-
 </pre>
       </div>
       
@@ -1257,17 +1263,14 @@ format with metadata.
         <p>Renderer</p>
         <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>[@ section.first @]<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>
-<span class="line-marker" data-line="3"></span>== for p in section.payload
-<span class="line-marker" data-line="4"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="5"></span>  [@ p @]
-<span class="line-marker" data-line="6"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="7"></span>== endfor</span></pre></div></div></pre>
+<span class="line-marker" data-line="3"></span>== for block in section.payload
+<span class="line-marker" data-line="4"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>[@ block @]<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span>== endfor</span></pre></div></div>
+</pre>
         <pre class="xsmall-neo-block"><div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Neodoc<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>
-<span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="4"></span>  A portable, plain text
-<span class="line-marker" data-line="5"></span>  format with metadata.
-<span class="line-marker" data-line="6"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div>
+<span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>A portable, plain text
+<span class="line-marker" data-line="4"></span>format with metadata.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div>
         </pre>
       </div>
     </div>
@@ -1299,7 +1302,7 @@ format with metadata.
 
     <footer>
       <div class="xxsmall-font-size faded-base-color text-align-center">
-        0112b-three-things<br />
+	<pre>0112b-three-things</pre>
 
         
         
@@ -1376,6 +1379,9 @@ format with metadata.
             
               <a href="/talks/ny-2026/content/0110-introducing-neodoc">previous</a>
 	    
+          
+          
+        
           
           
         

@@ -1,0 +1,32 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Neodoc: Sections</h1>
+<div class="center">
+  <div class="two-columns wrapper">
+    <div>
+      <pre class="small-neo-block body-block">
+        [!- include includes_dir + "/sections/0090.neo" -!]
+      </pre>
+    </div>
+    <div>
+      <pre class="small-neo-block body-block">
+        [@- "" -@]
+        [!- filter highlight("html") -!]
+        [!- include includes_dir + "/sections/0090.html" -!]
+        [!- endfilter -!]
+      </pre>
+    </div>
+  </div>
+</div>
+<style>
+  /*
+  .wrapper > div:nth-of-type(2) > pre {
+      color: transparent;
+      * {
+	  opacity: 0;
+      }
+  }
+*/
+</style>
+== endblock

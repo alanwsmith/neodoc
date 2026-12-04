@@ -1,7 +1,5 @@
 <h1>[! raw !][@ section.first @][! endraw !]</h1>
 
-[! raw !]== for p in section.payload
-<p>
-  [@ p @]
-</p>
+[! raw !]== for block in section.payload
+  <p>[@ block @]</p>
 == endfor[! endraw !]
