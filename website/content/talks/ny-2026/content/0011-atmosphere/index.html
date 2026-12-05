@@ -1,15 +1,19 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 == block main
-<h1>Portability</h1>
-    <div class="logos">
+<h1>The Atmosphere</h1>
+<div class="logos center">
+      [! set count = 0 !]
       [! for f in filesInFolder("/talks/ny-2026/images/logos", full=true) !]
+      [! set count = count + 1 !]
+      [! if count < 91 !]
       <div><img src="[@ f @]" /></div>
+      [! endif !]
       [! endfor !]
 </div>
 
+<div class="credit">logos yoinked from blueskydirectory.com</div>
 
 <style>
-  
   .logos {
       display: flex;
       flex-wrap: wrap;
@@ -17,13 +21,20 @@
   }
   .logos img {
       border-radius: 1rem;
-      max-width: 6rem;
+      max-width: 5.4rem;
   }
   
   .logos > div > div {
       font-size: 1.6rem;
   }
+  
+  .credit {
+      text-align: right;
+      color: #ccc;
+      font-size: 1rem;
+      padding-right: 3rem;
+}
+
 </style>
 == endblock
-
 
