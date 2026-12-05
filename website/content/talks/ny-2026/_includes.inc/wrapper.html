@@ -98,6 +98,30 @@
 
 </style>
     
+<script type="module">
+  document.addEventListener("keydown", (event) => {
+      event.preventDefault();
+})
+  document.addEventListener("keyup", (event) => {
+      if (event.code === "ArrowRight") {
+
+	== set checker = namespace(output=false, last=true)
+        == for link in foldersInFolder(parent(p.dir), full=true)
+	  == if checker.output == true
+	    == set checker.last = false
+	    window.document.location = "[@ link @]"
+          == endif
+	  == if p.dir == link
+	    == set checker.output = true
+	  == else
+	    == set checker.output = false
+          == endif 
+        == endfor
+}
+})
+
+</script>
+
 
   </body>
 </html>

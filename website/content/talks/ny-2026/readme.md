@@ -5,19 +5,10 @@ Neodoc Lightning Talk for the 2026 N.Y. AT Proto Community Day
 -- intro
 
 Hey folks, this is a quick overview of
-Neodoc.
-
-The presentation was originally
-created as a lightning talk
-for an AT Proto Community day. 
-
-The talk touches breifly on the AT Proto
-Atmosphere,
-but everything works
-the same across static site generators,
-content management systems, or
-anywhere else that you'd use it. 
-
+Neodoc. It's from the perspective of
+the AT Proto Atmosphere, but everything
+applies to static site generators
+and content management sytems as well.
 
 Let's get started. 
 
@@ -25,49 +16,95 @@ Let's get started.
 -- hr
 
 Neodoc is a plain text format.
-I created it three years
-ago to manage the three
-thousand or so posts
-on my site. 
+I created it to manage the content
+on my website. 
 
-The engine was originaly embedded in my
-site generator and it
-didn't feel like it made
-sense to extract it.
+The engine was originally embedded
+in my statis site generator. It
+never seemd worth extracting
+Markdown is so entrenced in
+existing systems it was tough
+to imagine anyone doing the work
+to integrate something new. 
 
-
-
-It didn't feel like it made sense
-to extract it since most
-content systems are so
-well established it didn't
-feel like they'd be interested
-in adding new format. 
-
-But, things changed, when I leanred
-about the atmoshere.
-
+The, I learned about the
+Atmosphere. 
 
 
 -- hr 
 
-The Atmosphere is the name
+
+The Atmosphere is the collective name
 for all the apps that 
-use the AT Proto protocol. 
+run on the AT Proto protocol. 
 
 The most famous of those
-is bluesky. 
-
+being bluesky. 
 
 -- hr
+
+The backbone of the atmosphere
+is built with personal data
+server for each user. 
+
+
+
+
+-- h4
+
+When you make content in an app,
+it gets stored on your personal server.
+
+On corporate social networks,
+your content is locked down
+so you can't use it anywhere
+else. 
+
+The Atmosphere is built
+on the principal that you
+can use your content in
+whatever app you want. 
+
+
+
+
+Corporate social networks
+lock your content in their
+systems so you can't use it
+anywhere eles.
+
+That's not how things work
+in the Atmosphere. 
+
+
+
+
+
+-- move
+
+you can use your content in
+any app you choose without
+having to recreate it in each
+one.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 User's data is stored
 on Personal Data Servers.
 
 -- hr
-
-The in turn have lexicons
-that hold data for different apps. 
 
 
 

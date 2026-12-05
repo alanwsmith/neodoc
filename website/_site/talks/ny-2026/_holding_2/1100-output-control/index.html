@@ -1449,6 +1449,19 @@ overscroll-behavior-x: auto;
 
 </style>
     
+<script type="module">
+  document.addEventListener("keydown", (event) => {
+      event.preventDefault();
+})
+  document.addEventListener("keyup", (event) => {
+      if (event.code === "ArrowRight") {
+
+	    window.document.location = "/talks/ny-2026/_holding_2/1110-sections"
+}
+})
+
+</script>
+
 
   </body>
 </html>
