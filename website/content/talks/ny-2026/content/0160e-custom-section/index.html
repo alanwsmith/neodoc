@@ -11,15 +11,21 @@
     </div>
     <div>
       <pre class="small-neo-block body-block">
-        [@- "" -@]
+        [@- "\n\n\n" -@]
         [!- filter highlight("html") -!]
-        [!- include includes_dir + "/sections/0105.html" -!]
-        [!- endfilter -!]
+        [!- include includes_dir + "/sections/0100.html" -!]
+        [!- endfilter -!][@- "\n" -@]
+        <div class="faded">[!- filter highlight("html") -!]
+        [!- include includes_dir + "/sections/0100b.html" -!]
+        [!- endfilter -!]</div>
       </pre>
     </div>
   </div>
 </div>
 <style>
+  .faded {
+      opacity: 0.2;
+}
   /*
   .wrapper > div:nth-of-type(2) > pre {
       color: transparent;

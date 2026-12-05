@@ -58,6 +58,54 @@ organization. I'm simply throwing
 stuff at the top of the list as they 
 come do mind.
 
+[] Add a ``-- micro`` default section
+for micro blog posts. 
+
+
+
+[] Wrap each line of code from the 
+``hightlight`` function in a span
+in additioin to the existing spans
+at the start of each line. That way,
+full lines can be addressed individually
+for things like CSS highlighting. 
+
+[] Add a flat to the ``highlight`` 
+function to turn of chomping white space
+from the start/end of the content
+and from the ends of lines. Maybe
+``-- leave-whitespace``.
+
+
+[] Consider an ``-- include`` section for
+including content from other files? 
+
+[] Don't provide anything that calls
+external apps/processes. That's the
+responsibility of build tools to 
+prep everything. If the tools need
+access to content, they can generate
+a site AST and add more data to it
+from external processes then send it
+into the template engine for output. 
+
+
+[] Use ``-- template`` for inilne neoj templates
+and ``-- html-template`` to output
+``<template>`` elements. 
+
+
+[] Create default ``-- json-table`` section
+that you pass a specifically formatting
+JSON that maps everything you can do with
+HTML. 
+
+[] Set up ``-- table`` to process as
+a CSV. Accept ``-- header-rows`` and
+``-- footerrows`` attributes and use
+them in the default template to 
+create headers and footers. 
+
 [] Add quote to the built in section type. 
 
 The first block is the author. The rest of

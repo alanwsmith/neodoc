@@ -330,7 +330,7 @@ a:hover, a:active {
   }
   .image-div {
     display: grid;
-    grid-template-columns: 2.2rem 1fr;
+    grid-template-columns: 1.4rem 1fr;
   }
   img {
       border-radius: 0.5rem;
@@ -350,7 +350,7 @@ a:hover, a:active {
       border-block: 1px solid black;
       border-left: 9px solid black;
       padding-block: 0.3rem;
-      padding-left: 1rem;
+      padding-left: 0.3rem;
   }
 }
 
@@ -602,6 +602,9 @@ overscroll-behavior-x: auto;
     <header class="nav">
       <span>
         
+        
+          
+          
         
           
           
@@ -1099,6 +1102,11 @@ overscroll-behavior-x: auto;
           
         
           
+          
+            
+          
+        
+          
             <a href="/talks/ny-2026/content/0227a-outputs">next</a>
           
           
@@ -1149,7 +1157,7 @@ overscroll-behavior-x: auto;
   That system is our enemy.
 
   <strong>-- spoiler
-  -- label: Open after the phone booth</strong>
+  -- summary: Open after the phone booth</strong>
 
   I didn't catch the "she got out"
   line until the second viewing.
@@ -1214,6 +1222,7 @@ overscroll-behavior-x: auto;
       display: grid;
       justify-content: center;
 }
+  
 
   .full-example-0010 {
       background-color: #dfe2bc;
@@ -1225,8 +1234,8 @@ overscroll-behavior-x: auto;
 
 <div class="example-block-3 xsmall-font-size full-example-30">
   <div class="two-columns title">
-    <div>The Matrix</div>
-    <div class="xxsmall-font-size right">★★★★★</div>
+    <div class="xxsmall-font-size">★★★★★</div>
+    <div class="right">The Matrix</div>
   </div>
 
   <div class="two-columns-left">
@@ -1288,11 +1297,9 @@ overscroll-behavior-x: auto;
        </div>
     </div>
 
-    
     <div class="image-fader">
       <img src="/images/misc/matrix-poster.jpg" alt="The movie poster for The Matrix">
     </div>
-
     
   </div>
 
@@ -1307,6 +1314,9 @@ overscroll-behavior-x: auto;
   .space-20 .image-fader {
       display: grid;
       justify-items: center;
+      img {
+	  max-height: 9rem;
+}
   }
   .full-example-20 {
       background-color: #bce2c4;
@@ -1343,6 +1353,9 @@ overscroll-behavior-x: auto;
 	<pre>0226g-example</pre>
 
         
+        
+          
+          
         
           
           
