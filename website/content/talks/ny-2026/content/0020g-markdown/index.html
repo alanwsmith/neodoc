@@ -1,0 +1,38 @@
+== extends "/talks/ny-2026/_includes.inc/wrapper.html"
+
+== block main
+<h1>Markdown</h1>
+<div class="two-columns">
+  <div class="default-flow">
+    <p class="xsmall-font-size">Source</p>
+    <pre class="small-neo-block body-block">
+[!- filter highlight("txt") -!]
+[! include includes_dir + "/markdown/0020.neo" -!]
+[!- endfilter -!]
+    </pre>
+  </div>
+  <div class="default-flow">
+    <p class="xsmall-font-size">Main App</p>
+    <pre class="small-neo-block">
+[!- filter highlight("html") -!]
+[! include includes_dir + "/markdown/0020.html" -!]
+[!- endfilter -!]
+[@- "\n" -@]
+[!- filter highlight("html") -!]
+[! include includes_dir + "/markdown/0025.html" -!]
+[!- endfilter -!]
+    </pre>
+    <p class="xsmall-font-size">App 2</p>
+    <pre class="small-neo-block">
+[!- filter highlight("html") -!]
+[!- include includes_dir + "/markdown/0025.html" !]
+[!- endfilter -!]
+</pre>
+  </div>
+</div>
+<style>
+  .two-columns > div:nth-of-type(2) pre:nth-of-type(1) .highlight-wrapper:nth-of-type(1) {
+      opacity: 0.2
+  }
+</style>
+== endblock
