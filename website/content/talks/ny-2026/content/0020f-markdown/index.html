@@ -5,7 +5,7 @@
 <div class="two-columns">
   <div class="default-flow">
     <p class="xsmall-font-size">Source</p>
-    <pre class="small-neo-block">
+    <pre class="small-neo-block body-block">
 [!- filter highlight("txt") -!]
 [! include includes_dir + "/markdown/0020.neo" -!]
 [!- endfilter -!]
@@ -14,9 +14,12 @@
   <div class="default-flow">
     <p class="xsmall-font-size">Main Layout</p>
     <pre class="small-neo-block">
-[@- "\n\n\n\n\n\n" -@]
 [!- filter highlight("html") -!]
-[!- include includes_dir + "/markdown/0025.html" !]
+[! include includes_dir + "/markdown/0020.html" -!]
+[!- endfilter -!]
+[@- "\n" -@]
+[!- filter highlight("html") -!]
+[! include includes_dir + "/markdown/0025.html" -!]
 [!- endfilter -!]
     </pre>
     <p class="xsmall-font-size">Layout 2</p>
@@ -27,4 +30,9 @@
 </strike></pre>
   </div>
 </div>
+<style>
+  .two-columns > div:nth-of-type(2) pre:nth-of-type(1) .highlight-wrapper:nth-of-type(1) {
+      opacity: 0.2
+  }
+</style>
 == endblock

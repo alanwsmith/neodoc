@@ -1,10 +1,29 @@
 == extends "/talks/ny-2026/_includes.inc/wrapper.html"
 == block main
 <h1>Portability</h1>
-<div class="center">
-  <div class="body-text">
-    <strong>Atmospheric Excitement</strong>
-  </div>
+    <div class="logos">
+      [! for f in filesInFolder("/talks/ny-2026/images/logos", full=true) !]
+      <div><img src="[@ f @]" /></div>
+      [! endfor !]
 </div>
+
+
+<style>
+  
+  .logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+  }
+  .logos img {
+      border-radius: 1rem;
+      max-width: 6rem;
+  }
+  
+  .logos > div > div {
+      font-size: 1.6rem;
+  }
+</style>
 == endblock
+
 
