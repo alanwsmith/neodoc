@@ -4,13 +4,18 @@ Neodoc Lightning Talk for the 2026 N.Y. AT Proto Community Day
 
 -- intro
 
-Hey folks, this is a quick overview of
-Neodoc. It's from the perspective of
-the AT Proto Atmosphere, but everything
-applies to static site generators
-and content management sytems as well.
+Hey folks, this is a quick intorduction
+to Neodoc. While it's from the perspetive
+of the AT Proto Atmosphere, the same benefits 
+apply to static site generators and
+content management systems. 
 
 Let's get started. 
+
+
+
+
+
 
 
 -- hr
@@ -192,11 +197,10 @@ The most famous one being bluesky.
 
 
 
+-- hr
+
+by splitting content apart
+from layouts neodoc is a perfect
+for 
 
 
-
-I started Neodoc three years
-ago. It's how 
-
-I've been using Neodoc on my site for three
-years. 

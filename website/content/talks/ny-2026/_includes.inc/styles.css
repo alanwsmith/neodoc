@@ -293,6 +293,7 @@ h2 {
   font-weight: 900;
 }
 
+
 img {
   max-width: 100%;
   max-height: 70vh;
@@ -312,7 +313,7 @@ img.default {
 }
 
 main {
-  width: calc(100vw - 10rem);
+  width: calc(100vw - 6rem);
   margin-inline: auto;
   margin-top: 1rem;
 }

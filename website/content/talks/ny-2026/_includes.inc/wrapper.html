@@ -19,7 +19,7 @@
 
     == if home_page != true
     <header class="nav">
-      <span>
+      <span class="invisible">
         [! set previous = none !]
         [! for link in foldersInFolder(parent(p.dir), full=true) !]
           [! if link == p.dir !]
@@ -30,7 +30,7 @@
           [! set previous = link !]
         [! endfor !]
       </span>
-      <span>
+      <span class="invisible">
         [! set next = false !]
         [! for link in foldersInFolder(parent(p.dir), full=true) !]
           [! if next == true !]
@@ -50,7 +50,7 @@
       [! block main !][! endblock !]
     </main>
 
-    <footer>
+    <footer >
       <div class="xxsmall-font-size faded-base-color text-align-center">
 	<pre>[@ stem(p.dir) @]</pre>
 
@@ -104,7 +104,6 @@
 })
   document.addEventListener("keyup", (event) => {
       if (event.code === "ArrowRight") {
-
 	== set checker = namespace(output=false, last=true)
         == for link in foldersInFolder(parent(p.dir), full=true)
 	  == if checker.output == true
@@ -118,6 +117,24 @@
           == endif 
         == endfor
 }
+      
+      if (event.code === "ArrowLeft") {
+
+        [! set previous = none !]
+        [! for link in foldersInFolder(parent(p.dir), full=true) !]
+          [! if link == p.dir !]
+            [! if previous != none !]
+	    window.document.location = "[@ previous @]"
+	    [! else !]
+              previous
+            [! endif !]
+          [! endif !]
+          [! set previous = link !]
+        [! endfor !]
+}
+
+
+
 })
 
 </script>
