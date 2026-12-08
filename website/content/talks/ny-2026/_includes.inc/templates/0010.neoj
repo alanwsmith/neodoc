@@ -1,0 +1,11 @@
+[! raw !]  <h1>[@ section.blocks[0] @]</h1>
+
+  == for block in section.blocks
+    == if loop.index > 0
+      [@ block @]
+    == endif
+  == endfor
+[! endraw !]
+
+
+
