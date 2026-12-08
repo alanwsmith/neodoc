@@ -293,14 +293,15 @@ embedding content in a layout didn't
 matter much.
 
 Corporate apps locked our content in
-their systems. Other apps couldn't
+their systems.
+
+Other apps couldn't
 get to it, so there was no
 possiblity of design changes, regarless.
 
 But, the atmosphere introduced a new
-paragigm. One focused on giving us back
-control of the things we make. One that lets
-us use our content as we see fit.
+paragigm. One desgined to give us back control
+of our content.
 
 It's a new way of thinking that
 needs new tools to fully enable its
