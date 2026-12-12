@@ -8,7 +8,8 @@
     background-color: #445566;
     margin-left: 2.2rem;
     padding: 1.2rem;
-    border-inline: 3px solid #aaa;
+    border: 3px solid #aaa;
+    border-radius: 0.4rem;
     .attribution {
       padding-right: 0.5rem;
       text-align: right;
@@ -36,11 +37,53 @@
 .green {
   color: green;
 }
+/*
+
+.markdown {
+  background-color: #334455;
+  border: 1px solid #888;
+  border-radius: 0.5rem;
+  padding: 1.4rem;
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    color: #aba;
+  }
+
+    .clear-float {
+	clear: both;
+    }
+    img {
+	max-width: 8rem;
+    }
+
+h2 + p > img:first-child {
+  float: left;
+  width: 150px;
+  height: auto;
+  margin: 0 1rem 1rem 0;
+}
+
+h2 {
+  clear: both;
+}
+
+}
+   
+
+}
+
+*/
 
 .movie-review {
   display: grid;
   gap: 1rem;
   grid-template-columns: 8rem 1fr;
+  margin-bottom: 2.8rem;
 }
 
 .movie-review > .content > .prose > :where(:not(:first-child)) {
@@ -51,7 +94,7 @@
   img {
     border-radius: 0.3rem;
     border: 1px solid #aaa;
-    max-width: 100%;
+    max-width: 8rem;
   }
 }
 
@@ -62,6 +105,7 @@
   h2 {
     border: 0;
     color: #aba;
+    font-size: 1.8rem;
   }
   > div {
     text-align: right;

@@ -24,7 +24,8 @@
     background-color: #445566;
     margin-left: 2.2rem;
     padding: 1.2rem;
-    border-inline: 3px solid #aaa;
+    border: 3px solid #aaa;
+    border-radius: 0.4rem;
     .attribution {
       padding-right: 0.5rem;
       text-align: right;
@@ -52,11 +53,53 @@
 .green {
   color: green;
 }
+/*
+
+.markdown {
+  background-color: #334455;
+  border: 1px solid #888;
+  border-radius: 0.5rem;
+  padding: 1.4rem;
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    color: #aba;
+  }
+
+    .clear-float {
+	clear: both;
+    }
+    img {
+	max-width: 8rem;
+    }
+
+h2 + p > img:first-child {
+  float: left;
+  width: 150px;
+  height: auto;
+  margin: 0 1rem 1rem 0;
+}
+
+h2 {
+  clear: both;
+}
+
+}
+   
+
+}
+
+*/
 
 .movie-review {
   display: grid;
   gap: 1rem;
   grid-template-columns: 8rem 1fr;
+  margin-bottom: 2.8rem;
 }
 
 .movie-review > .content > .prose > :where(:not(:first-child)) {
@@ -67,7 +110,7 @@
   img {
     border-radius: 0.3rem;
     border: 1px solid #aaa;
-    max-width: 100%;
+    max-width: 8rem;
   }
 }
 
@@ -78,6 +121,7 @@
   h2 {
     border: 0;
     color: #aba;
+    font-size: 1.8rem;
   }
   > div {
     text-align: right;
@@ -362,129 +406,126 @@ to output our target HTML.</p>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
 <span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>metadata<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
 <span class="line-marker" data-line="3"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>created<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>2026-12-12T10:15:00-04:00<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="4"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>template<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>blog-post<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="5"></span>  </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="6"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
-<span class="line-marker" data-line="7"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="8"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="9"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Movie Notes<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="10"></span>    </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="11"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="12"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="13"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>I&#39;ve been rewatching movies from my past and jotting down thoughts. This week&#39;s selection:<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="14"></span>    </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="15"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="16"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>movie-review<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="17"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>directedBy<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Wachowskis<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="18"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>image<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>matrix-poster.jpg<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="19"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>rating<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="constant numeric json">5</span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="20"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
-<span class="line-marker" data-line="21"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="22"></span>	  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="23"></span>	  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Matrix<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="24"></span>	</span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="25"></span>	<span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="26"></span>	  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraphs<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="27"></span>	  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
-<span class="line-marker" data-line="28"></span>            <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>It&#39;s hard to quantify the impact &lt;em&gt;The Matrix&lt;/em&gt; had on everything that came after it. But, it can be summed up in one word:<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="29"></span>            <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Profound.<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="30"></span>          <span class="punctuation section array end json">]</span></span>
-<span class="line-marker" data-line="31"></span>	</span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="32"></span>	<span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="33"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>blockquote<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="34"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>by<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Morpheus<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="35"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Matrix is a system, Neo. That system is our enemy.<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="36"></span>	</span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="37"></span>	<span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="38"></span>	<span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>spoiler<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="39"></span>	<span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>summary<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Open after the phone booth<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="40"></span>	<span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
-<span class="line-marker" data-line="41"></span>	    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="42"></span>	      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="43"></span>	      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>I didn&#39;t catch the <span class="constant character escape json">\&quot;</span>she got out<span class="constant character escape json">\&quot;</span> line until the second viewing.<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="44"></span>	    </span><span class="punctuation section dictionary end json">}</span></span>
-<span class="line-marker" data-line="45"></span>	<span class="punctuation section array end json">]</span></span>
-<span class="line-marker" data-line="46"></span>      </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span> 
-<span class="line-marker" data-line="47"></span>      <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="48"></span>        <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>movie-review<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="49"></span>        <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>directedBy<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Vincenzo Natali<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="50"></span>        <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>image<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>cube-poster.jpg<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="51"></span>        <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>rating: 5,<span class="invalid illegal unclosed-string json">
-<span class="line-marker" data-line="52"></span></span></span>        <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span><span class="invalid illegal expected-dictionary-separator json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
-<span class="line-marker" data-line="53"></span>          <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="54"></span>            <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="55"></span>            <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Cube<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="56"></span>          </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
-<span class="line-marker" data-line="57"></span>          <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
-<span class="line-marker" data-line="58"></span>            <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
-<span class="line-marker" data-line="59"></span>            <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>One of the most original films I&#39;ve seen. When it was released in 1997 it was way ahead of its time.<span class="punctuation definition string end json">&quot;</span></span>
-<span class="line-marker" data-line="60"></span>          </span><span class="punctuation section dictionary end json">}</span></span>
-<span class="line-marker" data-line="61"></span>        <span class="punctuation section array end json">]</span></span>
-<span class="line-marker" data-line="62"></span>      </span><span class="punctuation section dictionary end json">}</span></span>
-<span class="line-marker" data-line="63"></span>    <span class="punctuation section array end json">]</span></span>
-<span class="line-marker" data-line="64"></span></span><span class="punctuation section dictionary end json">}</span></span></span></span></span></span></pre></div></div>  
+<span class="line-marker" data-line="4"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>template<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>blog-post<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="5"></span>    <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Movie Notes<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="6"></span>  </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="7"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="8"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="9"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="10"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="11"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="12"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="13"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>I&#39;ve been rewatching movies from my past and jotting down thoughts. This week&#39;s selection:<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="14"></span>        </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="15"></span>      <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="16"></span>    </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="17"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="18"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>movie-review<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="19"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Matrix<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="20"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>directedBy<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Wachowskis<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="21"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>poster<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>matrix-poster.jpg<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="22"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>posterAlt<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The movie poster for The Matrix from 1999<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="23"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>rating<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="constant numeric json">5</span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="24"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="25"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="26"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="27"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="28"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="29"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="30"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>It&#39;s hard to quantify the impact <span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="31"></span>            </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="32"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="33"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>emphasis<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="34"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>class<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>green<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="35"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Matrix<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="36"></span>            </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="37"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="38"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="39"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span> had on everything that came after it. But, it can be summed up in one word:<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="40"></span>            </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="41"></span>          <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="42"></span>        </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="43"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="44"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="45"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="46"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="47"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="48"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Profound.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="49"></span>            </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="50"></span>          <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="51"></span>        </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="52"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="53"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>blockquote<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="54"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>by<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Morpheus<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="55"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="56"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="57"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="58"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="59"></span>                <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="60"></span>                  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="61"></span>                  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The Matrix is a system, Neo. That system is our enemy.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="62"></span>                </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="63"></span>              <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="64"></span>            </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="65"></span>          <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="66"></span>        </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="67"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="68"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>spoiler<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="69"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>summary<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Open after the phone booth<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="70"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="71"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="72"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="73"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="74"></span>                <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="75"></span>                  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="76"></span>                  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>I didn&#39;t catch the <span class="constant character escape json">\&quot;</span>she got out<span class="constant character escape json">\&quot;</span> line until the second viewing.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="77"></span>                </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="78"></span>              <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="79"></span>            </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="80"></span>          <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="81"></span>        </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="82"></span>      <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="83"></span>    </span><span class="punctuation section dictionary end json">}</span></span><span class="punctuation separator array json">,</span>
+<span class="line-marker" data-line="84"></span>    <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="85"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>movie-review<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="86"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>title<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Cube<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="87"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>directedBy<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>Vincenzo Natali<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="88"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>poster<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>cube-poster.jpg<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="89"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>posterAlt<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>The movie poster for Cube from 1997<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="90"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>rating<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="constant numeric json">5</span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="91"></span>      <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="92"></span>        <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="93"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>paragraph<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="94"></span>          <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>content<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure array json"><span class="punctuation section array begin json">[</span>
+<span class="line-marker" data-line="95"></span>            <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
+<span class="line-marker" data-line="96"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>type<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>string<span class="punctuation definition string end json">&quot;</span></span><span class="punctuation separator dictionary pair json">,</span></span>
+<span class="line-marker" data-line="97"></span>              <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>payload<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>One of the most original films I&#39;ve seen. When it was released in 1997 it was way ahead of its time.<span class="punctuation definition string end json">&quot;</span></span>
+<span class="line-marker" data-line="98"></span>            </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="99"></span>          <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="100"></span>        </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="101"></span>      <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="102"></span>    </span><span class="punctuation section dictionary end json">}</span></span>
+<span class="line-marker" data-line="103"></span>  <span class="punctuation section array end json">]</span></span>
+<span class="line-marker" data-line="104"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>  
 </details>
 
 <h4>Notes</h4>
 <ul>
-<li>
-<p>JSON is readable and editable in text editors,
+<li>JSON is readable and editable in text editors,
 but the experience is tedious from prose. Content
 has to be inside a quoted string which requires
-significant escaping and long lines.</p>
-</li>
-<li>
-<p>JSON provides the ability to house metadata for
+significant escaping and long lines.</li>
+<li>JSON provides the ability to house metadata for
 any given snippet of content. But, there's
 no standard schema. While parsers can be set up
-for any JSON format, each one requires custom work.</p>
-</li>
-<li>
-<p>Formatting inline spans of JSON requires
-embedding HTML, secondary parsing (e.g. with Markdown),
-or an advanced schema that breaks content into snippets
-that can have their own metadata.</p>
-<p>Embedding HTML breaks the separation of concerns
-between content and layout. Secondary parsing
-provides the separation at the cost of the additional
-step. Using a more advanced schema alleviates both
-issues without much cost since each type of JSON
-has to have a custom parser regardless.</p>
-<p>The example, uses embedded HTML arond <code>The Matrix</code>
-for the sake of space. An example with a custmo schema
-looks like this:</p>
-</li>
+for any JSON format, each one requires custom work.</li>
+<li>The green emphasis text for &quot;The Matrix&quot; in
+the body of the output is defined via an
+object in this JSON. HTML could be embedded instead.
+Doing so would allow for a simpler JSON structure, but
+would break the separation of concerns between
+content and layout.</li>
 </ul>
-<details>
-      <summary>Expand Example</summary>
-<pre class="code-block">
-{
-  "type": "paragraphs",
-  "content": [
-    [
-      {
-        "type": "string",
-        "payload": "It's hard to quantify the impact "
-      },   
-      { 
-        "type": "emphasis",
-        "payload": "The Matrix"
-      },
-      {
-        "type": "string",
-        "payload": "had on everything that came after it. But, it can be summed up in one word:"
-      }
-    ],
-    [
-      {
-        "type": "string",
-        "payload": "Profound"
-      }
-    ]
-  ]
-},
-</pre>
-    </details>
 
 
 
@@ -496,64 +537,91 @@ looks like this:</p>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source yaml"><span class="string unquoted plain out yaml"><span class="entity name tag yaml">metadata</span></span><span class="punctuation separator key-value mapping yaml">:</span>
 <span class="line-marker" data-line="2"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">created</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant other timestamp yaml">2026-12-12T10:15:00-04:00</span>
 <span class="line-marker" data-line="3"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">template</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">blog-post</span>
-<span class="line-marker" data-line="4"></span><span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
-<span class="line-marker" data-line="5"></span><span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="6"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">title</span>
-<span class="line-marker" data-line="7"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Movie Notes</span>
-<span class="line-marker" data-line="8"></span><span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="9"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraphs</span>
-<span class="line-marker" data-line="10"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
-<span class="line-marker" data-line="11"></span><span class="string unquoted block yaml">    I&#39;ve been rewatching movies from my 
-<span class="line-marker" data-line="12"></span>    past and jotting down thoughts. This 
-<span class="line-marker" data-line="13"></span>    week&#39;s selection:
-<span class="line-marker" data-line="14"></span></span><span class="punctuation definition block sequence item yaml">-</span> 
-<span class="line-marker" data-line="15"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">movieReview</span>
-<span class="line-marker" data-line="16"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">directedBy</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">The Wachowskis</span>
-<span class="line-marker" data-line="17"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">image</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">matrix-poster.jpg</span>
-<span class="line-marker" data-line="18"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">rating</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant numeric integer yaml">5</span>
-<span class="line-marker" data-line="19"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
-<span class="line-marker" data-line="20"></span>  <span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="21"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">title</span>
-<span class="line-marker" data-line="22"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">The Matrix</span>
+<span class="line-marker" data-line="4"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">title</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Movie Notes</span>
+<span class="line-marker" data-line="5"></span><span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="6"></span><span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="7"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
+<span class="line-marker" data-line="8"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="9"></span>  <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="10"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
+<span class="line-marker" data-line="11"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="12"></span><span class="string unquoted block yaml">      I&#39;ve been rewatching movies from my 
+<span class="line-marker" data-line="13"></span>      past and jotting down thoughts. This 
+<span class="line-marker" data-line="14"></span>      week&#39;s selection:
+<span class="line-marker" data-line="15"></span></span><span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="16"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">movieReview</span>
+<span class="line-marker" data-line="17"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">title</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">The Matrix</span>
+<span class="line-marker" data-line="18"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">directedBy</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">The Wachowskis</span>
+<span class="line-marker" data-line="19"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">poster</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">matrix-poster.jpg</span>
+<span class="line-marker" data-line="20"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">posterAlt</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">The movie poster for The Matrix from 1999</span>
+<span class="line-marker" data-line="21"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">rating</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant numeric integer yaml">5</span>
+<span class="line-marker" data-line="22"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
 <span class="line-marker" data-line="23"></span>  <span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="24"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraphs</span>
-<span class="line-marker" data-line="25"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
-<span class="line-marker" data-line="26"></span><span class="string unquoted block yaml">      It&#39;s hard to quantify the impact 
-<span class="line-marker" data-line="27"></span>      &lt;em&gt;The Matrix&lt;/em&gt; had on everything 
-<span class="line-marker" data-line="28"></span>      that came after it. But, it can be 
-<span class="line-marker" data-line="29"></span>      summed up in one word:
-<span class="line-marker" data-line="30"></span>      
-<span class="line-marker" data-line="31"></span>      Profound.
-<span class="line-marker" data-line="32"></span></span>  <span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="33"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">blockquote</span>
-<span class="line-marker" data-line="34"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">by</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Morpheus</span>
-<span class="line-marker" data-line="35"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
-<span class="line-marker" data-line="36"></span><span class="string unquoted block yaml">      The Matrix is a system, Neo. 
-<span class="line-marker" data-line="37"></span>      That system is our enemy.
-<span class="line-marker" data-line="38"></span></span>  <span class="punctuation definition block sequence item yaml">-</span> 
-<span class="line-marker" data-line="39"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">spoiler</span>
-<span class="line-marker" data-line="40"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">summary</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Open after the phone booth</span>
-<span class="line-marker" data-line="41"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
-<span class="line-marker" data-line="42"></span>    <span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="43"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraphs</span>
-<span class="line-marker" data-line="44"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
-<span class="line-marker" data-line="45"></span><span class="string unquoted block yaml">        I didn&#39;t catch the &quot;she got out&quot; line until 
-<span class="line-marker" data-line="46"></span>        the second viewing.
-<span class="line-marker" data-line="47"></span></span><span class="punctuation definition block sequence item yaml">-</span> 
-<span class="line-marker" data-line="48"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">movieReview</span>
-<span class="line-marker" data-line="49"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">directedBy</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Vincenzo Natali</span>
-<span class="line-marker" data-line="50"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">image</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">cube-poster.jpg</span>
-<span class="line-marker" data-line="51"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">rating</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant numeric integer yaml">5</span>
-<span class="line-marker" data-line="52"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
-<span class="line-marker" data-line="53"></span>  <span class="punctuation definition block sequence item yaml">-</span>
-<span class="line-marker" data-line="54"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">title</span>
-<span class="line-marker" data-line="55"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Cube</span>
-<span class="line-marker" data-line="56"></span>  <span class="punctuation definition block sequence item yaml">-</span> 
-<span class="line-marker" data-line="57"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraphs</span>
-<span class="line-marker" data-line="58"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
-<span class="line-marker" data-line="59"></span><span class="string unquoted block yaml">      One of the most original films I&#39;ve 
-<span class="line-marker" data-line="60"></span>      seen. When it was released in 1997 
-<span class="line-marker" data-line="61"></span>      it was way ahead of its time.</span></span></pre></div></div>
+<span class="line-marker" data-line="24"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
+<span class="line-marker" data-line="25"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="26"></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="27"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
+<span class="line-marker" data-line="28"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="29"></span><span class="invalid illegal expected-comment-or-newline yaml">	It&#39;s hard to quantify the impact </span>
+<span class="line-marker" data-line="30"></span><span class="string unquoted block yaml">    -
+<span class="line-marker" data-line="31"></span>      type: emphasis
+<span class="line-marker" data-line="32"></span>      class: green
+<span class="line-marker" data-line="33"></span>      payload: &gt;
+<span class="line-marker" data-line="34"></span>        The Matrix
+<span class="line-marker" data-line="35"></span>    -
+<span class="line-marker" data-line="36"></span>      type: string 
+<span class="line-marker" data-line="37"></span>      payload: &gt;
+<span class="line-marker" data-line="38"></span></span>	<span class="string unquoted plain out yaml">had on everything that came after</span>
+<span class="line-marker" data-line="39"></span>	<span class="string unquoted plain out yaml">it. But, it can be summed up in</span>
+<span class="line-marker" data-line="40"></span>	<span class="string unquoted plain out yaml"><span class="entity name tag yaml">one word</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="41"></span>  <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="42"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
+<span class="line-marker" data-line="43"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="44"></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="45"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
+<span class="line-marker" data-line="46"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="47"></span><span class="string unquoted block yaml">        Profound.
+<span class="line-marker" data-line="48"></span></span>  <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="49"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">blockquote</span>
+<span class="line-marker" data-line="50"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">by</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Morpheus</span>
+<span class="line-marker" data-line="51"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="52"></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="53"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
+<span class="line-marker" data-line="54"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="55"></span>      <span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="56"></span>        <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
+<span class="line-marker" data-line="57"></span>        <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="58"></span><span class="string unquoted block yaml">          The Matrix is a system, Neo. 
+<span class="line-marker" data-line="59"></span>          That system is our enemy.
+<span class="line-marker" data-line="60"></span></span>  <span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="61"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">spoiler</span>
+<span class="line-marker" data-line="62"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">summary</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Open after the phone booth</span>
+<span class="line-marker" data-line="63"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="64"></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="65"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
+<span class="line-marker" data-line="66"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="67"></span>      <span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="68"></span>        <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
+<span class="line-marker" data-line="69"></span>        <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="70"></span><span class="string unquoted block yaml">          I didn&#39;t catch the &quot;she got out&quot; line
+<span class="line-marker" data-line="71"></span></span>	  <span class="string unquoted plain out yaml">until the second viewing.</span>
+<span class="line-marker" data-line="72"></span><span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="73"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">movieReview</span>
+<span class="line-marker" data-line="74"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">title</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Cube</span>
+<span class="line-marker" data-line="75"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">directedBy</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Vincenzo Natali</span>
+<span class="line-marker" data-line="76"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">poster</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">cube-poster.jpg</span>
+<span class="line-marker" data-line="77"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">posterAlt</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">The movie poster for Cube from 1997</span>
+<span class="line-marker" data-line="78"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">rating</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant numeric integer yaml">5</span>
+<span class="line-marker" data-line="79"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="80"></span>  <span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="81"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
+<span class="line-marker" data-line="82"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+<span class="line-marker" data-line="83"></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="84"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
+<span class="line-marker" data-line="85"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="86"></span><span class="string unquoted block yaml">        One of the most original films I&#39;ve 
+<span class="line-marker" data-line="87"></span>        seen. When it was released in 1997 
+<span class="line-marker" data-line="88"></span>        it was way ahead of its time.</span></span></pre></div></div>
 </details>
 
 
@@ -573,14 +641,12 @@ Items have to be tabbed over properly
 to populate correctly.</p>
 </li>
 <li>
-<p>There's no native inline formatting
-in YAML. Content blocks need to be
-passed through another parser (e.g.
-Markdown), or have HTML embedded
-in them for alteration. Using
-a secondary parser maintains the
-separation of concerns between content
-and layout. Embedded HTML does not.</p>
+<p>Inline formatting in YAML requires
+the same slicing of content that
+JSON does to produce the emphasised
+green text. As with JSON, HTML
+could be embedded, but that defeates
+the separation of concerns.</p>
 </li>
 <li>
 <p>As with JSON, there's no standardized
@@ -593,40 +659,58 @@ schema requires its own parser.</p>
 <h2>Markdown</h2>
 
 <details><summary>Expand Markdown Example</summary>
-<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html markdown"><span class="meta paragraph markdown">created: 2026-12-12T10:15:00-04:00
-<span class="line-marker" data-line="2"></span>template: blog-post
-<span class="line-marker" data-line="3"></span><span class="markup heading 2 setext markdown"><span class="punctuation definition heading setext markdown">---</span></span></span>
-<span class="line-marker" data-line="4"></span><span class="meta block-level markdown"><span class="markup heading 1 markdown"><span class="punctuation definition heading begin markdown">#</span> </span><span class="markup heading 1 markdown"><span class="entity name section markdown">Movie Notes</span><span class="meta whitespace newline markdown">
-<span class="line-marker" data-line="5"></span></span></span></span>
-<span class="line-marker" data-line="6"></span><span class="meta paragraph markdown">I&#39;ve been rewatching movies from my past and 
-<span class="line-marker" data-line="7"></span>jotting down thoughts. This week&#39;s selection:
-<span class="line-marker" data-line="8"></span>
-<span class="line-marker" data-line="9"></span></span><span class="meta block-level markdown"><span class="markup heading 2 markdown"><span class="punctuation definition heading begin markdown">##</span> </span><span class="markup heading 2 markdown"><span class="entity name section markdown">The Matrix</span><span class="meta whitespace newline markdown">
-<span class="line-marker" data-line="10"></span></span></span></span>
-<span class="line-marker" data-line="11"></span><span class="meta paragraph markdown">It&#39;s hard to quantify the impact <span class="markup italic markdown"><span class="punctuation definition italic begin markdown">_</span>The Matrix<span class="punctuation definition italic end markdown">_</span></span>
-<span class="line-marker" data-line="12"></span>had on everything that came after it. But, it 
-<span class="line-marker" data-line="13"></span>can be summed up in one word:
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html markdown"><span class="meta block-level markdown"><span class="markup heading 1 markdown"><span class="punctuation definition heading begin markdown">#</span> </span><span class="markup heading 1 markdown"><span class="entity name section markdown">Movie Notes</span><span class="meta whitespace newline markdown">
+<span class="line-marker" data-line="2"></span></span></span></span>
+<span class="line-marker" data-line="3"></span><span class="meta paragraph markdown">I&#39;ve been rewatching movies from my past and 
+<span class="line-marker" data-line="4"></span>jotting down thoughts. This week&#39;s selection:
+<span class="line-marker" data-line="5"></span>
+<span class="line-marker" data-line="6"></span></span><span class="meta block-level markdown"><span class="markup heading 2 markdown"><span class="punctuation definition heading begin markdown">##</span> </span><span class="markup heading 2 markdown"><span class="entity name section markdown">The Matrix</span><span class="meta whitespace newline markdown">
+<span class="line-marker" data-line="7"></span></span></span></span>
+<span class="line-marker" data-line="8"></span><span class="meta paragraph markdown"><span class="meta image inline markdown"><span class="punctuation definition image begin markdown">![</span></span><span class="meta image inline description markdown">The movies poster for The Matrix from 1999</span><span class="meta image inline markdown"><span class="punctuation definition image end markdown">]</span></span><span class="meta image inline markdown"><span class="punctuation definition metadata begin markdown">(</span><span class="markup underline link image markdown">matrix-poster.jpg</span><span class="punctuation definition metadata end markdown">)</span></span>
+<span class="line-marker" data-line="9"></span>It&#39;s hard to quantify the impact <span class="markup italic markdown"><span class="punctuation definition italic begin markdown">_</span>The Matrix<span class="punctuation definition italic end markdown">_</span></span>
+<span class="line-marker" data-line="10"></span>had on everything that came after it. But, it 
+<span class="line-marker" data-line="11"></span>can be summed up in one word:
+<span class="line-marker" data-line="12"></span>
+<span class="line-marker" data-line="13"></span></span><span class="meta paragraph markdown">Profound. 
 <span class="line-marker" data-line="14"></span>
-<span class="line-marker" data-line="15"></span></span><span class="meta paragraph markdown">Profound. 
-<span class="line-marker" data-line="16"></span>
-<span class="line-marker" data-line="17"></span></span><span class="meta block-level markdown"><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> The Matrix is a system, Neo. 
-<span class="line-marker" data-line="18"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> That system is our enemy.
-<span class="line-marker" data-line="19"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> 
-<span class="line-marker" data-line="20"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> -- Morpheus
-<span class="line-marker" data-line="21"></span></span></span>
-<span class="line-marker" data-line="22"></span><span class="meta disable-markdown"><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="23"></span>  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>Open after the phone booth<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="24"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="25"></span>    I didn&#39;t catch the <span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span>she got out<span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span> 
-<span class="line-marker" data-line="26"></span>    line until the second viewing.
-<span class="line-marker" data-line="27"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="28"></span><span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="29"></span>
-<span class="line-marker" data-line="30"></span></span><span class="meta block-level markdown"><span class="markup heading 2 markdown"><span class="punctuation definition heading begin markdown">##</span> </span><span class="markup heading 2 markdown"><span class="entity name section markdown">Cube</span><span class="meta whitespace newline markdown">
-<span class="line-marker" data-line="31"></span></span></span></span>
-<span class="line-marker" data-line="32"></span><span class="meta paragraph markdown">One of the most original films I&#39;ve 
-<span class="line-marker" data-line="33"></span>seen. When it was released in 1997 
-<span class="line-marker" data-line="34"></span>it was way ahead of its time.</span></span></pre></div></div></details>
+<span class="line-marker" data-line="15"></span></span><span class="meta block-level markdown"><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> The Matrix is a system, Neo. 
+<span class="line-marker" data-line="16"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> That system is our enemy.
+<span class="line-marker" data-line="17"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> 
+<span class="line-marker" data-line="18"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> -- Morpheus
+<span class="line-marker" data-line="19"></span></span></span>
+<span class="line-marker" data-line="20"></span>
+<span class="line-marker" data-line="21"></span><span class="meta block-level markdown"><span class="markup heading 2 markdown"><span class="punctuation definition heading begin markdown">##</span> </span><span class="markup heading 2 markdown"><span class="entity name section markdown">Cube</span><span class="meta whitespace newline markdown">
+<span class="line-marker" data-line="22"></span></span></span></span>
+<span class="line-marker" data-line="23"></span><span class="meta paragraph markdown"><span class="meta image inline markdown"><span class="punctuation definition image begin markdown">![</span></span><span class="meta image inline description markdown">The movie poster for Cube from 1997</span><span class="meta image inline markdown"><span class="punctuation definition image end markdown">]</span></span><span class="meta image inline markdown"><span class="punctuation definition metadata begin markdown">(</span><span class="markup underline link image markdown">cube-poster.jpg</span><span class="punctuation definition metadata end markdown">)</span></span>
+<span class="line-marker" data-line="24"></span>One of the most original films I&#39;ve 
+<span class="line-marker" data-line="25"></span>seen. When it was released in 1997 
+<span class="line-marker" data-line="26"></span>it was way ahead of its time.</span></span></pre></div></div></details>
+
+<div class="markdown">
+<h1>Movie Notes</h1>
+<p>I've been rewatching movies from my past and
+jotting down thoughts. This week's selection:</p>
+<h2>The Matrix</h2>
+<p><img src="matrix-poster.jpg" alt="The movies poster for The Matrix from 1999" />
+It's hard to quantify the impact <em>The Matrix</em>
+had on everything that came after it. But, it
+can be summed up in one word:</p>
+<p>Profound.</p>
+<blockquote>
+<p>The Matrix is a system, Neo.
+That system is our enemy.</p>
+<p>-- Morpheus</p>
+</blockquote>
+<h2>Cube</h2>
+<p><img src="cube-poster.jpg" alt="The movie poster for Cube from 1997" />
+One of the most original films I've
+seen. When it was released in 1997
+it was way ahead of its time.</p>
+<div class="clear-float"></div>
+</div>
+
+
+
 
 <h4>Notes</h4>
 <ul>

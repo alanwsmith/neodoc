@@ -1,105 +1,104 @@
 {
-    "metadata": {
-	"created": "2026-12-12T10:15:00-04:00",
-	"template": "blog-post",
-	"title": "Movie Notes"
+  "metadata": {
+    "created": "2026-12-12T10:15:00-04:00",
+    "template": "blog-post",
+    "title": "Movie Notes"
+  },
+  "content": [
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "string",
+          "payload": "I've been rewatching movies from my past and jotting down thoughts. This week's selection:"
+        }
+      ]
     },
-    "content": [
-	{
-	    "type": "paragraph",
-	    "content": [
-		{
-		    "type": "string",
-		    "payload": "I've been rewatching movies from my past and jotting down thoughts. This week's selection:"
-		}
-	    ]
-	},
-	{
-	    "type": "movie-review",
-	    "title": "The Matrix",
-	    "directedBy": "The Wachowskis",
-	    "poster": "matrix-poster.jpg", 
-	    "posterAlt": "The movie poster for The Matrix from 1999",
-	    "rating": 5,
-	    "content": [
-		{
-		    "type": "paragraph",
-		    "content": [
-			{
-			    "type": "string",
-			    "payload": "It's hard to quantify the impact "
-			},
-			{
-			    "type": "emphasis",
-			    "class": "green",
-			    "payload": "The Matrix"
-			}
-			{
-			    "type": "string",
-			    "payload": " had on everything that came after it. But, it can be summed up in one word:"
-			}
-		    ]
-		},
-		{
-		    "type": "paragraph",
-		    "content": [
-			{
-			    "type": "string",
-			    "payload": "Profound."
-			}
-		    ]
-		},
-		{
-		    "type": "blockquote",
-		    "by": "Morpheus",
-		    "content": [
-			{
-			    "type": "paragraph",
-			    "content": [
-				{
-				    "type": "string",
-				    "payload": "The Matrix is a system, Neo. That system is our enemy."
-				}
-			    ]
-			}
-		    ]
-		},
-		{
-		    "type": "spoiler",
-		    "summary": "Open after the phone booth",
-		    "content": [
-			{
-			    "type": "paragraph",
-			    "content": [
-				{
-				    "type": "string",
-				    "payload": "I didn't catch the \"she got out\" line until the second viewing."
-				}
-			    ]
-			}
-		    ]
-		}
-	    ]
-	},
-	
-	{
-	    "type": "movie-review",
-	    "title": "Cube",
-	    "directedBy": "Vincenzo Natali",
-	    "poster": "cube-poster.jpg", 
-	    "posterAlt": "The movie poster for Cube from 1997",
-	    "rating": 5,
-	    "content": [
-		{
-		    "type": "paragraph",
-		    "content": [
-			{
-			    "type": "string",
-			    "payload": "One of the most original films I've seen. When it was released in 1997 it was way ahead of its time."
-			}
-		    ]
-		}
-	    ]
-	}
-    ]
+    {
+      "type": "movie-review",
+      "title": "The Matrix",
+      "directedBy": "The Wachowskis",
+      "poster": "matrix-poster.jpg",
+      "posterAlt": "The movie poster for The Matrix from 1999",
+      "rating": 5,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "string",
+              "payload": "It's hard to quantify the impact "
+            },
+            {
+              "type": "emphasis",
+              "class": "green",
+              "payload": "The Matrix"
+            },
+            {
+              "type": "string",
+              "payload": " had on everything that came after it. But, it can be summed up in one word:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "string",
+              "payload": "Profound."
+            }
+          ]
+        },
+        {
+          "type": "blockquote",
+          "by": "Morpheus",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "string",
+                  "payload": "The Matrix is a system, Neo. That system is our enemy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "spoiler",
+          "summary": "Open after the phone booth",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "string",
+                  "payload": "I didn't catch the \"she got out\" line until the second viewing."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "movie-review",
+      "title": "Cube",
+      "directedBy": "Vincenzo Natali",
+      "poster": "cube-poster.jpg",
+      "posterAlt": "The movie poster for Cube from 1997",
+      "rating": 5,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "string",
+              "payload": "One of the most original films I've seen. When it was released in 1997 it was way ahead of its time."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
