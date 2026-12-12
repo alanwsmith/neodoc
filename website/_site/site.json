@@ -2,7 +2,7 @@
   "bittyURL": "/scripts.raw/bitty/bitty-9.0.0-beta1.source.js",
   "domain": "neodoc.style",
   "openGraph": {
-    "description": "portable, plain text content for the atmosphere",
+    "description": "plain text content with metadata",
     "image": "/og-image.jpg"
   },
   "rootURL": "https://neodoc.style",

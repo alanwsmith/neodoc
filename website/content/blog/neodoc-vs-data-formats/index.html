@@ -1,0 +1,603 @@
+== extends "/templates.inc/switches/default.html"
+
+
+== block toml
+title = "Neodoc Compared to Other Formats"
+created = 2026-12-12T09:57:00-04:00
+published = 2026-12-12T09:57:00-04:00
+status = "draft"
+== endblock
+
+
+== block styles
+
+
+.blog-post {
+  background-color: #334455;
+  border: 1px solid #888;
+  border-radius: 0.5rem;
+  padding: 1.4rem;
+
+  blockquote {
+    margin-inline: 2.2rem;
+    padding-left: 1.4rem;
+    border-inline: 3px solid #aaa;
+    .attribution {
+      padding-right: 0.5rem;
+      text-align: right;
+    }
+  }
+
+  .created { 
+    color: #888;
+    margin: 0;
+  }
+  h1 {
+    font-size: 2.1rem;
+  }
+}
+
+.blog-post > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, var(--default-flow));
+}
+
+.directed-by {
+  color: #888;
+  padding-bottom: 0.6rem;
+}
+
+.green {
+  color: green;
+}
+
+.movie-review {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 8rem 1fr;
+}
+
+.movie-review > .content > .prose > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, var(--default-flow));
+}
+
+.poster {
+  img {
+    border-radius: 0.3rem;
+    border: 1px solid #aaa;
+    max-width: 100%;
+  }
+}
+
+.top-line {
+  border-bottom: 1px solid #888;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  h2 {
+    border: 0;
+    color: #aba;
+  }
+  > div {
+    text-align: right;
+    font-size: 1.3rem;
+    color: #aba;
+  }
+}
+
+== endblock
+
+
+
+== block content
+== filter md
+
+Content requires a format. A way
+for apps to store, access, and 
+display it. HTML, JSON, YAML, and Markdown are 
+options. Neodoc is another. This post
+looks at each with a focus on 
+portability and ease of use when 
+working with them directly in a text
+editor to generate HTML. 
+
+## HTML [Source and Target]
+
+Our goal is to produce HTML. One
+option is to eliminate the 
+middle man and write the HTML
+directly. Take this post of movie reviews
+for example:
+
+
+<details><summary>Expand HTML Example</summary>
+== filter highlight("html")
+== include dir() + "/includes/html.html"
+== endfilter
+</details>
+
+Here's what it looks like:
+
+== endfilter
+
+
+== include dir() + "/includes/html.html"
+
+
+== filter md
+
+
+#### Notes
+
+- This is as straight forward as you can
+get. HTML with some CSS
+classes that correspond to a stylesheet
+for design.
+- There's no translations required. Just display
+the HTML directly in the app and you're
+all set. 
+- The content is fully embedded in
+the layout. Other apps would be
+stuck with the same design unless
+they built a custom parser to 
+extract the content. 
+- Changing the layout of repeated
+content elements requires adjusting
+them all individually (e.g. reversing
+the position of the poster and text
+block for each movie review in the HTML).
+
+
+
+
+
+
+
+
+
+
+
+
+
+### JSON
+== endfilter
+
+<details>
+  <summary>Expand JSON Example</summary>
+
+== filter highlight("json")
+
+{
+  "metadata": {
+    "created": "2026-12-12T10:15:00-04:00",
+    "template": "blog-post"
+  },
+  "content": [
+    {
+      "type": "title",
+      "payload": "Movie Notes"
+    },
+    {
+      "type": "paragraph",
+      "payload": "I've been rewatching movies from my past and jotting down thoughts. This week's selection:"
+    },
+    {
+      "type": "movie-review",
+      "directedBy": "The Wachowskis",
+      "image": "matrix-poster.jpg",
+      "rating": 5,
+      "content": [
+        {
+	  "type": "title",
+	  "payload": "The Matrix"
+	},
+	{
+	  "type": "paragraphs",
+	  "payload": [
+            "It's hard to quantify the impact <em>The Matrix</em> had on everything that came after it. But, it can be summed up in one word:",
+            "Profound."
+          ]
+	},
+	{
+          "type": "blockquote",
+          "by": "Morpheus",
+          "payload": "The Matrix is a system, Neo. That system is our enemy."
+	},
+	{
+	"type": "spoiler",
+	"summary": "Open after the phone booth",
+	"content": [
+	    {
+	      "type": "paragraph",
+	      "payload": "I didn't catch the \"she got out\" line until the second viewing."
+	    }
+	]
+      }, 
+      {
+        "type": "movie-review",
+        "directedBy": "Vincenzo Natali",
+        "image": "cube-poster.jpg"
+        "rating: 5,
+        "content": [
+          {
+            "type": "title",
+            "payload": "Cube"
+          },
+          {
+            "type": "paragraph",
+            "payload": "One of the most original films I've seen. When it was released in 1997 it was way ahead of its time."
+          }
+        ]
+      }
+    ]
+}
+
+== endfilter
+  
+</details>
+
+== filter md
+
+#### Notes 
+
+- JSON is readable and editable in text editors, 
+but the experience is tedious from prose. Content
+has to be inside a quoted string which requires
+significant escaping and long lines. 
+- JSON provides the ability to house metadata for
+any given snippet of content. But, there's
+no standard schema. While parsers can be set up 
+for any JSON format, each one requires custom work.
+- Formatting inline spans of JSON requires
+embedding HTML, secondary parsing (e.g. with Markdown), 
+or an advanced schema that breaks content into snippets
+that can have their own metadata. 
+
+    Embedding HTML breaks the separation of concerns
+between content and layout. Secondary parsing 
+provides the separation at the cost of the additional
+step. Using a more advanced schema alleviates both
+issues without much cost since each type of JSON
+has to have a custom parser regardless. 
+
+    The example, uses embedded HTML arond <code>The Matrix</code> 
+for the sake of space. An example with a custmo schema 
+looks like this:
+
+<details>
+      <summary>Expand Example</summary>
+<pre class="code-block">
+{
+  "type": "paragraphs",
+  "content": [
+    [
+      {
+        "type": "string",
+        "payload": "It's hard to quantify the impact "
+      },   
+      { 
+        "type": "emphasis",
+        "payload": "The Matrix"
+      },
+      {
+        "type": "string",
+        "payload": "had on everything that came after it. But, it can be summed up in one word:"
+      }
+    ],
+    [
+      {
+        "type": "string",
+        "payload": "Profound"
+      }
+    ]
+  ]
+},
+</pre>
+    </details>
+
+
+
+
+
+
+
+== endfilter
+
+
+
+<h2>YAML</h2>
+
+<details>
+  <summary>Expand YAML Example</summary>
+
+== filter highlight("yaml")
+metadata:
+  created: 2026-12-12T10:15:00-04:00
+  template: blog-post
+content:
+-
+  type: title
+  payload: Movie Notes
+-
+  type: paragraphs
+  payload: >
+    I've been rewatching movies from my 
+    past and jotting down thoughts. This 
+    week's selection:
+- 
+  type: movieReview
+  directedBy: The Wachowskis
+  image: matrix-poster.jpg
+  rating: 5
+  content:
+  -
+    type: title
+    payload: The Matrix
+  -
+    type: paragraphs
+    payload: >
+      It's hard to quantify the impact 
+      <em>The Matrix</em> had on everything 
+      that came after it. But, it can be 
+      summed up in one word:
+      
+      Profound.
+  -
+    type: blockquote
+    by: Morpheus
+    payload: >
+      The Matrix is a system, Neo. 
+      That system is our enemy.
+  - 
+    type: spoiler
+    summary: Open after the phone booth
+    content:
+    -
+      type: paragraphs
+      payload: >
+        I didn't catch the "she got out" line until 
+        the second viewing.
+- 
+  type: movieReview
+  directedBy: Vincenzo Natali
+  image: cube-poster.jpg
+  rating: 5
+  content:
+  -
+    type: title
+    payload: Cube
+  - 
+    type: paragraphs
+    payload: >
+      One of the most original films I've 
+      seen. When it was released in 1997 
+      it was way ahead of its time. 
+
+
+== endfilter
+
+</details>
+
+
+== filter md
+#### Notes
+
+- YAML offers an improvement over JSON
+in terms of readabilty. Content strings
+can be split across multiple lines
+with no extra effort. They don't require
+extra escapping for quotes either. 
+- One stumbling block with YAML is that
+white space affects the structure. 
+Items have to be tabbed over properly 
+to populate correctly. 
+- There's no native inline formatting
+in YAML. Content blocks need to be
+passed through another parser (e.g.
+Markdown), or have HTML embedded
+in them for alteration. Using
+a secondary parser maintains the
+separation of concerns between content
+and layout. Embedded HTML does not. 
+- As with JSON, there's no standardized
+schema for storing content. Each 
+schema requires its own parser. 
+
+
+
+
+
+== endfilter
+
+
+<h2>Markdown</h2>
+
+<details><summary>Expand Markdown Example</summary>
+== filter highlight("md")
+created: 2026-12-12T10:15:00-04:00
+template: blog-post
+---
+# Movie Notes
+
+I've been rewatching movies from my past and 
+jotting down thoughts. This week's selection:
+
+## The Matrix
+
+It's hard to quantify the impact _The Matrix_
+had on everything that came after it. But, it 
+can be summed up in one word:
+
+Profound. 
+
+> The Matrix is a system, Neo. 
+> That system is our enemy.
+> 
+> -- Morpheus
+
+<details>
+  <summary>Open after the phone booth</summary>
+  <p>
+    I didn't catch the &quot;she got out&quot; 
+    line until the second viewing.
+  </p>
+</details>
+
+## Cube
+
+One of the most original films I've 
+seen. When it was released in 1997 
+it was way ahead of its time. 
+== endfilter
+</details>
+
+== filter md
+#### Notes
+- Markdown provides a standardized 
+format for parsing. No custom schema
+detection required. 
+- The format provides basic inline
+formatting syntax (e.g. emphasis and bold
+text) that maintains a separation 
+of concernts between content and
+layout. 
+- Additional inline formatting requires
+embedding HTML that breaks the separation
+(e.g. using span tags when you want to 
+change the color of text like: `<em class="green">The Matrix</em>`
+- Markdown doesn't provide a way to 
+add metadata to content. For instance, 
+the example doesn't contain the directors,
+image, or rating for the movies. They could be
+included as content, but that would lock
+them in to being used as paragraphs 
+at specific points in the layout (e.g.
+the `-- Morpheus` paragraph in the blockquote).
+
+    The metadata could be added to the
+YAML front matter, but that would 
+require setting up custom parsing and
+output handling for the values. 
+- Native Markdown is limited to just 
+a few types of block content. HTML can 
+be embedded for other content but
+doing so locks the content into the design. 
+
+
+== endfilter
+
+<h2>Neodoc</h2>
+
+<details><summary>Expand Neodoc Example</summary>
+
+<pre class="code-block">
+<strong>-- title</strong>
+
+Movie Notes
+
+I've been rewatching movies from my past and 
+jotting down thoughts. This week's selection:
+
+<strong>-- movie-review/
+-- directed-by: The Wachowskis
+-- image: matrix-poster.jpg
+-- rating: 5</strong>
+
+  The Matrix
+
+  It's hard to quantify the impact 
+  //The Matrix|class: green//
+  had on everything that came after it. But, it 
+  can be summed up in one word:
+
+  Profound. 
+
+  <strong>-- blockquote
+  -- by: Morpheus</strong>
+
+  The Matrix is a system, Neo. 
+  That system is our enemy.
+
+  <strong>-- spoiler:
+  -- summary: Open after the phone booth</strong>
+
+  I didn't catch the "she got out" line until 
+  the second viewing.
+
+<strong>-- movie-review/
+-- directed-by: Vincenzo Natali
+-- image: cube-poster.jpg
+-- rating: 5</strong>
+
+  Cube
+
+  One of the most original films I've 
+  seen. When it was released in 1997 
+  it was way ahead of its time. 
+
+<strong>-- /move-review</strong>
+
+
+<strong>-- metadata
+-- created: 2026-12-12T10:15:00-04:00
+-- template: blog-post</strong>
+</pre>
+
+</details>
+
+
+== filter md
+#### Notes
+Neodoc was designed specifically to
+address the frictions listed in the
+examples above. To wit:
+
+
+- Neodoc's primary requirement is to
+produce full-featured, customizable output
+from a standardized format.
+It's goal is to be easy to use. But,
+the goal doesn't override the
+requirement.
+
+- Neodoc is comprised of a format, 
+a parser, and a template rendering
+engine. The parser provides a de facto 
+schema standardization of the format.
+The output is a standardized AST.
+No additional customization is required 
+to parse any given Neodoc file. 
+
+    Apps can use the AST independently
+or utilize the built-in rendering
+engine with a default set of templates. 
+Custom templates can be added and/or used to override
+the defaults to provide complete
+control of the output. 
+
+- The format provides a complete
+separation of concerns between the
+content and the layout. 
+
+    Metadata can be added at the
+page level (via a `-- metadata`
+section), the section level, 
+or in inline spans 
+
+    For instance
+
+    `//The Matrix|class: green//`
+
+    uses the `//` shorthand for an
+emphasis span and adds CSS
+to it with `|class: green`. 
+
+- Sections can be nested.  
+
+- White space formatting does not impact 
+parsing (e.g. tabbing nested content 
+over for readability does not affect
+the output).
+
+
+
+== endfilter
+== endblock
