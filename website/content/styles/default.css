@@ -117,10 +117,13 @@ footer.default {
 
 h1 {
   font-size: 3.4rem;
+  line-height: 3.2rem;
 }
 
 h2 {
   border-bottom: var(--default-base-border);
+  font-size: 2.4rem;
+  line-height: 2.2rem;
 }
 
 h3 {

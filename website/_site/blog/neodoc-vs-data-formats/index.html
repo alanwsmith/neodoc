@@ -23,8 +23,9 @@
   padding: 1.4rem;
 
   blockquote {
-    margin-inline: 2.2rem;
-    padding-left: 1.4rem;
+    background-color: #445566;
+    margin-left: 2.2rem;
+    padding: 1.2rem;
     border-inline: 3px solid #aaa;
     .attribution {
       padding-right: 0.5rem;
@@ -341,8 +342,22 @@ them all individually (e.g. reversing
 the position of the poster and text
 block for each movie review in the HTML).</li>
 </ul>
-<h2>Other Formats</h2>
+<h2>Data Formats</h2>
+<p>Working with HTML directly gets tedious.
+It also locks the content inside
+a layout in a way that's tough
+to separate. We can use data
+storage formats like JSON and YAML as an
+alternative.</p>
 <h3>JSON</h3>
+<p>JSON is a data format that can be edited
+from a text editor (as opposed to things
+like SQLite or PostgreSQL data files).
+There's an infinite number of ways to store
+content in a JSON to produce our target
+output. This is one approach
+that provides the granularity necessary
+to output our target HTML.</p>
 
 <details>
   <summary>Expand JSON Example</summary>
