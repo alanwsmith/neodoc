@@ -54,7 +54,8 @@ formats that can store the content
 necessary to generate our HTML. 
 But, we have the options of cutting out 
 the middleman and working with the HTML directly. 
-The following points apply:
+
+__Details:__
 
 - This is as straight forward as you can
 get. Content embedded in HTML tags to 
@@ -113,7 +114,7 @@ embedding any HTML in the source.
 
 == filter md
 
-This approach gives us the following:
+__Details:__
 
 - Content is readable and editable in text editors, 
 but the experience is tedious. Text
@@ -135,12 +136,23 @@ on a schema or create separate
 parsers for each schema they
 want to ingest. 
 
+### YAML
+
+YAML is similar to JSON in that there's
+an infinite number of ways to structure
+it to house content. This approach
+stores the content in a structure
+that can produce the target HTML
+without HTML embedded in the source. 
+
 
 == endfilter
 
 
 
-<h2>YAML</h2>
+
+
+
 
 <details>
   <summary>Expand YAML Example</summary>
@@ -153,28 +165,29 @@ want to ingest.
 
 
 == filter md
-#### Notes
+__Details:__
+
+- YAML is similar to JSON in that
+it stores content independent from 
+layout and supports metadata. 
+
+    Also like JSON, there's
+no generalized content storage format
+for YAML. Portability requires
+apps to either agree on a standardized
+schema or create processes to 
+adapt to each one they work with. 
 
 - YAML offers an improvement over JSON
 in terms of readabilty. Content strings
 can be split across multiple lines
 with no extra effort. They don't require
 extra escapping for quotes either. 
+
 - One stumbling block with YAML is that
 white space affects the structure. 
-Items have to be tabbed over properly 
+Items have to be tabbed properly 
 to populate correctly. 
-- Inline formatting in YAML requires
-the same slicing of content that
-JSON does to produce the emphasised 
-green text. As with JSON, HTML
-could be embedded, but that defeates
-the separation of concerns. 
-- As with JSON, there's no standardized
-schema for storing content. Each 
-schema requires its own parser. 
-
-
 
 
 

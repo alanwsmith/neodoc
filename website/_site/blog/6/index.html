@@ -381,8 +381,8 @@ rendered:</p>
 formats that can store the content
 necessary to generate our HTML.
 But, we have the options of cutting out
-the middleman and working with the HTML directly.
-The following points apply:</p>
+the middleman and working with the HTML directly.</p>
+<p><strong>Details:</strong></p>
 <ul>
 <li>
 <p>This is as straight forward as you can
@@ -538,7 +538,7 @@ embedding any HTML in the source.</p>
 <span class="line-marker" data-line="104"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>  
 </details>
 
-<p>This approach gives us the following:</p>
+<p><strong>Details:</strong></p>
 <ul>
 <li>
 <p>Content is readable and editable in text editors,
@@ -565,10 +565,19 @@ parsers for each schema they
 want to ingest.</p>
 </li>
 </ul>
+<h3>YAML</h3>
+<p>YAML is similar to JSON in that there's
+an infinite number of ways to structure
+it to house content. This approach
+stores the content in a structure
+that can produce the target HTML
+without HTML embedded in the source.</p>
 
 
 
-<h2>YAML</h2>
+
+
+
 
 <details>
   <summary>Expand YAML Example</summary>
@@ -664,8 +673,19 @@ want to ingest.</p>
 </details>
 
 
-<h4>Notes</h4>
+<p><strong>Details:</strong></p>
 <ul>
+<li>
+<p>YAML is similar to JSON in that
+it stores content independent from
+layout and supports metadata.</p>
+<p>Also like JSON, there's
+no generalized content storage format
+for YAML. Portability requires
+apps to either agree on a standardized
+schema or create processes to
+adapt to each one they work with.</p>
+</li>
 <li>
 <p>YAML offers an improvement over JSON
 in terms of readabilty. Content strings
@@ -676,21 +696,8 @@ extra escapping for quotes either.</p>
 <li>
 <p>One stumbling block with YAML is that
 white space affects the structure.
-Items have to be tabbed over properly
+Items have to be tabbed properly
 to populate correctly.</p>
-</li>
-<li>
-<p>Inline formatting in YAML requires
-the same slicing of content that
-JSON does to produce the emphasised
-green text. As with JSON, HTML
-could be embedded, but that defeates
-the separation of concerns.</p>
-</li>
-<li>
-<p>As with JSON, there's no standardized
-schema for storing content. Each
-schema requires its own parser.</p>
 </li>
 </ul>
 
