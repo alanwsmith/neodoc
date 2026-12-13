@@ -47,8 +47,11 @@ a:hover {
   border: var(--default-accent-border);
   border-radius: var(--default-border-radius);
   font-size: 0.93rem;
-  margin: var(--default-margin);
   padding: var(--default-padding);
+}
+
+pre {
+  white-space: pre-wrap;
 }
 
 
