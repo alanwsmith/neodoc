@@ -33,7 +33,7 @@ couple content to a specific layout.
 
 Content requires a format. A way
 for apps to store, access, and 
-make it available for disply.
+make it available for display.
 HTML, JSON, YAML, and Markdown are 
 options. Neodoc is another. This post
 looks at each with a focus on 
@@ -49,7 +49,7 @@ exactly this HTML for a movie
 review blog post:
 
 
-<details><summary>Expand HTML Example</summary>
+<details><summary>View HTML Example</summary>
 == filter highlight("html")
 == include dir() + "/includes/html.html"
 == endfilter
@@ -114,14 +114,14 @@ content in JSON to produce our target
 HTML output. This is one approach
 focused on portability. Specifically, 
 it provides the granularity necessary 
-to output our target HTML witout
+to output our target HTML without
 embedding any HTML in the source. 
 
 
 == endfilter
 
 <details>
-  <summary>Expand JSON Example</summary>
+  <summary>View JSON Example</summary>
 
 == filter highlight("json")
 == include dir() + "/includes/json.json"
@@ -155,7 +155,7 @@ over its the way it displays the content.
 - Metadata can be associated with any
 piece of content and used in
 output displays/views. For example, 
-the `rating` for each `movie-reivew`
+the `rating` for each `movie-review`
 is an integer. It can be used to display
 a specific number of stars or 
 formatted as text like <em>5 out of 5</em>.
@@ -183,7 +183,7 @@ without HTML embedded in the source.
 
 
 <details>
-  <summary>Expand YAML Example</summary>
+  <summary>View YAML Example</summary>
 
 == filter highlight("yaml")
 == include dir() + "/includes/yaml.yaml"
@@ -207,10 +207,10 @@ schema or create processes to
 adapt to each one they work with. 
 
 - YAML offers an improvement over JSON
-in terms of readabilty. Content strings
+in terms of readability. Content strings
 can be split across multiple lines
 with no extra effort. They don't require
-extra escapping for quotes either. 
+extra escaping for quotes either. 
 
 - Unlike JSON, white space in YAML
 is significant. Individual pieces 
@@ -218,7 +218,7 @@ of data have to be tabbed
 properly to populate correctly. 
 Incorrect positioning prevents
 files from being parsed and
-renders their content unuasble. 
+renders their content unusable. 
 
 
 ## Markdown
@@ -227,7 +227,7 @@ JSON and YAML can both be read and
 updated in a text editor. But, it's
 not fun. Those formats are designed
 primarily for machine usage with
-human interaction religated to 
+human interaction relegated to 
 a lower priority. 
 
 Markdown is designed to put the
@@ -240,7 +240,7 @@ review post:
 
 == endfilter
 
-<details><summary>Expand Markdown Example</summary>
+<details><summary>View Markdown Example</summary>
   <pre class="code-block">
 == include dir() + "/includes/markdown.md"
   </pre>
@@ -268,7 +268,7 @@ be applied to the HTML output
 during generation. It's pretty much
 going to look like this:</p>
 
-<details><summary>Expand Markdown HTML</summary>
+<details><summary>View Markdown HTML</summary>
 == filter highlight("html")
 == filter md
 == include dir() + "/includes/markdown.md"
@@ -278,7 +278,7 @@ going to look like this:</p>
 
 <p>That's a far cry from our target HTML:</p>
 
-<details><summary>Expanded Target HTML</summary>
+<details><summary>View Target HTML</summary>
 == filter highlight("html")
 == include dir() + "/includes/html.html"
 == endfilter
@@ -287,7 +287,7 @@ going to look like this:</p>
 <p>Which, as a reminder, looks like this when
 rendered:</p>
 
-<details><summary>Expand Target HTML View</summary>
+<details><summary>View Target HTML View</summary>
 == include dir() + "/includes/html.html"
 </details>
 
@@ -311,7 +311,7 @@ to ensure apps maintain control of
 their displays. 
 
 - Transforming Markdown is more straight
-forward than JSON and YAML becasue the format
+forward than JSON and YAML because the format
 is standardized. There's no need
 for custom parsers. 
 
@@ -324,10 +324,10 @@ view.
 
 - Markdown has some inline formatting 
 features. They include marking text for
-emphais which is being used for 
+emphasis which is being used for 
 "The Matrix" in the body text. 
 However, it doesn't provide a way to apply additional 
-classes to the emphasised span. 
+classes to the emphasized span. 
 So, we can't apply the green style to it.  
 
 - Markdown content is based on blocks that
@@ -354,7 +354,7 @@ to differentiate it.
 
 Adding metadata to a block of YAML front
 matter is an option. Doing so complicates
-portablity though. A map that translates
+portability though. A map that translates
 the metadata's to its proper 
 output locations has to be created for
 each metadata schema. 
@@ -376,7 +376,7 @@ JSON AST in a standardized schema.
 - Neodoc provides native blocks/sections
 for every block level HTML tag. 
 
-- Neodoc accomodates additional 
+- Neodoc accommodates additional 
 blocks/sections that provided standardized
 functionality (e.g. `spoiler` and 
 `content-warning` blocks/sections
@@ -405,7 +405,7 @@ Neodoc format:
 
 == endfilter
 
-<details><summary>Expand Neodoc Example</summary>
+<details><summary>View Neodoc Example</summary>
 <pre class="code-block">
 == include dir() + "/includes/neodoc.neo"
 </pre>
@@ -443,7 +443,7 @@ the AT Proto Atmosphere.
 ### Endnotes
 
 - Neodoc consists of the format, 
-a parser that prodcues ASTs, 
+a parser that produces ASTs, 
 and a rending engine that combines 
 the ASTs with templates to generate 
 output. 
@@ -455,7 +455,7 @@ the ASTs directly).
 - The rendering engine provides
 built-in templates for HTML 
 elements and quality of life
-improvements like spoiles and
+improvements like spoilers and
 content warnings. 
 
 - The built-in templates can 
@@ -465,11 +465,6 @@ output. Producing the target
 movie review post HTML would
 be accomplished through the
 use of these custom templates. 
-
-
-
-
-
 
 == endfilter
 == endblock

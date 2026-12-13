@@ -14,7 +14,11 @@
 
 
 <style>
-    .blog-post {
+    summary {
+    color: goldenrod;
+}
+
+.blog-post {
   background-color: #334455;
   border: 1px solid #888;
   border-radius: 0.5rem;
@@ -229,7 +233,7 @@ couple content to a specific layout.</p>
 <h2>Intro</h2>
 <p>Content requires a format. A way
 for apps to store, access, and
-make it available for disply.
+make it available for display.
 HTML, JSON, YAML, and Markdown are
 options. Neodoc is another. This post
 looks at each with a focus on
@@ -241,7 +245,7 @@ editor to generate HTML.</p>
 In fact, our goal is to produce
 exactly this HTML for a movie
 review blog post:</p>
-<details><summary>Expand HTML Example</summary>
+<details><summary>View HTML Example</summary>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">blog-post</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">created</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
@@ -430,11 +434,11 @@ content in JSON to produce our target
 HTML output. This is one approach
 focused on portability. Specifically,
 it provides the granularity necessary
-to output our target HTML witout
+to output our target HTML without
 embedding any HTML in the source.</p>
 
 <details>
-  <summary>Expand JSON Example</summary>
+  <summary>View JSON Example</summary>
 
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source json"><span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
 <span class="line-marker" data-line="2"></span>  <span class="meta structure dictionary key json"><span class="string quoted double json"><span class="punctuation definition string begin json">&quot;</span>metadata<span class="punctuation definition string end json">&quot;</span></span></span><span class="meta structure dictionary value json"><span class="punctuation separator dictionary key-value json">:</span> <span class="meta structure dictionary json"><span class="punctuation section dictionary begin json">{</span>
@@ -567,7 +571,7 @@ over its the way it displays the content.</p>
 <p>Metadata can be associated with any
 piece of content and used in
 output displays/views. For example,
-the <code>rating</code> for each <code>movie-reivew</code>
+the <code>rating</code> for each <code>movie-review</code>
 is an integer. It can be used to display
 a specific number of stars or
 formatted as text like <em>5 out of 5</em>.</p>
@@ -593,7 +597,7 @@ without HTML embedded in the source.</p>
 
 
 <details>
-  <summary>Expand YAML Example</summary>
+  <summary>View YAML Example</summary>
 
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="source yaml"><span class="string unquoted plain out yaml"><span class="entity name tag yaml">metadata</span></span><span class="punctuation separator key-value mapping yaml">:</span>
 <span class="line-marker" data-line="2"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">created</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant other timestamp yaml">2026-12-12T10:15:00-04:00</span>
@@ -701,10 +705,10 @@ adapt to each one they work with.</p>
 </li>
 <li>
 <p>YAML offers an improvement over JSON
-in terms of readabilty. Content strings
+in terms of readability. Content strings
 can be split across multiple lines
 with no extra effort. They don't require
-extra escapping for quotes either.</p>
+extra escaping for quotes either.</p>
 </li>
 <li>
 <p>Unlike JSON, white space in YAML
@@ -713,7 +717,7 @@ of data have to be tabbed
 properly to populate correctly.
 Incorrect positioning prevents
 files from being parsed and
-renders their content unuasble.</p>
+renders their content unusable.</p>
 </li>
 </ul>
 <h2>Markdown</h2>
@@ -721,7 +725,7 @@ renders their content unuasble.</p>
 updated in a text editor. But, it's
 not fun. Those formats are designed
 primarily for machine usage with
-human interaction religated to
+human interaction relegated to
 a lower priority.</p>
 <p>Markdown is designed to put the
 human editor first. It's
@@ -730,7 +734,7 @@ For instance, this example provides
 the basic content for our movie
 review post:</p>
 
-<details><summary>Expand Markdown Example</summary>
+<details><summary>View Markdown Example</summary>
   <pre class="code-block">
 # Movie Notes
 
@@ -815,7 +819,7 @@ be applied to the HTML output
 during generation. It's pretty much
 going to look like this:</p>
 
-<details><summary>Expand Markdown HTML</summary>
+<details><summary>View Markdown HTML</summary>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>I&#39;ve been rewatching movies from my past and
@@ -843,7 +847,7 @@ going to look like this:</p>
 
 <p>That's a far cry from our target HTML:</p>
 
-<details><summary>Expanded Target HTML</summary>
+<details><summary>View Target HTML</summary>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">blog-post</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">created</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
@@ -916,7 +920,7 @@ going to look like this:</p>
 <p>Which, as a reminder, looks like this when
 rendered:</p>
 
-<details><summary>Expand Target HTML View</summary>
+<details><summary>View Target HTML View</summary>
 <div class="blog-post">
   <h1>Movie Notes</h1>
   <div class="created">Dec. 12, 2026</div>
@@ -1005,7 +1009,7 @@ their displays.</p>
 </li>
 <li>
 <p>Transforming Markdown is more straight
-forward than JSON and YAML becasue the format
+forward than JSON and YAML because the format
 is standardized. There's no need
 for custom parsers.</p>
 </li>
@@ -1020,10 +1024,10 @@ view.</p>
 <li>
 <p>Markdown has some inline formatting
 features. They include marking text for
-emphais which is being used for
+emphasis which is being used for
 &quot;The Matrix&quot; in the body text.
 However, it doesn't provide a way to apply additional
-classes to the emphasised span.
+classes to the emphasized span.
 So, we can't apply the green style to it.</p>
 </li>
 <li>
@@ -1054,7 +1058,7 @@ to differentiate it.</p>
 </ul>
 <p>Adding metadata to a block of YAML front
 matter is an option. Doing so complicates
-portablity though. A map that translates
+portability though. A map that translates
 the metadata's to its proper
 output locations has to be created for
 each metadata schema.</p>
@@ -1078,7 +1082,7 @@ JSON AST in a standardized schema.</p>
 for every block level HTML tag.</p>
 </li>
 <li>
-<p>Neodoc accomodates additional
+<p>Neodoc accommodates additional
 blocks/sections that provided standardized
 functionality (e.g. <code>spoiler</code> and
 <code>content-warning</code> blocks/sections
@@ -1109,7 +1113,7 @@ blocks/sections and inline spans.</p>
 <p>As an example, here's our movie review post in
 Neodoc format:</p>
 
-<details><summary>Expand Neodoc Example</summary>
+<details><summary>View Neodoc Example</summary>
 <pre class="code-block">
 <strong>-- title</strong>
 
@@ -1195,7 +1199,7 @@ the AT Proto Atmosphere.</p>
 <ul>
 <li>
 <p>Neodoc consists of the format,
-a parser that prodcues ASTs,
+a parser that produces ASTs,
 and a rending engine that combines
 the ASTs with templates to generate
 output.</p>
@@ -1209,7 +1213,7 @@ the ASTs directly).</p>
 <p>The rendering engine provides
 built-in templates for HTML
 elements and quality of life
-improvements like spoiles and
+improvements like spoilers and
 content warnings.</p>
 </li>
 <li>
@@ -1232,7 +1236,7 @@ use of these custom templates.</p>
   &copy; 2026 <a href="https://bsky.app/profile/neodoc.style">Neodoc.Style</a>
 </footer>
     <div>
-      id = "01/nh/tm/nc"
+      
     </div>
     <div class="page-templates" hidden>
       <bitty-9 data-connect="/bits.raw/default.js"></bitty-9>

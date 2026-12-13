@@ -128,6 +128,19 @@ organization. I'm simply throwing
 stuff at the top of the list as they 
 come do mind.
 
+[] Standardize on ``site.XXX`` for site
+data and ``page.XXX`` for page data in
+the data objects. 
+
+[] For the ``site.XXX`` data, transform
+file names to replace dots with underscores
+so that dot notation can be used
+to access values. (e.g. ``site.config_json.title``
+would get the value from the ``title`` key
+in the ``config.json`` file at the
+root of the site. 
+
+
 [] Add a ``-- micro`` default section
 for micro blog posts. 
 
@@ -179,7 +192,7 @@ into the template engine for output.
 
 [] Use ``-- template`` for inilne neoj templates
 and ``-- html-template`` to output
-``<template>`` elements. 
+__template__ elements. 
 
 
 [] Create default ``-- json-table`` section
@@ -1319,7 +1332,7 @@ via: >>https://bsky.app/profile/did:plc:revjuqmkvrw6fnkxppqtszpv>>
   &copy; 2026 <a href="https://bsky.app/profile/neodoc.style">Neodoc.Style</a>
 </footer>
     <div>
-      id = "01/n6/ft/kg"
+      
     </div>
     <div class="page-templates" hidden>
       <bitty-9 data-connect="/bits.raw/default.js"></bitty-9>
