@@ -22,9 +22,8 @@
 
   blockquote {
     background-color: #445566;
-    margin-left: 2.2rem;
-    padding: 1.2rem;
     border: 3px solid #aaa;
+    padding: 0.9rem;
     border-radius: 0.4rem;
     .attribution {
       padding-right: 0.5rem;
@@ -113,9 +112,12 @@
   margin-bottom: 2.8rem;
   border-left: 8px solid #565;
   border-top: 3px solid #565;
-  padding-left: 0.8rem;
+  border-right: 1px solid #565;
+  border-bottom: 1px solid #565;
+  padding: 0.8rem;
   border-start-start-radius: 0.7rem;
   padding-top: 0.8rem;
+  background-color: #344;
 }
 
 .movie-review > .content > .prose > :where(:not(:first-child)) {
@@ -123,6 +125,7 @@
 }
 
 .poster {
+    padding-top: 0.4rem;
   img {
     border-radius: 0.3rem;
     border: 1px solid #aaa;
@@ -214,9 +217,20 @@
     <h1>Comparing Neodoc to Other Formats</h1>
   </hgroup>
 
+<h2>TL;DR</h2>
+<p>Neodoc is a plain text content format that
+sits between Markdown and data formats
+like JSON/YAML. The format is standardized.
+Parsing it produces a standardized AST.
+It provides the ability to generate
+any output without embedding HTML
+in the source that would otherwise
+couple content to a specific layout.</p>
+<h2>Intro</h2>
 <p>Content requires a format. A way
 for apps to store, access, and
-display it. HTML, JSON, YAML, and Markdown are
+make it available for disply.
+HTML, JSON, YAML, and Markdown are
 options. Neodoc is another. This post
 looks at each with a focus on
 portability and ease of use when
@@ -229,91 +243,82 @@ exactly this HTML for a movie
 review blog post:</p>
 <details><summary>Expand HTML Example</summary>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">blog-post</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="2"></span>
-<span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="4"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">created</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="5"></span>
-<span class="line-marker" data-line="6"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="7"></span>    I&#39;ve been rewatching movies from my past and 
-<span class="line-marker" data-line="8"></span>    jotting down thoughts. This week&#39;s selection:
-<span class="line-marker" data-line="9"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="10"></span>
-<span class="line-marker" data-line="11"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="12"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">poster</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="13"></span>      <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> 
-<span class="line-marker" data-line="14"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>matrix-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> 
-<span class="line-marker" data-line="15"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The movie poster for The Matrix from 1999<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
-<span class="line-marker" data-line="16"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="17"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="18"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">top-line</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="19"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="20"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">rating</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="21"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="22"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">directed-by</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>From: The Wachowskis<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="23"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">prose</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="24"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="25"></span>	  It&#39;s hard to quantify the impact 
-<span class="line-marker" data-line="26"></span>          <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">em</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">green</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline any html">em</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="27"></span>          had on everything that came after it. 
-<span class="line-marker" data-line="28"></span>          But, it can be summed up in one word:
-<span class="line-marker" data-line="29"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="30"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="31"></span>          Profound.
-<span class="line-marker" data-line="32"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="33"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="34"></span>          <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="35"></span>            The Matrix is a system, Neo. 
-<span class="line-marker" data-line="36"></span>            That system is our enemy.
-<span class="line-marker" data-line="37"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="38"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">attribution</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>-- Morpheus<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="39"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="40"></span>      	<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">spoiler</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="41"></span>	  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>SPOILER: Open after the phone booth<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="42"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="43"></span>            I didn&#39;t catch the <span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span>she got out<span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span> 
-<span class="line-marker" data-line="44"></span>            line until the second viewing.
-<span class="line-marker" data-line="45"></span>          <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="46"></span>        <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="47"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="48"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="49"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="50"></span>
-<span class="line-marker" data-line="51"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="52"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">poster</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="53"></span>      <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> 
-<span class="line-marker" data-line="54"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>cube-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> 
-<span class="line-marker" data-line="55"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The movie poster for Cube from 1997<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">/&gt;</span></span>
-<span class="line-marker" data-line="56"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="57"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="58"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">top-line</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="59"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>Cube<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="60"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">rating</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="61"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="62"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">directed-by</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>From: Vincenzo Natali<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="63"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">prose</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="64"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="65"></span>	  One of the most original films I&#39;ve 
-<span class="line-marker" data-line="66"></span>          seen. When it was released in 1997 
-<span class="line-marker" data-line="67"></span>          it was way ahead of its time.
-<span class="line-marker" data-line="68"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="69"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="70"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="71"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker" data-line="72"></span>
-<span class="line-marker" data-line="73"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></details>
-<p>Here's what it looks like when
-rendered:</p>
+<span class="line-marker" data-line="2"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">created</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="4"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span>    I&#39;ve been rewatching movies from my past and 
+<span class="line-marker" data-line="6"></span>    jotting down thoughts. This week&#39;s selection:
+<span class="line-marker" data-line="7"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="8"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="9"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">poster</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="10"></span>      <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> 
+<span class="line-marker" data-line="11"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>matrix-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> 
+<span class="line-marker" data-line="12"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The movie poster for The Matrix from 1999<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+<span class="line-marker" data-line="13"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="14"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="15"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">top-line</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="16"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="17"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">rating</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="18"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="19"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">directed-by</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>From: The Wachowskis<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="20"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">prose</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="21"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="22"></span>	  It&#39;s hard to quantify the impact 
+<span class="line-marker" data-line="23"></span>          <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">em</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">green</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline any html">em</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="24"></span>          had on everything that came after it. 
+<span class="line-marker" data-line="25"></span>          But, it can be summed up in one word:
+<span class="line-marker" data-line="26"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="27"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="28"></span>          Profound.
+<span class="line-marker" data-line="29"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="30"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="31"></span>          <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="32"></span>            The Matrix is a system, Neo. 
+<span class="line-marker" data-line="33"></span>            That system is our enemy.
+<span class="line-marker" data-line="34"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="35"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">attribution</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>-- Morpheus<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="36"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="37"></span>      	<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">spoiler</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="38"></span>	  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>SPOILER: Open after the phone booth<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="39"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="40"></span>            I didn&#39;t catch the <span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span>she got out<span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span> 
+<span class="line-marker" data-line="41"></span>            line until the second viewing.
+<span class="line-marker" data-line="42"></span>          <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="43"></span>        <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="44"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="45"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="46"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="47"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="48"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">poster</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="49"></span>      <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> 
+<span class="line-marker" data-line="50"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>cube-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> 
+<span class="line-marker" data-line="51"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The movie poster for Cube from 1997<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">/&gt;</span></span>
+<span class="line-marker" data-line="52"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="53"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="54"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">top-line</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="55"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>Cube<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="56"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">rating</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="57"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="58"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">directed-by</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>From: Vincenzo Natali<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="59"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">prose</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="60"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="61"></span>	  One of the most original films I&#39;ve 
+<span class="line-marker" data-line="62"></span>          seen. When it was released in 1997 
+<span class="line-marker" data-line="63"></span>          it was way ahead of its time.
+<span class="line-marker" data-line="64"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="65"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="66"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="67"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="68"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></details>
+<p>Which looks like this when rendered:</p>
 
 <div class="blog-post">
-
   <h1>Movie Notes</h1>
   <div class="created">Dec. 12, 2026</div>
-
   <p>
     I've been rewatching movies from my past and 
     jotting down thoughts. This week's selection:
   </p>
-
   <div class="movie-review">
     <div class="poster">
       <img 
@@ -353,7 +358,6 @@ rendered:</p>
       </div>
     </div>
   </div>
-
   <div class="movie-review">
     <div class="poster">
       <img 
@@ -375,18 +379,17 @@ rendered:</p>
       </div>
     </div>
   </div>
-
 </div>
 <p>This post looks at different
 formats that can store the content
-necessary to generate our HTML.
-But, we have the options of cutting out
+necessary to generate this HTML.
+But, we have the option of cutting out
 the middleman and working with the HTML directly.</p>
 <p><strong>Details:</strong></p>
 <ul>
 <li>
 <p>This is as straight forward as you can
-get. Content embedded in HTML tags to
+get. Content is embedded in HTML tags to
 produce the layout with a little CSS thrown
 in for styling. No transformation
 is necessary.</p>
@@ -419,13 +422,14 @@ block for each movie review in the HTML).</p>
 It also locks the content inside
 a layout in a way that's tough
 to separate. We can use data
-storage formats like JSON and YAML as an
-alternative.</p>
+formats like JSON and YAML as
+alternatives.</p>
 <h3>JSON</h3>
 <p>There's an infinite number of ways to store
 content in JSON to produce our target
-output. This is one approach
-that provides the granularity necessary
+HTML output. This is one approach
+focused on portability. Specifically,
+it provides the granularity necessary
 to output our target HTML witout
 embedding any HTML in the source.</p>
 
@@ -548,12 +552,25 @@ escaping and leads to long lines.</p>
 </li>
 <li>
 <p>Content is stored as data independent
-of any layout.</p>
+of any layout. For example, paragraphs
+are split into an array of snippets
+made of various types. The <code>string</code>
+type is output directly.</p>
+<p>The <code>emphasis</code>
+in the example identifies styled
+text without using embedded HTML.
+This ensures each app that
+uses the content has complete control
+over its the way it displays the content.</p>
 </li>
 <li>
 <p>Metadata can be associated with any
 piece of content and used in
-output displays/views.</p>
+output displays/views. For example,
+the <code>rating</code> for each <code>movie-reivew</code>
+is an integer. It can be used to display
+a specific number of stars or
+formatted as text like <em>5 out of 5</em>.</p>
 </li>
 <li>
 <p>While JSON is easy to ingest,
@@ -568,15 +585,11 @@ want to ingest.</p>
 <h3>YAML</h3>
 <p>YAML is similar to JSON in that there's
 an infinite number of ways to structure
-it to house content. This approach
+it to house content. As with our
+JSON, this approach
 stores the content in a structure
 that can produce the target HTML
 without HTML embedded in the source.</p>
-
-
-
-
-
 
 
 <details>
@@ -694,15 +707,28 @@ with no extra effort. They don't require
 extra escapping for quotes either.</p>
 </li>
 <li>
-<p>One stumbling block with YAML is that
-white space affects the structure.
-Items have to be tabbed properly
-to populate correctly.</p>
+<p>Unlike JSON, white space in YAML
+is significant. Individual pieces
+of data have to be tabbed
+properly to populate correctly.
+Incorrect positioning prevents
+files from being parsed and
+renders their content unuasble.</p>
 </li>
 </ul>
-
-
 <h2>Markdown</h2>
+<p>JSON and YAML can both be read and
+updated in a text editor. But, it's
+not fun. Those formats are designed
+primarily for machine usage with
+human interaction religated to
+a lower priority.</p>
+<p>Markdown is designed to put the
+human editor first. It's
+significantly easier to work with.
+For instance, this example provides
+the basic content for our movie
+review post:</p>
 
 <details><summary>Expand Markdown Example</summary>
   <pre class="code-block">
@@ -713,9 +739,10 @@ Dec. 12, 2026
 I've been rewatching movies from my past and 
 jotting down thoughts. This week's selection:
 
+
 ## The Matrix
 
-![The movies poster for The Matrix from 1999](matrix-poster.jpg)
+![The Matrix movie poster](matrix-poster.jpg)
 From: The Wachowskis
 
 ✭✭✭✭✭
@@ -732,11 +759,9 @@ Profound.
 > -- Morpheus
 
 
-
 ## Cube
 
-
-![The movie poster for Cube from 1997](cube-poster.jpg)
+![The Cube movie poster](cube-poster.jpg)
 From: Vincenzo Natali
 
 ✭✭✭✭✭
@@ -747,13 +772,20 @@ it was way ahead of its time.
   </pre>
 </details>
 
+<p>
+  Generating the output and
+  applying a stylesheet to
+  it looks like this:
+</p>
+
+
 <div class="markdown">
 <h1>Movie Notes</h1>
 <p>Dec. 12, 2026</p>
 <p>I've been rewatching movies from my past and
 jotting down thoughts. This week's selection:</p>
 <h2>The Matrix</h2>
-<p><img src="matrix-poster.jpg" alt="The movies poster for The Matrix from 1999" />
+<p><img src="matrix-poster.jpg" alt="The Matrix movie poster" />
 From: The Wachowskis</p>
 <p>✭✭✭✭✭</p>
 <p>It's hard to quantify the impact <em>The Matrix</em>
@@ -766,7 +798,7 @@ That system is our enemy.</p>
 <p>-- Morpheus</p>
 </blockquote>
 <h2>Cube</h2>
-<p><img src="cube-poster.jpg" alt="The movie poster for Cube from 1997" />
+<p><img src="cube-poster.jpg" alt="The Cube movie poster" />
 From: Vincenzo Natali</p>
 <p>✭✭✭✭✭</p>
 <p>One of the most original films I've
@@ -776,54 +808,308 @@ it was way ahead of its time.</p>
 </div>
 
 
+<p>There are several things to point out. 
+The first of which is that there's 
+very little customization that can 
+be applied to the HTML output 
+during generation. It's pretty much
+going to look like this:</p>
+
+<details><summary>Expand Markdown HTML</summary>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="3"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>I&#39;ve been rewatching movies from my past and
+<span class="line-marker" data-line="4"></span>jotting down thoughts. This week&#39;s selection:<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="6"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span><span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>matrix-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The Matrix movie poster<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+<span class="line-marker" data-line="7"></span>From: The Wachowskis<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="8"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="9"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>It&#39;s hard to quantify the impact <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">em</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline any html">em</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="10"></span>had on everything that came after it. But, it
+<span class="line-marker" data-line="11"></span>can be summed up in one word:<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="12"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>Profound.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="13"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="14"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix is a system, Neo.
+<span class="line-marker" data-line="15"></span>That system is our enemy.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="16"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>-- Morpheus<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="17"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="18"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>Cube<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="19"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span><span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>cube-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The Cube movie poster<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+<span class="line-marker" data-line="20"></span>From: Vincenzo Natali<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="21"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="22"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>One of the most original films I&#39;ve
+<span class="line-marker" data-line="23"></span>seen. When it was released in 1997
+<span class="line-marker" data-line="24"></span>it was way ahead of its time.<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></details>
+
+<p>That's a far cry from our target HTML:</p>
+
+<details><summary>Expanded Target HTML</summary>
+<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">blog-post</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="2"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>Movie Notes<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h1</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="3"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">created</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>Dec. 12, 2026<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="4"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="5"></span>    I&#39;ve been rewatching movies from my past and 
+<span class="line-marker" data-line="6"></span>    jotting down thoughts. This week&#39;s selection:
+<span class="line-marker" data-line="7"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="8"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="9"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">poster</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="10"></span>      <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> 
+<span class="line-marker" data-line="11"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>matrix-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> 
+<span class="line-marker" data-line="12"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The movie poster for The Matrix from 1999<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html"> /&gt;</span></span>
+<span class="line-marker" data-line="13"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="14"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="15"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">top-line</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="16"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="17"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">rating</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="18"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="19"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">directed-by</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>From: The Wachowskis<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="20"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">prose</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="21"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="22"></span>	  It&#39;s hard to quantify the impact 
+<span class="line-marker" data-line="23"></span>          <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">em</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">green</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>The Matrix<span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline any html">em</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="24"></span>          had on everything that came after it. 
+<span class="line-marker" data-line="25"></span>          But, it can be summed up in one word:
+<span class="line-marker" data-line="26"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="27"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="28"></span>          Profound.
+<span class="line-marker" data-line="29"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="30"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="31"></span>          <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="32"></span>            The Matrix is a system, Neo. 
+<span class="line-marker" data-line="33"></span>            That system is our enemy.
+<span class="line-marker" data-line="34"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="35"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">attribution</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>-- Morpheus<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="36"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">blockquote</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="37"></span>      	<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">details</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">spoiler</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="38"></span>	  <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>SPOILER: Open after the phone booth<span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">summary</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="39"></span>	  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="40"></span>            I didn&#39;t catch the <span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span>she got out<span class="constant character entity html"><span class="punctuation definition entity html">&amp;</span>quot<span class="punctuation definition entity html">;</span></span> 
+<span class="line-marker" data-line="41"></span>            line until the second viewing.
+<span class="line-marker" data-line="42"></span>          <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="43"></span>        <span class="meta tag other html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag other html">details</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="44"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="45"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="46"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="47"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">movie-review</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="48"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">poster</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="49"></span>      <span class="meta tag inline any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline any html">img</span> 
+<span class="line-marker" data-line="50"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">src</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>cube-poster.jpg<span class="punctuation definition string end html">&quot;</span></span></span> 
+<span class="line-marker" data-line="51"></span>        <span class="meta attribute-with-value html"><span class="entity other attribute-name html">alt</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>The movie poster for Cube from 1997<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">/&gt;</span></span>
+<span class="line-marker" data-line="52"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="53"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">content</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="54"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">top-line</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="55"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>Cube<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">h2</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="56"></span>        <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">rating</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>✭✭✭✭✭<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="57"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="58"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">directed-by</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>From: Vincenzo Natali<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="59"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">prose</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="60"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="61"></span>	  One of the most original films I&#39;ve 
+<span class="line-marker" data-line="62"></span>          seen. When it was released in 1997 
+<span class="line-marker" data-line="63"></span>          it was way ahead of its time.
+<span class="line-marker" data-line="64"></span>	<span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="65"></span>      <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="66"></span>    <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="67"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker" data-line="68"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></details>
+
+<p>Which, as a reminder, looks like this when
+rendered:</p>
+
+<details><summary>Expand Target HTML View</summary>
+<div class="blog-post">
+  <h1>Movie Notes</h1>
+  <div class="created">Dec. 12, 2026</div>
+  <p>
+    I've been rewatching movies from my past and 
+    jotting down thoughts. This week's selection:
+  </p>
+  <div class="movie-review">
+    <div class="poster">
+      <img 
+        src="matrix-poster.jpg" 
+        alt="The movie poster for The Matrix from 1999" />
+    </div>
+    <div class="content">
+      <div class="top-line">
+        <h2>The Matrix</h2>
+        <div class="rating">✭✭✭✭✭</div>
+      </div>
+      <div class="directed-by">From: The Wachowskis</div>
+      <div class="prose">
+	<p>
+	  It's hard to quantify the impact 
+          <em class="green">The Matrix</em>
+          had on everything that came after it. 
+          But, it can be summed up in one word:
+	</p>
+        <p>
+          Profound.
+        </p>
+	<blockquote>
+          <p>
+            The Matrix is a system, Neo. 
+            That system is our enemy.
+	  </p>
+	  <p class="attribution">-- Morpheus</p>
+	</blockquote>
+      	<details class="spoiler">
+	  <summary>SPOILER: Open after the phone booth</summary>
+	  <p>
+            I didn't catch the &quot;she got out&quot; 
+            line until the second viewing.
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <div class="movie-review">
+    <div class="poster">
+      <img 
+        src="cube-poster.jpg" 
+        alt="The movie poster for Cube from 1997"/>
+    </div>
+    <div class="content">
+      <div class="top-line">
+        <h2>Cube</h2>
+        <div class="rating">✭✭✭✭✭</div>
+      </div>
+      <div class="directed-by">From: Vincenzo Natali</div>
+      <div class="prose">
+	<p>
+	  One of the most original films I've 
+          seen. When it was released in 1997 
+          it was way ahead of its time.
+	</p>
+      </div>
+    </div>
+  </div>
+</div></details>
 
 
-<h4>Notes</h4>
+
+
+<p>The output from the Markdown isn't
+bad, but it's incomplete.
+There's no way for it
+to produce our target HTML without
+embedding significant amounts of
+HTML inside the source itself.</p>
+<p><strong>Details:</strong></p>
 <ul>
 <li>
-<p>Markdown provides a standardized
-format for parsing. No custom schema
-detection required.</p>
+<p>As with the JSON and YAML examples, there's
+no HTML embedded in the source content
+to ensure apps maintain control of
+their displays.</p>
 </li>
 <li>
-<p>The format provides basic inline
-formatting syntax (e.g. emphasis and bold
-text) that maintains a separation
-of concernts between content and
-layout.</p>
+<p>Transforming Markdown is more straight
+forward than JSON and YAML becasue the format
+is standardized. There's no need
+for custom parsers.</p>
 </li>
 <li>
-<p>Additional inline formatting requires
-embedding HTML that breaks the separation
-(e.g. using span tags when you want to
-change the color of text like: <code>&lt;em class=&quot;green&quot;&gt;The Matrix&lt;/em&gt;</code></p>
+<p>Markdown doesn't provide a method for
+creating a <code>details</code> element for the
+spoiler. That content could be added
+as standard paragraph blocks, but there's
+no generalized way to hide it from
+view.</p>
 </li>
 <li>
-<p>Markdown doesn't provide a way to
-add metadata to content. For instance,
-the example doesn't contain the directors,
-image, or rating for the movies. They could be
-included as content, but that would lock
-them in to being used as paragraphs
-at specific points in the layout (e.g.
-the <code>-- Morpheus</code> paragraph in the blockquote).</p>
-<p>The metadata could be added to the
-YAML front matter, but that would
-require setting up custom parsing and
-output handling for the values.</p>
+<p>Markdown has some inline formatting
+features. They include marking text for
+emphais which is being used for
+&quot;The Matrix&quot; in the body text.
+However, it doesn't provide a way to apply additional
+classes to the emphasised span.
+So, we can't apply the green style to it.</p>
 </li>
 <li>
-<p>Native Markdown is limited to just
-a few types of block content. HTML can
-be embedded for other content but
-doing so locks the content into the design.</p>
+<p>Markdown content is based on blocks that
+don't offer a way to associate metadata
+with them. The only way to display
+the directors and ratings for the reviews
+is to treat them as basic block content
+in static locations (i.e. you can't
+practically do things like move the
+star ratings by the movie title without
+including them with the title directly).</p>
+</li>
+<li>
+<p>Being unable to use metadata also means
+the five start rating has to be a
+string of actual star characters.
+Other apps can't practically change
+to a different format (e.g. <em>5 out of 5</em>).</p>
+</li>
+<li>
+<p>The blockquote provides another example of
+being unable to apply the desired
+formatting with the attribution. It's
+output as a paragraph with no way
+to differentiate it.</p>
 </li>
 </ul>
-
+<p>Adding metadata to a block of YAML front
+matter is an option. Doing so complicates
+portablity though. A map that translates
+the metadata's to its proper
+output locations has to be created for
+each metadata schema.</p>
 <h2>Neodoc</h2>
+<p>Neodoc offers a middle ground between
+Markdown and the JSON/YAML data formats.
+It's designed to be easy to read and edit
+while providing a complete separation
+of content and layout concerns.</p>
+<ul>
+<li>
+<p>The format is standardized like Markdown.
+There's no need to create custom parsers.</p>
+</li>
+<li>
+<p>Parsing Neodoc content returns a
+JSON AST in a standardized schema.</p>
+</li>
+<li>
+<p>Neodoc provides native blocks/sections
+for every block level HTML tag.</p>
+</li>
+<li>
+<p>Neodoc accomodates additional
+blocks/sections that provided standardized
+functionality (e.g. <code>spoiler</code> and
+<code>content-warning</code> blocks/sections
+that identify content that should be
+hidden initially with something like
+a <code>&lt;details&gt;</code> element).</p>
+</li>
+<li>
+<p>Custom blocks/sections can
+be created on the fly. Apps
+can use custom templates to output
+them or fall back to basic
+paragraph blocks.</p>
+</li>
+<li>
+<p>Blocks/sections can be nested
+inside each other.</p>
+</li>
+<li>
+<p>White space formatting does
+not impact parsing.</p>
+</li>
+<li>
+<p>Metadata can be added to both
+blocks/sections and inline spans.</p>
+</li>
+</ul>
+<p>As an example, here's our movie review post in
+Neodoc format:</p>
 
 <details><summary>Expand Neodoc Example</summary>
-
 <pre class="code-block">
 <strong>-- title</strong>
 
@@ -874,62 +1160,66 @@ jotting down thoughts. This week's selection:
 
 <strong>-- metadata
 -- created: 2026-12-12T10:15:00-04:00
--- template: blog-post</strong>
-</pre>
-
+-- template: blog-post</strong></pre>
 </details>
 
-
-<h4>Notes</h4>
-<p>Neodoc was designed specifically to
-address the frictions listed in the
-examples above. To wit:</p>
+<p>Apps can use that content to generate
+an exact match for our target HTML
+or any other output format that
+fits their need.</p>
+<h2>Setting Standards</h2>
+<p>When it comes down to it, Neodoc's
+fundamentally about portable standardization.
+It:</p>
 <ul>
 <li>
-<p>Neodoc's primary requirement is to
-produce full-featured, customizable output
-from a standardized format.
-It's goal is to be easy to use. But,
-the goal doesn't override the
-requirement.</p>
+<p>Provides a standardized format</p>
 </li>
 <li>
-<p>Neodoc is comprised of a format,
-a parser, and a template rendering
-engine. The parser provides a de facto
-schema standardization of the format.
-The output is a standardized AST.
-No additional customization is required
-to parse any given Neodoc file.</p>
-<p>Apps can use the AST independently
-or utilize the built-in rendering
-engine with a default set of templates.
-Custom templates can be added and/or used to override
-the defaults to provide complete
-control of the output.</p>
+<p>That turns into a standardized AST</p>
 </li>
 <li>
-<p>The format provides a complete
-separation of concerns between the
-content and the layout.</p>
-<p>Metadata can be added at the
-page level (via a <code>-- metadata</code>
-section), the section level,
-or in inline spans</p>
-<p>For instance</p>
-<p><code>//The Matrix|class: green//</code></p>
-<p>uses the <code>//</code> shorthand for an
-emphasis span and adds CSS
-to it with <code>|class: green</code>.</p>
+<p>Without embedding HTML that would
+otherwise couple content to its layout</p>
+</li>
+</ul>
+<p>It's a powerful combination of features
+that enables multiple apps to generate
+their own content displays/view
+that are entirely under their control.
+Something that's especially
+attractive in an environment like
+the AT Proto Atmosphere.</p>
+<hr />
+<h3>Endnotes</h3>
+<ul>
+<li>
+<p>Neodoc consists of the format,
+a parser that prodcues ASTs,
+and a rending engine that combines
+the ASTs with templates to generate
+output.</p>
 </li>
 <li>
-<p>Sections can be nested.</p>
+<p>Using the rendering engine is
+optional (i.e. apps can use
+the ASTs directly).</p>
 </li>
 <li>
-<p>White space formatting does not impact
-parsing (e.g. tabbing nested content
-over for readability does not affect
-the output).</p>
+<p>The rendering engine provides
+built-in templates for HTML
+elements and quality of life
+improvements like spoiles and
+content warnings.</p>
+</li>
+<li>
+<p>The built-in templates can
+be overridden with custom
+templates to produce customized
+output. Producing the target
+movie review post HTML would
+be accomplished through the
+use of these custom templates.</p>
 </li>
 </ul>
 </main>

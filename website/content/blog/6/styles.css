@@ -6,9 +6,8 @@
 
   blockquote {
     background-color: #445566;
-    margin-left: 2.2rem;
-    padding: 1.2rem;
     border: 3px solid #aaa;
+    padding: 0.9rem;
     border-radius: 0.4rem;
     .attribution {
       padding-right: 0.5rem;
@@ -97,9 +96,12 @@
   margin-bottom: 2.8rem;
   border-left: 8px solid #565;
   border-top: 3px solid #565;
-  padding-left: 0.8rem;
+  border-right: 1px solid #565;
+  border-bottom: 1px solid #565;
+  padding: 0.8rem;
   border-start-start-radius: 0.7rem;
   padding-top: 0.8rem;
+  background-color: #344;
 }
 
 .movie-review > .content > .prose > :where(:not(:first-child)) {
@@ -107,6 +109,7 @@
 }
 
 .poster {
+    padding-top: 0.4rem;
   img {
     border-radius: 0.3rem;
     border: 1px solid #aaa;

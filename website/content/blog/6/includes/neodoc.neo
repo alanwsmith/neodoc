@@ -1,0 +1,50 @@
+<strong>-- title</strong>
+
+Movie Notes
+
+I've been rewatching movies from my past and 
+jotting down thoughts. This week's selection:
+
+<strong>-- movie-review/
+-- directed-by: The Wachowskis
+-- image: matrix-poster.jpg
+-- rating: 5</strong>
+
+  The Matrix
+
+  It's hard to quantify the impact 
+  //The Matrix|class: green//
+  had on everything that came after it. But, it 
+  can be summed up in one word:
+
+  Profound. 
+
+  <strong>-- blockquote
+  -- by: Morpheus</strong>
+
+  The Matrix is a system, Neo. 
+  That system is our enemy.
+
+  <strong>-- spoiler:
+  -- summary: Open after the phone booth</strong>
+
+  I didn't catch the "she got out" line until 
+  the second viewing.
+
+<strong>-- movie-review/
+-- directed-by: Vincenzo Natali
+-- image: cube-poster.jpg
+-- rating: 5</strong>
+
+  Cube
+
+  One of the most original films I've 
+  seen. When it was released in 1997 
+  it was way ahead of its time. 
+
+<strong>-- /move-review</strong>
+
+
+<strong>-- metadata
+-- created: 2026-12-12T10:15:00-04:00
+-- template: blog-post</strong>

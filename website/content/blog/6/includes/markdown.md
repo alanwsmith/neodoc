@@ -5,9 +5,10 @@ Dec. 12, 2026
 I've been rewatching movies from my past and 
 jotting down thoughts. This week's selection:
 
+
 ## The Matrix
 
-![The movies poster for The Matrix from 1999](matrix-poster.jpg)
+![The Matrix movie poster](matrix-poster.jpg)
 From: The Wachowskis
 
 ✭✭✭✭✭
@@ -24,11 +25,9 @@ Profound.
 > -- Morpheus
 
 
-
 ## Cube
 
-
-![The movie poster for Cube from 1997](cube-poster.jpg)
+![The Cube movie poster](cube-poster.jpg)
 From: Vincenzo Natali
 
 ✭✭✭✭✭

@@ -17,9 +17,24 @@ status = "draft"
 == block content
 == filter md
 
+## TL;DR
+
+Neodoc is a plain text content format that
+sits between Markdown and data formats
+like JSON/YAML. The format is standardized.
+Parsing it produces a standardized AST. 
+It provides the ability to generate 
+any output without embedding HTML
+in the source that would otherwise 
+couple content to a specific layout. 
+
+## Intro
+
+
 Content requires a format. A way
 for apps to store, access, and 
-display it. HTML, JSON, YAML, and Markdown are 
+make it available for disply.
+HTML, JSON, YAML, and Markdown are 
 options. Neodoc is another. This post
 looks at each with a focus on 
 portability and ease of use when 
@@ -40,8 +55,7 @@ review blog post:
 == endfilter
 </details>
 
-Here's what it looks like when 
-rendered:
+Which looks like this when rendered:
 
 == endfilter
 
@@ -51,20 +65,22 @@ rendered:
 
 This post looks at different
 formats that can store the content
-necessary to generate our HTML. 
-But, we have the options of cutting out 
+necessary to generate this HTML. 
+But, we have the option of cutting out 
 the middleman and working with the HTML directly. 
 
 __Details:__
 
 - This is as straight forward as you can
-get. Content embedded in HTML tags to 
+get. Content is embedded in HTML tags to 
 produce the layout with a little CSS thrown 
 in for styling. No transformation
 is necessary. 
+
 - The HTML includes several class attributes
 that provide a way to customize the
 display/view of the content to some degree. 
+
 - Apps are effectively locked into the
 layout of the HTML. 
 
@@ -88,15 +104,16 @@ Working with HTML directly gets tedious.
 It also locks the content inside
 a layout in a way that's tough 
 to separate. We can use data
-storage formats like JSON and YAML as an 
-alternative. 
+formats like JSON and YAML as
+alternatives.  
 
 ### JSON
 
 There's an infinite number of ways to store
 content in JSON to produce our target
-output. This is one approach 
-that provides the granularity necessary 
+HTML output. This is one approach
+focused on portability. Specifically, 
+it provides the granularity necessary 
 to output our target HTML witout
 embedding any HTML in the source. 
 
@@ -122,11 +139,26 @@ has to be inside quoted strings which require
 escaping and leads to long lines. 
 
 - Content is stored as data independent
-of any layout.
+of any layout. For example, paragraphs
+are split into an array of snippets
+made of various types. The `string`
+type is output directly. 
+
+    The `emphasis`
+in the example identifies styled 
+text without using embedded HTML.
+This ensures each app that
+uses the content has complete control
+over its the way it displays the content. 
+
 
 - Metadata can be associated with any
 piece of content and used in
-output displays/views. 
+output displays/views. For example, 
+the `rating` for each `movie-reivew`
+is an integer. It can be used to display
+a specific number of stars or 
+formatted as text like <em>5 out of 5</em>.
 
 - While JSON is easy to ingest, 
 content schemas vary widely. If
@@ -140,18 +172,14 @@ want to ingest.
 
 YAML is similar to JSON in that there's
 an infinite number of ways to structure
-it to house content. This approach
+it to house content. As with our
+JSON, this approach
 stores the content in a structure
 that can produce the target HTML
 without HTML embedded in the source. 
 
 
 == endfilter
-
-
-
-
-
 
 
 <details>
@@ -184,23 +212,46 @@ can be split across multiple lines
 with no extra effort. They don't require
 extra escapping for quotes either. 
 
-- One stumbling block with YAML is that
-white space affects the structure. 
-Items have to be tabbed properly 
-to populate correctly. 
+- Unlike JSON, white space in YAML
+is significant. Individual pieces 
+of data have to be tabbed 
+properly to populate correctly. 
+Incorrect positioning prevents
+files from being parsed and
+renders their content unuasble. 
 
+
+## Markdown
+
+JSON and YAML can both be read and
+updated in a text editor. But, it's
+not fun. Those formats are designed
+primarily for machine usage with
+human interaction religated to 
+a lower priority. 
+
+Markdown is designed to put the
+human editor first. It's 
+significantly easier to work with. 
+For instance, this example provides
+the basic content for our movie
+review post:
 
 
 == endfilter
-
-
-<h2>Markdown</h2>
 
 <details><summary>Expand Markdown Example</summary>
   <pre class="code-block">
 == include dir() + "/includes/markdown.md"
   </pre>
 </details>
+
+<p>
+  Generating the output and
+  applying a stylesheet to
+  it looks like this:
+</p>
+
 
 <div class="markdown">
 == filter md
@@ -210,155 +261,213 @@ to populate correctly.
 </div>
 
 
+<p>There are several things to point out. 
+The first of which is that there's 
+very little customization that can 
+be applied to the HTML output 
+during generation. It's pretty much
+going to look like this:</p>
+
+<details><summary>Expand Markdown HTML</summary>
+== filter highlight("html")
+== filter md
+== include dir() + "/includes/markdown.md"
+== endfilter
+== endfilter
+</details>
+
+<p>That's a far cry from our target HTML:</p>
+
+<details><summary>Expanded Target HTML</summary>
+== filter highlight("html")
+== include dir() + "/includes/html.html"
+== endfilter
+</details>
+
+<p>Which, as a reminder, looks like this when
+rendered:</p>
+
+<details><summary>Expand Target HTML View</summary>
+== include dir() + "/includes/html.html"
+</details>
+
+
 
 
 == filter md
-#### Notes
-- Markdown provides a standardized 
-format for parsing. No custom schema
-detection required. 
-- The format provides basic inline
-formatting syntax (e.g. emphasis and bold
-text) that maintains a separation 
-of concernts between content and
-layout. 
-- Additional inline formatting requires
-embedding HTML that breaks the separation
-(e.g. using span tags when you want to 
-change the color of text like: `<em class="green">The Matrix</em>`
-- Markdown doesn't provide a way to 
-add metadata to content. For instance, 
-the example doesn't contain the directors,
-image, or rating for the movies. They could be
-included as content, but that would lock
-them in to being used as paragraphs 
-at specific points in the layout (e.g.
-the `-- Morpheus` paragraph in the blockquote).
+The output from the Markdown isn't
+bad, but it's incomplete. 
+There's no way for it
+to produce our target HTML without 
+embedding significant amounts of
+HTML inside the source itself. 
 
-    The metadata could be added to the
-YAML front matter, but that would 
-require setting up custom parsing and
-output handling for the values. 
-- Native Markdown is limited to just 
-a few types of block content. HTML can 
-be embedded for other content but
-doing so locks the content into the design. 
+
+__Details:__
+
+- As with the JSON and YAML examples, there's
+no HTML embedded in the source content
+to ensure apps maintain control of
+their displays. 
+
+- Transforming Markdown is more straight
+forward than JSON and YAML becasue the format
+is standardized. There's no need
+for custom parsers. 
+
+- Markdown doesn't provide a method for 
+creating a `details` element for the
+spoiler. That content could be added
+as standard paragraph blocks, but there's
+no generalized way to hide it from
+view.
+
+- Markdown has some inline formatting 
+features. They include marking text for
+emphais which is being used for 
+"The Matrix" in the body text. 
+However, it doesn't provide a way to apply additional 
+classes to the emphasised span. 
+So, we can't apply the green style to it.  
+
+- Markdown content is based on blocks that
+don't offer a way to associate metadata
+with them. The only way to display 
+the directors and ratings for the reviews
+is to treat them as basic block content
+in static locations (i.e. you can't
+practically do things like move the
+star ratings by the movie title without
+including them with the title directly).
+
+- Being unable to use metadata also means
+the five start rating has to be a 
+string of actual star characters. 
+Other apps can't practically change
+to a different format (e.g. <em>5 out of 5</em>).
+
+- The blockquote provides another example of
+being unable to apply the desired 
+formatting with the attribution. It's 
+output as a paragraph with no way
+to differentiate it. 
+
+Adding metadata to a block of YAML front
+matter is an option. Doing so complicates
+portablity though. A map that translates
+the metadata's to its proper 
+output locations has to be created for
+each metadata schema. 
+
+## Neodoc
+
+Neodoc offers a middle ground between
+Markdown and the JSON/YAML data formats. 
+It's designed to be easy to read and edit
+while providing a complete separation
+of content and layout concerns.  
+
+- The format is standardized like Markdown.
+There's no need to create custom parsers.
+
+- Parsing Neodoc content returns a
+JSON AST in a standardized schema. 
+
+- Neodoc provides native blocks/sections
+for every block level HTML tag. 
+
+- Neodoc accomodates additional 
+blocks/sections that provided standardized
+functionality (e.g. `spoiler` and 
+`content-warning` blocks/sections
+that identify content that should be
+hidden initially with something like
+a `<details>` element). 
+  
+- Custom blocks/sections can 
+be created on the fly. Apps
+can use custom templates to output
+them or fall back to basic
+paragraph blocks. 
+
+- Blocks/sections can be nested
+inside each other. 
+
+- White space formatting does
+not impact parsing.
+
+- Metadata can be added to both 
+blocks/sections and inline spans. 
+
+As an example, here's our movie review post in 
+Neodoc format:
 
 
 == endfilter
 
-<h2>Neodoc</h2>
-
 <details><summary>Expand Neodoc Example</summary>
-
 <pre class="code-block">
-<strong>-- title</strong>
-
-Movie Notes
-
-I've been rewatching movies from my past and 
-jotting down thoughts. This week's selection:
-
-<strong>-- movie-review/
--- directed-by: The Wachowskis
--- image: matrix-poster.jpg
--- rating: 5</strong>
-
-  The Matrix
-
-  It's hard to quantify the impact 
-  //The Matrix|class: green//
-  had on everything that came after it. But, it 
-  can be summed up in one word:
-
-  Profound. 
-
-  <strong>-- blockquote
-  -- by: Morpheus</strong>
-
-  The Matrix is a system, Neo. 
-  That system is our enemy.
-
-  <strong>-- spoiler:
-  -- summary: Open after the phone booth</strong>
-
-  I didn't catch the "she got out" line until 
-  the second viewing.
-
-<strong>-- movie-review/
--- directed-by: Vincenzo Natali
--- image: cube-poster.jpg
--- rating: 5</strong>
-
-  Cube
-
-  One of the most original films I've 
-  seen. When it was released in 1997 
-  it was way ahead of its time. 
-
-<strong>-- /move-review</strong>
-
-
-<strong>-- metadata
--- created: 2026-12-12T10:15:00-04:00
--- template: blog-post</strong>
+== include dir() + "/includes/neodoc.neo"
 </pre>
-
 </details>
 
-
 == filter md
-#### Notes
-Neodoc was designed specifically to
-address the frictions listed in the
-examples above. To wit:
+Apps can use that content to generate
+an exact match for our target HTML
+or any other output format that
+fits their need. 
+
+## Setting Standards
+
+When it comes down to it, Neodoc's
+fundamentally about portable standardization.
+It:
+
+- Provides a standardized format
+
+- That turns into a standardized AST
+
+- Without embedding HTML that would
+otherwise couple content to its layout
+
+It's a powerful combination of features
+that enables multiple apps to generate
+their own content displays/view 
+that are entirely under their control. 
+Something that's especially 
+attractive in an environment like
+the AT Proto Atmosphere. 
+
+---
+
+### Endnotes
+
+- Neodoc consists of the format, 
+a parser that prodcues ASTs, 
+and a rending engine that combines 
+the ASTs with templates to generate 
+output. 
+
+- Using the rendering engine is
+optional (i.e. apps can use
+the ASTs directly).
+
+- The rendering engine provides
+built-in templates for HTML 
+elements and quality of life
+improvements like spoiles and
+content warnings. 
+
+- The built-in templates can 
+be overridden with custom 
+templates to produce customized
+output. Producing the target
+movie review post HTML would
+be accomplished through the
+use of these custom templates. 
 
 
-- Neodoc's primary requirement is to
-produce full-featured, customizable output
-from a standardized format.
-It's goal is to be easy to use. But,
-the goal doesn't override the
-requirement.
 
-- Neodoc is comprised of a format, 
-a parser, and a template rendering
-engine. The parser provides a de facto 
-schema standardization of the format.
-The output is a standardized AST.
-No additional customization is required 
-to parse any given Neodoc file. 
-
-    Apps can use the AST independently
-or utilize the built-in rendering
-engine with a default set of templates. 
-Custom templates can be added and/or used to override
-the defaults to provide complete
-control of the output. 
-
-- The format provides a complete
-separation of concerns between the
-content and the layout. 
-
-    Metadata can be added at the
-page level (via a `-- metadata`
-section), the section level, 
-or in inline spans 
-
-    For instance
-
-    `//The Matrix|class: green//`
-
-    uses the `//` shorthand for an
-emphasis span and adds CSS
-to it with `|class: green`. 
-
-- Sections can be nested.  
-
-- White space formatting does not impact 
-parsing (e.g. tabbing nested content 
-over for readability does not affect
-the output).
 
 
 
