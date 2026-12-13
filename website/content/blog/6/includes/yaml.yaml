@@ -26,7 +26,7 @@ content:
     -
       type: string
       payload: >
-	It's hard to quantify the impact 
+        It's hard to quantify the impact 
     -
       type: emphasis
       class: green
@@ -35,9 +35,9 @@ content:
     -
       type: string 
       payload: >
-	had on everything that came after
-	it. But, it can be summed up in
-	one word:
+        had on everything that came after
+        it. But, it can be summed up in
+        one word\:
   -
     type: paragraph
     content:
@@ -68,7 +68,7 @@ content:
         type: string
         payload: >
           I didn't catch the "she got out" line
-	  until the second viewing.
+          until the second viewing.
 - 
   type: movieReview
   title: Cube

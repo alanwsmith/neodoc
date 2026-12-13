@@ -113,22 +113,28 @@ embedding any HTML in the source.
 
 == filter md
 
-#### Notes 
+This approach gives us the following:
 
-- JSON is readable and editable in text editors, 
-but the experience is tedious from prose. Content
-has to be inside a quoted string which requires
-significant escaping and long lines. 
-- JSON provides the ability to house metadata for
-any given snippet of content. But, there's
-no standard schema. While parsers can be set up 
-for any JSON format, each one requires custom work.
-- The green emphasis text for "The Matrix" in
-the body of the output is defined via an 
-object in this JSON. HTML could be embedded instead.
-Doing so would allow for a simpler JSON structure, but
-would break the separation of concerns between
-content and layout. 
+- Content is readable and editable in text editors, 
+but the experience is tedious. Text
+has to be inside quoted strings which require
+escaping and leads to long lines. 
+
+- Content is stored as data independent
+of any layout.
+
+- Metadata can be associated with any
+piece of content and used in
+output displays/views. 
+
+- While JSON is easy to ingest, 
+content schemas vary widely. If
+multiple apps want to share content
+they either have to standardize 
+on a schema or create separate 
+parsers for each schema they
+want to ingest. 
+
 
 == endfilter
 

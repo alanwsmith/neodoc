@@ -538,22 +538,32 @@ embedding any HTML in the source.</p>
 <span class="line-marker" data-line="104"></span></span><span class="punctuation section dictionary end json">}</span></span></span></pre></div></div>  
 </details>
 
-<h4>Notes</h4>
+<p>This approach gives us the following:</p>
 <ul>
-<li>JSON is readable and editable in text editors,
-but the experience is tedious from prose. Content
-has to be inside a quoted string which requires
-significant escaping and long lines.</li>
-<li>JSON provides the ability to house metadata for
-any given snippet of content. But, there's
-no standard schema. While parsers can be set up
-for any JSON format, each one requires custom work.</li>
-<li>The green emphasis text for &quot;The Matrix&quot; in
-the body of the output is defined via an
-object in this JSON. HTML could be embedded instead.
-Doing so would allow for a simpler JSON structure, but
-would break the separation of concerns between
-content and layout.</li>
+<li>
+<p>Content is readable and editable in text editors,
+but the experience is tedious. Text
+has to be inside quoted strings which require
+escaping and leads to long lines.</p>
+</li>
+<li>
+<p>Content is stored as data independent
+of any layout.</p>
+</li>
+<li>
+<p>Metadata can be associated with any
+piece of content and used in
+output displays/views.</p>
+</li>
+<li>
+<p>While JSON is easy to ingest,
+content schemas vary widely. If
+multiple apps want to share content
+they either have to standardize
+on a schema or create separate
+parsers for each schema they
+want to ingest.</p>
+</li>
 </ul>
 
 
@@ -591,19 +601,19 @@ content and layout.</li>
 <span class="line-marker" data-line="26"></span>    <span class="punctuation definition block sequence item yaml">-</span>
 <span class="line-marker" data-line="27"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
 <span class="line-marker" data-line="28"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
-<span class="line-marker" data-line="29"></span><span class="invalid illegal expected-comment-or-newline yaml">	It&#39;s hard to quantify the impact </span>
-<span class="line-marker" data-line="30"></span><span class="string unquoted block yaml">    -
-<span class="line-marker" data-line="31"></span>      type: emphasis
-<span class="line-marker" data-line="32"></span>      class: green
-<span class="line-marker" data-line="33"></span>      payload: &gt;
-<span class="line-marker" data-line="34"></span>        The Matrix
-<span class="line-marker" data-line="35"></span>    -
-<span class="line-marker" data-line="36"></span>      type: string 
-<span class="line-marker" data-line="37"></span>      payload: &gt;
-<span class="line-marker" data-line="38"></span></span>	<span class="string unquoted plain out yaml">had on everything that came after</span>
-<span class="line-marker" data-line="39"></span>	<span class="string unquoted plain out yaml">it. But, it can be summed up in</span>
-<span class="line-marker" data-line="40"></span>	<span class="string unquoted plain out yaml"><span class="entity name tag yaml">one word</span></span><span class="punctuation separator key-value mapping yaml">:</span>
-<span class="line-marker" data-line="41"></span>  <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="29"></span><span class="string unquoted block yaml">        It&#39;s hard to quantify the impact 
+<span class="line-marker" data-line="30"></span></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="31"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">emphasis</span>
+<span class="line-marker" data-line="32"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">class</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">green</span>
+<span class="line-marker" data-line="33"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="34"></span><span class="string unquoted block yaml">        The Matrix
+<span class="line-marker" data-line="35"></span></span>    <span class="punctuation definition block sequence item yaml">-</span>
+<span class="line-marker" data-line="36"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span> 
+<span class="line-marker" data-line="37"></span>      <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
+<span class="line-marker" data-line="38"></span><span class="string unquoted block yaml">        had on everything that came after
+<span class="line-marker" data-line="39"></span>        it. But, it can be summed up in
+<span class="line-marker" data-line="40"></span>        one word\:
+<span class="line-marker" data-line="41"></span></span>  <span class="punctuation definition block sequence item yaml">-</span>
 <span class="line-marker" data-line="42"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">paragraph</span>
 <span class="line-marker" data-line="43"></span>    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">content</span></span><span class="punctuation separator key-value mapping yaml">:</span>
 <span class="line-marker" data-line="44"></span>    <span class="punctuation definition block sequence item yaml">-</span>
@@ -633,8 +643,8 @@ content and layout.</li>
 <span class="line-marker" data-line="68"></span>        <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">string</span>
 <span class="line-marker" data-line="69"></span>        <span class="string unquoted plain out yaml"><span class="entity name tag yaml">payload</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="keyword control flow block-scalar folded yaml">&gt;</span>
 <span class="line-marker" data-line="70"></span><span class="string unquoted block yaml">          I didn&#39;t catch the &quot;she got out&quot; line
-<span class="line-marker" data-line="71"></span></span>	  <span class="string unquoted plain out yaml">until the second viewing.</span>
-<span class="line-marker" data-line="72"></span><span class="punctuation definition block sequence item yaml">-</span> 
+<span class="line-marker" data-line="71"></span>          until the second viewing.
+<span class="line-marker" data-line="72"></span></span><span class="punctuation definition block sequence item yaml">-</span> 
 <span class="line-marker" data-line="73"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">type</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">movieReview</span>
 <span class="line-marker" data-line="74"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">title</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Cube</span>
 <span class="line-marker" data-line="75"></span>  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">directedBy</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Vincenzo Natali</span>
