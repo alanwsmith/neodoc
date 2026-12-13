@@ -37,13 +37,26 @@
 .green {
   color: green;
 }
-/*
+
+
+.markdown > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, var(--default-flow));
+}
 
 .markdown {
   background-color: #334455;
   border: 1px solid #888;
   border-radius: 0.5rem;
   padding: 1.4rem;
+
+  blockquote {
+    background-color: #445566;
+    border: 3px solid #aaa;
+    margin-left: 150px;
+    border-radius: 0.4rem;
+    padding: 0.9rem;
+  }
+
 
   h1 {
     font-size: 2.1rem;
@@ -58,32 +71,35 @@
 	clear: both;
     }
     img {
+	border-radius: 0.3rem;
+	border: 1px solid #aaa;
 	max-width: 8rem;
     }
 
-h2 + p > img:first-child {
-  float: left;
-  width: 150px;
-  height: auto;
-  margin: 0 1rem 1rem 0;
-}
+    h2 + p > img:first-child {
+	float: left;
+	width: 150px;
+	height: auto;
+	margin: 0 1rem 1rem 0;
+    }
 
-h2 {
-  clear: both;
-}
-
-}
-   
+    h2 {
+	clear: both;
+    }
 
 }
 
-*/
 
 .movie-review {
   display: grid;
   gap: 1rem;
   grid-template-columns: 8rem 1fr;
   margin-bottom: 2.8rem;
+  border-left: 8px solid #565;
+  border-top: 3px solid #565;
+  padding-left: 0.8rem;
+  border-start-start-radius: 0.7rem;
+  padding-top: 0.8rem;
 }
 
 .movie-review > .content > .prose > :where(:not(:first-child)) {

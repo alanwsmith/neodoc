@@ -53,13 +53,26 @@
 .green {
   color: green;
 }
-/*
+
+
+.markdown > :where(:not(:first-child)) {
+  margin-top: var(--flow-space, var(--default-flow));
+}
 
 .markdown {
   background-color: #334455;
   border: 1px solid #888;
   border-radius: 0.5rem;
   padding: 1.4rem;
+
+  blockquote {
+    background-color: #445566;
+    border: 3px solid #aaa;
+    margin-left: 150px;
+    border-radius: 0.4rem;
+    padding: 0.9rem;
+  }
+
 
   h1 {
     font-size: 2.1rem;
@@ -74,32 +87,35 @@
 	clear: both;
     }
     img {
+	border-radius: 0.3rem;
+	border: 1px solid #aaa;
 	max-width: 8rem;
     }
 
-h2 + p > img:first-child {
-  float: left;
-  width: 150px;
-  height: auto;
-  margin: 0 1rem 1rem 0;
-}
+    h2 + p > img:first-child {
+	float: left;
+	width: 150px;
+	height: auto;
+	margin: 0 1rem 1rem 0;
+    }
 
-h2 {
-  clear: both;
-}
-
-}
-   
+    h2 {
+	clear: both;
+    }
 
 }
 
-*/
 
 .movie-review {
   display: grid;
   gap: 1rem;
   grid-template-columns: 8rem 1fr;
   margin-bottom: 2.8rem;
+  border-left: 8px solid #565;
+  border-top: 3px solid #565;
+  padding-left: 0.8rem;
+  border-start-start-radius: 0.7rem;
+  padding-top: 0.8rem;
 }
 
 .movie-review > .content > .prose > :where(:not(:first-child)) {
@@ -139,8 +155,8 @@ h2 {
 
 
 
-<title>Neodoc Compared to Other Formats</title>
-<meta property="og:title" content="Neodoc Compared to Other Formats" />
+<title>Comparing Neodoc to Other Formats</title>
+<meta property="og:title" content="Comparing Neodoc to Other Formats" />
 <meta name="description" content="plain text content with metadata" />
 <meta property="og:description" content="plain text content with metadata" />
 
@@ -195,7 +211,7 @@ h2 {
 </header>    
 <main class="default default-flow">
   <hgroup>
-    <h1>Neodoc Compared to Other Formats</h1>
+    <h1>Comparing Neodoc to Other Formats</h1>
   </hgroup>
 
 <p>Content requires a format. A way
@@ -207,11 +223,10 @@ portability and ease of use when
 working with them directly in a text
 editor to generate HTML.</p>
 <h2>HTML [Source and Target]</h2>
-<p>Our goal is to produce HTML. One
-option is to eliminate the
-middle man and write the HTML
-directly. Take this post of movie reviews
-for example:</p>
+<p>Our goal is to produce HTML.
+In fact, our goal is to produce
+exactly this HTML for a movie
+review blog post:</p>
 <details><summary>Expand HTML Example</summary>
 <div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html basic"><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value class html"><span class="entity other attribute-name class html">class</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span></span></span><span class="meta attribute-with-value class html"><span class="string quoted double html"><span class="meta class-name html">blog-post</span><span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="2"></span>
@@ -286,8 +301,8 @@ for example:</p>
 <span class="line-marker" data-line="71"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker" data-line="72"></span>
 <span class="line-marker" data-line="73"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span></span></pre></div></div></details>
-<p>Here's what it looks like:</p>
-
+<p>Here's what it looks like when
+rendered:</p>
 
 <div class="blog-post">
 
@@ -362,26 +377,42 @@ for example:</p>
   </div>
 
 </div>
-
-<h4>Notes</h4>
+<p>This post looks at different
+formats that can store the content
+necessary to generate our HTML.
+But, we have the options of cutting out
+the middleman and working with the HTML directly.
+The following points apply:</p>
 <ul>
-<li>This is as straight forward as you can
-get. HTML with some CSS
-classes that correspond to a stylesheet
-for design.</li>
-<li>There's no translations required. Just display
-the HTML directly in the app and you're
-all set.</li>
-<li>The content is fully embedded in
-the layout. Other apps would be
-stuck with the same design unless
-they built a custom parser to
-extract the content.</li>
-<li>Changing the layout of repeated
+<li>
+<p>This is as straight forward as you can
+get. Content embedded in HTML tags to
+produce the layout with a little CSS thrown
+in for styling. No transformation
+is necessary.</p>
+</li>
+<li>
+<p>The HTML includes several class attributes
+that provide a way to customize the
+display/view of the content to some degree.</p>
+</li>
+<li>
+<p>Apps are effectively locked into the
+layout of the HTML.</p>
+<p>(Extracting content from HTML
+to create alternate layouts is possible,
+but should generally be avoided.
+Alterations to the structure of the
+source HTML will likely break parsers
+trying to extract the content as data.)</p>
+</li>
+<li>
+<p>Changing the layout of repeated
 content elements requires adjusting
 them all individually (e.g. reversing
 the position of the poster and text
-block for each movie review in the HTML).</li>
+block for each movie review in the HTML).</p>
+</li>
 </ul>
 <h2>Data Formats</h2>
 <p>Working with HTML directly gets tedious.
@@ -391,14 +422,12 @@ to separate. We can use data
 storage formats like JSON and YAML as an
 alternative.</p>
 <h3>JSON</h3>
-<p>JSON is a data format that can be edited
-from a text editor (as opposed to things
-like SQLite or PostgreSQL data files).
-There's an infinite number of ways to store
-content in a JSON to produce our target
+<p>There's an infinite number of ways to store
+content in JSON to produce our target
 output. This is one approach
 that provides the granularity necessary
-to output our target HTML.</p>
+to output our target HTML witout
+embedding any HTML in the source.</p>
 
 <details>
   <summary>Expand JSON Example</summary>
@@ -659,40 +688,58 @@ schema requires its own parser.</p>
 <h2>Markdown</h2>
 
 <details><summary>Expand Markdown Example</summary>
-<div class="highlight-wrapper"><div class="code-block numbers copy-button"><pre><span class="line-marker" data-line="1"></span><span class="text html markdown"><span class="meta block-level markdown"><span class="markup heading 1 markdown"><span class="punctuation definition heading begin markdown">#</span> </span><span class="markup heading 1 markdown"><span class="entity name section markdown">Movie Notes</span><span class="meta whitespace newline markdown">
-<span class="line-marker" data-line="2"></span></span></span></span>
-<span class="line-marker" data-line="3"></span><span class="meta paragraph markdown">I&#39;ve been rewatching movies from my past and 
-<span class="line-marker" data-line="4"></span>jotting down thoughts. This week&#39;s selection:
-<span class="line-marker" data-line="5"></span>
-<span class="line-marker" data-line="6"></span></span><span class="meta block-level markdown"><span class="markup heading 2 markdown"><span class="punctuation definition heading begin markdown">##</span> </span><span class="markup heading 2 markdown"><span class="entity name section markdown">The Matrix</span><span class="meta whitespace newline markdown">
-<span class="line-marker" data-line="7"></span></span></span></span>
-<span class="line-marker" data-line="8"></span><span class="meta paragraph markdown"><span class="meta image inline markdown"><span class="punctuation definition image begin markdown">![</span></span><span class="meta image inline description markdown">The movies poster for The Matrix from 1999</span><span class="meta image inline markdown"><span class="punctuation definition image end markdown">]</span></span><span class="meta image inline markdown"><span class="punctuation definition metadata begin markdown">(</span><span class="markup underline link image markdown">matrix-poster.jpg</span><span class="punctuation definition metadata end markdown">)</span></span>
-<span class="line-marker" data-line="9"></span>It&#39;s hard to quantify the impact <span class="markup italic markdown"><span class="punctuation definition italic begin markdown">_</span>The Matrix<span class="punctuation definition italic end markdown">_</span></span>
-<span class="line-marker" data-line="10"></span>had on everything that came after it. But, it 
-<span class="line-marker" data-line="11"></span>can be summed up in one word:
-<span class="line-marker" data-line="12"></span>
-<span class="line-marker" data-line="13"></span></span><span class="meta paragraph markdown">Profound. 
-<span class="line-marker" data-line="14"></span>
-<span class="line-marker" data-line="15"></span></span><span class="meta block-level markdown"><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> The Matrix is a system, Neo. 
-<span class="line-marker" data-line="16"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> That system is our enemy.
-<span class="line-marker" data-line="17"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> 
-<span class="line-marker" data-line="18"></span></span><span class="markup quote markdown"><span class="punctuation definition blockquote markdown">&gt;</span> -- Morpheus
-<span class="line-marker" data-line="19"></span></span></span>
-<span class="line-marker" data-line="20"></span>
-<span class="line-marker" data-line="21"></span><span class="meta block-level markdown"><span class="markup heading 2 markdown"><span class="punctuation definition heading begin markdown">##</span> </span><span class="markup heading 2 markdown"><span class="entity name section markdown">Cube</span><span class="meta whitespace newline markdown">
-<span class="line-marker" data-line="22"></span></span></span></span>
-<span class="line-marker" data-line="23"></span><span class="meta paragraph markdown"><span class="meta image inline markdown"><span class="punctuation definition image begin markdown">![</span></span><span class="meta image inline description markdown">The movie poster for Cube from 1997</span><span class="meta image inline markdown"><span class="punctuation definition image end markdown">]</span></span><span class="meta image inline markdown"><span class="punctuation definition metadata begin markdown">(</span><span class="markup underline link image markdown">cube-poster.jpg</span><span class="punctuation definition metadata end markdown">)</span></span>
-<span class="line-marker" data-line="24"></span>One of the most original films I&#39;ve 
-<span class="line-marker" data-line="25"></span>seen. When it was released in 1997 
-<span class="line-marker" data-line="26"></span>it was way ahead of its time.</span></span></pre></div></div></details>
+  <pre class="code-block">
+# Movie Notes
+
+Dec. 12, 2026
+
+I've been rewatching movies from my past and 
+jotting down thoughts. This week's selection:
+
+## The Matrix
+
+![The movies poster for The Matrix from 1999](matrix-poster.jpg)
+From: The Wachowskis
+
+✭✭✭✭✭
+
+It's hard to quantify the impact _The Matrix_
+had on everything that came after it. But, it 
+can be summed up in one word:
+
+Profound. 
+
+> The Matrix is a system, Neo. 
+> That system is our enemy.
+> 
+> -- Morpheus
+
+
+
+## Cube
+
+
+![The movie poster for Cube from 1997](cube-poster.jpg)
+From: Vincenzo Natali
+
+✭✭✭✭✭
+
+One of the most original films I've 
+seen. When it was released in 1997 
+it was way ahead of its time. 
+  </pre>
+</details>
 
 <div class="markdown">
 <h1>Movie Notes</h1>
+<p>Dec. 12, 2026</p>
 <p>I've been rewatching movies from my past and
 jotting down thoughts. This week's selection:</p>
 <h2>The Matrix</h2>
 <p><img src="matrix-poster.jpg" alt="The movies poster for The Matrix from 1999" />
-It's hard to quantify the impact <em>The Matrix</em>
+From: The Wachowskis</p>
+<p>✭✭✭✭✭</p>
+<p>It's hard to quantify the impact <em>The Matrix</em>
 had on everything that came after it. But, it
 can be summed up in one word:</p>
 <p>Profound.</p>
@@ -703,7 +750,9 @@ That system is our enemy.</p>
 </blockquote>
 <h2>Cube</h2>
 <p><img src="cube-poster.jpg" alt="The movie poster for Cube from 1997" />
-One of the most original films I've
+From: Vincenzo Natali</p>
+<p>✭✭✭✭✭</p>
+<p>One of the most original films I've
 seen. When it was released in 1997
 it was way ahead of its time.</p>
 <div class="clear-float"></div>

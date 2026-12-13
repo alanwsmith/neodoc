@@ -2,7 +2,7 @@
 
 
 == block toml
-title = "Neodoc Compared to Other Formats"
+title = "Comparing Neodoc to Other Formats"
 created = 2026-12-12T09:57:00-04:00
 published = 2026-12-12T09:57:00-04:00
 status = "draft"
@@ -12,7 +12,6 @@ status = "draft"
 == block styles
 == include dir() + "/styles.css"
 == endblock
-
 
 
 == block content
@@ -29,11 +28,10 @@ editor to generate HTML.
 
 ## HTML [Source and Target]
 
-Our goal is to produce HTML. One
-option is to eliminate the 
-middle man and write the HTML
-directly. Take this post of movie reviews
-for example:
+Our goal is to produce HTML. 
+In fact, our goal is to produce 
+exactly this HTML for a movie
+review blog post:
 
 
 <details><summary>Expand HTML Example</summary>
@@ -42,36 +40,46 @@ for example:
 == endfilter
 </details>
 
-Here's what it looks like:
+Here's what it looks like when 
+rendered:
 
 == endfilter
 
-
 == include dir() + "/includes/html.html"
-
 
 == filter md
 
-
-#### Notes
+This post looks at different
+formats that can store the content
+necessary to generate our HTML. 
+But, we have the options of cutting out 
+the middleman and working with the HTML directly. 
+The following points apply:
 
 - This is as straight forward as you can
-get. HTML with some CSS
-classes that correspond to a stylesheet
-for design.
-- There's no translations required. Just display
-the HTML directly in the app and you're
-all set. 
-- The content is fully embedded in
-the layout. Other apps would be
-stuck with the same design unless
-they built a custom parser to 
-extract the content. 
+get. Content embedded in HTML tags to 
+produce the layout with a little CSS thrown 
+in for styling. No transformation
+is necessary. 
+- The HTML includes several class attributes
+that provide a way to customize the
+display/view of the content to some degree. 
+- Apps are effectively locked into the
+layout of the HTML. 
+
+    (Extracting content from HTML
+to create alternate layouts is possible,
+but should generally be avoided. 
+Alterations to the structure of the 
+source HTML will likely break parsers
+trying to extract the content as data.)
+
 - Changing the layout of repeated
 content elements requires adjusting
 them all individually (e.g. reversing
 the position of the poster and text
 block for each movie review in the HTML).
+
 
 ## Data Formats
 
@@ -82,17 +90,14 @@ to separate. We can use data
 storage formats like JSON and YAML as an 
 alternative. 
 
-
 ### JSON
 
-JSON is a data format that can be edited
-from a text editor (as opposed to things 
-like SQLite or PostgreSQL data files). 
 There's an infinite number of ways to store
-content in a JSON to produce our target
+content in JSON to produce our target
 output. This is one approach 
 that provides the granularity necessary 
-to output our target HTML. 
+to output our target HTML witout
+embedding any HTML in the source. 
 
 
 == endfilter
@@ -173,9 +178,9 @@ schema requires its own parser.
 <h2>Markdown</h2>
 
 <details><summary>Expand Markdown Example</summary>
-== filter highlight("md")
+  <pre class="code-block">
 == include dir() + "/includes/markdown.md"
-== endfilter
+  </pre>
 </details>
 
 <div class="markdown">
